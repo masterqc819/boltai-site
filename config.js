@@ -9,8 +9,8 @@ window.HYPERCORE_CONFIG = {
   manifestUrl: "https://masterqc819.github.io/boltai-files/latest.json",
   releasesUrl: "https://github.com/masterqc819/boltai-files/releases",
   windows: {
-    version: "1.6.0",
-    note: "Windows build is delivered as a zip. Public download link will be wired when the Windows release is published.",
+    version: "1.7.0",
+    note: "Windows split parts join + SHA-verify in the app updater.",
     url: ""
   }
 };

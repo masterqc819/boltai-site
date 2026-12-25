@@ -4,9 +4,8 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtBytes = n => !n ? "—" : n > 1e9 ? (n/1e9).toFixed(2)+" GB" : (n/1e6).toFixed(1)+" MB";
   const fmtDate = v => { const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleString([], {dateStyle:"medium", timeStyle:"short"}); };
-  let token = localStorage.getItem("hc_token") || "";
-  let user = null;
-  try { user = JSON.parse(localStorage.getItem("hc_user") || "null"); } catch {}
+  let token = BoltAuth.token, user = BoltAuth.user;
+  BoltAuth.onChange(st => { token = st.token; user = st.user; renderSession(); });
 
   async function api(path, opts = {}) {
     const headers = {"content-type":"application/json", ...(opts.headers || {})};
@@ -44,7 +43,6 @@
 
   function renderSession() {
     const signed = !!(token && user);
-    $("sessionChip").textContent = signed ? user.username + " · " + (user.role || "user") : "Guest";
     $("chatIdentity").textContent = signed ? "Posting as " + user.username : "Guest · sign in to post";
     $("chatInput").disabled = !signed;
     $("chatSend").disabled = !signed;
@@ -58,18 +56,7 @@
     if (admin) loadAdmin();
   }
 
-  async function refreshMe() {
-    if (!token) { renderSession(); return; }
-    try {
-      const data = await api("/api/auth/me");
-      user = data.user || data;
-      localStorage.setItem("hc_user", JSON.stringify(user));
-    } catch {
-      token = ""; user = null;
-      localStorage.removeItem("hc_token"); localStorage.removeItem("hc_user");
-    }
-    renderSession();
-  }
+  async function refreshMe() { await BoltAuth.validate(); token = BoltAuth.token; user = BoltAuth.user; renderSession(); }
 
   let authMode = "login";
   function setAuthMode(mode) {
@@ -78,6 +65,8 @@
     $("tabRegister").classList.toggle("active", mode === "register");
     $("authSubmit").textContent = mode === "login" ? "Sign in" : "Create account";
     $("authPassword").autocomplete = mode === "login" ? "current-password" : "new-password";
+    $("authEmailWrap").classList.toggle("hidden", mode !== "register");
+    $("authNameWrap").classList.toggle("hidden", mode !== "register");
   }
   $("tabLogin").onclick = () => setAuthMode("login");
   $("tabRegister").onclick = () => setAuthMode("register");
@@ -87,21 +76,18 @@
     const password = $("authPassword").value;
     $("authStatus").textContent = authMode === "login" ? "Signing in…" : "Creating account…";
     try {
-      const data = await api("/api/auth/" + authMode, {method:"POST", body:JSON.stringify({username, password})});
+      const data = await api("/api/auth/" + authMode, {method:"POST", body:JSON.stringify(authMode === "register" ? {username, password, email:$("authEmail").value.trim(), displayName:$("authDisplayName").value.trim()} : {username, password})});
       token = data.token || data.access_token || "";
       user = data.user || {username, role:"user"};
       if (!token) throw new Error("Server did not return a session token");
-      localStorage.setItem("hc_token", token);
-      localStorage.setItem("hc_user", JSON.stringify(user));
+      BoltAuth.setSession(token, user);
       $("authPassword").value = "";
       $("authStatus").textContent = "Signed in as " + user.username + ".";
       await refreshMe(); loadChat();
     } catch (err) { $("authStatus").textContent = err.message; }
   };
   $("logoutBtn").onclick = async () => {
-    try { await api("/api/auth/logout", {method:"POST", body:"{}"}); } catch {}
-    token = ""; user = null;
-    localStorage.removeItem("hc_token"); localStorage.removeItem("hc_user");
+    BoltAuth.logout(); token = ""; user = null; // no server logout endpoint; clears this browser
     renderSession(); loadChat();
   };
 
@@ -121,7 +107,9 @@
         : `<span class="muted">No recent senders</span>`;
       $("chatStatus").textContent = "Connected to Worker · " + messages.length + " messages · refreshes every 8 seconds";
     } catch (e) {
-      $("chatStatus").textContent = "LiveChat unavailable: " + e.message;
+      $("chatStatus").textContent = String(e.message).includes("KV list() limit")
+        ? "LiveChat paused: free Worker KV daily list limit hit. Messages are not faked — it resumes when the limit resets."
+        : "LiveChat unavailable: " + e.message;
     }
   }
   $("chatForm").onsubmit = async e => {
@@ -181,6 +169,7 @@
   $("adminRefresh").onclick = loadAdmin;
 
   loadManifest();
+  renderSession(); // cached identity immediately, no Login flash
   refreshMe();
   loadChat();
   setInterval(loadChat, 8000);
@@ -208,7 +197,8 @@
       if (m.gen1) $("statusGen1").textContent = "v" + m.gen1.version;
       if (m.windows) { $("statusWindows").textContent = "v" + m.windows.version;
         $("windowsVersion").textContent = m.windows.version;
-        if (m.windows.zip_url) $("windowsDownload").href = m.windows.zip_url; }
+        $("windowsNote").textContent = "Split parts (" + (m.windows.parts?.length||0) + ") join + SHA-verify in the app updater. SmartScreen: More info → Run anyway.";
+        $("windowsDownload").href = "https://github.com/masterqc819/boltai-files/releases/tag/boltai-windows-v" + m.windows.version; }
       $("statusChat").textContent = "Same room as apps";
     } catch { $("statusChat").textContent = "Last known values shown"; }
   })();

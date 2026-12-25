@@ -7,12 +7,12 @@
       $("dlAndroidMeta").textContent = fmt(m.app.bytes) + " · SHA-256 " + (m.app.sha256||"—");
       if (m.app.apk_url) $("dlAndroidBtn").href = m.app.apk_url; }
     if ($("dlWindows") && m.windows) { $("dlWindows").textContent = "Bolt AI Windows v" + m.windows.version;
-      $("dlWindowsMeta").textContent = fmt(m.windows.bytes) + " zip in " + (m.windows.parts?.length||0) + " parts · SHA-256 " + (m.windows.sha256||"—"); }
+      $("dlWindowsMeta").textContent = fmt(m.windows.bytes) + " single zip · SHA-256 " + (m.windows.sha256||"—"); }
     if ($("dlGen1") && m.gen1) { $("dlGen1").textContent = "BoltAi Gen1 v" + m.gen1.version;
       $("dlGen1Meta").textContent = "Model " + fmt(m.gen1.model_bytes) + " · mmproj " + fmt(m.gen1.mmproj_bytes) + " · " + (m.gen1.format||"split parts"); }
     if ($("changelogLive")) $("changelogLive").innerHTML = [
       ["Android", "v"+m.app.version+" · code "+m.app.versionCode, fmt(m.app.bytes)],
-      ["Windows", "v"+m.windows.version, fmt(m.windows.bytes)+" · "+(m.windows.parts?.length||0)+" parts"],
+      ["Windows", "v"+m.windows.version, fmt(m.windows.bytes)+" · single zip"],
       ["Gen1", "v"+m.gen1.version, fmt(m.gen1.model_bytes)+" model"]
     ].map(([t,h,p]) => `<article class="card"><span class="tag cyan">${t} live</span><h3>${h}</h3><p>${p}</p></article>`).join("");
   }).catch(() => {

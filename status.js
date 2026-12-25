@@ -8,7 +8,7 @@
   catch { cards.push(card("Worker", "Unreachable", "Health check failed from this browser.")); }
   try { const m = await (await fetch(cfg.manifestUrl, {cache:"no-store"})).json();
     cards.push(card("Android live", "v" + m.app.version + " · code " + m.app.versionCode, "Auto-update manifest on GitHub Pages."));
-    cards.push(card("Windows live", "v" + m.windows.version, (m.windows.parts?.length||0) + " split parts, join + SHA verify."));
+    cards.push(card("Windows live", "v" + m.windows.version, "Single zip, SHA-256 verified."));
     cards.push(card("Gen1 live", "v" + m.gen1.version, "Split model parts, verified in-app.")); }
   catch { cards.push(card("Manifest", "Unreachable", "GitHub Pages manifest did not load.")); }
   try { const r = await fetch(cfg.workerBase + "/api/clustermap", {cache:"no-store"}); const d = await r.json().catch(()=>({}));

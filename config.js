@@ -10,7 +10,7 @@ window.HYPERCORE_CONFIG = {
   releasesUrl: "https://github.com/masterqc819/boltai-files/releases",
   windows: {
     version: "1.7.0",
-    note: "Windows split parts join + SHA-verify in the app updater.",
-    url: ""
+    note: "Single zip download, SHA-256 verified by the app updater.",
+    url: "https://github.com/masterqc819/boltai-files/releases/download/boltai-windows-v1.7.0/BoltAI-Windows-v1.7.0.zip"
   }
 };

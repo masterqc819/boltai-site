@@ -197,8 +197,8 @@
       if (m.gen1) $("statusGen1").textContent = "v" + m.gen1.version;
       if (m.windows) { $("statusWindows").textContent = "v" + m.windows.version;
         $("windowsVersion").textContent = m.windows.version;
-        $("windowsNote").textContent = "Split parts (" + (m.windows.parts?.length||0) + ") join + SHA-verify in the app updater. SmartScreen: More info → Run anyway.";
-        $("windowsDownload").href = "https://github.com/masterqc819/boltai-files/releases/tag/boltai-windows-v" + m.windows.version; }
+        $("windowsNote").textContent = "Single zip download, SHA-256 verified by the app updater. SmartScreen: More info → Run anyway.";
+        $("windowsDownload").href = m.windows.zip_url || ("https://github.com/masterqc819/boltai-files/releases/tag/boltai-windows-v" + m.windows.version); }
       $("statusChat").textContent = "Same room as apps";
     } catch { $("statusChat").textContent = "Last known values shown"; }
   })();

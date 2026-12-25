@@ -78,7 +78,7 @@
       const m = await (await fetch(window.HYPERCORE_CONFIG.manifestUrl, {cache:"no-store"})).json();
       document.getElementById("myDownloads").innerHTML = [
         ["Android", "v"+m.app.version+" · code "+m.app.versionCode+" · "+fmt(m.app.bytes), m.app.apk_url],
-        ["Windows", "v"+m.windows.version+" · "+fmt(m.windows.bytes)+" · "+(m.windows.parts?.length||0)+" parts", "index.html#downloads"],
+        ["Windows", "v"+m.windows.version+" · "+fmt(m.windows.bytes)+" · single zip", "index.html#downloads"],
         ["Gen1", "v"+m.gen1.version+" · "+fmt(m.gen1.model_bytes), "gen1.html"]
       ].map(([t,p,h]) => `<div class="account-row"><span>${t}<br><small class="muted">${esc(p)}</small></span><a class="btn small ghost" href="${esc(h)}">Get</a></div>`).join("");
     } catch { document.getElementById("myDownloads").innerHTML = '<p class="muted">Manifest unreachable — see Downloads.</p>'; }

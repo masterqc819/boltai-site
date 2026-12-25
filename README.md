@@ -1,48 +1,25 @@
-# BoltAi website
+<p align="center"><img src="assets/boltai-site-banner.png" alt="BoltAi Site" width="100%"></p>
 
-Static GitHub Pages site for Yannick's BoltAi stack. No build step.
+<h1 align="center">BoltAi Site</h1>
+<p align="center"><strong>The BoltAi home on the web — <a href="https://coreclips.xyz">coreclips.xyz</a></strong><br>
+Made in Québec by Yan</p>
 
-## Status
-Local preview only until Yannick approves screenshots. Do not publish before approval.
+## What's on the site
 
-## Architecture
-- GitHub Pages: this static site (free).
-- Cloudflare Worker `https://long-hall-50c4.yannicklaflamme25.workers.dev`: auth, LiveChat, admin users/stats, relay.
-- GitHub `masterqc819/boltai-files`: APK/Gen1 releases + `latest.json` updater manifest. This site only reads the manifest; it must never overwrite it.
-- Preferred publish target after approval: new public repo `masterqc819/boltai-site`, Pages from `main` root. This keeps the updater repo untouched.
+- **Home** — TiGars hero, feature bento, How Cluster works
+- **Downloads** — live version/size/SHA pulled from the GitHub Pages manifest
+- **Projects** — HyperCity, HOOMAN!, Ki Arena, Atomic Hockey, CorePatcher, Router
+- **LiveChat + Login/Register** — BoltAi account on the Cloudflare Worker, same room as the apps
+- **Admin** — registered users, only when the server role says admin
+- **Cluster** — remote invite explainer, relay anywhere
+- **Privacy / Terms**
 
-## Local preview
-```bash
-cd ~/workspace/hypercore-site
-python3 -m http.server 4173
-# open http://127.0.0.1:4173/
-```
+## Hosting
 
-## Publish after Yannick approves
-1. Create public repo `masterqc819/boltai-site`.
-2. Push these files to `main` root.
-3. Repo Settings → Pages → Deploy from branch → `main` / root.
-4. Verify `https://masterqc819.github.io/hypercore-site/`.
+Static site on **GitHub Pages** (free), custom domain **coreclips.xyz**
+(Hostinger DNS: four GitHub A records + `www` CNAME, email records untouched).
+Login, LiveChat, sync and admin run on a Cloudflare Worker; large downloads
+live in GitHub Releases. No paid hosting anywhere.
 
-## Hostinger custom domain: coreclips.xyz
-Confirmed active in hPanel, expires 2027-07-01, currently parking nameservers.
-HELD until Yannick approves screenshots — do not change DNS yet.
-
-When approved, in Hostinger hPanel → Domains → coreclips.xyz → DNS Zone Editor:
-- Delete conflicting A records for `@` only. Do not touch MX/TXT/SPF/DKIM email records.
-- Add four A records, host `@`:
-  - `185.199.108.153`
-  - `185.199.109.153`
-  - `185.199.110.153`
-  - `185.199.111.153`
-- Add CNAME host `www` → `masterqc819.github.io`
-- In GitHub repo Settings → Pages → Custom domain: enter the domain, Save. This creates the `CNAME` file.
-- Wait for DNS check, then enable **Enforce HTTPS**.
-- Set `customDomain` in `config.js` to the domain.
-
-DNS can take minutes to 24 hours. Email keeps working because MX records are untouched.
-
-## Security notes
-- Admin panel renders only after server role `admin`; `/api/users` and `/api/admin/stats` are called with Bearer token.
-- User rendering whitelists username/email/role/dates. Password/hash/token fields are never rendered.
-- Cluster RPC 50052 must never be port-forwarded; LAN or authenticated relay only.
+<p align="center"><img src="assets/site-home.png" alt="BoltAi home" width="88%"></p>
+<p align="center"><img src="assets/site-downloads.png" alt="BoltAi downloads" width="88%"></p>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoltAi · coreclips.xyz — Bolt AI, Gen1, Cluster and games by Yan</title>
+<meta name="description" content="BoltAi home base: Bolt AI for Android and Windows, BoltAi Gen1 on-device model, Cluster pooled RAM, LiveChat and games. Made in Québec by Yan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="BoltAi · coreclips.xyz">
+<meta property="og:description" content="Your phone. Your PC. One AI core. Bolt AI, Gen1, Cluster and LiveChat.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="theme-color" content="#050914">
+</head>
+<body>
+<div class="bg"></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="BoltAi home"><img class="brand-logo" src="assets/boltai-logo.webp" alt="" width="44" height="44"><span>BoltAi</span></a>
+  <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav class="nav" id="mainNav" aria-label="Main">
+    <a href="#features">Features</a><a href="#downloads">Downloads</a><a href="#projects">Projects</a><a href="#cluster">Cluster</a><a href="#screenshots">Screenshots</a><a href="#livechat">LiveChat</a><a href="#faq">FAQ</a><a href="#account">Account</a>
+  </nav>
+  <div class="top-actions"><span id="sessionChip" class="chip muted">Guest</span><a class="btn small ghost" href="#account">Sign in</a></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Live stack · Worker + GitHub Pages · No friend-site dependency</p>
+      <div class="hero-brand"><img class="hero-logo" src="assets/boltai-logo.webp" alt="BoltAi logo: cyan lightning bolt in a hexagon circuit badge" width="170" height="170"><div><p class="hero-wordmark">Bolt<span>Ai</span></p><p class="hero-domain">coreclips.xyz</p></div></div>
+      <h1>Your phone. Your PC. One AI core.</h1>
+      <p class="lead">Bolt AI controls devices with approval gates, runs Gen1 on-device, pools RAM through Cluster, and keeps login, LiveChat and updates on Yannick's own stack.</p>
+      <div class="cta-row">
+        <a id="heroDownload" class="btn primary" href="#downloads">Download Bolt AI</a>
+        <a class="btn ghost" href="#livechat">Open LiveChat</a>
+        <a class="btn ghost" href="#projects">Explore projects</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statVersion">v1.20.0</strong><span>Android live</span></div>
+        <div><strong>225/225</strong><span>unit tests</span></div>
+        <div><strong>Gen1 v1.3</strong><span>on-device model</span></div>
+        <div><strong>50052</strong><span>Cluster RPC, LAN/relay only</span></div>
+      </div>
+    </div>
+    <div class="hero-visual glass">
+      <img loading="lazy" src="assets/boltai-hero.webp" alt="TiGars powering BoltAi across phone and PC through Cluster energy">
+      <div class="visual-caption"><strong>TiGars</strong><span>Phone + PC · one AI core</span></div>
+    </div>
+  </section>
+
+  <section class="status-strip reveal" aria-label="Live status">
+    <div><span class="pulse"></span><strong>Worker</strong><span id="statusWorker">Checking…</span></div>
+    <div><strong>Android</strong><span id="statusAndroid">v1.20.0 · code 33</span></div>
+    <div><strong>Gen1</strong><span id="statusGen1">v1.3.0</span></div>
+    <div><strong>Windows</strong><span id="statusWindows">v1.6.0 built</span></div>
+    <div><strong>LiveChat</strong><span id="statusChat">Checking…</span></div>
+  </section>
+  <section id="features" class="section reveal">
+    <div class="section-head"><p class="eyebrow">Why BoltAi</p><h2>One core, every screen you own</h2><p>Not another chat wrapper. BoltAi is an agent stack: device control with approval, an on-device model, pooled RAM, a real terminal and your own backend.</p></div>
+    <div class="bento">
+      <article class="card bento-wide"><img class="bento-logo" src="assets/boltai-logo.webp" alt="" loading="lazy"><h3>Phone agent</h3><p>Accessibility-powered control with approval gates and emergency stops. BoltAi acts on your phone — you approve anything sensitive.</p></article>
+      <article class="card"><h3>Gen1 on-device</h3><p>Private local brain with tools and vision. Works offline, verified split downloads, auto-pairing.</p></article>
+      <article class="card"><h3>Cluster relay anywhere</h3><p>Pool phone + PC RAM through a private relay invite. No Tailscale, no port-forwarding, secret expiring links.</p></article>
+      <article class="card"><h3>Bolt Terminal</h3><p>Proot Linux inside Android: packages, editor, GitHub, SSH, containers — readable, searchable, keyboard-safe.</p></article>
+      <article class="card"><h3>LiveChat + Admin</h3><p>One account for Android, Windows and web. Admin sees registered users; role comes from the server only.</p></article>
+      <article class="card bento-wide"><h3>Your stack, no dependency</h3><p>Login, LiveChat, updates and downloads run on Yannick's Worker + GitHub. No friend-site module blocking anything.</p></article>
+    </div>
+  </section>
+  <section id="downloads" class="section reveal">
+    <div class="section-head"><p class="eyebrow">Downloads</p><h2>Live versions, pulled from the real manifest</h2><p>Version, size and SHA-256 below are fetched at runtime from GitHub Pages <code>latest.json</code>, the same source the app updater uses.</p></div>
+    <div class="grid three">
+      <article class="card download-card">
+        <div class="card-top"><img class="dl-logo" src="assets/boltai-logo.webp" alt="" loading="lazy"><span class="tag cyan">Android</span><span class="status" id="androidStatus">Manifest live</span></div>
+        <h3>Bolt AI for Android</h3>
+        <p>Phone agent with approval gates, Terminal, Cluster, LiveChat on the Worker, and Gen1 split-download.</p>
+        <dl class="meta"><div><dt>Version</dt><dd id="androidVersion">v1.20.0 · code 33</dd></div><div><dt>Size</dt><dd id="androidSize">32.4 MB</dd></div><div><dt>SHA-256</dt><dd id="androidSha" class="mono break">f82246957a4e4471ed0219ca889098cc9cd722ea15019d1bff313ea9be42eda9</dd></div></dl>
+        <a id="androidDownload" class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/boltai-v1.20.0/BoltAI-v1.20.0.apk">Download APK</a>
+        <p class="fine">Installs over the previous version, same signer, data kept. Sideload: allow install from your browser/files app.</p>
+      </article>
+      <article class="card download-card">
+        <div class="card-top"><span class="tag violet">On-device model</span><span class="status" id="gen1Status">split-zip-20mb parts</span></div>
+        <h3>BoltAi Gen1</h3>
+        <p>Gemma-based on-device brain with BoltAi template, tools and vision pairing. Downloaded in verified parts inside Bolt AI.</p>
+        <dl class="meta"><div><dt>Version</dt><dd id="gen1Version">v1.3.0</dd></div><div><dt>Model size</dt><dd id="gen1Size">3.35 GB</dd></div><div><dt>SHA-256</dt><dd id="gen1Sha" class="mono break">04e195a895219276b37620e28ea3631d3b7b6aa265c50a7e561a7160f154df4b</dd></div></dl>
+        <a class="btn ghost full" href="https://github.com/masterqc819/boltai-files/releases" target="_blank" rel="noopener">Gen1 parts on GitHub</a>
+        <p class="fine">Best path: open Bolt AI → Gen1 → one-tap install. Parts resume and hash-verify automatically.</p>
+      </article>
+      <article class="card download-card">
+        <div class="card-top"><img class="dl-logo" src="assets/boltai-logo.webp" alt="" loading="lazy"><span class="tag cyan">Windows</span><span class="status">Zip build</span></div>
+        <h3>Bolt AI for Windows</h3>
+        <p>Full PC agent: chat, PC control with STOP/F9, Cluster merge, Gen1 local start, TiGars avatar and Hero voice.</p>
+        <dl class="meta"><div><dt>Version</dt><dd id="windowsVersion">1.6.0</dd></div><div><dt>Format</dt><dd>Zip · unsigned</dd></div><div><dt>Login</dt><dd>BoltAi account</dd></div></dl>
+        <a id="windowsDownload" class="btn ghost full" href="https://github.com/masterqc819/boltai-files/releases" target="_blank" rel="noopener">Windows release page</a>
+        <p class="fine" id="windowsNote">SmartScreen: More info → Run anyway. Public zip link wires in when the Windows release is published.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="section reveal">
+    <div class="section-head"><p class="eyebrow">Projects</p><h2>Built end to end, honest status</h2><p>Real builds with real limits stated. Nothing here claims a device test that has not happened.</p></div>
+    <div class="grid three projects">
+      <article class="card project"><img loading="lazy" src="assets/boltai-windows.webp" alt="Bolt AI Windows home screen"><div><span class="tag cyan">v1.6.0 delivered</span><h3>Bolt AI Windows</h3><p>PC agent with mandatory login, approval + emergency stop, Cluster and local Gen1.</p><p class="fine">PC test pending: login, chat, Cluster join, voice.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/gen1.webp" alt="BoltAi Gen1 artwork"><div><span class="tag violet">v1.3 delivered</span><h3>BoltAi Gen1</h3><p>On-device model file with hardened template, 56 tools and 36 skills.</p><p class="fine">Weights unchanged from base; real LoRA run still pending free-GPU training.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/hc-office.webp" alt="HC Office isometric agents"><div><span class="tag cyan">Live in HyperCity</span><h3>HyperCity + HC Office</h3><p>Isometric social city with HC agents that enter, sit at PCs, present and take coffee breaks.</p><p class="fine">Playtest pending; no APK until Yannick says build it.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/hooman.webp" alt="HOOMAN TiGars preview"><div><span class="tag violet">v2.4.0 delivered</span><h3>HOOMAN!</h3><p>Reverse Tamagotchi: TiGars takes care of you — stats, quests, nags and sick mode.</p><p class="fine">S25 animation test pending.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/ki-arena.webp" alt="TiGars Ki Arena fight"><div><span class="tag cyan">v5.0.0 current</span><h3>TiGars Ki Arena</h3><p>Godot arena fighter with rigged TiGars/Shadow and baked combat clips.</p><p class="fine">Stylized-realistic, not photoreal. S25 test pending.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/atomic-hockey.webp" alt="TiGars Atomic Hockey gameplay"><div><span class="tag violet">v5.0.0 current</span><h3>Atomic Hockey</h3><p>3D broadcast arcade hockey: LAN multiplayer, season, playoffs and Atomic Cup.</p><p class="fine">Two-phone LAN test pending.</p></div></article>
+    </div>
+    <div class="grid three mini-projects">
+      <article class="card"><h3>BoltAi Router</h3><p>24-provider AI gateway, weighted scoring, paid providers never auto unless enabled.</p><span class="tag">v1.2.2</span></article>
+      <article class="card"><h3>CorePatcher</h3><p>Legitimate power tools only. No fake purchases, no license bypass, no fake root.</p><span class="tag">v1.0.0</span></article>
+      <article class="card"><h3>HC Agents sprites</h3><p>912 frames, 3 agents, 6 animations, 8 directions, Habbo-style pixel art.</p><span class="tag">v2 pack</span></article>
+    </div>
+  </section>
+
+  <section id="cluster" class="section reveal split">
+    <div>
+      <p class="eyebrow">BoltAI Cluster</p><h2>Pool RAM. Keep the port private.</h2>
+      <p class="lead small">Phones and PCs offer memory to one coordinator model. Same Wi-Fi joins by tap. Remote joins through the BoltAi relay on Yannick's Worker — no Tailscale, no router port-forwarding.</p>
+      <ol class="steps">
+        <li><strong>Install Bolt AI</strong> on both devices and sign in.</li>
+        <li><strong>Remote invite</strong> in Cluster creates a private room + secret link.</li>
+        <li><strong>Friend taps the link</strong> from anywhere; both connect outbound to the Worker.</li>
+        <li><strong>Load the model</strong> across pooled RAM and chat.</li>
+      </ol>
+      <p class="warning">RPC port 50052 has no password of its own. Never expose it directly to the internet — LAN or relay only. Cross-city generation is slower because distance is real.</p>
+    </div>
+    <div class="card invite-card">
+      <h3>What an invite looks like</h3>
+      <pre class="mono invite">Join my BoltAI Cluster and pool our phones' RAM for AI:
+boltaicluster://join?relay=1&amp;room=••••••&amp;key=••••••••
+Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
+      <div class="invite-grid"><div><strong>Same Wi-Fi</strong><span>Tap link, auto-pair</span></div><div><strong>Different city</strong><span>Relay through Worker</span></div><div><strong>PC + phone</strong><span>Same protocol both apps</span></div><div><strong>Secret link</strong><span>Expiring, unguessable room</span></div></div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="section reveal">
+    <div class="section-head"><p class="eyebrow">Screenshots</p><h2>Real screens, not mockups</h2><p>Terminal visibility preview and the Windows home screen from actual builds.</p></div>
+    <div class="shots">
+      <figure class="card shot"><img loading="lazy" src="assets/shot-terminal.png" alt="Bolt Terminal on Android with wrap, font, search and follow controls"><figcaption>Bolt Terminal — everything visible, keyboard-safe</figcaption></figure>
+      <figure class="card shot"><img loading="lazy" src="assets/shot-windows.png" alt="Bolt AI for Windows home screen"><figcaption>Bolt AI Windows — PC agent home</figcaption></figure>
+      <figure class="card shot"><img loading="lazy" src="assets/boltai-hero.webp" alt="TiGars powering BoltAi across phone and PC"><figcaption>TiGars — phone + PC, one AI core</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="changelog" class="section reveal">
+    <div class="section-head"><p class="eyebrow">Changelog</p><h2>Shipping fast, in the open</h2></div>
+    <div class="grid three">
+      <article class="card"><span class="tag cyan">Android v1.20.0 · live</span><h3>LiveChat on the Worker</h3><p>Login, LiveChat and admin moved to Yannick's own Worker. Terminal refined for perfect visibility. 225/225 tests, published for auto-update.</p></article>
+      <article class="card"><span class="tag violet">Android v1.21 · building</span><h3>Relay anywhere + admin users</h3><p>Cluster remote invite through the Worker, registered-users admin, normal chat, UI upgrade across the app.</p></article>
+      <article class="card"><span class="tag cyan">Windows v1.6.0 · built</span><h3>PC parity</h3><p>Same relay protocol as Android, Worker login/LiveChat/admin, auto-update manifest support. 75/75 tests.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="section reveal">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2>Straight answers</h2></div>
+    <div class="faq">
+      <details><summary>Is BoltAi free?</summary><p>Downloads and hosting run on free tiers (GitHub Pages/Releases + Cloudflare Worker). Optional cloud brains use your own API keys.</p></details>
+      <details><summary>Do I need the same Wi-Fi for Cluster?</summary><p>No. Same Wi-Fi joins by tap; different cities join through the private relay invite on the Worker. Generation is slower across distance — physics, not a bug.</p></details>
+      <details><summary>Is port 50052 exposed to the internet?</summary><p>Never. RPC stays on LAN or inside the authenticated relay tunnel. Do not port-forward it.</p></details>
+      <details><summary>Does Gen1 work offline?</summary><p>Yes. After the verified one-tap download, Gen1 runs on-device with tools and vision pairing.</p></details>
+      <details><summary>Who is admin?</summary><p>Only accounts whose server-reported role is admin. There is no username whitelist.</p></details>
+    </div>
+    <div class="cta-band card">
+      <img src="assets/boltai-logo.webp" alt="" loading="lazy">
+      <div><h2>Ready to run your own AI core?</h2><p>Download Bolt AI, sign in once, and your phone, PC and this site share one account.</p></div>
+      <a class="btn primary" href="#downloads">Get BoltAi</a>
+    </div>
+  </section>
+  <section id="livechat" class="section reveal split chat-section">
+    <div>
+      <p class="eyebrow">LiveChat</p><h2>Same room as the apps</h2>
+      <p class="lead small">Web, Android and Windows talk to the same Worker LiveChat. Sign in to post with your username; recent senders are shown honestly instead of fake online presence.</p>
+      <div class="card"><h3>Recent senders</h3><div id="recentSenders" class="sender-list"><span class="muted">Loading…</span></div><p class="fine" id="chatStatus">Connecting to Worker…</p></div>
+    </div>
+    <div class="card chat-card">
+      <div class="chat-head"><strong>BoltAi LiveChat</strong><span id="chatIdentity" class="chip muted">Guest · sign in to post</span></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" maxlength="500" placeholder="Sign in to message…" autocomplete="off" disabled>
+        <button class="btn primary" type="submit" id="chatSend" disabled>Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="account" class="section reveal split">
+    <div>
+      <p class="eyebrow">BoltAi account</p><h2>One login for phone, PC and web</h2>
+      <p class="lead small">Accounts live on Yannick's Cloudflare Worker. Admin is granted only by the server role — never by username.</p>
+      <div id="accountCard" class="card"></div>
+    </div>
+    <div class="card auth-card">
+      <div class="tabs" role="tablist"><button id="tabLogin" class="tab active" type="button">Sign in</button><button id="tabRegister" class="tab" type="button">Register</button></div>
+      <form id="authForm">
+        <label>Username<input id="authUsername" autocomplete="username" required minlength="3" maxlength="32" placeholder="your username"></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="your password"></label>
+        <button class="btn primary full" type="submit" id="authSubmit">Sign in</button>
+        <p class="fine" id="authStatus">Password goes only to the Worker over HTTPS. It is never stored on this page.</p>
+      </form>
+      <button id="logoutBtn" class="btn ghost full hidden" type="button">Sign out</button>
+    </div>
+  </section>
+
+  <section id="admin" class="section hidden">
+    <div class="section-head"><p class="eyebrow">Admin</p><h2>Registered users</h2><p>Visible only when the server reports role <code>admin</code>. Password and hash fields are never rendered.</p></div>
+    <div id="adminStats" class="grid three"></div>
+    <div class="card admin-card">
+      <div class="admin-tools"><input id="adminSearch" placeholder="Search users…"><button id="adminRefresh" class="btn ghost" type="button">Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Registered</th><th>Last seen</th></tr></thead><tbody id="adminUsers"></tbody></table></div>
+      <p class="fine" id="adminStatus"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="footer-logo-img" src="assets/boltai-logo.webp" alt="BoltAi logo" loading="lazy"><p class="footer-wordmark">Bolt<span>Ai</span></p>
+  <p><strong>BoltAi</strong> · Bolt AI · Gen1 · Cluster</p>
+  <p class="muted">Made in Québec by Yan · coreclips.xyz</p>
+  <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/masterqc819/boltai-files/releases" target="_blank" rel="noopener">GitHub releases</a><a href="#downloads">Downloads</a></nav>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

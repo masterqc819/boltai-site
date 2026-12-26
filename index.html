@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://long-hall-50c4.yannicklaflamme25.workers.dev https://masterqc819.github.io; manifest-src 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoltAi · coreclips.xyz — Bolt AI, Gen1, Cluster and games by Yan</title>
 <meta name="description" content="BoltAi home base: Bolt AI for Android and Windows, BoltAi Gen1 on-device model, Cluster pooled RAM, LiveChat and games. Made in Québec by Yan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" as="image" href="assets/boltai-logo.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -40,7 +40,7 @@
         <a class="btn ghost" href="#projects">Explore projects</a>
       </div>
       <div class="hero-stats">
-        <div><strong id="statVersion">v1.26.0</strong><span>Android live</span></div>
+        <div><strong id="statVersion">v1.27.0</strong><span>Android live</span></div>
         <div><strong>274/274</strong><span>unit tests</span></div>
         <div><strong>Gen1 v1.3</strong><span>on-device model</span></div>
         <div><strong>50052</strong><span>Cluster RPC, LAN/relay only</span></div>
@@ -54,7 +54,7 @@
 
   <section class="status-strip reveal" aria-label="Live status">
     <div><span class="pulse"></span><strong>Worker</strong><span id="statusWorker">Checking…</span></div>
-    <div><strong>Android</strong><span id="statusAndroid">v1.26.0 · code 39</span></div>
+    <div><strong>Android</strong><span id="statusAndroid">v1.27.0 · code 40</span></div>
     <div><strong>Gen1</strong><span id="statusGen1">v1.3.0</span></div>
     <div><strong>Windows</strong><span id="statusWindows">v1.7.0</span></div>
     <div><strong>LiveChat</strong><span id="statusChat">Checking…</span></div>
@@ -77,8 +77,8 @@
         <div class="card-top"><img class="dl-logo" src="assets/boltai-logo.webp" alt="" loading="lazy"><span class="tag cyan">Android</span><span class="status" id="androidStatus">Manifest live</span></div>
         <h3>Bolt AI for Android</h3>
         <p>Phone agent with approval gates, Terminal, Cluster, LiveChat on the Worker, and Gen1 split-download.</p>
-        <dl class="meta"><div><dt>Version</dt><dd id="androidVersion">v1.26.0 · code 39</dd></div><div><dt>Size</dt><dd id="androidSize">33.4 MB</dd></div><div><dt>SHA-256</dt><dd id="androidSha" class="mono break">db46b650fadda8b548a79f6bef9817d601157c090d5150af576aadbe5438d042</dd></div></dl>
-        <a id="androidDownload" class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/boltai-v1.26.0/BoltAI-v1.26.0.apk">Download APK</a>
+        <dl class="meta"><div><dt>Version</dt><dd id="androidVersion">v1.27.0 · code 40</dd></div><div><dt>Size</dt><dd id="androidSize">33.4 MB</dd></div><div><dt>SHA-256</dt><dd id="androidSha" class="mono break">10a9d8649d3d11b436349cbca998206b2272939861b09906235fc376b99ccc6d</dd></div></dl>
+        <a id="androidDownload" class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/boltai-v1.27.0/BoltAI-v1.27.0.apk">Download APK</a>
         <p class="fine">Installs over the previous version, same signer, data kept. Sideload: allow install from your browser/files app.</p>
       </article>
       <article class="card download-card">
@@ -150,7 +150,7 @@ Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
   <section id="changelog" class="section reveal">
     <div class="section-head"><p class="eyebrow">Changelog</p><h2>Shipping fast, in the open</h2></div>
     <div class="grid three">
-      <article class="card"><span class="tag cyan">Android v1.26.0 · live</span><h3>Clean compact UI</h3><p>Smaller text and buttons, AA contrast theme fix, Cluster hardening and real map underneath. 274/274 tests, published for auto-update.</p></article>
+      <article class="card"><span class="tag cyan">Android v1.27.0 · live</span><h3>Clean compact UI</h3><p>Smaller text and buttons, AA contrast theme fix, Cluster hardening and real map underneath. 274/274 tests, published for auto-update.</p></article>
       <article class="card"><span class="tag violet">Relay · live</span><h3>Cluster anywhere</h3><p>Durable Object relay with isolated rooms and HMAC handshake, allowlist gate in the apps, protocol v2.</p></article>
       <article class="card"><span class="tag cyan">Windows v1.7.0 · live</span><h3>PC parity</h3><p>Same relay protocol as Android, Worker login/LiveChat/admin, single-file auto-update with SHA verify. 92/92 tests.</p></article>
     </div>
@@ -194,8 +194,8 @@ Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
       <div id="accountCard" class="card"></div>
     </div>
     <div class="card auth-card">
-      <div class="tabs" role="tablist"><button id="tabLogin" class="tab active" type="button">Sign in</button><button id="tabRegister" class="tab" type="button">Register</button></div>
-      <form id="authForm">
+      <div class="tabs" role="tablist" aria-label="Account"><button id="tabLogin" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="authForm">Sign in</button><button id="tabRegister" class="tab" type="button" role="tab" aria-selected="false" aria-controls="authForm" tabindex="-1">Register</button></div>
+      <form id="authForm" role="tabpanel" aria-labelledby="tabLogin">
         <label>Username<input id="authUsername" autocomplete="username" required minlength="3" maxlength="32" placeholder="your username"></label>
         <label id="authEmailWrap" class="hidden">Email (optional)<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
         <label id="authNameWrap" class="hidden">Display name (optional)<input id="authDisplayName" maxlength="40" placeholder="How LiveChat shows you"></label>

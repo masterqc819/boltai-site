@@ -63,6 +63,9 @@
     authMode = mode;
     $("tabLogin").classList.toggle("active", mode === "login");
     $("tabRegister").classList.toggle("active", mode === "register");
+    $("tabLogin").setAttribute("aria-selected", mode === "login"); $("tabRegister").setAttribute("aria-selected", mode === "register");
+    $("tabLogin").tabIndex = mode === "login" ? 0 : -1; $("tabRegister").tabIndex = mode === "register" ? 0 : -1;
+    $("authForm").setAttribute("aria-labelledby", mode === "login" ? "tabLogin" : "tabRegister");
     $("authSubmit").textContent = mode === "login" ? "Sign in" : "Create account";
     $("authPassword").autocomplete = mode === "login" ? "current-password" : "new-password";
     $("authEmailWrap").classList.toggle("hidden", mode !== "register");

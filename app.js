@@ -12,7 +12,7 @@
     if (token) headers.authorization = "Bearer " + token;
     const res = await fetch(cfg.workerBase + path, {...opts, headers});
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data?.error?.message || data?.error || ("HTTP " + res.status));
+    if (!res.ok) { const e=new Error(data?.error?.message || data?.error || ("HTTP " + res.status)); e.status=res.status; if((res.status===401||res.status===403)&&token) BoltAuth.logout(); throw e; }
     return data;
   }
 
@@ -48,6 +48,12 @@
     $("chatSend").disabled = !signed;
     $("chatInput").placeholder = signed ? "Message LiveChat…" : "Sign in to message…";
     $("logoutBtn").classList.toggle("hidden", !signed);
+    $("authTabs").classList.toggle("hidden", signed);
+    $("authForm").classList.toggle("hidden", signed);
+    const sp=$("signedPanel"); sp.classList.toggle("hidden", !signed);
+    if (signed) { const admin=String(user.role||"").toLowerCase()==="admin";
+      sp.innerHTML=`<h3>Signed in as ${esc(user.username)}</h3><p class="fine">Role: <strong>${esc(user.role||"user")}</strong>${user.email?` · ${esc(user.email)}`:""}</p><div class="cta-row"><a class="btn primary" href="profile.html">Profile</a>${admin?'<a class="btn ghost" href="#admin">Admin users</a>':""}<a class="btn ghost" href="#livechat">LiveChat</a></div>`;
+    } else sp.innerHTML="";
     $("accountCard").innerHTML = signed
       ? `<h3>Signed in</h3><div class="account-row"><span>Username</span><strong>${esc(user.username)}</strong></div><div class="account-row"><span>Role</span><strong>${esc(user.role || "user")}</strong></div>${user.email ? `<div class="account-row"><span>Email</span><strong>${esc(user.email)}</strong></div>` : ""}<p class="fine">Same account works in Bolt AI Android and Windows.</p>`
       : `<h3>Not signed in</h3><p>Downloads are public. Sign in for LiveChat posting and, if your server role is admin, the registered-users panel.</p>`;

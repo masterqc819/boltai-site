@@ -194,7 +194,7 @@ Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
       <div id="accountCard" class="card"></div>
     </div>
     <div class="card auth-card">
-      <div class="tabs" role="tablist" aria-label="Account"><button id="tabLogin" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="authForm">Sign in</button><button id="tabRegister" class="tab" type="button" role="tab" aria-selected="false" aria-controls="authForm" tabindex="-1">Register</button></div>
+      <div id="authTabs" class="tabs" role="tablist" aria-label="Account"><button id="tabLogin" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="authForm">Sign in</button><button id="tabRegister" class="tab" type="button" role="tab" aria-selected="false" aria-controls="authForm" tabindex="-1">Register</button></div>
       <form id="authForm" role="tabpanel" aria-labelledby="tabLogin">
         <label>Username<input id="authUsername" autocomplete="username" required minlength="3" maxlength="32" placeholder="your username"></label>
         <label id="authEmailWrap" class="hidden">Email (optional)<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
@@ -203,6 +203,7 @@ Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
         <button class="btn primary full" type="submit" id="authSubmit">Sign in</button>
         <p class="fine" id="authStatus">Password goes only to the Worker over HTTPS. It is never stored on this page.</p>
       </form>
+      <div id="signedPanel" class="hidden"></div>
       <button id="logoutBtn" class="btn ghost full hidden" type="button">Sign out</button>
     </div>
   </section>

@@ -1,0 +1,22 @@
+name: Unzip CoreClips LiveChat Dock
+on:
+  push:
+    paths:
+      - coreclips-livechat-dock.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract CoreClips LiveChat dock
+        run: |
+          unzip -o coreclips-livechat-dock.zip -d .
+          rm coreclips-livechat-dock.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Deploy CoreClips LiveChat dock" || echo "No changes"
+          git push

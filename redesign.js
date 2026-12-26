@@ -24,7 +24,11 @@
   const markActive = (links) => links.forEach(link => {
     const raw = (link.getAttribute("href") || "").toLowerCase();
     const href = raw.split("#")[0];
-    if (href && href === page && !raw.includes("#")) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    const hash = raw.includes("#") ? "#" + raw.split("#")[1] : "";
+    const onPage = href && href === page;
+    const active = onPage && (hash ? location.hash.toLowerCase() === hash : !location.hash);
+    link.classList.toggle("active", !!active);
+    if (active) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   });
   markActive($$(".nav a"));
   if (!$(".mobile-dock")) {
@@ -32,14 +36,32 @@
     dock.className = "mobile-dock";
     dock.setAttribute("aria-label", "Quick navigation");
     dock.innerHTML = [
-      ["index.html", "⌂", "Home"],
-      ["downloads.html", "⬇", "Downloads"],
-      ["hypercity.html", "◈", "HyperCity"],
-      ["index.html#account", "◎", "Account"]
-    ].map(([href, ico, label]) =>
-      `<a href="${href}"><span class="dock-ico" aria-hidden="true">${ico}</span>${label}</a>`).join("");
+      ["index.html", "⌂", "Home", ""],
+      ["downloads.html", "⬇", "Downloads", ""],
+      ["index.html#livechat", "◍", "LiveChat", "dock-live"],
+      ["hypercity.html", "◈", "HyperCity", ""],
+      ["index.html#account", "◎", "Account", ""]
+    ].map(([href, ico, label, cls]) =>
+      `<a href="${href}"${cls ? ` class="${cls}"` : ""}><span class="dock-ico" aria-hidden="true">${ico}</span>${label}</a>`).join("");
     document.body.appendChild(dock);
-    markActive($$("a", dock));
+    const dockLinks = $$("a", dock);
+    markActive(dockLinks);
+    addEventListener("hashchange", () => markActive(dockLinks));
+    // LiveChat tab: when already on the homepage, open the chat in place —
+    // smooth-scroll to it and focus the message box when signed in.
+    const liveTab = $(".dock-live", dock);
+    if (liveTab) liveTab.addEventListener("click", (e) => {
+      const section = document.getElementById("livechat");
+      if (!section) return; // other pages: normal navigation to index.html#livechat
+      e.preventDefault();
+      history.replaceState(null, "", "#livechat");
+      markActive(dockLinks);
+      section.classList.add("in");
+      const far = Math.abs(section.getBoundingClientRect().top) > 3000;
+      section.scrollIntoView({ behavior: (far || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "start" });
+      const input = document.getElementById("chatInput");
+      if (input && !input.disabled) setTimeout(() => input.focus({ preventScroll: true }), 450);
+    });
   }
   const bar = document.createElement("div");
   bar.className = "scroll-progress"; bar.setAttribute("aria-hidden", "true");

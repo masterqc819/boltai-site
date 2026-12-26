@@ -3,6 +3,10 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtBytes = n => !n ? "—" : n > 1e9 ? (n/1e9).toFixed(2)+" GB" : (n/1e6).toFixed(1)+" MB";
+  const BAD_WORDS=["fuck","shit","bitch","asshole","bastard","dick","pussy","nigger","faggot","cunt","merde","putain","salope","connard","enculé","encule","tabarnak","crisse","ostie","calisse","nique"];
+  const cleanChat=s=>{let out=String(s??"");for(const w of BAD_WORDS){out=out.replace(new RegExp("\\b"+w+"\\b","gi"),"•••")}return out};
+  const setSha=(id,sha)=>{const el=$(id);if(!el)return;const full=sha||"—";el.textContent=full.length>24?full.slice(0,12)+"…"+full.slice(-6):full;const pill=el.closest(".sha-pill");if(pill){pill.dataset.sha=full;pill.title=full}};
+  document.addEventListener("click",async e=>{const pill=e.target.closest(".sha-pill");if(!pill||!pill.dataset.sha)return;try{await navigator.clipboard.writeText(pill.dataset.sha);const c=pill.querySelector(".sha-copy");if(c){const old=c.textContent;c.textContent="Copied";setTimeout(()=>c.textContent=old,1400)}}catch{}});
   const fmtDate = v => { const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleString([], {dateStyle:"medium", timeStyle:"short"}); };
   let token = BoltAuth.token, user = BoltAuth.user;
   BoltAuth.onChange(st => { token = st.token; user = st.user; renderSession(); });
@@ -24,13 +28,13 @@
       const app = m.app || {}, gen1 = m.gen1 || {};
       $("androidVersion").textContent = app.version ? "v" + app.version + " · code " + app.versionCode : "—";
       $("androidSize").textContent = fmtBytes(app.bytes);
-      $("androidSha").textContent = app.sha256 || "—";
+      setSha("androidSha", app.sha256);
       if (app.apk_url) { $("androidDownload").href = app.apk_url; $("heroDownload").href = app.apk_url; }
       $("androidStatus").textContent = "Manifest live";
       $("statVersion").textContent = app.version ? "v" + app.version : "Live";
       $("gen1Version").textContent = gen1.version ? "v" + gen1.version : "—";
       $("gen1Size").textContent = fmtBytes(gen1.model_bytes);
-      $("gen1Sha").textContent = gen1.model_sha256 || "—";
+      setSha("gen1Sha", gen1.model_sha256);
       $("gen1Status").textContent = gen1.format ? gen1.format + " parts" : "Manifest live";
     } catch (e) {
       $("androidStatus").textContent = "Showing last known · live check failed";
@@ -190,8 +194,8 @@
       const prevTop = box.scrollTop;
       box.innerHTML = messages.length ? messages.map(m => {
         const admin = String(m.role || "").toLowerCase() === "admin";
-        return `<div class="gam-msg${admin ? " is-admin" : ""}" data-name="${esc(m.name || "guest")}" data-text="${esc(m.text || "")}" data-time="${esc(fmtDate(m.createdAt))}">
-          ${badgeFor(m)}<p><span class="gam-name">${esc(m.name || "guest")}:</span> <span class="gam-text">${esc(m.text || "")}</span></p>
+        return `<div class="gam-msg${admin ? " is-admin" : ""}" data-name="${esc(m.name || "guest")}" data-text="${esc(cleanChat(m.text || ""))}" data-time="${esc(fmtDate(m.createdAt))}">
+          ${badgeFor(m)}<p><span class="gam-name">${esc(cleanChat(m.name || "guest"))}:</span> <span class="gam-text">${esc(cleanChat(m.text || ""))}</span></p>
           <button class="gam-dots" type="button" aria-label="Message options">···</button>
         </div>`;
       }).join("") : `<p class="gam-empty">${esc(chatT().empty)}</p>`;

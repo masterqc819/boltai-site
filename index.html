@@ -7,14 +7,14 @@
 <meta name="description" content="CoreClips is the home of the BoltAi ecosystem: BoltAI, Cluster, Gen1, Router, HyperCity and TiGars. Made in Québec by Yan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" as="image" href="assets/boltai-logo.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261226c">
+<link rel="stylesheet" href="styles.css?v=20261226d">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="BoltAi · coreclips.xyz">
 <meta property="og:description" content="Your phone. Your PC. One AI core. Bolt AI, Gen1, Cluster and LiveChat.">
 <meta property="og:image" content="assets/og-image.png">
-<meta name="theme-color" content="#080B12">
+<meta name="theme-color" content="#050811">
 <link rel="canonical" href="https://coreclips.xyz/"><meta name="robots" content="index,follow"></head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -76,15 +76,15 @@
         <div class="card-top"><img class="dl-logo" src="assets/boltai-logo.webp" alt="" loading="lazy"><span class="tag cyan">Android</span><span class="status" id="androidStatus">Manifest live</span></div>
         <h3>Bolt AI for Android</h3>
         <p>Phone agent with approval gates, Terminal, Cluster, LiveChat on the Worker, and Gen1 split-download.</p>
-        <dl class="meta"><div><dt>Version</dt><dd id="androidVersion">v1.28.0 · code 41</dd></div><div><dt>Size</dt><dd id="androidSize">33.5 MB</dd></div><div><dt>SHA-256</dt><dd id="androidSha" class="mono break">b94b8aaba213d01748d30a934276b764ef6bee2f7aba398b48fae1263686d07e</dd></div></dl>
+        <dl class="meta"><div><dt>Version</dt><dd id="androidVersion">v1.28.0 · code 41</dd></div><div><dt>Size</dt><dd id="androidSize">33.5 MB</dd></div><div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="b94b8aaba213d01748d30a934276b764ef6bee2f7aba398b48fae1263686d07e" title="b94b8aaba213d01748d30a934276b764ef6bee2f7aba398b48fae1263686d07e" aria-label="Copy full SHA-256"><span id="androidSha">b94b8aaba213…86d07e</span><span class="sha-copy">Copy</span></button></dd></div></dl>
         <a id="androidDownload" class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/boltai-v1.28.0/BoltAI-v1.28.0.apk">Download APK</a>
         <p class="fine">Installs over the previous version, same signer, data kept. Sideload: allow install from your browser/files app.</p>
       </article>
       <article class="card download-card">
-        <div class="card-top"><span class="tag violet">On-device model</span><span class="status" id="gen1Status">split-zip-20mb parts</span></div>
+        <div class="card-top"><img class="dl-logo" src="assets/gen1.webp" alt="" loading="lazy"><span class="tag violet">On-device model</span><span class="status" id="gen1Status">split-zip-20mb parts</span></div>
         <h3>BoltAi Gen1</h3>
         <p>Gemma-based on-device brain with BoltAi template, tools and vision pairing. Downloaded in verified parts inside Bolt AI.</p>
-        <dl class="meta"><div><dt>Version</dt><dd id="gen1Version">v1.3.0</dd></div><div><dt>Model size</dt><dd id="gen1Size">3.35 GB</dd></div><div><dt>SHA-256</dt><dd id="gen1Sha" class="mono break">04e195a895219276b37620e28ea3631d3b7b6aa265c50a7e561a7160f154df4b</dd></div></dl>
+        <dl class="meta"><div><dt>Version</dt><dd id="gen1Version">v1.3.0</dd></div><div><dt>Model size</dt><dd id="gen1Size">3.35 GB</dd></div><div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="04e195a895219276b37620e28ea3631d3b7b6aa265c50a7e561a7160f154df4b" title="04e195a895219276b37620e28ea3631d3b7b6aa265c50a7e561a7160f154df4b" aria-label="Copy full SHA-256"><span id="gen1Sha">04e195a89521…54df4b</span><span class="sha-copy">Copy</span></button></dd></div></dl>
         <a class="btn ghost full" href="https://github.com/masterqc819/boltai-files/releases" target="_blank" rel="noopener">Gen1 parts on GitHub</a>
         <p class="fine">Best path: open Bolt AI → Gen1 → one-tap install. Parts resume and hash-verify automatically.</p>
       </article>
@@ -103,17 +103,17 @@
   <section id="projects" class="section reveal">
     <div class="section-head"><p class="eyebrow">Projects</p><h2>Built end to end, honest status</h2><p>Real builds with real limits stated. Nothing here claims a device test that has not happened.</p></div>
     <div class="grid three projects">
-      <article class="card project"><img loading="lazy" src="assets/boltai-windows.webp" alt="Bolt AI Windows home screen"><div><span class="tag cyan">v1.7.0 live</span><h3>Bolt AI Windows</h3><p>PC agent with mandatory login, approval + emergency stop, Cluster and local Gen1.</p><p class="fine">PC test pending: login, chat, Cluster join, voice.</p></div></article>
-      <article class="card project"><img loading="lazy" src="assets/gen1.webp" alt="BoltAi Gen1 artwork"><div><span class="tag violet">v1.3 delivered</span><h3>BoltAi Gen1</h3><p>On-device model file with hardened template, 56 tools and 36 skills.</p><p class="fine">Weights unchanged from base; real LoRA run still pending free-GPU training.</p></div></article>
-      <article class="card project"><img loading="lazy" src="assets/hc-office.webp" alt="HC Office isometric agents"><div><span class="tag cyan">Playable now · PixiJS</span><h3>HyperCity + HC Office</h3><p>Isometric social city, now on a real PixiJS client with a live multiplayer server: register, enter Neon Lobby, chat and move with other players.</p><p class="fine">Register, enter Neon Lobby, chat and move — server connects automatically.</p><a class="btn primary" href="https://masterqc819.github.io/hypercity-pixi/" target="_blank" rel="noopener">Play HyperCity</a> <a class="btn ghost" href="hypercity.html">Explore HyperCity</a></div></article>
-      <article class="card project"><img loading="lazy" src="assets/hooman.webp" alt="HOOMAN TiGars preview"><div><span class="tag violet">v2.4.0 delivered</span><h3>HOOMAN!</h3><p>Reverse Tamagotchi: TiGars takes care of you — stats, quests, nags and sick mode.</p><p class="fine">S25 animation test pending.</p></div></article>
-      <article class="card project"><img loading="lazy" src="assets/ki-arena.webp" alt="TiGars Ki Arena fight"><div><span class="tag cyan">v5.0.0 current</span><h3>TiGars Ki Arena</h3><p>Godot arena fighter with rigged TiGars/Shadow and baked combat clips.</p><p class="fine">Stylized-realistic, not photoreal. S25 test pending.</p></div></article>
-      <article class="card project"><img loading="lazy" src="assets/atomic-hockey.webp" alt="TiGars Atomic Hockey gameplay"><div><span class="tag violet">v5.0.0 current</span><h3>Atomic Hockey</h3><p>3D broadcast arcade hockey: LAN multiplayer, season, playoffs and Atomic Cup.</p><p class="fine">Two-phone LAN test pending.</p></div></article>
+      <article class="card project"><img loading="lazy" src="assets/boltai-windows.webp" alt="Bolt AI Windows home screen"><div><span class="tag cyan">v1.7.0 live</span><h3>Bolt AI Windows</h3><p>PC agent with mandatory login, approval + emergency stop, Cluster and local Gen1.</p><p class="fine">PC test pending: login, chat, Cluster join, voice.</p><div class="project-foot"><span class="tag">Live · v1.7.0</span><a class="btn ghost" href="windows.html">Learn more</a></div></div></article>
+      <article class="card project"><img loading="lazy" src="assets/gen1.webp" alt="BoltAi Gen1 artwork"><div><span class="tag violet">v1.3 delivered</span><h3>BoltAi Gen1</h3><p>On-device model file with hardened template, 56 tools and 36 skills.</p><p class="fine">Weights unchanged from base; real LoRA run still pending free-GPU training.</p><div class="project-foot"><span class="tag">Delivered · v1.3</span><a class="btn ghost" href="gen1.html">Learn more</a></div></div></article>
+      <article class="card project"><img loading="lazy" src="assets/hc-office.webp" alt="HC Office isometric agents"><div><span class="tag cyan">Playable now · PixiJS</span><h3>HyperCity + HC Office</h3><p>Isometric social city, now on a real PixiJS client with a live multiplayer server: register, enter Neon Lobby, chat and move with other players.</p><p class="fine">Register, enter Neon Lobby, chat and move — server connects automatically.</p><div class="project-foot"><span class="tag cyan">Playable now</span><span><a class="btn primary" href="https://masterqc819.github.io/hypercity-pixi/" target="_blank" rel="noopener">Play HyperCity</a> <a class="btn ghost" href="hypercity.html">Explore HyperCity</a></span></div></div></article>
+      <article class="card project"><img loading="lazy" src="assets/hooman.webp" alt="HOOMAN TiGars preview"><div><span class="tag violet">v2.4.0 delivered</span><h3>HOOMAN!</h3><p>Reverse Tamagotchi: TiGars takes care of you — stats, quests, nags and sick mode.</p><p class="fine">S25 animation test pending.</p><div class="project-foot"><span class="tag">Delivered · v2.4.0</span><a class="btn ghost" href="ecosystem.html#tigars">Learn more</a></div></div></article>
+      <article class="card project"><img loading="lazy" src="assets/ki-arena.webp" alt="TiGars Ki Arena fight"><div><span class="tag cyan">v5.0.0 current</span><h3>TiGars Ki Arena</h3><p>Godot arena fighter with rigged TiGars/Shadow and baked combat clips.</p><p class="fine">Stylized-realistic, not photoreal. S25 test pending.</p><div class="project-foot"><span class="tag">Current · v5.0.0</span><a class="btn ghost" href="ecosystem.html#tigars">Learn more</a></div></div></article>
+      <article class="card project"><img loading="lazy" src="assets/atomic-hockey.webp" alt="TiGars Atomic Hockey gameplay"><div><span class="tag violet">v5.0.0 current</span><h3>Atomic Hockey</h3><p>3D broadcast arcade hockey: LAN multiplayer, season, playoffs and Atomic Cup.</p><p class="fine">Two-phone LAN test pending.</p><div class="project-foot"><span class="tag">Current · v5.0.0</span><a class="btn ghost" href="ecosystem.html#tigars">Learn more</a></div></div></article>
     </div>
     <div class="grid three mini-projects">
-      <article class="card"><h3>BoltAi Router</h3><p>24-provider AI gateway, weighted scoring, paid providers never auto unless enabled.</p><span class="tag">v1.2.2</span></article>
-      <article class="card"><h3>CorePatcher</h3><p>Legitimate power tools only. No fake purchases, no license bypass, no fake root.</p><span class="tag">v1.0.0</span></article>
-      <article class="card"><h3>HC Agents sprites</h3><p>912 frames, 3 agents, 6 animations, 8 directions, Habbo-style pixel art.</p><span class="tag">v2 pack</span></article>
+      <article class="card"><h3>BoltAi Router</h3><p>24-provider AI gateway, weighted scoring, paid providers never auto unless enabled.</p><div class="project-foot"><span class="tag">v1.2.2</span><a class="btn ghost" href="ecosystem.html#router">Learn more</a></div></article>
+      <article class="card"><h3>CorePatcher</h3><p>Legitimate power tools only. No fake purchases, no license bypass, no fake root.</p><div class="project-foot"><span class="tag">v1.0.0</span><a class="btn ghost" href="ecosystem.html">Learn more</a></div></article>
+      <article class="card"><h3>HC Agents sprites</h3><p>912 frames, 3 agents, 6 animations, 8 directions, Habbo-style pixel art.</p><div class="project-foot"><span class="tag">v2 pack</span><a class="btn ghost" href="ecosystem.html#hc-agents">Learn more</a></div></article>
     </div>
   </section>
 
@@ -248,6 +248,6 @@ Get Bolt AI: github.com/masterqc819/boltai-files/releases</pre>
   <p class="muted">Made in Québec by Yan · coreclips.xyz</p>
   <nav><a href="features.html">Features</a><a href="changelog.html">Changelog</a><a href="gallery.html">Gallery</a><a href="roadmap.html">Roadmap</a><a href="faq.html">FAQ</a><a href="support.html">Support</a><a href="profile.html">Profile</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/masterqc819/boltai-files/releases" target="_blank" rel="noopener">GitHub releases</a><a href="#downloads">Downloads</a></nav>
 <p class="sponsor-strip">Sponsored by <a href="https://hyper-core.net" target="_blank" rel="noopener">Hyper-Core.net</a></p></footer>
-<script src="config.js?v=20261226a"></script><script src="auth.js?v=20261226a"></script><script src="app.js?v=20261226c"></script>
+<script src="config.js?v=20261226a"></script><script src="auth.js?v=20261226a"></script><script src="app.js?v=20261226d"></script>
 <script src="redesign.js?v=20261226c"></script></body>
 </html>

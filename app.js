@@ -52,7 +52,7 @@
     $("authForm").classList.toggle("hidden", signed);
     const sp=$("signedPanel"); sp.classList.toggle("hidden", !signed);
     if (signed) { const admin=String(user.role||"").toLowerCase()==="admin";
-      sp.innerHTML=`<h3>Signed in as ${esc(user.username)}</h3><p class="fine">Role: <strong>${esc(user.role||"user")}</strong>${user.email?` · ${esc(user.email)}`:""}</p><div class="cta-row"><a class="btn primary" href="profile.html">Profile</a>${admin?'<a class="btn ghost" href="#admin">Admin users</a>':""}<a class="btn ghost" href="#livechat">LiveChat</a></div>`;
+      sp.innerHTML=`<div class="signed-box"><h3>Signed in as ${esc(user.username)}</h3><p class="fine">Role: <strong>${esc(user.role||"user")}</strong>${user.email?` · ${esc(user.email)}`:""}</p><div class="signed-actions"><a class="btn primary" href="profile.html">Profile</a>${admin?'<a class="btn ghost" href="#admin">Admin users</a>':""}<a class="btn ghost" href="#livechat">LiveChat</a></div></div>`;
     } else sp.innerHTML="";
     $("accountCard").innerHTML = signed
       ? `<h3>Signed in</h3><div class="account-row"><span>Username</span><strong>${esc(user.username)}</strong></div><div class="account-row"><span>Role</span><strong>${esc(user.role || "user")}</strong></div>${user.email ? `<div class="account-row"><span>Email</span><strong>${esc(user.email)}</strong></div>` : ""}<p class="fine">Same account works in Bolt AI Android and Windows.</p>`
@@ -219,7 +219,7 @@
     const el = document.querySelector(location.hash);
     if (!el) return;
     document.querySelectorAll(".reveal").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 1.2) { s.classList.remove("pre"); s.classList.add("in"); } });
-    el.classList.remove("pre"); el.classList.add("in");
+    el.classList.remove("pre"); el.classList.add("in"); el.scrollIntoView({block:"start",behavior:"instant"});
   };
   addEventListener("hashchange", () => setTimeout(go, 60));
   setTimeout(go, 120); setTimeout(go, 900);

@@ -1,0 +1,27 @@
+name: Unzip coreclips-livechat-widget
+
+on:
+  push:
+    paths:
+      - "coreclips-livechat-widget.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package
+        run: |
+          unzip -o coreclips-livechat-widget.zip
+          rm -f coreclips-livechat-widget.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy coreclips-livechat-widget"
+          git push

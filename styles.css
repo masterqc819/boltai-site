@@ -514,3 +514,38 @@ body{background:#050811}
  .final-cta{padding:40px 24px}
  .download-card .btn{margin-top:18px}
 }
+
+/* LiveChat widget only: PC side window, mobile dock fullscreen */
+.livechat-launcher{position:fixed;right:20px;bottom:24px;z-index:90;display:flex;align-items:center;gap:9px;min-height:52px;padding:0 18px;border:1px solid rgba(34,224,122,.45);border-radius:999px;background:rgba(8,13,20,.92);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 24px rgba(34,224,122,.14);backdrop-filter:blur(18px) saturate(1.4)}
+.livechat-launcher:hover{border-color:#22e07a;transform:translateY(-1px)}
+.livechat-launcher.is-open{background:#102018;color:#7dffb8}
+.livechat-widget{position:fixed;right:20px;bottom:88px;z-index:89;width:min(392px,calc(100vw - 32px));height:min(650px,calc(100dvh - 112px));filter:drop-shadow(0 28px 70px rgba(0,0,0,.62))}
+.livechat-widget[hidden]{display:none!important}
+.livechat-widget .gam-chat{height:100%;max-width:none;margin:0;display:flex;flex-direction:column;border-radius:20px}
+.livechat-widget .gam-chat-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.livechat-widget .gam-messages{flex:1;height:auto;min-height:0}
+.livechat-widget .gam-identity{max-width:118px}
+@media(max-width:820px){
+  .livechat-launcher{display:none!important}
+  .livechat-widget{inset:0 0 calc(64px + env(safe-area-inset-bottom)) 0;width:auto;height:auto;filter:none}
+  .livechat-widget .gam-chat{border-radius:0;border-left:0;border-right:0;border-top:0}
+  body.chat-open{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.livechat-launcher:hover{transform:none}}
+/* Optimistic chat + mobile keyboard-safe panel */
+.gam-msg.is-optimistic{opacity:.72}
+.gam-msg.is-failed{opacity:1;background:rgba(255,70,70,.07)}
+.gam-send-state{font-size:.74rem;font-weight:700;color:#8b93a7;white-space:nowrap}
+.gam-send-state.failed{color:#ff7b7b}
+.gam-send-actions{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.gam-send-actions button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,123,123,.45);background:rgba(255,70,70,.12);color:#ffd7d7;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.gam-composer input{font-size:16px}
+@media(max-width:820px){
+  .livechat-widget{top:var(--chat-vv-top,0px);bottom:auto;height:var(--chat-panel-height,calc(100dvh - 64px - env(safe-area-inset-bottom)))}
+  .gam-composer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .gam-send,.gam-emoji-btn{min-width:52px;min-height:52px}
+  .gam-close{min-width:48px;min-height:48px}
+}
+.livechat-widget .gam-chat-head,.livechat-widget .gam-composer,.livechat-widget .gam-chat-foot,.livechat-widget .gam-status{flex:none}
+.livechat-widget .gam-chat-body{overflow:hidden}
+body.chat-open .livechat-widget .gam-chat{position:relative;inset:auto;height:100%}

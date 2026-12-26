@@ -1,0 +1,27 @@
+name: Unzip coreclips-v4-ui
+on:
+  push:
+    paths: ["coreclips-v4-ui.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package
+        run: |
+          ls -lh coreclips-v4-ui.zip
+          unzip -o coreclips-v4-ui.zip
+          rm coreclips-v4-ui.zip
+      - name: Verify keywords
+        run: |
+          grep -RinE "hero|mobile dock|dock|skills|ADMIN|LiveChat|sponsor" --exclude-dir=.git . | head -n 200 || true
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Apply coreclips-v4-ui package"
+          git push

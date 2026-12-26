@@ -38,6 +38,7 @@
               <div class="user-head"><strong>${esc(name)}</strong><span>@${esc(user.username)} · ${esc(user.role||"user")}</span></div>
               <a role="menuitem" href="profile.html">Profile</a>
               ${admin ? '<a role="menuitem" href="index.html#admin">Admin users</a>' : ""}
+              <a role="menuitem" href="cluster-control.html">Cluster Control</a>
               <a role="menuitem" href="index.html#livechat">LiveChat</a>
               <a role="menuitem" href="index.html#downloads">Downloads</a>
               <button role="menuitem" type="button" data-logout>Logout</button>

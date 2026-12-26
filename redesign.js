@@ -57,6 +57,7 @@
       history.replaceState(null, "", "#livechat");
       markActive(dockLinks);
       section.classList.add("in");
+      if (matchMedia("(max-width:820px)").matches) document.body.classList.add("chat-open");
       const far = Math.abs(section.getBoundingClientRect().top) > 3000;
       section.scrollIntoView({ behavior: (far || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "start" });
       const input = document.getElementById("chatInput");

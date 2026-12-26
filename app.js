@@ -46,7 +46,8 @@
     $("chatIdentity").textContent = signed ? "Posting as " + user.username : "Guest · sign in to post";
     $("chatInput").disabled = !signed;
     $("chatSend").disabled = !signed;
-    $("chatInput").placeholder = signed ? "Message LiveChat…" : "Sign in to message…";
+    if ($("chatEmojiBtn")) $("chatEmojiBtn").disabled = !signed;
+    $("chatInput").placeholder = signed ? chatT().typing : chatT().signin;
     $("logoutBtn").classList.toggle("hidden", !signed);
     $("authTabs").classList.toggle("hidden", signed);
     $("authForm").classList.toggle("hidden", signed);
@@ -100,20 +101,107 @@
     renderSession(); loadChat();
   };
 
+  /* Gamdom-style LiveChat (video reference): flat rows, badges, paused-on-scroll */
+  let chatLang = localStorage.getItem("boltai-chat-lang") || "fr";
+  function chatT() {
+    return chatLang === "en"
+      ? {typing:"Start typing...", signin:"Sign in to message…", paused:"Chat paused due to scroll", online:"recent", empty:"No messages yet. Start the room.", copy:"Copy message", mention:"Mention", copied:"Copied"}
+      : {typing:"Commence à écrire...", signin:"Connecte-toi pour écrire…", paused:"Chat en pause — défilement", online:"récents", empty:"Aucun message. Lance la room.", copy:"Copier le message", mention:"Mentionner", copied:"Copié"};
+  }
+  let chatPaused = false, chatFirstLoad = true;
+  const badgeColors = ["#8b93a7","#f5a623","#c0c7d6","#20ddf5","#9875ff","#34d399","#f472b6"];
+  function badgeFor(m) {
+    const role = String(m.role || "").toLowerCase();
+    if (role === "admin") return `<span class="gam-badge admin" title="Admin"><svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 5-3.2 8.7-7 11-3.8-2.3-7-6-7-11V5z" fill="#f5a623" stroke="#7a4d00" stroke-width="1.4"/><path d="M8.5 12.2l2.4 2.4 4.6-5" fill="none" stroke="#231600" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="gam-badge mod" title="Mod"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#ffd21f"/><path d="M13.8 4.6l5.6 5.6-2.5 2.5-5.6-5.6zM11 9.6l3.4 3.4-6.8 6.8H4.2v-3.4z" fill="#171204"/></svg></span>`;
+    let h = 0; for (const c of String(m.name || "?")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const col = badgeColors[h % badgeColors.length];
+    return `<span class="gam-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.4 20 7v10l-8 4.6L4 17V7z" fill="${col}" opacity=".9" stroke="rgba(0,0,0,.55)" stroke-width="1.2"/><path d="M12 6.2 16.4 8.8v5.4L12 16.8l-4.4-2.6V8.8z" fill="rgba(0,0,0,.28)"/></svg></span>`;
+  }
+  function nearBottom(el) { return el.scrollHeight - el.scrollTop - el.clientHeight < 90; }
+  function setPaused(v) {
+    chatPaused = v;
+    $("chatPaused").classList.toggle("hidden", !v);
+    $("chatPausedText").textContent = chatT().paused;
+  }
+  $("chatMessages").addEventListener("scroll", () => {
+    const el = $("chatMessages");
+    if (!nearBottom(el)) setPaused(true); else if (chatPaused) setPaused(false);
+  }, {passive:true});
+  $("chatPaused").onclick = () => {
+    const el = $("chatMessages");
+    el.scrollTo({top: el.scrollHeight, behavior:"smooth"});
+    setPaused(false);
+  };
+  $("chatMessages").addEventListener("click", async e => {
+    const btn = e.target.closest(".gam-dots");
+    document.querySelectorAll(".gam-menu").forEach(m => m.remove());
+    if (!btn) return;
+    const row = btn.closest(".gam-msg");
+    const menu = document.createElement("div");
+    menu.className = "gam-menu";
+    menu.innerHTML = `<button type="button" data-act="copy">${esc(chatT().copy)}</button><button type="button" data-act="mention">${esc(chatT().mention)} @${esc(row.dataset.name)}</button><span>${esc(row.dataset.time)}</span>`;
+    row.appendChild(menu);
+    menu.onclick = async ev => {
+      const act = ev.target.dataset?.act;
+      if (act === "copy") { try { await navigator.clipboard.writeText(row.dataset.text); ev.target.textContent = chatT().copied; } catch {} }
+      if (act === "mention" && !$("chatInput").disabled) {
+        $("chatInput").value = ("@" + row.dataset.name + " " + $("chatInput").value).slice(0, 500);
+        $("chatInput").focus(); updateChatCount();
+      }
+      if (act) setTimeout(() => menu.remove(), act === "copy" ? 700 : 0);
+    };
+  });
+  function updateChatCount() { $("chatCount").textContent = $("chatInput").value.length + " / 500"; }
+  $("chatInput").addEventListener("input", updateChatCount);
+  const EMOJIS = ["😀","😂","🤣","😎","🔥","⚡","❤️","👍","👀","🎮","🏆","💎","🚀","🤖","🐯","🍜","🧋","🎲","🃏","👑","💯","🙏","😴","🤔"];
+  $("chatEmojiPop").innerHTML = EMOJIS.map(e => `<button type="button">${e}</button>`).join("");
+  $("chatEmojiBtn").onclick = () => $("chatEmojiPop").classList.toggle("hidden");
+  $("chatEmojiPop").addEventListener("click", e => {
+    if (e.target.tagName !== "BUTTON") return;
+    const inp = $("chatInput");
+    inp.value = (inp.value + e.target.textContent).slice(0, 500);
+    updateChatCount(); inp.focus();
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".gam-composer") && !e.target.closest("#chatEmojiPop")) $("chatEmojiPop")?.classList.add("hidden");
+    if (!e.target.closest(".gam-msg")) document.querySelectorAll(".gam-menu").forEach(m => m.remove());
+  });
+  function applyChatLang() {
+    $("chatLang").value = chatLang;
+    $("chatFlag").className = "gam-flag " + chatLang;
+    $("chatOnlineLabel").textContent = chatT().online;
+    $("chatPausedText").textContent = chatT().paused;
+    renderSession();
+  }
+  $("chatLang").onchange = () => { chatLang = $("chatLang").value; localStorage.setItem("boltai-chat-lang", chatLang); applyChatLang(); };
+  $("chatClose").onclick = () => {
+    document.body.classList.remove("chat-open");
+    history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("livechat").scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  applyChatLang();
+
   async function loadChat() {
     try {
       const data = await api("/api/livechat?limit=100");
       const messages = Array.isArray(data.messages) ? data.messages : [];
-      $("chatMessages").innerHTML = messages.length ? messages.map(m => `
-        <div class="msg ${user && m.name === user.username ? "mine" : ""}">
-          <div class="msg-head"><span>${esc(m.name || "guest")}</span><time>${esc(fmtDate(m.createdAt))}</time></div>
-          <p>${esc(m.text || "")}</p>
-        </div>`).join("") : `<p class="muted">No messages yet. Start the room.</p>`;
-      $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+      const box = $("chatMessages");
+      const wasPaused = chatPaused && !chatFirstLoad;
+      const prevTop = box.scrollTop;
+      box.innerHTML = messages.length ? messages.map(m => {
+        const admin = String(m.role || "").toLowerCase() === "admin";
+        return `<div class="gam-msg${admin ? " is-admin" : ""}" data-name="${esc(m.name || "guest")}" data-text="${esc(m.text || "")}" data-time="${esc(fmtDate(m.createdAt))}">
+          ${badgeFor(m)}<p><span class="gam-name">${esc(m.name || "guest")}:</span> <span class="gam-text">${esc(m.text || "")}</span></p>
+          <button class="gam-dots" type="button" aria-label="Message options">···</button>
+        </div>`;
+      }).join("") : `<p class="gam-empty">${esc(chatT().empty)}</p>`;
+      if (wasPaused) { box.scrollTop = prevTop; setPaused(true); }
+      else { box.scrollTop = box.scrollHeight; setPaused(false); }
+      chatFirstLoad = false;
       const recent = [...new Map(messages.slice(-40).reverse().map(m => [m.name, m])).values()].slice(0, 8);
-      $("recentSenders").innerHTML = recent.length
-        ? recent.map(m => `<span class="chip">${esc(m.name || "guest")}</span>`).join("")
-        : `<span class="muted">No recent senders</span>`;
+      $("recentSenders").innerHTML = recent.map(m => `<span class="chip">${esc(m.name || "guest")}</span>`).join("");
+      /* Honest presence: Worker has no online counter, so show recent senders. */
+      $("chatOnlineCount").textContent = recent.length;
       $("chatStatus").textContent = "Connected to Worker · " + messages.length + " messages · refreshes every 8 seconds";
     } catch (e) {
       $("chatStatus").textContent = String(e.message).includes("KV list() limit")
@@ -128,7 +216,7 @@
     $("chatSend").disabled = true;
     try {
       await api("/api/livechat", {method:"POST", body:JSON.stringify({text, name:user.username, username:user.username})});
-      $("chatInput").value = "";
+      $("chatInput").value = ""; updateChatCount(); setPaused(false);
       await loadChat();
     } catch (err) { $("chatStatus").textContent = "Send failed: " + err.message; }
     finally { $("chatSend").disabled = !user; }

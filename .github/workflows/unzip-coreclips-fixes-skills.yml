@@ -1,0 +1,23 @@
+name: Unzip coreclips-fixes-skills
+on:
+  push:
+    paths:
+      - 'coreclips-fixes-skills.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package into repo root
+        run: |
+          unzip -o coreclips-fixes-skills.zip -d .
+          rm coreclips-fixes-skills.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply coreclips-fixes-skills package" || echo "Nothing to commit"
+          git push

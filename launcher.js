@@ -9,17 +9,21 @@
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(m => {
       if (!m || !/^\d+\.\d+\.\d+$/.test(String(m.version || ""))) return;
-      const zipOk = /^https:\/\/github\.com\/masterqc819\/boltai-files\/releases\/download\//.test(String(m.zip_url || ""));
-      const shaOk = /^[0-9a-f]{64}$/i.test(String(m.sha256 || ""));
+      const ghOk = u => /^https:\/\/github\.com\/masterqc819\/boltai-files\/releases\/download\//.test(String(u || ""));
+      const useInstaller = ghOk(m.installer_url) && /^[0-9a-f]{64}$/i.test(String(m.installer_sha256 || ""));
+      const dlUrl = useInstaller ? m.installer_url : m.zip_url;
+      const dlSha = useInstaller ? m.installer_sha256 : m.sha256;
+      const dlBytes = useInstaller ? m.installer_bytes : m.bytes;
+      const shaOk = /^[0-9a-f]{64}$/i.test(String(dlSha || ""));
       document.querySelectorAll("[data-launcher-version]").forEach(el => el.textContent = "v" + m.version);
-      if (m.bytes > 0) document.querySelectorAll("[data-launcher-size]").forEach(el => el.textContent = fmt(m.bytes) + " · single zip");
-      if (zipOk) document.querySelectorAll("[data-launcher-download]").forEach(el => el.href = m.zip_url);
+      if (dlBytes > 0) document.querySelectorAll("[data-launcher-size]").forEach(el => el.textContent = fmt(dlBytes) + (useInstaller ? " · installer" : " · single zip"));
+      if (ghOk(dlUrl)) document.querySelectorAll("[data-launcher-download]").forEach(el => { el.href = dlUrl; if (useInstaller) el.textContent = "Download Launcher installer"; });
       document.querySelectorAll("[data-launcher-release]").forEach(el =>
         el.href = "https://github.com/masterqc819/boltai-files/releases/tag/hypercity-launcher-v" + m.version);
       if (shaOk) document.querySelectorAll("[data-launcher-sha]").forEach(el => {
-        el.textContent = m.sha256.slice(0, 12) + "…" + m.sha256.slice(-6);
+        el.textContent = dlSha.slice(0, 12) + "…" + dlSha.slice(-6);
         const pill = el.closest(".sha-pill");
-        if (pill) { pill.dataset.sha = m.sha256; pill.title = m.sha256; }
+        if (pill) { pill.dataset.sha = dlSha; pill.title = dlSha; }
       });
       const notes = $("launcherNotes");
       if (notes && m.notes) notes.textContent = String(m.notes).split("\n")[0];

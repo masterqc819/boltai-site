@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://long-hall-50c4.yannicklaflamme25.workers.dev https://masterqc819.github.io; manifest-src 'self'; frame-src 'none'; media-src 'self'; worker-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://long-hall-50c4.yannicklaflamme25.workers.dev https://masterqc819.github.io https://hypercity-server.yannicklaflamme25.workers.dev; manifest-src 'self'; frame-src https://masterqc819.github.io; media-src 'self'; worker-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HyperCity — Cyberpunk Hotel · CoreClips</title>
-<meta name="description" content="HyperCity is Yan's cyberpunk isometric social hotel: 95 furni, kitchens and living rooms in 3 styles, dice table, floor plan editor, avatar editor. Play free in your browser, mobile and PC.">
+<meta name="description" content="HyperCity v17 Living City is Yan's cyberpunk isometric social hotel: pets and effects, player homes, parties and events, weather rooms, 95 furni. Play free right on this page, on mobile and PC.">
 <link rel="canonical" href="https://coreclips.xyz/hypercity.html">
 <meta property="og:title" content="HyperCity — Cyberpunk Hotel">
 <meta property="og:description" content="Playable now in your browser: isometric rooms, 95 furni, dice rolls, build your own floor plan. Mobile + PC, no install.">
@@ -14,6 +14,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261226g">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+[hidden]{display:none!important}
+.shot img,.shot figcaption{position:relative;z-index:1}
+.play-stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a1120;height:clamp(360px,58vw,700px)}
+.play-stage img.facade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.play-stage .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,17,.18),rgba(5,8,17,.72));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:28px;text-align:center}
+.play-stage .veil p{color:#dbe7f7;max-width:560px;margin:0;line-height:1.55}
+.play-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050811}
+.play-stage.playing img.facade,.play-stage.playing .veil{display:none}
+.play-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.play-bar .fine{flex:1 1 260px;margin:0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.stat-card{padding:22px}.stat-card strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:2rem;color:#fff}
+.stat-card span{color:var(--muted);font-size:.92rem}
+.events-list{margin:16px 0 0;padding-left:20px;color:#c7d7ec;line-height:1.7}
+.patch-notes{white-space:pre-line}
+@media(max-width:620px){.stats-grid{grid-template-columns:1fr}.play-stage{height:min(78vh,560px)}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -28,16 +46,16 @@
 <main id="top">
   <section class="page-hero">
     <div>
-      <p class="eyebrow"><span class="dot"></span> Playable now · v13 Hi-res characters · Browser · Mobile + PC</p>
+      <p class="eyebrow"><span class="dot"></span> Playable now · <span data-client-version>v17 · Living City</span> · Browser · Mobile + PC</p>
       <h1>HyperCity.<br>The cyberpunk hotel.</h1>
-      <p class="lead">An isometric social hotel in the rain-soaked neon city: walk the rooms, chat, trade, roll the dice, furnish your space from 95 pieces, and paint your own floor plan tile by tile.</p>
+      <p class="lead">An isometric social hotel in the rain-soaked neon city: walk the rooms with your pet, throw a party, build your own home, chat, trade, roll the dice, and furnish your space from 95 pieces.</p>
       <div class="cta-row">
-        <a class="btn primary" href="https://masterqc819.github.io/hypercity-pixi/" target="_blank" rel="noopener">Play now</a>
+        <a class="btn primary" href="#play">Play now — in this page</a>
         <a class="btn ghost" href="#launcher">Download PC Launcher</a>
         <a class="btn ghost" href="#how">How to play</a>
         <a class="btn ghost" href="#rooms">See the rooms</a>
       </div>
-      <p class="fine">Play in your browser with no install, or grab the PC Launcher below for the full desktop door to the city. Register and enter, or jump into the offline demo. The game server connects automatically.</p>
+      <p class="fine">Play right below with no install, open the full page, or grab the PC or Android Launcher for the full door to the city. Register and enter, or jump into the offline demo. The game server connects automatically.</p>
       <div class="hero-stats">
         <div><strong>95</strong><span>furni pieces</span></div>
         <div><strong>16</strong><span>public rooms</span></div>
@@ -48,13 +66,47 @@
     <img class="page-hero-img" width="1280" height="720" fetchpriority="high" src="assets/hypercity-kitchen.webp" alt="HyperCity Cyber Kitchen in-game: neon counters, glowing stove, stools and avatars">
   </section>
 
+  <section class="section" id="play">
+    <div class="section-head">
+      <p class="eyebrow">Play</p>
+      <h2>Enter HyperCity</h2>
+      <p>The real live client, embedded. It only loads when you press Play, so this page stays fast until you are ready.</p>
+    </div>
+    <div class="play-stage" id="playStage">
+      <img class="facade" width="1440" height="690" src="assets/hypercity-v17-lobby.webp" alt="HyperCity v17 Neon Lobby in-game">
+      <div class="veil">
+        <p>Neon Lobby, Club Cyber, Ramen Néon and 13 more public rooms — now with pets, effects, player homes and weather. Same account on browser, PC and Android.</p>
+        <button type="button" class="btn primary" id="playEmbedBtn">Play HyperCity here</button>
+      </div>
+    </div>
+    <div class="play-bar">
+      <p class="fine" id="playStatus" role="status">Not loaded yet — press Play and the game loads from masterqc819.github.io inside this frame.</p>
+      <button type="button" class="btn ghost" id="playFullscreenBtn" hidden>Fullscreen</button>
+      <a class="btn ghost" href="https://masterqc819.github.io/hypercity-pixi/" target="_blank" rel="noopener">Open full page</a>
+    </div>
+
+    <div class="section-head" style="margin-top:56px">
+      <p class="eyebrow">Live</p>
+      <h2>In the city right now</h2>
+      <p id="statsState" role="status">Checking the game server…</p>
+      <button type="button" class="btn ghost" id="statsRetryBtn" hidden>Retry live stats</button>
+    </div>
+    <div class="stats-grid" id="statsGrid" hidden>
+      <article class="card stat-card"><strong id="statPlayers">—</strong><span>players online</span></article>
+      <article class="card stat-card"><strong id="statRooms">—</strong><span>active rooms</span></article>
+      <article class="card stat-card"><strong id="statEvents">—</strong><span>events running / upcoming</span></article>
+    </div>
+    <ul class="events-list" id="eventsList" hidden></ul>
+  </section>
+
   <section class="section" id="rooms">
     <div class="section-head">
       <p class="eyebrow">Screenshots</p>
       <h2>Real rooms, real furni</h2>
-      <p>Captured in-game from the live PixiJS client — not mockups.</p>
+      <p>Captured in-game from the live v17 client — not mockups, no promo art.</p>
     </div>
     <div class="shots">
+      <figure class="card shot"><img loading="lazy" width="1440" height="690" src="assets/hypercity-v17-lobby.webp" alt="HyperCity v17 Neon Lobby: taller walls, city windows, pets and avatars"><figcaption>v17 Neon Lobby — Living City, taller rooms with city windows</figcaption></figure>
       <figure class="card shot"><img loading="lazy" width="1280" height="720" src="assets/hypercity-kitchen.webp" alt="Cyber Kitchen room in HyperCity"><figcaption>Cyber Kitchen — full kitchen set, glowing stove</figcaption></figure>
       <figure class="card shot"><img loading="lazy" width="1280" height="720" src="assets/hypercity-living.webp" alt="Neon Living room in HyperCity"><figcaption>Neon Living — sofas, throne, TV unit, portal mirror</figcaption></figure>
       <figure class="card shot"><img loading="lazy" width="1280" height="720" src="assets/hypercity-lobby.webp" alt="Neon Lobby in HyperCity"><figcaption>Neon Lobby — fountain, arcade, portal, city rain</figcaption></figure>
@@ -105,15 +157,15 @@
     </div>
     <div class="grid three">
       <article class="card"><span class="tag cyan">Browser · Mobile + PC</span><h3>Real HyperCity Hotel</h3><p>18-room pixel-art hotel with public spaces, furni shop, wardrobe, quests and NPC guides. Runs as a local session in your browser — saves stay on your device.</p><div class="cta-row"><a class="btn primary" href="real-hypercity/">Play Real HyperCity</a></div></article>
-      <figure class="card shot"><img loading="lazy" width="1280" height="720" src="assets/shot-real-hypercity.webp" alt="Real HyperCity Central Plaza in-game: fountain, dance floor, avatars and neon hotel"><figcaption>Central Plaza — fountain, dance pit and the Hyperduck radar</figcaption></figure>
+      <figure class="card shot"><img width="1280" height="720" style="object-position:center" src="assets/shot-real-hypercity.jpg" alt="Real HyperCity Central Plaza in-game: fountain, dance floor, avatars and neon hotel"><figcaption>Central Plaza — fountain, dance pit and the Hyperduck radar</figcaption></figure>
       <article class="card"><span class="tag cyan">Local session</span><h3>Instant check-in</h3><p>No install, no account. Tap Check In, walk the plaza, visit your suite and furnish it. Cross-device multiplayer is not live yet — this door is your own local hotel.</p><div class="cta-row"><a class="btn ghost" href="real-hypercity/">Open the hotel</a></div></article>
     </div>
   </section>
 
   <section class="section" id="launcher">
     <div class="section-head">
-      <p class="eyebrow">PC Launcher · Windows</p>
-      <h2>HyperCity Launcher for PC</h2>
+      <p class="eyebrow">Downloads</p>
+      <h2>HyperCity on PC &amp; Android</h2>
       <p>The door to the city on desktop: register or log in with your HyperCity server account, browse the 16 rooms with live counts, check your profile, badges and balances, then hit PLAY — the game opens inside the launcher, no second login.</p>
     </div>
     <div class="grid three">
@@ -121,13 +173,37 @@
         <div class="card-top"><span class="tag cyan">Windows</span><span class="status">Manifest live</span></div>
         <h3>HyperCity Launcher</h3>
         <p>Server account only — balances, inventory and badges live on the server, not on your PC. Bundled game included, so PLAY also works offline.</p>
-        <dl class="meta"><div><dt>Version</dt><dd data-launcher-version>v1.5.0</dd></div><div><dt>Size</dt><dd data-launcher-size>113.5 MB · single zip</dd></div><div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="10041120250d9d4e29691449759f7ab40bbca0a6fa46eda29d2bce5adb50b25d" title="10041120250d9d4e29691449759f7ab40bbca0a6fa46eda29d2bce5adb50b25d" aria-label="Copy full SHA-256"><span data-launcher-sha>10041120250d…0b25d</span><span class="sha-copy">Copy</span></button></dd></div></dl>
-        <a id="launcherDownload" data-launcher-download class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/hypercity-launcher-v1.6.0/HyperCity-Launcher-v1.6.0.zip">Download Launcher zip</a>
-        <p class="fine" id="launcherNotes">HyperCity Launcher v1.6.0 — Today in HyperCity: daily reward, live events, quests and busiest room from real server data.</p>
-        <p class="fine">Unzip anywhere, run <strong>HyperCity Launcher.exe</strong>. Unsigned build — SmartScreen: More info → Run anyway. Updates are 1-click inside the launcher and SHA-256 verified before install.</p>
+        <dl class="meta"><div><dt>Version</dt><dd data-launcher-version>v1.8.0</dd></div><div><dt>Size</dt><dd data-launcher-size>91.5 MB · installer</dd></div><div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="5181b1a4de4f31c77c7678db1211b764f4d673306f62bd4c3dfcc1c96d52dfc2" title="5181b1a4de4f31c77c7678db1211b764f4d673306f62bd4c3dfcc1c96d52dfc2" aria-label="Copy full SHA-256"><span data-launcher-sha>5181b1a4de4f…52dfc2</span><span class="sha-copy">Copy</span></button></dd></div></dl>
+        <a id="launcherDownload" data-launcher-download class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/hypercity-launcher-v1.8.0/HyperCity-Launcher-v1.8.0-Setup.exe">Download Launcher installer</a>
+        <p class="fine" id="launcherNotes">HyperCity Launcher v1.8.0 — Windows installer + bundled game v17 Living City.</p>
+        <p class="fine">Run the installer — shortcuts and uninstaller included, portable zip kept on the release page. Unsigned build — SmartScreen: More info → Run anyway. Updates are 1-click inside the launcher, SHA-256 verified, with backup and rollback.</p>
       </article>
-      <figure class="card shot"><img loading="lazy" width="1280" height="698" src="assets/hypercity-launcher.webp" alt="HyperCity Launcher home screen on PC: hero, rooms preview, profile and wallet"><figcaption>Launcher home — real game assets, your real server profile</figcaption></figure>
-      <article class="card"><span class="tag cyan">Inside</span><h3>More than a Play button</h3><p>Rooms browser with live player counts and play-into-room, marketplace, mini-games, quests and badge wall with live rarity, friends, creator tools, news and server status — all from your server account.</p><p class="fine">Same account as the browser game. Your token never goes in a URL.</p><div class="cta-row"><a class="btn ghost" href="downloads.html">All downloads</a><a class="btn ghost" data-launcher-release href="https://github.com/masterqc819/boltai-files/releases/tag/hypercity-launcher-v1.6.0" target="_blank" rel="noopener">Release on GitHub</a></div></article>
+      <article class="card download-card">
+        <div class="card-top"><span class="tag violet" id="apkTag">Android · Live</span><span class="status">Manifest checked live</span></div>
+        <h3>HyperCity for Android</h3>
+        <p id="apkState">Android launcher published — same server account as browser and PC, PLAY with no second login.</p>
+        <dl class="meta"><div><dt>Version</dt><dd id="apkMeta">v1.0.1 · 0.7 MB · direct APK</dd></div></dl>
+        <a id="apkDownload" class="btn primary full" href="https://masterqc819.github.io/boltai-files/hypercity-android/HyperCity-Launcher-Android-v1.0.1.apk">Download Android APK</a>
+        <a class="btn ghost full" href="#play">Play in phone browser</a>
+        <p class="fine">Direct APK from the official manifest, SHA-256 verified auto-update in-app. Same server account, balances and inventory as everywhere else.</p>
+      </article>
+      <article class="card"><span class="tag cyan">Inside</span><h3>More than a Play button</h3><p>Rooms browser with live player counts and play-into-room, marketplace, mini-games, quests and badge wall with live rarity, friends, creator tools, news and server status — all from your server account.</p><p class="fine">Same account as the browser game. Your token never goes in a URL.</p><div class="cta-row"><a class="btn ghost" href="downloads.html">All downloads</a><a class="btn ghost" data-launcher-release href="https://github.com/masterqc819/boltai-files/releases/tag/hypercity-launcher-v1.8.0" target="_blank" rel="noopener">Release on GitHub</a></div></article>
+    </div>
+    <figure class="card shot" style="margin-top:18px"><img loading="lazy" width="1280" height="698" src="assets/hypercity-launcher.webp" alt="HyperCity Launcher home screen on PC: hero, rooms preview, profile and wallet"><figcaption>Launcher home — real game assets, your real server profile</figcaption></figure>
+  </section>
+
+  <section class="section" id="patch-notes">
+    <div class="section-head">
+      <p class="eyebrow">Patch notes</p>
+      <h2>What is live right now</h2>
+      <p>Read automatically from the client version file and the launcher manifest — this section updates itself on every release.</p>
+    </div>
+    <div class="grid three">
+      <article class="card"><span class="tag cyan">Browser client</span><h3 id="patchClientVersion">v17 · Living City (client 17.0.0)</h3><p class="patch-notes" id="patchClientNotes">Living City: pets and effects that sync to other players, player homes with gallery and ratings, parties, events and notifications, taller weather rooms, and quality modes for weaker machines.</p><div class="cta-row"><a class="btn ghost" href="#play">Play this version</a></div></article>
+      <article class="card"><span class="tag cyan">PC Launcher</span><h3 id="patchLauncherVersion">HyperCity Launcher v1.8.0 (Windows)</h3><p class="patch-notes" id="patchLauncherNotes">Windows installer + bundled game v17 Living City.
+• Proper per-user installer with shortcuts + uninstaller, portable zip kept.
+• Remembered login, fullscreen/borderless, 1-click SHA-256 verified update with backup + rollback.</p><div class="cta-row"><a class="btn ghost" href="#launcher">Download the launcher</a></div></article>
+      <article class="card"><span class="tag violet">Android</span><h3>HyperCity Launcher v1.0.1 (Android)</h3><p>Horizontal launcher with real register/login, rooms, friends and shop, PLAY with no second login, and SHA-verified auto-update.</p><div class="cta-row"><a class="btn ghost" href="#launcher">Download the APK</a></div></article>
     </div>
   </section>
 
@@ -142,10 +218,10 @@
       <article class="card"><span class="tag cyan">3</span><h3>Use furni</h3><p>Tap furniture to select it, double-tap to use it — roll the dice, switch lamps, open the portal. On desktop: <strong>Ctrl+click</strong> picks up, <strong>Alt+drag</strong> moves, <strong>R</strong> rotates.</p></article>
       <article class="card"><span class="tag cyan">4</span><h3>Build</h3><p>Buy from the Shop by category or collection, place from Stuff, stack on tables. Type <strong>:floor</strong> to paint your own room layout with platforms and stairs.</p></article>
       <article class="card"><span class="tag cyan">5</span><h3>Make it yours</h3><p>Open your avatar to change skin, hair and clothes. Wave, dance, sit on the throne — Actions has it all.</p></article>
-      <article class="card"><span class="tag cyan">Status</span><h3>Honest status</h3><p>Playable now in the browser, no APK. Online rooms, chat and trade run on Yan's live server. Newer room features keep rolling out server-side — if something looks local-only in your room, it is still syncing up, not faked.</p></article>
+      <article class="card"><span class="tag cyan">Status</span><h3>Honest status</h3><p>Playable now in the browser, the PC Launcher and the Android launcher — one server account everywhere. Online rooms, chat and trade run on Yan's live server. Newer room features keep rolling out server-side — if something looks local-only in your room, it is still syncing up, not faked.</p></article>
     </div>
     <div class="cta-row">
-      <a class="btn primary" href="https://masterqc819.github.io/hypercity-pixi/" target="_blank" rel="noopener">Play HyperCity</a>
+      <a class="btn primary" href="#play">Play HyperCity</a>
       <a class="btn ghost" href="ecosystem.html#hypercity">HyperCity in the ecosystem</a>
       <a class="btn ghost" href="gallery.html">More screenshots</a>
     </div>
@@ -159,6 +235,6 @@
   <nav><a href="ecosystem.html">Products</a><a href="hypercity.html">HyperCity</a><a href="skills.html">Skills</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a><a href="docs.html">Documentation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   <p class="sponsor-strip">Sponsored by <a href="https://hyper-core.net" target="_blank" rel="noopener">Hyper-Core.net</a></p>
 </footer>
-<script src="config.js?v=20261226g"></script><script src="auth.js?v=20261226g"></script><script src="livechat.js?v=20261226g"></script><script src="launcher.js?v=20261226g"></script><script src="redesign.js?v=20261226g"></script>
+<script src="config.js?v=20261226g"></script><script src="auth.js?v=20261226g"></script><script src="livechat.js?v=20261226g"></script><script src="launcher.js?v=20261226g"></script><script src="hypercity.js?v=20261227b"></script><script src="redesign.js?v=20261226g"></script>
 </body>
 </html>

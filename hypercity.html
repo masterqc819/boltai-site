@@ -1,191 +1,385 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://long-hall-50c4.yannicklaflamme25.workers.dev https://masterqc819.github.io; manifest-src 'self'; frame-src 'self'; media-src 'self'; worker-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Real HyperCity — The Pixel Hotel · CoreClips</title>
-<meta name="description" content="Real HyperCity is Yan's isometric pixel hotel: check in to Central Plaza, customize your avatar, furnish your suite and chase the Golden Hyperduck. Play free online in your browser, on PC or on Android — real players, presence and chat, no install needed to start.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real HyperCity — Play &amp; Launchers</title>
 <link rel="canonical" href="https://coreclips.xyz/hypercity.html">
-<meta property="og:title" content="Real HyperCity — The Pixel Hotel">
-<meta property="og:description" content="Check in to Central Plaza right in your browser: avatar wardrobe, your own suite to furnish, quests and the Golden Hyperduck. Online multiplayer on mobile + PC.">
-<meta property="og:image" content="https://coreclips.xyz/assets/real-hypercity-hotel.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://coreclips.xyz/hypercity.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://coreclips.xyz/assets/real-hypercity-hotel.webp">
-<meta name="theme-color" content="#050811">
+<meta name="description" content="Real HyperCity is a living isometric pixel hotel. Check in, meet people, decorate your room, adopt a pet. Play free in your browser, or get the PC and Android launchers.">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261226g">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-[hidden]{display:none!important}
-.shot img,.shot figcaption{position:relative;z-index:1}
-.play-stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a1120;height:clamp(360px,58vw,700px)}
-.play-stage img.facade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.play-stage .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,17,.10),rgba(5,8,17,.78));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:28px;text-align:center}
-.play-stage .veil p{color:#dbe7f7;max-width:560px;margin:0;line-height:1.55}
-.play-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050811}
-.play-stage.playing img.facade,.play-stage.playing .veil{display:none}
-.play-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
-.play-bar .fine{flex:1 1 260px;margin:0}
-.session-note{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.03)}
-.session-note strong{color:#fff}
-.download-card .cta-stack{display:grid;gap:10px;margin-top:16px}
-@media(max-width:620px){.play-stage{height:min(78vh,560px)}.play-stage .veil{padding:20px}}
-/* Mobile hero: show the game image up top instead of below the fold */
-@media(max-width:900px){.page-hero-img{order:-1;height:200px;max-height:200px}}
+:root{
+  --bg:#060a18;--bg2:#0a1024;--panel:#0d1430;--panel2:#111a3d;--line:#22305c;
+  --text:#f2f5ff;--muted:#a7b4d6;--cyan:#3fd9f6;--pink:#ff6fb3;--gold:#ffc94d;--violet:#9a86ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+::selection{background:var(--pink);color:#fff}
+
+/* ---------- nav ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(180deg,rgba(4,6,16,.88),rgba(4,6,16,.55) 70%,transparent);transition:background .3s}
+header.solid{background:rgba(6,10,24,.94);border-bottom:1px solid rgba(63,217,246,.16);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;gap:34px;height:68px}
+.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:21px;letter-spacing:.01em;white-space:nowrap}
+.brand .dot{color:var(--pink)}
+.brand span{color:var(--cyan)}
+.nav nav{display:flex;gap:28px;margin-left:auto;align-items:center;font-size:15px;font-weight:600;color:#cdd8f5}
+.nav nav a{opacity:.88;transition:opacity .2s,color .2s}
+.nav nav a:hover{opacity:1;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid rgba(255,255,255,.22);background:rgba(13,20,48,.72);color:#fff;transition:transform .18s,background .18s,border-color .18s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#032630;box-shadow:0 10px 30px rgba(63,217,246,.28)}
+.btn.primary:hover{background:#6be4fa}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#2c0716;box-shadow:0 10px 30px rgba(255,111,179,.30)}
+.btn.pink:hover{background:#ff8cc2}
+.btn.small{padding:10px 18px;font-size:14.5px;border-radius:10px}
+.btn svg{flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-art{position:absolute;inset:0}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-art::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,7,20,.88) 0%,rgba(5,7,20,.62) 42%,rgba(5,7,20,.08) 72%),
+  linear-gradient(0deg,var(--bg) 2%,rgba(6,10,24,.55) 26%,transparent 52%),
+  linear-gradient(180deg,rgba(5,7,20,.45),transparent 30%)}
+.hero-inner{position:relative;z-index:2;padding:150px 0 0;width:100%}
+.live-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(6,10,24,.66);border:1px solid rgba(63,217,246,.45);font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d9f6ff;backdrop-filter:blur(6px)}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#3dffa0;box-shadow:0 0 0 0 rgba(61,255,160,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,255,160,.5)}70%{box-shadow:0 0 0 9px rgba(61,255,160,0)}100%{box-shadow:0 0 0 0 rgba(61,255,160,0)}}
+h1{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(46px,7.2vw,88px);line-height:.98;letter-spacing:-.015em;margin:22px 0 20px;max-width:11ch;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+h1 .hl{color:var(--gold)}
+h1 .hl2{color:var(--pink)}
+.lede{font-size:clamp(17px,2vw,20.5px);color:#dbe4fb;max-width:52ch;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.lede b{color:#fff}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.cta .btn{padding:17px 32px;font-size:17px;border-radius:14px}
+.hero-note{margin-top:16px;font-size:14px;color:#b9c6e8}
+.stat-strip{position:relative;z-index:2;margin-top:56px;border-top:1px solid rgba(255,255,255,.14);background:rgba(6,10,24,.55);backdrop-filter:blur(10px)}
+.stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:20px 8px 22px;text-align:left}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.10);padding-left:26px}
+.stat b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:30px;line-height:1.1;color:#fff}
+.stat b .unit{color:var(--cyan);font-size:inherit;letter-spacing:0;text-transform:none;font-weight:700}
+.stat span{font-size:13.5px;color:#aebadd;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{padding:92px 0 10px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.06;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:17.5px;margin:14px 0 38px;max-width:64ch}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:18px}
+.room{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:transform .25s,border-color .25s}
+.room:hover{transform:translateY(-6px);border-color:rgba(63,217,246,.55)}
+.room .art{height:330px;overflow:hidden}
+.room .art img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.room:hover .art img{transform:scale(1.045)}
+.room.shell .art{background:#f3efe6}
+.room.shell .art img{object-fit:contain;padding:10px;mix-blend-mode:multiply}
+.room .tag{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(6,10,24,.78);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffe9a8}
+.room .body{padding:20px 22px 24px}
+.room h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:21px;margin-bottom:5px}
+.room p{color:var(--muted);font-size:15px}
+.room .go{margin-top:14px;display:inline-flex;gap:7px;align-items:center;font-weight:700;font-size:14.5px;color:var(--cyan)}
+
+/* bento features */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;position:relative;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(255,111,179,.5)}
+.tile.wide{grid-column:span 2}
+.tile h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;margin-bottom:7px}
+.tile p{color:var(--muted);font-size:15.5px;max-width:46ch}
+.tile .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(63,217,246,.12);border:1px solid rgba(63,217,246,.3);color:var(--cyan)}
+.tile .icon.pink{background:rgba(255,111,179,.12);border-color:rgba(255,111,179,.35);color:var(--pink)}
+.tile .icon.gold{background:rgba(255,201,77,.12);border-color:rgba(255,201,77,.35);color:var(--gold)}
+.pets-row{display:flex;gap:6px;margin-top:22px;align-items:flex-end}
+.pet{flex:1;text-align:center}
+.pet .sprite{height:123px;background-image:url("real-hypercity/assets/sprites/rhc_pets_atlas.webp");background-repeat:no-repeat;background-size:744px 984px;image-rendering:pixelated;margin:0 auto;width:93px}
+.pet.cat .sprite{background-position:0 0}
+.pet.fox .sprite{background-position:0 -246px}
+.pet.bot .sprite{background-position:0 -492px}
+.pet.duck .sprite{background-position:0 -738px}
+.pet span{display:block;margin-top:8px;font-size:13px;font-weight:700;color:#cdd8f5}
+.furni-row{display:flex;gap:2px;margin-top:20px;align-items:flex-end;justify-content:space-between}
+.furni{width:31%;height:112px;background-image:url("real-hypercity/assets/sprites/rhc_furni_rotpack.webp");background-repeat:no-repeat;background-size:384px 1440px;image-rendering:pixelated}
+.furni.sofa{background-position:0 -606px}
+.furni.lamp{background-position:-96px -254px}
+.furni.bot{background-position:0 -1326px}
+
+/* launchers */
+.launch-band{margin-top:20px;background:linear-gradient(150deg,#131d45,#0a1028 60%);border:1px solid var(--line);border-radius:26px;padding:44px;position:relative;overflow:hidden}
+.launch-band::before{content:"";position:absolute;inset:auto -120px -190px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,179,.20),transparent 65%)}
+.launch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+.dl{background:rgba(6,10,24,.55);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px;transition:transform .25s,border-color .25s}
+.dl:hover{transform:translateY(-4px);border-color:rgba(63,217,246,.55)}
+.dl .plat{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.dl .plat .mark{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(63,217,246,.13);border:1px solid rgba(63,217,246,.32);color:var(--cyan)}
+.dl .plat .mark.pink{background:rgba(255,111,179,.13);border-color:rgba(255,111,179,.36);color:var(--pink)}
+.dl h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:24px}
+.dl .ver{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}
+.dl p{color:var(--muted);font-size:15.5px;margin-bottom:22px;min-height:48px}
+.dl .btn{width:100%;padding:16px;font-size:16.5px}
+.dl .meta{margin-top:14px;font-size:13.5px;color:#8fa0c6;text-align:center}
+
+/* final cta + footer */
+.final{margin:96px 0 0;position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.final img{width:100%;height:380px;object-fit:cover;object-position:center 42%}
+.final .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,20,.92) 8%,rgba(5,7,20,.35) 55%,rgba(5,7,20,.15));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 24px}
+.final h2{font-size:clamp(30px,4.6vw,50px);text-shadow:0 3px 26px rgba(0,0,0,.6)}
+.final p{color:#d5def7;margin:12px 0 26px;font-size:17px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:24px;margin-left:auto;font-weight:600}
+.foot nav a:hover{color:#fff}
+.sponsor{margin-top:20px;font-size:13.5px;color:#7186b3}
+
+/* sticky mobile play */
+.mobile-play{display:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .live-dot{animation:none}
+  *{transition:none!important}
+}
+
+/* ---------- mobile ---------- */
+@media(max-width:900px){
+  .rooms{grid-template-columns:1fr 1fr}
+  .room:first-child{grid-column:span 2}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile.wide{grid-column:span 2}
+  .launch-grid{grid-template-columns:1fr}
+  .launch-band{padding:28px 20px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .nav{gap:14px;height:60px}
+  .brand{font-size:18px}
+  .nav nav{gap:16px;font-size:14px}
+  .nav nav a:not(.btn){display:none}
+  .hero{min-height:92svh}
+  .hero-art img{object-position:62% 30%}
+  .hero-art::after{background:
+    linear-gradient(0deg,var(--bg) 3%,rgba(6,10,24,.72) 34%,rgba(6,10,24,.18) 62%),
+    linear-gradient(180deg,rgba(5,7,20,.5),transparent 26%)}
+  .hero-inner{padding-top:110px}
+  h1{font-size:47px;max-width:10ch}
+  .lede{font-size:16.5px}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{width:100%;padding:16px;font-size:16.5px}
+  .stat-strip{margin-top:40px}
+  .stat-strip .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:15px 4px 16px}
+  .stat+.stat{border-left:none;padding-left:4px}
+  .stat:nth-child(even){border-left:1px solid rgba(255,255,255,.10);padding-left:20px}
+  .stat b{font-size:24px}
+  section{padding:64px 0 6px}
+  .rooms{grid-template-columns:1fr}
+  .room:first-child{grid-column:auto}
+  .room .art{height:240px}
+  .bento{grid-template-columns:1fr}
+  .tile.wide{grid-column:auto}
+  .tile{padding:24px 22px}
+  .pet .sprite{height:100px;width:76px;background-size:608px 804px}
+  .pet.fox .sprite{background-position:0 -201px}
+  .pet.bot .sprite{background-position:0 -402px}
+  .pet.duck .sprite{background-position:0 -603px}
+  .pet span{font-size:11.5px}
+  .dl p{min-height:0}
+  .dl .btn{font-size:15.5px;white-space:nowrap;padding:15px 10px}
+  .foot{flex-direction:column;align-items:flex-start;gap:16px}
+  .foot nav{margin-left:0}
+  .final img{height:330px}
+  .mobile-play{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;padding:16px;border-radius:16px;background:var(--pink);color:#2c0716;font-weight:800;font-size:17px;align-items:center;justify-content:center;gap:9px;box-shadow:0 14px 38px rgba(0,0,0,.5)}
+}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to content</a>
-<div class="bg"></div>
-<header class="topbar">
-  <a class="brand" href="index.html"><img class="brand-logo" src="assets/boltai-logo.webp" alt="" width="44" height="44"><span>CoreClips<small>BoltAi ecosystem</small></span></a>
-  <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <nav class="nav" id="mainNav" aria-label="Main"><a href="index.html">Home</a><a href="ecosystem.html">Products</a><a href="ecosystem.html#map">Ecosystem</a><a href="hypercity.html" class="active" aria-current="page">HyperCity</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a><a href="skills.html">Skills</a><a href="docs.html">Documentation</a></nav>
-  <div class="top-actions" data-auth-nav></div>
-</header>
+<header id="site-header"><div class="wrap nav">
+<a class="brand" href="index.html">Real <span>HyperCity</span><span class="dot">.</span></a>
+<nav>
+<a href="#rooms">Rooms</a>
+<a href="#city">The city</a>
+<a href="#launchers">Launchers</a>
+<a class="btn primary small" href="real-hypercity/">Play free</a>
+</nav>
+</div></header>
 
-<main id="top">
-  <section class="page-hero">
-    <div>
-      <p class="eyebrow"><span class="dot"></span> Playable now · Real HyperCity · Browser · Mobile + PC</p>
-      <h1>Real HyperCity.<br>The pixel hotel.</h1>
-      <p class="lead">Yan's isometric hotel world is the city now: check in to Central Plaza, dress your avatar, furnish your own suite, take on quests and chase the Golden Hyperduck under the neon sign.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#play">Play now — in this page</a>
-        <a class="btn ghost" href="#downloads">PC &amp; Android downloads</a>
-        <a class="btn ghost" href="#how">How to play</a>
+<div class="hero" id="play">
+  <div class="hero-art"><img src="real-hypercity/assets/images/hypercity_hotel_view_1795923975376.webp" alt="The Real HyperCity hotel at night, neon sign over the city" fetchpriority="high"></div>
+  <div class="hero-inner wrap">
+    <p class="live-pill"><span class="live-dot"></span><span id="live-pill-text">Online now · Free to play</span></p>
+    <h1>The pixel hotel that <span class="hl">never</span> <span class="hl2">sleeps.</span></h1>
+    <p class="lede">Check in to <b>Real HyperCity</b> — meet real players in the plaza, decorate your own room, trade furniture, adopt a pet and join the party. No download needed, it runs right in your browser.</p>
+    <div class="cta">
+      <a class="btn pink" href="real-hypercity/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play in browser — free</a>
+      <a class="btn" href="#launchers">Get the launcher</a>
+    </div>
+    <p class="hero-note">Same account everywhere · Browser, PC and Android</p>
+  </div>
+  <div class="stat-strip"><div class="wrap">
+    <div class="stat"><b id="stat-players">Live<span class="unit">.</span></b><span>Players online</span></div>
+    <div class="stat"><b>18</b><span>Public rooms</span></div>
+    <div class="stat"><b>300<span class="unit">+</span></b><span>Furniture items</span></div>
+    <div class="stat"><b>24<span class="unit">/7</span></b><span>City never closes</span></div>
+  </div></div>
+</div>
+
+<main class="wrap">
+<section id="rooms">
+  <p class="eyebrow reveal">Rooms to explore</p>
+  <h2 class="reveal">Every room is live,<br>with real people inside.</h2>
+  <p class="sub reveal">From the Central Plaza fountain to the café and your own private room — walk in, chat, trade and start something.</p>
+  <div class="rooms">
+    <article class="room reveal">
+      <div class="art"><img src="real-hypercity/assets/sprites/rhc_central_plaza_v2.webp" alt="Central Plaza with fountain, ramen stall and dance floor"></div>
+      <span class="tag">Most popular</span>
+      <div class="body"><h3>Central Plaza</h3><p>The heart of the city. Meet up under the cherry trees, chat, trade and start events by the fountain.</p>
+      <a class="go" href="real-hypercity/">Enter the plaza <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="room shell reveal">
+      <div class="art"><img src="real-hypercity/assets/sprites/rhc_lobby_shell_v2.webp" alt="Grand Lobby with checkered marble floor"></div>
+      <div class="body"><h3>Grand Lobby</h3><p>Check in, grab your keys and see who just arrived.</p>
+      <a class="go" href="real-hypercity/">Check in <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="room shell reveal">
+      <div class="art"><img src="real-hypercity/assets/sprites/rhc_cafe_shell_v2.webp" alt="Cyber Café with neon signs and arcade corner"></div>
+      <div class="body"><h3>Cyber Café</h3><p>Hang out, play minigames and show off your pet.</p>
+      <a class="go" href="real-hypercity/">Grab a seat <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </article>
+  </div>
+</section>
+
+<section id="city">
+  <p class="eyebrow reveal">Your city, your rules</p>
+  <h2 class="reveal">Real accounts. Real economy.<br>Real people.</h2>
+  <p class="sub reveal">Everything you earn and build is saved on the server — your room, your coins, your pet, your friends.</p>
+  <div class="bento">
+    <article class="tile wide reveal">
+      <h3>Pets that actually follow you</h3>
+      <p>Adopt a Pixel Cat, Neon Fox, Pocket Bot or Golden Duckling. Name it, and it walks beside you in 8 directions, room to room.</p>
+      <div class="pets-row">
+        <div class="pet cat"><div class="sprite" role="img" aria-label="Pixel Cat"></div><span>Pixel Cat</span></div>
+        <div class="pet fox"><div class="sprite" role="img" aria-label="Neon Fox"></div><span>Neon Fox</span></div>
+        <div class="pet bot"><div class="sprite" role="img" aria-label="Pocket Bot"></div><span>Pocket Bot</span></div>
+        <div class="pet duck"><div class="sprite" role="img" aria-label="Golden Duckling"></div><span>Golden Duckling</span></div>
       </div>
-      <p class="fine">No install and no account to start — press Play below, or grab the PC Launcher or Android app and hit PLAY there. Real HyperCity is <strong>online</strong>: real players walk the same plaza from browser, PC and Android — presence, chat and whispers included.</p>
-      <div class="hero-stats">
-        <div><strong>Central Plaza</strong><span>fountain &amp; dance pit</span></div>
-        <div><strong>Your suite</strong><span>furnish it your way</span></div>
-        <div><strong>Wardrobe</strong><span>avatar looks &amp; outfits</span></div>
-        <div><strong>Golden Hyperduck</strong><span>follow the radar</span></div>
+    </article>
+    <article class="tile reveal">
+      <div class="icon gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
+      <h3>Your own room</h3>
+      <p>Buy furniture, rotate it in 4 directions, lock your door or open it to friends. Ratings and likes are real.</p>
+    </article>
+    <article class="tile reveal">
+      <h3>Furniture worth showing off</h3>
+      <p>300+ items, weekly rares at fair prices — no fake rarity, no invented stock.</p>
+      <div class="furni-row">
+        <div class="furni sofa" role="img" aria-label="Bubble chair furniture"></div>
+        <div class="furni lamp" role="img" aria-label="Lotus dome lamp furniture"></div>
+        <div class="furni bot" role="img" aria-label="Robot butler furniture"></div>
       </div>
-    </div>
-    <img class="page-hero-img" width="1280" height="714" fetchpriority="high" src="assets/real-hypercity-hotel.webp" alt="Real HyperCity hotel at night: neon HYPERCITY sign, lit windows, pool deck and the city street below">
-  </section>
+    </article>
+    <article class="tile reveal">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3.5 8 7 12"/><path d="M3.5 8H17"/><path d="M17 12l3.5 4-3.5 4"/><path d="M20.5 16H7"/></svg></div>
+      <h3>Trade safely</h3>
+      <p>Escrow trading with dual confirm — coins and items are held by the server until both sides agree. Nobody can scam you.</p>
+    </article>
+    <article class="tile reveal">
+      <div class="icon pink"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+      <h3>Parties &amp; events</h3>
+      <p>Create an event, set the capacity, watch the RSVPs roll in — then open your doors and party.</p>
+    </article>
+  </div>
+</section>
 
-  <section class="section" id="play">
-    <div class="section-head">
-      <p class="eyebrow">Play</p>
-      <h2>Check in to Real HyperCity</h2>
-      <p>The real game, embedded from this site. It only loads when you press Play, so this page stays fast until you are ready.</p>
-    </div>
-    <div class="play-stage" id="playStage">
-      <img class="facade" width="1280" height="720" src="assets/real-hypercity-plaza.webp" alt="Real HyperCity Central Plaza in-game: fountain, neon dance pit, benches and avatars">
-      <div class="veil">
-        <p>Central Plaza is waiting — fountain, dance pit, info desk and the Duck Radar. Online now: other citizens are really in there with you.</p>
-        <button type="button" class="btn primary" id="playEmbedBtn">Play Real HyperCity here</button>
-      </div>
-    </div>
-    <div class="play-bar">
-      <p class="fine" id="playStatus" role="status">Not loaded yet — press Play and Real HyperCity loads inside this frame.</p>
-      <button type="button" class="btn ghost" id="playFullscreenBtn" hidden>Fullscreen</button>
-      <a class="btn ghost" href="real-hypercity/">Open full page</a>
-    </div>
-    <p class="session-note" style="margin-top:18px"><strong>ONLINE — honest status.</strong> Real HyperCity is a shared online world: real players, presence, room chat and whispers across browser, PC and Android, plus NPC guides. The game badge shows ONLINE when you are connected. No account needed; your look and progress still save on your device.</p>
-  </section>
-
-  <section class="section" id="inside">
-    <div class="section-head">
-      <p class="eyebrow">Inside the hotel</p>
-      <h2>What you do in Real HyperCity</h2>
-    </div>
-    <div class="grid three">
-      <article class="card"><span class="tag cyan">Check in</span><h3>Central Plaza</h3><p>Start at the fountain, follow Guide Lex, click any plaza tile to walk — or stride right down the stairs into the neon dance pit.</p></article>
-      <article class="card"><span class="tag cyan">Your space</span><h3>Furnish your suite</h3><p>Your own penthouse suite to decorate: pick furniture, place it, and make the room yours. Your layout saves on your device.</p></article>
-      <article class="card"><span class="tag cyan">Wardrobe</span><h3>Dress your avatar</h3><p>Streetwear looks, hair, eyewear and accessories — build a character that looks like you, then walk the plaza in it.</p></article>
-      <article class="card"><span class="tag cyan">Quests</span><h3>Daily quests &amp; levels</h3><p>Check-in streaks, daily quests and citizen levels give every visit a goal, with coins to earn along the way.</p></article>
-      <article class="card"><span class="tag cyan">The hunt</span><h3>Golden Hyperduck</h3><p>The Duck Radar tracks the Golden Hyperduck around the hotel. Hot or cold — follow the signal and find it.</p></article>
-      <article class="card"><span class="tag cyan">Explore</span><h3>Public spaces</h3><p>Grand lobby, cyber café, arcade corners and more public spaces to wander, each with its own pixel-art character.</p></article>
-    </div>
-  </section>
-
-  <section class="section" id="screenshots">
-    <div class="section-head">
-      <p class="eyebrow">Screenshots</p>
-      <h2>Real HyperCity, as it looks</h2>
-      <p>Actual game imagery from Real HyperCity — the plaza shot is captured in-game.</p>
-    </div>
-    <div class="shots">
-      <figure class="card shot"><img loading="lazy" width="1280" height="720" src="assets/real-hypercity-plaza.webp" alt="Central Plaza in-game: fountain, dance pit and avatars"><figcaption>Central Plaza — fountain, dance pit, Duck Radar</figcaption></figure>
-      <figure class="card shot"><img loading="lazy" width="1280" height="714" src="assets/real-hypercity-lobby.webp" alt="Real HyperCity grand lobby: checkered floor, staircase, fireplace and guests"><figcaption>Grand Lobby — checkered floors and the big staircase</figcaption></figure>
-      <figure class="card shot"><img loading="lazy" width="1280" height="714" src="assets/real-hypercity-cafe.webp" alt="Pixel Perk internet café and arcade inside Real HyperCity"><figcaption>Pixel Perk — internet café &amp; arcade corner</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="section-head">
-      <p class="eyebrow">How to play</p>
-      <h2>Checked in within a minute</h2>
-    </div>
-    <div class="grid three">
-      <article class="card"><span class="tag cyan">1</span><h3>Press Play</h3><p>Hit <strong>Play Real HyperCity here</strong> above, open the full page, or launch the PC or Android app. No account, no install for the browser.</p></article>
-      <article class="card"><span class="tag cyan">2</span><h3>Check in to the plaza</h3><p>Tap <strong>Check In to Plaza</strong> on the hotel view. Guide Lex walks you through your first steps.</p></article>
-      <article class="card"><span class="tag cyan">3</span><h3>Walk the tiles</h3><p>Click or tap any floor tile and your avatar walks there. Explore the plaza, the lobby and the public spaces.</p></article>
-      <article class="card"><span class="tag cyan">4</span><h3>Make it yours</h3><p>Open the wardrobe to change your look, then head to your suite and furnish it the way you like.</p></article>
-      <article class="card"><span class="tag cyan">5</span><h3>Chase the duck</h3><p>Watch the Duck Radar, finish daily quests, and keep your check-in streak alive for rewards.</p></article>
-      <article class="card"><span class="tag cyan">Status</span><h3>Online world</h3><p>One shared hotel on every device: see other citizens in the plaza, chat and whisper, and walk the same rooms from phone, PC or browser.</p></article>
-    </div>
-  </section>
-
-  <section class="section" id="downloads">
-    <div class="section-head">
-      <p class="eyebrow">Downloads</p>
-      <h2>Real HyperCity on PC &amp; Android</h2>
-      <p>Prefer an app? The launchers open Real HyperCity with one PLAY button. Versions and hashes below refresh from the official update manifests; the printed values are the current verified releases.</p>
-    </div>
-    <div class="grid three">
-      <article class="card download-card">
-        <div class="card-top"><span class="tag cyan">Windows</span><span class="status">PC Launcher</span></div>
-        <h3>HyperCity Launcher for PC</h3>
-        <p>Install once, hit PLAY, and you are in the online Real HyperCity — same world as the browser and Android. Internet required.</p>
-        <dl class="meta">
-          <div><dt>Version</dt><dd data-launcher-version>v2.0.0</dd></div>
-          <div><dt>Size</dt><dd data-launcher-size>74.5 MB · installer</dd></div>
-          <div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="3ab0a64d73f96b6b17a3d3bcec5c1b2a8e36c512bcce896b67d275ea5f149efd" title="3ab0a64d73f96b6b17a3d3bcec5c1b2a8e36c512bcce896b67d275ea5f149efd" aria-label="Copy full SHA-256"><span data-launcher-sha>3ab0a64d73f9…9efd</span><span class="sha-copy">Copy</span></button></dd></div>
-        </dl>
-        <div class="cta-stack">
-          <a id="launcherDownload" data-launcher-download class="btn primary full" href="https://github.com/masterqc819/boltai-files/releases/download/hypercity-launcher-v2.0.0/HyperCity-Launcher-v2.0.0-Setup.exe">Download PC installer</a>
-          <a class="btn ghost full" data-launcher-release href="https://github.com/masterqc819/boltai-files/releases/tag/hypercity-launcher-v2.0.0" target="_blank" rel="noopener">Release page (zip too)</a>
+<section id="launchers">
+  <p class="eyebrow reveal">Game launchers</p>
+  <h2 class="reveal">Prefer an app?</h2>
+  <p class="sub reveal">The launchers open Real HyperCity full-screen and keep themselves up to date. Same account, same city.</p>
+  <div class="launch-band reveal">
+    <div class="launch-grid">
+      <article class="dl">
+        <div class="plat">
+          <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.2l8-1.1v7.4H3zM12.4 3.9L21 2.7v8.8h-8.6zM3 12.9h8v7.4l-8-1.1zM12.4 12.9H21v8.8l-8.6-1.2z"/></svg></span>
+          <div><h3>PC Launcher</h3><p class="ver">Windows · v2.0.0</p></div>
         </div>
-        <p class="fine" id="launcherNotes">HyperCity Launcher v2.0.0 — Windows installer for the online Real HyperCity. Portable zip (100.0 MB) is on the release page.</p>
-        <p class="fine">Unsigned build — Windows SmartScreen may warn: choose <strong>More info → Run anyway</strong>. Verify the SHA-256 above if you want to be sure.</p>
+        <p>Windows installer. One click to play, automatic verified updates, full-screen city.</p>
+        <a class="btn primary" href="https://github.com/masterqc819/boltai-files/releases/download/hypercity-launcher-v2.0.0/HyperCity-Launcher-v2.0.0-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <p class="meta">Unsigned — SmartScreen: More info → Run anyway.</p>
       </article>
-      <article class="card download-card">
-        <div class="card-top"><span class="tag violet">Android</span><span class="status">Direct APK</span></div>
-        <h3>HyperCity for Android</h3>
-        <p id="apkState">The Android launcher opens the live online Real HyperCity hotel — internet connection required, real players inside.</p>
-        <dl class="meta">
-          <div><dt>Version</dt><dd id="apkMeta">v1.2.0 · 0.9 MB · direct APK</dd></div>
-          <div><dt>SHA-256</dt><dd><button type="button" class="sha-pill" data-sha="1ffd06cb4fb4c90637b6acda9ad60343ab1796eac69ac193863a56d37767cbc7" title="1ffd06cb4fb4c90637b6acda9ad60343ab1796eac69ac193863a56d37767cbc7" aria-label="Copy full SHA-256"><span id="apkSha">1ffd06cb4fb4…cbc7</span><span class="sha-copy">Copy</span></button></dd></div>
-        </dl>
-        <div class="cta-stack">
-          <a id="apkDownload" class="btn primary full" href="https://masterqc819.github.io/boltai-files/hypercity-android/HyperCity-Launcher-Android-v1.2.0.apk">Download Android APK</a>
-          <a class="btn ghost full" href="#play">Play in phone browser</a>
+      <article class="dl">
+        <div class="plat">
+          <span class="mark pink"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 3.1l1.7 2.4a11.6 11.6 0 0 1 6.2 0l1.7-2.4a.9.9 0 0 1 1.5 1L16.7 6.2A8.6 8.6 0 0 1 19 12H5a8.6 8.6 0 0 1 2.3-5.8L5.7 4.1a.9.9 0 0 1 1.5-1zM9 9.6a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zm6 0a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zM5.4 13.2h13.2v5.1a2 2 0 0 1-2 2h-.9v1.5a1.6 1.6 0 0 1-3.2 0v-1.5h-1v1.5a1.6 1.6 0 0 1-3.2 0v-1.5h-.9a2 2 0 0 1-2-2z"/></svg></span>
+          <div><h3>Android Launcher</h3><p class="ver">Android 9+ · v1.2.0</p></div>
         </div>
-        <p class="fine">Direct APK — Android will ask you to allow installs from your browser the first time. PLAY loads the live hotel, so keep your connection on.</p>
-      </article>
-      <article class="card">
-        <span class="tag cyan">Browser</span>
-        <h3>No download at all</h3>
-        <p>The fastest door is this page: Real HyperCity runs online right here on desktop and mobile, same world as the apps.</p>
-        <div class="cta-stack">
-          <a class="btn primary full" href="#play">Play in this page</a>
-          <a class="btn ghost full" href="downloads.html">All downloads</a>
-        </div>
-        <p class="fine">Made in Québec by Yan · Real HyperCity is part of the BoltAi ecosystem.</p>
+        <p>For Android 9 and up. Installs over older versions — your login and city are kept.</p>
+        <a class="btn pink" href="https://masterqc819.github.io/boltai-files/hypercity-android/HyperCity-Launcher-Android-v1.2.0.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Android</a>
+        <p class="meta">APK — allow install from your browser when asked.</p>
       </article>
     </div>
-  </section>
+  </div>
+
+  <div class="final reveal">
+    <img src="real-hypercity/assets/sprites/rhc_central_plaza_v2.webp" alt="Central Plaza at night">
+    <div class="veil">
+      <h2>Your room is waiting.</h2>
+      <p>Free to play, in your browser, right now.</p>
+      <a class="btn pink" href="real-hypercity/" style="padding:17px 36px;font-size:17px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play Real HyperCity</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>
-  <p class="footer-wordmark">Core<span>Clips</span></p>
-  <p>Made in Québec by Yan · coreclips.xyz</p>
-  <nav><a href="ecosystem.html">Products</a><a href="hypercity.html">HyperCity</a><a href="skills.html">Skills</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a><a href="docs.html">Documentation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-  <p class="sponsor-strip">Sponsored by <a href="https://hyper-core.net" target="_blank" rel="noopener">Hyper-Core.net</a></p>
-</footer>
-<script src="config.js?v=20261226g"></script><script src="auth.js?v=20261226g"></script><script src="livechat.js?v=20261226g"></script><script src="launcher.js?v=20261227c"></script><script src="hypercity.js?v=20261227c"></script><script src="redesign.js?v=20261226g"></script>
+<footer><div class="wrap">
+<div class="foot">
+<span class="brand" style="font-size:17px">Real <span>HyperCity</span><span class="dot">.</span></span>
+<nav>
+<a href="real-hypercity/">Play</a>
+<a href="#rooms">Rooms</a>
+<a href="#launchers">Launchers</a>
+</nav>
+</div>
+<p class="sponsor">Sponsored by Hyper-Core.net · Made in Québec by Yan</p>
+</div></footer>
+
+<a class="mobile-play" href="real-hypercity/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play free now</a>
+
+<script>
+(function(){
+  var header=document.getElementById('site-header');
+  function onScroll(){header.classList.toggle('solid',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},4000);
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  fetch('https://real-hypercity-server.yannicklaflamme25.workers.dev/stats')
+    .then(function(r){return r.json();})
+    .then(function(s){
+      if(typeof s.playersOnline==='number'){
+        document.getElementById('stat-players').innerHTML=s.playersOnline+'<span class="unit"> online</span>';
+        document.getElementById('live-pill-text').textContent=s.playersOnline+(s.playersOnline===1?' player':' players')+' online · Free to play';
+      }
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,67 @@
+name: Extract Real HyperCity
+# One-shot transport: joins real-hypercity-dist.zip.000/.001/.002 (uploaded via
+# the GitHub web UI, each < 25 MB), verifies SHA-256, extracts into
+# real-hypercity/, then removes the chunks and this workflow and commits.
+# Touches ONLY: real-hypercity/, real-hypercity-dist.zip.*, this workflow file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/extract-real-hypercity.yml'
+permissions:
+  contents: write
+concurrency:
+  group: extract-real-hypercity
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join, verify and extract
+        env:
+          EXPECTED_SHA256: 0ae2e9a618a9124177faf254d993a42bb8fc0a8f2d0a40da31aed1049a463019
+        run: |
+          set -euo pipefail
+          if ! ls real-hypercity-dist.zip.0* >/dev/null 2>&1; then
+            if [ -f real-hypercity/index.html ]; then
+              echo "Chunks already extracted; nothing to do."
+              exit 0
+            fi
+            echo "ERROR: no chunks and no real-hypercity/index.html" >&2
+            exit 1
+          fi
+          cat real-hypercity-dist.zip.000 real-hypercity-dist.zip.001 real-hypercity-dist.zip.002 > /tmp/real-hypercity-dist.zip
+          echo "${EXPECTED_SHA256}  /tmp/real-hypercity-dist.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile, sys
+          z = zipfile.ZipFile('/tmp/real-hypercity-dist.zip')
+          bad = [n for n in z.namelist() if n.startswith('/') or '..' in n.split('/')]
+          if bad:
+              sys.exit(f'unsafe zip entries: {bad}')
+          if 'index.html' not in z.namelist():
+              sys.exit('index.html missing from zip')
+          print(f'{len(z.namelist())} entries, paths safe')
+          PY
+          rm -rf real-hypercity
+          mkdir -p real-hypercity
+          unzip -q /tmp/real-hypercity-dist.zip -d real-hypercity
+          test -f real-hypercity/index.html
+          grep -q 'rhc-mobile-fix' real-hypercity/index.html
+          grep -qi 'Real HyperCity' real-hypercity/index.html
+          echo "Extracted $(find real-hypercity -type f | wc -l) files"
+          rm -f real-hypercity-dist.zip.000 real-hypercity-dist.zip.001 real-hypercity-dist.zip.002
+          rm -f .github/workflows/extract-real-hypercity.yml
+      - name: Commit extracted site
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- real-hypercity real-hypercity-dist.zip.000 real-hypercity-dist.zip.001 real-hypercity-dist.zip.002 .github/workflows/extract-real-hypercity.yml
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Real HyperCity: publish game at /real-hypercity/ (local session)"
+          git push

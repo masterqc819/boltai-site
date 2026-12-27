@@ -1,0 +1,42 @@
+name: Sync HyperCity Launcher v1.6.0 on website
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-launcher-v16.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update launcher references to v1.6.0
+        run: |
+          set -euo pipefail
+          grep -rn "1\.5\.0" --include='*.html' --include='*.js' --include='*.json' . || true
+          python3 - <<'PY'
+          import pathlib
+          repl = [
+            ('hypercity-launcher-v1.5.0', 'hypercity-launcher-v1.6.0'),
+            ('HyperCity-Launcher-v1.5.0', 'HyperCity-Launcher-v1.6.0'),
+            ('Launcher v1.5.0', 'Launcher v1.6.0'),
+            ('121.7 MB', '113.5 MB'),
+            ('90b9d1a58cc8', 'a277bc0b0c5a'),
+          ]
+          for p in pathlib.Path('.').rglob('*'):
+            if p.is_file() and p.suffix in ('.html', '.js', '.json') and '.git' not in p.parts:
+              s = p.read_text(errors='ignore')
+              o = s
+              for a, b in repl:
+                s = s.replace(a, b)
+              if s != o:
+                p.write_text(s)
+                print('updated', p)
+          PY
+          grep -rn "hypercity-launcher-v1" --include='*.html' --include='*.js' . || true
+          rm -f .github/workflows/sync-launcher-v16.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync website HyperCity Launcher references to v1.6.0" || echo "No changes"
+          git push

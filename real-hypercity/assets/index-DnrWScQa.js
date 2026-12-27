@@ -14384,7 +14384,7 @@ function drawUpperSkylineTowers(ctx, animTick) {
 	pxRect(ctx, 357, -8, 16, 10, "#f43f5e");
 }
 // src/game/centralPlazaRenderer.ts
-var CENTRAL_PLAZA_SHELL_SRC = "assets/aistudio/1797003549902_11da9580.webp";
+var CENTRAL_PLAZA_SHELL_SRC = "assets/sprites/rhc_central_plaza_v2.webp";
 var CENTRAL_PLAZA_CANVAS_BG = "#181a24";
 var CENTRAL_PLAZA_CANVAS_BG_HEX = 1579556;
 /**
@@ -14659,7 +14659,7 @@ function isCentralPlazaPitRailingTile(gx, gy) {
 	return gx === 8 || gx === 23 || gy === 8 || gy === 23;
 }
 /**
-* Exact collision & walkability mask matching `assets/aistudio/1797003549902_11da9580.webp`:
+* Exact collision & walkability mask matching `assets/sprites/rhc_central_plaza_v2.webp`:
 * - Blocked:
 *   - Outer plaza railings, 6 perimeter tree planters, 8 perimeter benches, outer trash cans, lamps & cutout notches
 *   - Top-center HC Fountain (`x <= 4, y <= 4`) & flanking streetlamps
@@ -16159,7 +16159,7 @@ var INITIAL_ROOMS = [
 		floorTheme: "plaza",
 		wallColor: "#181a24",
 		isCyberPlaza: true,
-		backdropImage: "assets/aistudio/1797003549902_11da9580.webp",
+		backdropImage: "assets/sprites/rhc_central_plaza_v2.webp",
 		elevatedZones: [],
 		defaultFurni: [],
 		blockedTiles: getCentralPlazaBlockedTiles()
@@ -21726,6 +21726,318 @@ var fRect = (x, y, width, height) => ({
 	height
 });
 var RHC_FURNI_FRAMES = {
+	rot_arcade: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.2727,
+		bottomOffsetY: 21,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 8, 175, 224),
+			fRect(200, 8, 175, 224),
+			fRect(392, 11, 176, 221),
+			fRect(584, 13, 176, 219)
+		]
+	},
+	rot_sofa: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.5114,
+		bottomOffsetY: 30,
+		offsetXMap: {
+			0: 1,
+			2: -1,
+			4: 1,
+			6: -1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 270, 176, 202),
+			fRect(200, 270, 176, 202),
+			fRect(392, 270, 176, 202),
+			fRect(584, 270, 176, 202)
+		]
+	},
+	rot_holo_plant: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.3165,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 14,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(27, 488, 138, 224),
+			fRect(218, 488, 139, 224),
+			fRect(411, 488, 138, 224),
+			fRect(603, 488, 138, 224)
+		]
+	},
+	rot_dice_table: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.6136,
+		bottomOffsetY: 36,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 30,
+		shadowRy: 13,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 806, 176, 146),
+			fRect(200, 806, 176, 146),
+			fRect(392, 805, 176, 147),
+			fRect(584, 806, 176, 146)
+		]
+	},
+	rot_dj_booth: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.5227,
+		bottomOffsetY: 29,
+		offsetXMap: {
+			0: 1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 25,
+		shadowRy: 11,
+		directionMap: {
+			0: 0,
+			2: 3,
+			4: 2,
+			6: 1
+		},
+		frames: [
+			fRect(8, 1027, 176, 165),
+			fRect(200, 1028, 176, 164),
+			fRect(392, 1016, 176, 176),
+			fRect(584, 1018, 176, 174)
+		]
+	},
+	rot_bubble_chair: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.3262,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 13,
+		shadowRy: 6,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(27, 1208, 137, 224),
+			fRect(218, 1208, 140, 224),
+			fRect(409, 1208, 141, 224),
+			fRect(602, 1208, 139, 224)
+		]
+	},
+	rot_ramen_vending: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.3636,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 14,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(36, 1448, 119, 224),
+			fRect(229, 1448, 118, 224),
+			fRect(419, 1448, 121, 224),
+			fRect(611, 1448, 121, 224)
+		]
+	},
+	rot_tv_stack: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.3108,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 14,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(27, 1688, 137, 224),
+			fRect(219, 1688, 138, 224),
+			fRect(414, 1688, 132, 224),
+			fRect(598, 1688, 148, 224)
+		]
+	},
+	rot_crystal_lamp: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.35,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 12,
+		shadowRy: 6,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(36, 1928, 119, 224),
+			fRect(230, 1928, 116, 224),
+			fRect(421, 1928, 117, 224),
+			fRect(612, 1928, 120, 224)
+		]
+	},
+	rot_gaming_desk: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.5341,
+		bottomOffsetY: 29,
+		offsetXMap: {
+			0: 4,
+			2: -3,
+			4: 4,
+			6: -4
+		},
+		shadowRx: 25,
+		shadowRy: 11,
+		directionMap: {
+			0: 0,
+			2: 3,
+			4: 2,
+			6: 1
+		},
+		frames: [
+			fRect(8, 2230, 176, 162),
+			fRect(200, 2227, 176, 165),
+			fRect(392, 2214, 176, 178),
+			fRect(584, 2212, 176, 180)
+		]
+	},
+	rot_neon_heart: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.3465,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 13,
+		shadowRy: 6,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(32, 2408, 127, 224),
+			fRect(225, 2408, 126, 224),
+			fRect(416, 2408, 127, 224),
+			fRect(609, 2408, 126, 224)
+		]
+	},
+	rot_robot_butler: {
+		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
+		mode: "directional",
+		scale: 0.2857,
+		bottomOffsetY: 22,
+		offsetXMap: {
+			0: -1,
+			2: 1,
+			4: 1,
+			6: -1
+		},
+		shadowRx: 14,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(12, 2648, 167, 224),
+			fRect(206, 2648, 164, 224),
+			fRect(397, 2648, 166, 224),
+			fRect(588, 2648, 168, 224)
+		]
+	},
 	chair_club_red: {
 		atlasSrc: RHC_FURNI_ATLAS_5_SRC,
 		chromaKey: "magenta",
@@ -36072,6 +36384,162 @@ function drawSignatureFurni({ ctx, furni, x, y, timeMs, bpm = 118 }) {
 }
 // src/game/furniCatalog.ts
 var FURNI_CATALOG = [
+	{
+		typeId: "rot_arcade",
+		name: "Neon Arcade Cabinet",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Coin-op cabinet with glowing city screen. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_sofa",
+		name: "Cyber Lounge Sofa",
+		category: "cyber",
+		price: 110,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Violet lounge sofa with cyan neon trim and heart cushions. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_holo_plant",
+		name: "Hologram Plant Dome",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Pink hologram flower blooming inside a glass dome. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_dice_table",
+		name: "High Roller Dice Table",
+		category: "cyber",
+		price: 120,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Green felt dice table with chips and cards. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_dj_booth",
+		name: "Neon DJ Booth",
+		category: "cyber",
+		price: 140,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Twin turntables, mixer and pulsing neon ring. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_bubble_chair",
+		name: "Bubble Pod Chair",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Hanging bubble chair with pink cushions on a chrome stand. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_ramen_vending",
+		name: "Ramen Vending Machine",
+		category: "cyber",
+		price: 90,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "24h ramen cups, glowing menu, zero queue. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_tv_stack",
+		name: "Retro TV Stack",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Three stacked CRTs playing static and city waves. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_crystal_lamp",
+		name: "Crystal Chandelier Lamp",
+		category: "cyber",
+		price: 75,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Hanging cyan and violet crystals on a chrome stand. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_gaming_desk",
+		name: "Pro Gaming Desk",
+		category: "cyber",
+		price: 150,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Dual monitors, RGB tower and mechanical keyboard. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_neon_heart",
+		name: "Neon Heart Sign",
+		category: "cyber",
+		price: 60,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Pink neon heart on a display stand. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "rot_robot_butler",
+		name: "Robot Butler",
+		category: "cyber",
+		price: 180,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Mini robot butler serving drinks on a tray. Rotates in 4 directions.",
+		rotatable: true
+	},
 	{
 		typeId: "chair_club_red",
 		name: "Retro Club Armchair",
@@ -92532,7 +93000,7 @@ function drawFurni(ctx, furni, screenX, screenY, animTick, isSelected = false) {
 		return;
 	}
 	const prevAllowsShadow = currentFurniAllowsShadow;
-	currentFurniAllowsShadow = isFurniElevatedAboveGround(furni);
+	currentFurniAllowsShadow = isFurniElevatedAboveGround(furni) || furni.typeId.startsWith("rot_");
 	try {
 		drawFurniCore(ctx, furni, def, screenX, screenY, animTick, isSelected);
 	} finally {

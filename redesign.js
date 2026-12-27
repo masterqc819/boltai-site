@@ -38,7 +38,7 @@
     dock.innerHTML = [
       ["index.html", "⌂", "Home", ""],
       ["downloads.html", "⬇", "Downloads", ""],
-      ["index.html#livechat", "◍", "LiveChat", "dock-live"],
+      ["#livechat", "◍", "LiveChat", "dock-live"],
       ["hypercity.html", "◈", "HyperCity", ""],
       ["index.html#account", "◎", "Account", ""]
     ].map(([href, ico, label, cls]) =>
@@ -59,6 +59,22 @@
       }
     });
   }
+  // SHA pills copy on every page (was index-only, dead elsewhere).
+  document.addEventListener("click", async e => {
+    const pill = e.target.closest(".sha-pill");
+    if (!pill || !pill.dataset.sha) return;
+    const label = pill.querySelector(".sha-copy");
+    let ok = false;
+    try { await navigator.clipboard.writeText(pill.dataset.sha); ok = true; }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = pill.dataset.sha; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    if (label) { const old = label.textContent; label.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => label.textContent = old, 1600); }
+  });
   const bar = document.createElement("div");
   bar.className = "scroll-progress"; bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);

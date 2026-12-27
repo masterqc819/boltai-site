@@ -29,7 +29,7 @@
         box.innerHTML = `
           <div class="user-menu">
             <button class="user-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="${esc(note||"Signed in")}">
-              <span class="avatar" style="--av:${esc(ex.color||"#22d3ee")}">${esc(initials({displayName:name,username:user.username}))}</span>
+              <span class="avatar" style="--av:${/^#[0-9a-f]{6}$/i.test(ex.color||"")?ex.color:"#22d3ee"}">${esc(initials({displayName:name,username:user.username}))}</span>
               <span class="user-name">${esc(name)}</span>
               ${admin ? '<span class="role-badge">Admin</span>' : ""}
               <span class="caret" aria-hidden="true">▾</span>
@@ -39,14 +39,14 @@
               <a role="menuitem" href="profile.html">Profile</a>
               ${admin ? '<a role="menuitem" href="index.html#admin">Admin users</a>' : ""}
               <a role="menuitem" href="cluster-control.html">Cluster Control</a>
-              <a role="menuitem" href="index.html#livechat">LiveChat</a>
+              <a role="menuitem" href="#livechat">LiveChat</a>
               <a role="menuitem" href="index.html#downloads">Downloads</a>
               <button role="menuitem" type="button" data-logout>Logout</button>
             </div>
           </div>`;
         const btn = box.querySelector(".user-btn"), dd = box.querySelector(".user-dropdown");
         btn.onclick = e => { e.stopPropagation(); const open = dd.hidden; dd.hidden = !open; btn.setAttribute("aria-expanded", open); };
-        document.addEventListener("click", () => { dd.hidden = true; btn.setAttribute("aria-expanded","false"); });
+        dd.addEventListener("keydown", e => { if (e.key === "Escape") { dd.hidden = true; btn.setAttribute("aria-expanded","false"); btn.focus(); } });
         box.querySelector("[data-logout]").onclick = () => BoltAuth.logout();
       } else {
         box.innerHTML = `<a class="btn small ghost" href="index.html#account">Sign in</a><a class="btn small primary" href="index.html#account">Register</a>`;
@@ -109,5 +109,9 @@
     toggle.onclick = () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", open); };
     nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); } });
   }
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".user-dropdown").forEach(dd => dd.hidden = true);
+    document.querySelectorAll(".user-btn").forEach(b => b.setAttribute("aria-expanded","false"));
+  });
   validate();
 })();

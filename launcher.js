@@ -1,20 +1,27 @@
-/* HyperCity Launcher live manifest fill (same manifest the launcher updater uses). */
+/* HyperCity Launcher live manifest fill (same manifest the launcher updater uses).
+   Static HTML carries the last verified release as fallback; anything the
+   manifest returns is validated before it touches a link or label. */
 (() => {
   const $ = id => document.getElementById(id);
   if (!$("launcherDownload")) return;
   const fmt = n => !n ? "—" : (n / 1e6).toFixed(1) + " MB";
   fetch("https://masterqc819.github.io/boltai-files/hypercity-launcher/latest.json", { cache: "no-store" })
-    .then(r => r.json()).then(m => {
-      if (!m || !m.zip_url) return;
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(m => {
+      if (!m || !/^\d+\.\d+\.\d+$/.test(String(m.version || ""))) return;
+      const zipOk = /^https:\/\/github\.com\/masterqc819\/boltai-files\/releases\/download\//.test(String(m.zip_url || ""));
+      const shaOk = /^[0-9a-f]{64}$/i.test(String(m.sha256 || ""));
       document.querySelectorAll("[data-launcher-version]").forEach(el => el.textContent = "v" + m.version);
-      document.querySelectorAll("[data-launcher-size]").forEach(el => el.textContent = fmt(m.bytes) + " · single zip");
-      document.querySelectorAll("[data-launcher-download]").forEach(el => el.href = m.zip_url);
-      document.querySelectorAll("[data-launcher-sha]").forEach(el => {
-        el.textContent = (m.sha256 || "").slice(0, 12) + "…" + (m.sha256 || "").slice(-6);
+      if (m.bytes > 0) document.querySelectorAll("[data-launcher-size]").forEach(el => el.textContent = fmt(m.bytes) + " · single zip");
+      if (zipOk) document.querySelectorAll("[data-launcher-download]").forEach(el => el.href = m.zip_url);
+      document.querySelectorAll("[data-launcher-release]").forEach(el =>
+        el.href = "https://github.com/masterqc819/boltai-files/releases/tag/hypercity-launcher-v" + m.version);
+      if (shaOk) document.querySelectorAll("[data-launcher-sha]").forEach(el => {
+        el.textContent = m.sha256.slice(0, 12) + "…" + m.sha256.slice(-6);
         const pill = el.closest(".sha-pill");
-        if (pill && m.sha256) { pill.dataset.sha = m.sha256; pill.title = m.sha256; }
+        if (pill) { pill.dataset.sha = m.sha256; pill.title = m.sha256; }
       });
       const notes = $("launcherNotes");
-      if (notes && m.notes) notes.textContent = m.notes.split("\n")[0];
+      if (notes && m.notes) notes.textContent = String(m.notes).split("\n")[0];
     }).catch(() => { /* static fallback stays */ });
 })();

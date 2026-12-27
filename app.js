@@ -4,7 +4,6 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtBytes = n => !n ? "—" : n > 1e9 ? (n/1e9).toFixed(2)+" GB" : (n/1e6).toFixed(1)+" MB";
   const setSha=(id,sha)=>{const el=$(id);if(!el)return;const full=sha||"—";el.textContent=full.length>24?full.slice(0,12)+"…"+full.slice(-6):full;const pill=el.closest(".sha-pill");if(pill){pill.dataset.sha=full;pill.title=full}};
-  document.addEventListener("click",async e=>{const pill=e.target.closest(".sha-pill");if(!pill||!pill.dataset.sha)return;try{await navigator.clipboard.writeText(pill.dataset.sha);const c=pill.querySelector(".sha-copy");if(c){const old=c.textContent;c.textContent="Copied";setTimeout(()=>c.textContent=old,1400)}}catch{}});
   const fmtDate = v => { const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleString([], {dateStyle:"medium", timeStyle:"short"}); };
   let token = BoltAuth.token, user = BoltAuth.user;
   BoltAuth.onChange(st => { token = st.token; user = st.user; renderSession(); });
@@ -27,7 +26,7 @@
       $("androidVersion").textContent = app.version ? "v" + app.version + " · code " + app.versionCode : "—";
       $("androidSize").textContent = fmtBytes(app.bytes);
       setSha("androidSha", app.sha256);
-      if (app.apk_url) { $("androidDownload").href = app.apk_url; $("heroDownload").href = app.apk_url; }
+      if (/^https:\/\/github\.com\/masterqc819\//.test(app.apk_url||"")) { $("androidDownload").href = app.apk_url; $("heroDownload").href = app.apk_url; }
       $("androidStatus").textContent = "Manifest live";
       $("statVersion").textContent = app.version ? "v" + app.version : "Live";
       $("gen1Version").textContent = gen1.version ? "v" + gen1.version : "—";
@@ -37,10 +36,10 @@
     } catch (e) {
       $("androidStatus").textContent = "Showing last known · live check failed";
       $("gen1Status").textContent = "Showing last known";
+      $("windowsVersion").textContent = cfg.windows.version;
+      if (cfg.windows.url) $("windowsDownload").href = cfg.windows.url;
+      $("windowsNote").textContent = cfg.windows.note + " SmartScreen: More info → Run anyway.";
     }
-    $("windowsVersion").textContent = cfg.windows.version;
-    if (cfg.windows.url) $("windowsDownload").href = cfg.windows.url;
-    $("windowsNote").textContent = cfg.windows.note + " SmartScreen: More info → Run anyway.";
   }
 
   function renderSession() {
@@ -169,8 +168,8 @@
       if (m.windows) { $("statusWindows").textContent = "v" + m.windows.version;
         $("windowsVersion").textContent = m.windows.version;
         $("windowsNote").textContent = "Single zip download, SHA-256 verified by the app updater. SmartScreen: More info → Run anyway.";
-        $("windowsDownload").href = m.windows.zip_url || ("https://github.com/masterqc819/boltai-files/releases/tag/boltai-windows-v" + m.windows.version); }
-      $("statusChat").textContent = "Same room as apps";
+        if (/^https:\/\/github\.com\/masterqc819\//.test(m.windows.zip_url||"")) $("windowsDownload").href = m.windows.zip_url; }
+      $("statusChat").textContent = "Widget on every page";
     } catch { $("statusChat").textContent = "Last known values shown"; }
   })();
 })();

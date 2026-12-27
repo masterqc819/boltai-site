@@ -24,7 +24,7 @@
     <div class="profile-grid">
       <section class="card profile-card">
         <div class="profile-head">
-          <span class="avatar big" style="--av:${esc(ex.color||"#22d3ee")}">${esc(BoltAuth.initials({displayName:name,username:user.username}))}</span>
+          <span class="avatar big" style="--av:${/^#[0-9a-f]{6}$/i.test(ex.color||"")?ex.color:"#22d3ee"}">${esc(BoltAuth.initials({displayName:name,username:user.username}))}</span>
           <div><h2>${esc(name)}</h2><p class="muted">@${esc(user.username)} ${admin ? '<span class="role-badge">Admin</span>' : '<span class="tag cyan">Member</span>'}</p>
           <p>${esc(ex.bio || "No bio yet — add one below (saved on this device).")}</p></div>
         </div>
@@ -77,7 +77,7 @@
     try {
       const m = await (await fetch(window.HYPERCORE_CONFIG.manifestUrl, {cache:"no-store"})).json();
       document.getElementById("myDownloads").innerHTML = [
-        ["Android", "v"+m.app.version+" · code "+m.app.versionCode+" · "+fmt(m.app.bytes), m.app.apk_url],
+        ["Android", "v"+m.app.version+" · code "+m.app.versionCode+" · "+fmt(m.app.bytes), /^https:\/\/github\.com\/masterqc819\//.test(m.app.apk_url||"") ? m.app.apk_url : "downloads.html"],
         ["Windows", "v"+m.windows.version+" · "+fmt(m.windows.bytes)+" · single zip", "index.html#downloads"],
         ["Gen1", "v"+m.gen1.version+" · "+fmt(m.gen1.model_bytes), "gen1.html"]
       ].map(([t,p,h]) => `<div class="account-row"><span>${t}<br><small class="muted">${esc(p)}</small></span><a class="btn small ghost" href="${esc(h)}">Get</a></div>`).join("");
@@ -90,17 +90,10 @@
          <div class="account-row"><span>Directory nodes</span><strong>${(d.nodes||[]).length}</strong></div>
          <a class="btn small ghost" href="cluster.html">How Cluster works</a>`;
     } catch { document.getElementById("myCluster").innerHTML = '<p class="muted">Cluster endpoint unreachable.</p>'; }
-    // sessions (auth; KV list limit may bite — honest)
+    // No per-user session list exists on the Worker; never show other
+    // users' session counts here. Logout below clears this browser.
     const sess = document.getElementById("mySessions");
-    if (BoltAuth.mock) { sess.innerHTML = '<div class="account-row"><span>Active sessions</span><strong>1 (mock)</strong></div>'; return; }
-    try {
-      const d = await BoltAuth.api("/api/sessions");
-      const list = d.sessions || [];
-      sess.innerHTML = `<div class="account-row"><span>Active sessions (all users, server count)</span><strong>${list.length}</strong></div>
-        <p class="fine">Session IDs are not shown. This endpoint lists server sessions; per-user session management is not built yet.</p>`;
-    } catch (e) {
-      sess.innerHTML = `<p class="muted">Sessions unavailable: ${esc(e.message)}${String(e.message).includes("KV list") ? " — free KV daily limit, honest state." : ""}</p>`;
-    }
+    sess.innerHTML = '<p class="muted">This browser is signed in. Per-device session management is not built yet — other devices stay signed in until their token expires.</p>';
   }
   BoltAuth.onChange(render);
   render();

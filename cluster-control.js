@@ -4,7 +4,7 @@
 (() => {
   const root = document.getElementById("ccRoot");
   if (!root) return;
-  const esc = s => window.BoltAuth?.esc ? BoltAuth.esc(s) : String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const esc = s => window.BoltAuth?.esc ? BoltAuth.esc(s) : String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let timer = null, selected = "";
 
   function guest() {

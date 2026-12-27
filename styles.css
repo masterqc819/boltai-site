@@ -549,3 +549,23 @@ body{background:#050811}
 .livechat-widget .gam-chat-head,.livechat-widget .gam-composer,.livechat-widget .gam-chat-foot,.livechat-widget .gam-status{flex:none}
 .livechat-widget .gam-chat-body{overflow:hidden}
 body.chat-open .livechat-widget .gam-chat{position:relative;inset:auto;height:100%}
+
+/* ===== Audit fixes 2026-12-26: overflow, targets, chat menu ===== */
+img{max-width:100%}
+.meta dd,.card h3,.btn{overflow-wrap:anywhere}
+.sha-pill{max-width:100%;overflow-wrap:anywhere;text-align:left;min-height:40px}
+.gam-menu{max-width:calc(100vw - 32px)}
+.gam-menu button{min-height:44px;text-align:left}
+.gam-emoji-pop button{min-width:44px;min-height:44px}
+.livechat-widget{max-height:calc(100dvh - 112px)}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:380px){
+  .mobile-dock a{font-size:.58rem}
+  .brand{font-size:.88rem}
+  .meta div{grid-template-columns:84px minmax(0,1fr)}
+  .hero-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:820px){
+  .livechat-widget{max-height:none}
+  body.chat-open{overscroll-behavior:none}
+}

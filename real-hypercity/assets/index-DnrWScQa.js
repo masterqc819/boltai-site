@@ -43392,9 +43392,8 @@ function useMultiplayer(initialPlayer, initialRoomId, enableNpcChatter = true, o
 		let ws = null;
 		let reconnectTimeout;
 		function connectWs() {
-			if (/(^|\.)coreclips\.xyz$|(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(window.location.hostname)) { setConnected(false); return; }
 			try {
-				const wsUrl = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/ws`;
+				const wsUrl = "wss://real-hypercity-server.yannicklaflamme25.workers.dev/ws";
 				ws = new WebSocket(wsUrl);
 				wsRef.current = ws;
 				ws.onopen = () => {
@@ -90341,7 +90340,7 @@ var HotelView = ({ player, coins, lastVisitedRoomId, secretRoomUnlocked, citizen
 							citizenProgression.level,
 							" · ",
 							onlineFriendCount,
-							" Friends Here"
+							" Friends Active"
 						]
 					})]
 				}),
@@ -90637,14 +90636,14 @@ var HotelView = ({ player, coins, lastVisitedRoomId, secretRoomUnlocked, citizen
 							className: "flex items-center justify-between gap-2 pb-3 border-b border-slate-800",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "text-sm sm:text-base font-bold text-white font-pixel",
-								children: "FRIENDS HERE"
+								children: "FRIENDS ONLINE"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-xs text-slate-400 mt-0.5 tabular-nums",
 								children: [
 									onlineFriendCount,
 									" of ",
 									acceptedFriends.length,
-									" friends here"
+									" friends active"
 								]
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -97247,7 +97246,7 @@ function drawBeatEqualizerFloorOverlay(ctx, furniList, getElev, energy, nowMs) {
 */
 function buildHotelTickerHeadlines(opts) {
 	return [
-		`LIVE IN ${opts.roomName.toUpperCase()} · ${opts.citizenCount} CITIZENS HERE`,
+		`LIVE IN ${opts.roomName.toUpperCase()} · ${opts.citizenCount} CITIZENS ONLINE`,
 		`GOLDEN HYPERDUCK SPOTTED NEAR ${opts.duckRoomName ? opts.duckRoomName.toUpperCase() : "THE PLAZA"}`,
 		`ROOFTOP JACKPOT POOL: ${opts.jackpotPoolCoins.toLocaleString()} HC`,
 		`DJ HYPE STREAK: ${opts.hypeCombo}% · JOIN /SYNCDANCE FOR +XP`,

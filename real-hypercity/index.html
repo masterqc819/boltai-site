@@ -41,6 +41,242 @@
 </style></head>
   <body>
     <div id="root"></div>
-  <div id="rhc-local-badge" style="position:fixed;right:10px;bottom:64px;z-index:99999;background:rgba(5,10,18,.82);color:#a5f3fc;border:1px solid rgba(103,232,249,.45);border-radius:999px;padding:5px 11px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;pointer-events:none">REAL HYPERCITY · LOCAL SESSION</div></body>
+  <div id="rhc-local-badge" style="position:fixed;right:10px;bottom:64px;z-index:99999;background:rgba(5,10,18,.82);color:#a5f3fc;border:1px solid rgba(103,232,249,.45);border-radius:999px;padding:5px 11px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;pointer-events:none">REAL HYPERCITY · CONNECTING…</div><!-- Real HyperCity declutter layer (Yannick 2026-12-27: "too much stuff, can't see the game").
+     Injected by build_dist.py. Tags HUD chrome with data-rhc, collapses secondary
+     panels behind one-tap toggles, keeps every feature reachable. Modals untouched. -->
+<style id="rhc-declutter">
+/* ---------- slim always-visible chrome ---------- */
+html.rhc-inroom #rhc-local-badge{left:10px!important;right:auto!important;top:46px!important;bottom:auto!important;
+  font-size:8px!important;padding:2px 7px!important;opacity:.72!important;letter-spacing:.06em!important;z-index:34!important}
+[data-rhc="hud"]{padding:8px!important}
+[data-rhc="roomcard"]{flex-direction:row!important;align-items:center!important;gap:7px!important;
+  padding:4px 9px!important;border-radius:999px!important;background:rgba(2,6,16,.72)!important;cursor:pointer;width:max-content;max-width:46vw}
+[data-rhc="roomcard"]>*:last-child{order:-1;margin-top:0!important;font-size:12px!important;letter-spacing:.03em}
+[data-rhc="roomcard"]>div>span:first-child{display:none!important} /* HOME HUB label */
+[data-rhc="roomcard"]>div{gap:5px!important}
+[data-rhc="topbar"]{padding:3px 6px!important;gap:3px!important;border-radius:999px!important;background:rgba(2,6,16,.72)!important}
+[data-rhc="topbar"] button{min-height:32px!important;min-width:32px!important;padding:4px!important}
+[data-rhc="topbar"] svg{width:16px!important;height:16px!important}
+[data-rhc="coins"]{padding:3px 9px!important;border-radius:999px!important;font-size:12px!important}
+/* top-bar extras collapsed until the expand button is tapped */
+html:not(.rhc-show-more) [data-rhc="topbar"]>*:nth-child(n+3):not(#rhc-more-btn){display:none!important}
+#rhc-more-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;
+  color:#a5f3fc;background:rgba(14,42,64,.85);border:1px solid rgba(103,232,249,.4);cursor:pointer;font-size:15px;line-height:1}
+html.rhc-show-more #rhc-more-btn{background:rgba(8,145,178,.55);color:#fff}
+/* ---------- room info bar: hidden until room chip tapped ---------- */
+html:not(.rhc-show-roominfo) [data-rhc="roominfo"]{display:none!important}
+[data-rhc="roominfo"]{top:48px!important}
+[data-rhc="roominfo"]>div{background:rgba(2,6,16,.82)!important;padding:3px 10px!important;font-size:11px!important;border-radius:999px!important}
+/* ---------- event banners: one slim toast at a time, auto-fade ---------- */
+[data-rhc="events"]{position:fixed!important;top:48px;left:50%;transform:translateX(-50%);margin:0!important;
+  width:min(480px,92vw);z-index:35;pointer-events:none}
+[data-rhc="events"]>*{display:none!important;pointer-events:auto;background:rgba(2,6,16,.82)!important;
+  border-radius:999px!important;padding:4px 12px!important;font-size:11px!important;justify-content:center!important;gap:10px!important}
+[data-rhc="events"]>*.rhc-toast-on{display:flex!important}
+[data-rhc="ticker"]{display:none!important;top:48px!important;z-index:35!important;background:rgba(2,6,16,.82)!important;
+  border-radius:999px!important;padding:4px 12px!important;font-size:11px!important}
+[data-rhc="ticker"].rhc-toast-on{display:flex!important}
+#rhc-events-chip{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:35;display:none;gap:2px;
+  background:rgba(2,6,16,.66);border:1px solid rgba(103,232,249,.32);border-radius:999px;padding:2px}
+#rhc-events-chip button{border:0;background:transparent;color:#cbd5e1;font:600 10px Inter,system-ui,sans-serif;
+  padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#rhc-events-chip button:hover{color:#fff;background:rgba(14,42,64,.9)}
+#rhc-events-chip #rhc-duck-btn{color:#fcd34d}
+html.rhc-inroom.rhc-events-idle:not(.rhc-hud-hidden) #rhc-events-chip{display:flex}
+/* ---------- chat: history collapsed by default, slim input ---------- */
+html:not(.rhc-show-chat) [data-rhc="chathist"]{display:none!important}
+[data-rhc="chatcol"]{width:min(440px,54vw)!important;flex:none!important;gap:5px!important}
+[data-rhc="chathist"]{background:rgba(2,6,16,.78)!important;border-radius:12px!important}
+[data-rhc="chathist"]>div:last-child{max-height:88px!important;font-size:12px!important}
+[data-rhc="chatform"]{padding:3px!important;border-radius:999px!important;background:rgba(2,6,16,.72)!important;gap:4px!important}
+[data-rhc="chatform"] button{min-height:32px!important;min-width:32px!important;padding:3px 10px!important;border-radius:999px!important}
+[data-rhc="chatform"] input{font-size:14px!important;padding:5px 8px!important}
+[data-rhc="chatbtn"]{position:relative}
+[data-rhc="chatbtn"].rhc-unread::after{content:"";position:absolute;top:3px;right:5px;width:8px;height:8px;
+  border-radius:50%;background:#f59e0b;border:1.5px solid #020610}
+/* ---------- bottom dock: compact ---------- */
+[data-rhc="dock"]{padding:3px 5px!important;gap:2px!important;border-radius:999px!important;background:rgba(2,6,16,.72)!important}
+[data-rhc="dock"] button{min-height:38px!important;padding:2px 7px!important;font-size:10px!important;border-radius:999px!important;gap:1px!important}
+[data-rhc="dock"] svg{width:16px!important;height:16px!important}
+/* ---------- right toolbars: hidden until expand tapped ---------- */
+html:not(.rhc-show-more) [data-rhc="rightbar"],
+html:not(.rhc-show-more) [data-rhc="zoombar"]{display:none!important}
+[data-rhc="rightbar"],[data-rhc="zoombar"]{background:rgba(2,6,16,.82)!important}
+[data-rhc="zoombar"]{right:56px!important}
+/* ---------- starter tour: collapsed chip, tap to open ---------- */
+[data-rhc="tour"]{width:196px!important;max-height:30px;overflow:hidden;opacity:.88;cursor:pointer;border-radius:999px!important}
+html:not(.rhc-show-tour) [data-rhc="tour"] *{white-space:nowrap!important}
+html.rhc-show-tour [data-rhc="tour"]{width:208px!important;max-height:none;opacity:1;cursor:default;border-radius:12px!important}
+/* ---------- guide card + NPC chips: compact on short screens ---------- */
+@media (max-height:560px){
+  [data-rhc="guide"]{max-width:540px!important}
+  [data-rhc="guide"]>div:last-child{padding:8px 12px!important;gap:10px!important}
+  [data-rhc="guide"] p{font-size:12px!important;line-height:1.4!important;margin-top:2px!important}
+}
+[data-rhc="npcchip"]{font-size:9px!important;padding:2px 7px!important;opacity:.92}
+/* ---------- hide-all HUD toggle ---------- */
+#rhc-eye{position:fixed;right:8px;bottom:64px;z-index:40;width:30px;height:30px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;color:#a5f3fc;background:rgba(2,6,16,.6);
+  border:1px solid rgba(103,232,249,.35);cursor:pointer;padding:0}
+html.rhc-inroom #rhc-eye{display:flex}
+html.rhc-hud-hidden #rhc-eye{opacity:.55}
+html.rhc-hud-hidden [data-rhc="hud"],html.rhc-hud-hidden [data-rhc="roominfo"],
+html.rhc-hud-hidden [data-rhc="rightbar"],html.rhc-hud-hidden [data-rhc="zoombar"],
+html.rhc-hud-hidden [data-rhc="ticker"],html.rhc-hud-hidden [data-rhc="tour"],
+html.rhc-hud-hidden #rhc-local-badge{display:none!important}
+</style>
+<script id="rhc-declutter-js">
+(function(){
+"use strict";
+var H=document.documentElement;
+/* Live online status: wrap WebSocket (this classic script runs before the
+   deferred game module) and mirror the real socket state in the badge.
+   Never claims ONLINE unless the socket is actually open. */
+(function(){
+  var OrigWS=window.WebSocket; if(!OrigWS) return;
+  function setBadge(txt,color){ var b=document.getElementById("rhc-local-badge");
+    if(b){ b.textContent=txt; if(color) b.style.color=color; } }
+  window.WebSocket=function(url,protocols){
+    var ws=protocols?new OrigWS(url,protocols):new OrigWS(url);
+    if(String(url).indexOf("real-hypercity-server")>-1){
+      setBadge("REAL HYPERCITY · CONNECTING…","#fcd34d");
+      ws.addEventListener("open",function(){ setBadge("REAL HYPERCITY · ONLINE","#6ee7b7"); });
+      ws.addEventListener("close",function(){ setBadge("REAL HYPERCITY · RECONNECTING…","#fca5a5"); });
+      ws.addEventListener("error",function(){ setBadge("REAL HYPERCITY · OFFLINE — LOCAL PLAY","#fca5a5"); });
+    }
+    return ws;
+  };
+  window.WebSocket.prototype=OrigWS.prototype;
+  window.WebSocket.CONNECTING=OrigWS.CONNECTING; window.WebSocket.OPEN=OrigWS.OPEN;
+  window.WebSocket.CLOSING=OrigWS.CLOSING; window.WebSocket.CLOSED=OrigWS.CLOSED;
+})();
+var toastTimer=null, toastIdx=0, lastRoom="", msgCount=-1, bootAt=Date.now();
+function tag(el,name){ if(el && el.getAttribute("data-rhc")!==name) el.setAttribute("data-rhc",name); return el; }
+function q(sel,root){ return (root||document).querySelector(sel); }
+function byTitle(t){ return document.querySelector('button[title="'+t+'"]'); }
+function toastItems(){
+  var items=[];
+  var ev=q('[data-rhc="events"]');
+  if(ev){ /* duck first (gameplay), then laser */
+    var kids=[].slice.call(ev.children);
+    kids.sort(function(a,b){ return (/DUCK/.test(a.textContent)?0:1)-(/DUCK/.test(b.textContent)?0:1); });
+    items=items.concat(kids);
+  }
+  var tk=q('[data-rhc="ticker"]'); if(tk) items.push(tk);
+  return items;
+}
+function showToast(i){
+  var items=toastItems();
+  items.forEach(function(el,j){ el.classList.toggle("rhc-toast-on", j===i); });
+  H.classList.toggle("rhc-events-idle", i>=items.length);
+}
+function playToasts(){
+  clearInterval(toastTimer); toastIdx=0; showToast(0);
+  toastTimer=setInterval(function(){
+    toastIdx++;
+    if(toastIdx>=toastItems().length){ clearInterval(toastTimer); showToast(999); }
+    else showToast(toastIdx);
+  }, 5000);
+}
+function ensureChrome(){
+  if(!q("#rhc-eye")){
+    var eye=document.createElement("button"); eye.id="rhc-eye"; eye.type="button";
+    eye.title="Show / hide HUD"; eye.setAttribute("aria-label","Show or hide HUD");
+    eye.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    document.body.appendChild(eye);
+  }
+  if(!q("#rhc-events-chip")){
+    var chip=document.createElement("div"); chip.id="rhc-events-chip";
+    chip.innerHTML='<button type="button" id="rhc-events-btn">Events</button><button type="button" id="rhc-duck-btn">Duck Radar · Jump</button>';
+    document.body.appendChild(chip);
+  }
+  var topbar=q('[data-rhc="topbar"]');
+  if(topbar && !q("#rhc-more-btn",topbar)){
+    var more=document.createElement("button"); more.id="rhc-more-btn"; more.type="button";
+    more.textContent="···"; more.title="More tools"; more.setAttribute("aria-label","More tools");
+    topbar.appendChild(more);
+  }
+  var duck=q('[data-rhc="events"] button');
+  var duckBtn=q("#rhc-duck-btn");
+  if(duckBtn) duckBtn.style.display = duck ? "" : "none";
+}
+function scan(){
+  var hud=q(".hc-hud-scalable");
+  H.classList.toggle("rhc-inroom", !!hud);
+  if(hud){
+    tag(hud,"hud");
+    var top=hud.children[0], bottom=hud.children[1];
+    if(top){
+      var left=top.children[0], topbar=top.children[1];
+      if(left){ tag(left.children[0],"roomcard"); if(left.children[1]) tag(left.children[1],"events"); }
+      if(topbar){ tag(topbar,"topbar"); tag(topbar.children[0],"coins"); }
+    }
+    if(bottom){
+      var chatCol=bottom.children[0], dockWrap=bottom.children[1];
+      if(chatCol){
+        tag(chatCol,"chatcol");
+        var form=chatCol.querySelector("form"); tag(form,"chatform");
+        if(form){ var inp=form.querySelector("input"); if(inp && inp.placeholder.length>22) inp.placeholder="Chat, @Name, or /help…"; }
+        [].slice.call(chatCol.children).forEach(function(c){ if(c!==form) tag(c,"chathist"); });
+      }
+      if(dockWrap) tag(dockWrap.children[0],"dock");
+    }
+    var roomName=(q('[data-rhc="roomcard"]')||{}).textContent||"";
+    if(roomName && roomName!==lastRoom){ lastRoom=roomName; msgCount=-1; playToasts(); }
+    /* unread chat dot */
+    var hist=q('[data-rhc="chathist"]');
+    if(hist && hist.children[1]){
+      var n=hist.children[1].children.length;
+      if(msgCount>=0 && n>msgCount && !H.classList.contains("rhc-show-chat") && Date.now()-bootAt>4000){
+        var cb=q('[data-rhc="chatbtn"]'); if(cb) cb.classList.add("rhc-unread");
+      }
+      msgCount=n;
+    }
+  }
+  var ri=[].slice.call(document.querySelectorAll("button")).find(function(b){return b.textContent.trim()==="Room Info";});
+  if(ri){ var inner=ri.closest(".pointer-events-auto"); if(inner) tag(inner.parentElement,"roominfo"); }
+  var nav=byTitle("Navigate"); if(nav) tag(nav.closest(".fixed"),"rightbar");
+  var zoom=byTitle("Zoom In (+)"); if(zoom) tag(zoom.closest(".absolute"),"zoombar");
+  var chatBtn=byTitle("Toggle Chat History Log"); tag(chatBtn,"chatbtn");
+  [].slice.call(document.querySelectorAll("div")).forEach(function(d){
+    var c=(d.className||"").toString();
+    if(c.indexOf("top-[120px]")>-1) tag(d,"ticker");
+    if(c.indexOf("fixed")>-1 && c.indexOf("left-3")>-1 && /^(STARTER TOUR|Guest Trail)/.test(d.textContent.trim())) tag(d,"tour");
+  });
+  var skip=document.querySelector('button[aria-label="Skip arrival intro"]');
+  if(skip) tag(skip.closest(".pointer-events-auto"),"guide");
+  [].slice.call(document.querySelectorAll("button.fixed")).forEach(function(b){
+    if(/^➤/.test(b.textContent.trim())) tag(b,"npcchip");
+  });
+  ensureChrome();
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.closest("#rhc-eye")){ H.classList.toggle("rhc-hud-hidden"); return; }
+  if(t.closest("#rhc-more-btn")){ H.classList.toggle("rhc-show-more"); return; }
+  if(t.closest("#rhc-events-btn")){ playToasts(); return; }
+  if(t.closest("#rhc-duck-btn")){
+    var duck=q('[data-rhc="events"] button'); if(duck) duck.click(); return;
+  }
+  if(t.closest('[data-rhc="chatbtn"]')){
+    e.preventDefault(); e.stopPropagation();
+    H.classList.toggle("rhc-show-chat");
+    var cb=q('[data-rhc="chatbtn"]'); if(cb) cb.classList.remove("rhc-unread");
+    return;
+  }
+  var card=t.closest('[data-rhc="roomcard"]');
+  if(card && !t.closest("button")){ H.classList.toggle("rhc-show-roominfo"); return; }
+  var tour=t.closest('[data-rhc="tour"]');
+  if(tour && !t.closest("button")){ H.classList.toggle("rhc-show-tour"); return; }
+},true);
+var pending=false;
+new MutationObserver(function(){
+  if(pending) return; pending=true;
+  requestAnimationFrame(function(){ pending=false; scan(); });
+}).observe(document.documentElement,{childList:true,subtree:true});
+scan();
+})();
+</script>
+</body>
 </html>
 

@@ -14384,7 +14384,7 @@ function drawUpperSkylineTowers(ctx, animTick) {
 	pxRect(ctx, 357, -8, 16, 10, "#f43f5e");
 }
 // src/game/centralPlazaRenderer.ts
-var CENTRAL_PLAZA_SHELL_SRC = "assets/aistudio/1797003549902_11da9580.jpg";
+var CENTRAL_PLAZA_SHELL_SRC = "assets/aistudio/1797003549902_11da9580.webp";
 var CENTRAL_PLAZA_CANVAS_BG = "#181a24";
 var CENTRAL_PLAZA_CANVAS_BG_HEX = 1579556;
 /**
@@ -14659,7 +14659,7 @@ function isCentralPlazaPitRailingTile(gx, gy) {
 	return gx === 8 || gx === 23 || gy === 8 || gy === 23;
 }
 /**
-* Exact collision & walkability mask matching `assets/aistudio/1797003549902_11da9580.jpg`:
+* Exact collision & walkability mask matching `assets/aistudio/1797003549902_11da9580.webp`:
 * - Blocked:
 *   - Outer plaza railings, 6 perimeter tree planters, 8 perimeter benches, outer trash cans, lamps & cutout notches
 *   - Top-center HC Fountain (`x <= 4, y <= 4`) & flanking streetlamps
@@ -14914,7 +14914,7 @@ function drawCentralPlazaDebugGridOverlay(ctx, info) {
 	ctx.restore();
 }
 // src/game/policeStationRenderer.ts
-var POLICE_STATION_SHELL_SRC = "assets/aistudio/1796894836000_e0672a90.jpg";
+var POLICE_STATION_SHELL_SRC = "assets/aistudio/1796894836000_e0672a90.webp";
 var RAW_IMAGE_WIDTH$1 = 1591;
 var RAW_IMAGE_HEIGHT$1 = 2592;
 var RAW_TILE_WIDTH$1 = 80.8;
@@ -15322,7 +15322,7 @@ var TRAIN_STATION_STAIR_ELEVATIONS = [
 	.84
 ];
 /**
-* Calibrated 2:1 Dimetric Isometric Grid Alignment for `assets/train_station/train_station_shell.jpg` (`1376 x 768`).
+* Calibrated 2:1 Dimetric Isometric Grid Alignment for `assets/train_station/train_station_shell.webp` (`1376 x 768`).
 * - Measured painted stone floor tile diamond on the shell = `42.8px` wide x `21.4px` tall.
 * - `scale = 64 / 42.8 ≈ 1.495327` maps EVERY painted station floor tile 1:1 onto the engine's
 *   `64 x 32` isometric character grid so character feet & hover diamonds lock pixel-for-pixel.
@@ -15578,7 +15578,7 @@ function getTrainStationKioskAtTile(gx, gy) {
 	return null;
 }
 /**
-* Exact walkability & collision grid calibrated pixel-for-pixel to `train_station_shell.jpg` (`24 x 24`):
+* Exact walkability & collision grid calibrated pixel-for-pixel to `train_station_shell.webp` (`24 x 24`):
 * - Blocked:
 *   - Far Platform 1 (`x <= 2`) & Sunken Track Bed (`x = 3..8`)
 *   - Outer walls (`y = 0`, `x = 23`, `y = 23`)
@@ -16126,7 +16126,7 @@ function createTrainStationRoomBlueprint() {
 		wallColor: "#1f2638",
 		isCyberPlaza: false,
 		skylineWindows: false,
-		backdropImage: "assets/train_station/train_station_shell.jpg",
+		backdropImage: "assets/train_station/train_station_shell.webp",
 		blockedTiles: getTrainStationBlockedTiles(),
 		elevatedZones: [{
 			x1: 10,
@@ -16159,7 +16159,7 @@ var INITIAL_ROOMS = [
 		floorTheme: "plaza",
 		wallColor: "#181a24",
 		isCyberPlaza: true,
-		backdropImage: "assets/aistudio/1797003549902_11da9580.jpg",
+		backdropImage: "assets/aistudio/1797003549902_11da9580.webp",
 		elevatedZones: [],
 		defaultFurni: [],
 		blockedTiles: getCentralPlazaBlockedTiles()
@@ -16177,7 +16177,7 @@ var INITIAL_ROOMS = [
 		doorY: 11,
 		floorTheme: "checker",
 		wallColor: "#2b1b17",
-		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.jpg",
+		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.webp",
 		defaultFurni: [
 			{
 				id: "f-lob-desk",
@@ -16316,7 +16316,7 @@ var INITIAL_ROOMS = [
 		doorY: 10,
 		floorTheme: "wood",
 		wallColor: "#1e293b",
-		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.jpg",
+		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.webp",
 		defaultFurni: [
 			{
 				id: "f-caf-bar",
@@ -16432,7 +16432,7 @@ var INITIAL_ROOMS = [
 		doorY: 2,
 		floorTheme: "pool",
 		wallColor: "#0d1524",
-		backdropImage: "assets/aistudio/Screenshot_20261204_024335_Google_b7a81ba3.jpg",
+		backdropImage: "assets/aistudio/Screenshot_20261204_024335_Google_b7a81ba3.webp",
 		defaultFurni: [],
 		blockedTiles: getRooftopPoolBlockedTiles(),
 		waterTiles: getRooftopPoolWaterTiles()
@@ -17038,7 +17038,7 @@ var INITIAL_ROOMS = [
 		floorTheme: "neon",
 		wallColor: "#1e1b4b",
 		moodLight: "cyber_neon",
-		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.jpg",
+		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.webp",
 		defaultFurni: [
 			{
 				id: "mk-bar-1",
@@ -17131,7 +17131,7 @@ var INITIAL_ROOMS = [
 		doorY: 15,
 		floorTheme: "checker",
 		wallColor: "#0f172a",
-		backdropImage: "assets/aistudio/1796894836000_e0672a90.jpg",
+		backdropImage: "assets/aistudio/1796894836000_e0672a90.webp",
 		elevatedZones: [{
 			x1: 14,
 			y1: 0,
@@ -17588,7 +17588,7 @@ var INITIAL_ROOMS = [
 		doorY: 12,
 		floorTheme: "marble",
 		wallColor: "#0f293a",
-		backdropImage: "assets/cyber_hospital_shell.jpg",
+		backdropImage: "assets/cyber_hospital_shell.webp",
 		elevatedZones: [{
 			x1: 0,
 			y1: 0,
@@ -17744,7 +17744,7 @@ var INITIAL_ROOMS = [
 		doorY: 14,
 		floorTheme: "neon",
 		wallColor: "#1a1026",
-		backdropImage: "assets/cyber_gym_shell.jpg",
+		backdropImage: "assets/cyber_gym_shell.webp",
 		elevatedZones: [{
 			x1: 6,
 			y1: 6,
@@ -17875,7 +17875,7 @@ var INITIAL_ROOMS = [
 		doorY: 7,
 		floorTheme: "wood",
 		wallColor: "#1b0b16",
-		backdropImage: "assets/cyber_cinema_shell.jpg",
+		backdropImage: "assets/cyber_cinema_shell.webp",
 		elevatedZones: [{
 			x1: 1,
 			y1: 0,
@@ -18086,7 +18086,7 @@ var INITIAL_ROOMS = [
 		doorY: 11,
 		floorTheme: "plaza",
 		wallColor: "#141926",
-		backdropImage: "assets/cyber_skate_shell.jpg",
+		backdropImage: "assets/cyber_skate_shell.webp",
 		elevatedZones: [{
 			x1: 0,
 			y1: 0,
@@ -18223,7 +18223,7 @@ var INITIAL_ROOMS = [
 		doorY: 16,
 		floorTheme: "checker",
 		wallColor: "#131624",
-		backdropImage: "assets/cyber_garage_shell.jpg",
+		backdropImage: "assets/cyber_garage_shell.webp",
 		elevatedZones: [{
 			x1: 8,
 			y1: 3,
@@ -20443,7 +20443,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "full_rect",
 		defaultTags: ["lounge", "chill"],
 		accentHex: "#38f6ff",
-		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.jpg",
+		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.webp",
 		starterFurni: [
 			{
 				typeId: "cyber_core_sofa",
@@ -20484,7 +20484,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "vip_stage_arena",
 		defaultTags: ["party", "lounge"],
 		accentHex: "#e879f9",
-		backdropImage: "assets/aistudio/1796894836000_e0672a90.jpg",
+		backdropImage: "assets/aistudio/1796894836000_e0672a90.webp",
 		starterFurni: [
 			{
 				typeId: "jukebox_neon",
@@ -20528,7 +20528,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "courtyard_atrium",
 		defaultTags: ["chill", "arcade"],
 		accentHex: "#f59e0b",
-		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.jpg",
+		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.webp",
 		starterFurni: [
 			{
 				typeId: "bar_counter",
@@ -20568,7 +20568,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "l_penthouse",
 		defaultTags: ["lounge", "roleplay"],
 		accentHex: "#a78bfa",
-		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.jpg",
+		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.webp",
 		starterFurni: [
 			{
 				typeId: "grand_piano",
@@ -20610,7 +20610,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "pool_oasis",
 		defaultTags: ["party", "chill"],
 		accentHex: "#38bdf8",
-		backdropImage: "assets/aistudio/Screenshot_20261204_024335_Google_b7a81ba3.jpg",
+		backdropImage: "assets/aistudio/Screenshot_20261204_024335_Google_b7a81ba3.webp",
 		starterFurni: [{
 			typeId: "palm_tree",
 			gridX: 1,
@@ -21697,11 +21697,11 @@ function getCurrentAnimationFrame(anim, elapsedTimeMs) {
 	const currentIdx = Math.floor(elapsedTimeMs % totalDuration / durationPerFrameMs);
 	return anim.frames[currentIdx % anim.frames.length];
 }
-var RHC_AVATAR_ATLAS_SRC = "assets/sprites/rhc_avatar_atlas.png";
-var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.png";
-var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.png";
-var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.png";
-var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.png";
+var RHC_AVATAR_ATLAS_SRC = "assets/sprites/rhc_avatar_atlas.webp";
+var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.webp";
+var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.webp";
+var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.webp";
+var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.webp";
 var RHC_FURNI_ATLAS_5_SRC = "assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp";
 var RHC_FURNI_ATLAS_6_SRC = "assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp";
 /**
@@ -22692,7 +22692,7 @@ function getRhcFurniAtlasFrame(typeId, direction, animTick) {
 	if (spec.mode === "animated") frameIndex = Math.floor(animTick / (typeId === "cyber_lava_lamp" ? 14 : typeId === "disco_tile" ? 12 : typeId === "cocktail_table" ? 24 : 9)) % 4;
 	else if (spec.directionMap) frameIndex = spec.directionMap[primaryDir] ?? 0;
 	return {
-		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.png",
+		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.webp",
 		chromaKey: spec.chromaKey,
 		flipX,
 		frame: spec.frames[frameIndex],
@@ -22781,7 +22781,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_player_south_strip",
 		name: "Gemini Player Strip: South / Symmetric Front 0° (5-Frame)",
-		src: "assets/images/player_strip_south_v2_1796371057158.jpg",
+		src: "assets/images/player_strip_south_v2_1796371057158.webp",
 		frameWidth: 275,
 		frameHeight: 768,
 		totalColumns: 5,
@@ -22821,7 +22821,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_player_se_strip",
 		name: "Gemini Player Strip: South-East / 45° Front-Right (5-Frame)",
-		src: "assets/images/player_strip_se_v2_1796371059121.jpg",
+		src: "assets/images/player_strip_se_v2_1796371059121.webp",
 		frameWidth: 275,
 		frameHeight: 768,
 		totalColumns: 5,
@@ -22861,7 +22861,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_player_east_strip",
 		name: "Gemini Player Strip: East / 90° Right Side Profile (5-Frame)",
-		src: "assets/images/player_strip_east_v2_1796371063331.jpg",
+		src: "assets/images/player_strip_east_v2_1796371063331.webp",
 		frameWidth: 275,
 		frameHeight: 768,
 		totalColumns: 5,
@@ -22901,7 +22901,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_player_ne_strip",
 		name: "Gemini Player Strip: North-East / 135° Back-Right (5-Frame)",
-		src: "assets/images/player_strip_ne_v2_1796371067673.jpg",
+		src: "assets/images/player_strip_ne_v2_1796371067673.webp",
 		frameWidth: 275,
 		frameHeight: 768,
 		totalColumns: 5,
@@ -22941,7 +22941,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_player_north_strip",
 		name: "Gemini Player Strip: North / Symmetric Back 180° (5-Frame)",
-		src: "assets/images/player_strip_north_v2_1796371067262.jpg",
+		src: "assets/images/player_strip_north_v2_1796371067262.webp",
 		frameWidth: 275,
 		frameHeight: 768,
 		totalColumns: 5,
@@ -22981,7 +22981,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_hair_afro_mohawk_bun",
 		name: "Gemini Hair Sheet A: Afro, Mohawk & Space Buns (3x5)",
-		src: "assets/sprites/rhc_hair_afro_mohawk_bun.jpg",
+		src: "assets/sprites/rhc_hair_afro_mohawk_bun.webp",
 		frameWidth: 275,
 		frameHeight: 256,
 		totalColumns: 5,
@@ -23028,7 +23028,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_hair_pomp_dreads_bob",
 		name: "Gemini Hair Sheet B: Pompadour, Dreads & Bob (3x5)",
-		src: "assets/sprites/rhc_hair_pomp_dreads_bob.jpg",
+		src: "assets/sprites/rhc_hair_pomp_dreads_bob.webp",
 		frameWidth: 275,
 		frameHeight: 256,
 		totalColumns: 5,
@@ -23075,7 +23075,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_acc_headgear_sheet",
 		name: "Gemini Accessory Sheet A: Crown, Beanie, DJ Cans, Cat Ears & Halo (5x5)",
-		src: "assets/sprites/rhc_acc_headgear_sheet.jpg",
+		src: "assets/sprites/rhc_acc_headgear_sheet.webp",
 		frameWidth: 275,
 		frameHeight: 153,
 		totalColumns: 5,
@@ -23146,7 +23146,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_acc_eyewear_board_sheet",
 		name: "Gemini Accessory Sheet B: Shades, Cyber Visor, Eyepatch & Hoverboard (4x5)",
-		src: "assets/sprites/rhc_acc_eyewear_board_sheet.jpg",
+		src: "assets/sprites/rhc_acc_eyewear_board_sheet.webp",
 		frameWidth: 275,
 		frameHeight: 192,
 		totalColumns: 5,
@@ -23205,7 +23205,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_acc_eyewear_board_v2",
 		name: "Gemini Fitted Accessory Sheet: Shades & 5-Angle Hoverboard (4x5)",
-		src: "assets/images/acc_eyewear_board_fitted_1796370458686.jpg",
+		src: "assets/images/acc_eyewear_board_fitted_1796370458686.webp",
 		frameWidth: 275,
 		frameHeight: 192,
 		totalColumns: 5,
@@ -23240,7 +23240,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_acc_backgear_sheet",
 		name: "Gemini Back Gear Sheet: Cyber Wings, Jetpack, Backpack & Katana (4x5)",
-		src: "assets/images/acc_backgear_fitted_1796370461369.jpg",
+		src: "assets/images/acc_backgear_fitted_1796370461369.webp",
 		frameWidth: 275,
 		frameHeight: 192,
 		totalColumns: 5,
@@ -23299,7 +23299,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_acc_handprops_sheet",
 		name: "Gemini Hand Props Sheet: Espresso, Glowstick, Cyber Umbrella & Boombox (4x5)",
-		src: "assets/images/acc_handprops_fitted_1796370461734.jpg",
+		src: "assets/images/acc_handprops_fitted_1796370461734.webp",
 		frameWidth: 275,
 		frameHeight: 192,
 		totalColumns: 5,
@@ -23358,7 +23358,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_mannequin_atlas",
 		name: "Character HD Layer: Base Mannequin (992x1312)",
-		src: "assets/sprites/rhc_mannequin_atlas.png",
+		src: "assets/sprites/rhc_mannequin_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23378,7 +23378,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_spiky_atlas",
 		name: "Character HD Hair: Spiky Anime Crown (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_spiky_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_spiky_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23398,7 +23398,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_pompadour_atlas",
 		name: "Character HD Hair: Sculpted Pompadour (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_pompadour_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_pompadour_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23408,7 +23408,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_dreads_atlas",
 		name: "Character HD Hair: Braided Dreadlocks (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_dreads_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_dreads_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23418,7 +23418,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_bob_atlas",
 		name: "Character HD Hair: Layered Bob Cut (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_bob_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_bob_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23428,7 +23428,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_afro_atlas",
 		name: "Character HD Hair: Voluminous AfroHalo (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_afro_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_afro_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23438,7 +23438,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hair_bun_atlas",
 		name: "Character HD Hair: Double Space Buns (992x1312)",
-		src: "assets/sprites/rhc_layer_hair_bun_atlas.png",
+		src: "assets/sprites/rhc_layer_hair_bun_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23448,7 +23448,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_hoodie_atlas",
 		name: "Character HD Top: Streetwear Hoodie (992x1312)",
-		src: "assets/sprites/rhc_layer_hoodie_atlas.png",
+		src: "assets/sprites/rhc_layer_hoodie_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23458,7 +23458,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_blazer_atlas",
 		name: "Character HD Top: Tailored VIP Blazer (992x1312)",
-		src: "assets/sprites/rhc_layer_blazer_atlas.png",
+		src: "assets/sprites/rhc_layer_blazer_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -23468,7 +23468,7 @@ var BUILTIN_SPRITESHEETS = [
 	{
 		id: "rhc_layer_jacket_atlas",
 		name: "Character HD Top: Varsity Bomber Jacket (992x1312)",
-		src: "assets/sprites/rhc_layer_jacket_atlas.png",
+		src: "assets/sprites/rhc_layer_jacket_atlas.webp",
 		frameWidth: 124,
 		frameHeight: 164,
 		totalColumns: 8,
@@ -24412,12 +24412,12 @@ function calibrateFurniFrameMetrics(rgba, sheetWidth, sheetHeight, frame, alphaT
 // src/game/cyberBarFurni.ts
 /**
 * Cyberpunk Mode Bar Furniture Set (4x3 Isometric Pixel-Art Spritesheet)
-* - Asset: `assets/aistudio/1796428578873_18127f8f.jpg` (4 columns x 3 rows on solid ~#7f7f7f gray)
+* - Asset: `assets/aistudio/1796428578873_18127f8f.webp` (4 columns x 3 rows on solid ~#7f7f7f gray)
 * - Row 0, Cols 0..3: Cyber Bar Desk (`cyber_bar_straight`, 2x1 / 1x2, solid, 4 rotatable directions)
 * - Row 1, Cols 0..3: Cyber Bar Corner (`cyber_bar_corner`, 2x2, solid, 4 rotatable variations)
 * - Row 2, Cols 0..3: Cyber Bar Hatch / Gate (`cyber_bar_hatch`, 2x1 / 1x2, closed non-walkable / open walkable)
 */
-var CYBER_BAR_FURNI_SRC = "assets/aistudio/1796428578873_18127f8f.jpg";
+var CYBER_BAR_FURNI_SRC = "assets/aistudio/1796428578873_18127f8f.webp";
 var CYBER_BAR_TYPE_IDS = /* @__PURE__ */ new Set([
 	"cyber_bar_straight",
 	"cyber_bar_corner",
@@ -24659,7 +24659,7 @@ function ensureCacheMatchesLoadedImage$1(img) {
 */
 function getProcessedCyberBarCell(row, col) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796428578873_18127f8f.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796428578873_18127f8f.webp")) {
 		spriteCache.loadImage(CYBER_BAR_FURNI_SRC).catch(() => {});
 		return null;
 	}
@@ -24747,12 +24747,12 @@ function isCyberBarOpaquePixel(sample, localX, localY, alphaThreshold = 28) {
 // src/game/hcBeerFurni.ts
 /**
 * Interactive 1x1 "HC Beer Machine" (`hc_beer_machine`) 4x3 Isometric Pixel-Art Spritesheet
-* - Asset: `assets/aistudio/1796432162930_de91fe32.jpg` (4 columns x 3 rows on flat gray)
+* - Asset: `assets/aistudio/1796432162930_de91fe32.webp` (4 columns x 3 rows on flat gray)
 * - Row 0, Cols 0..3: Idle / Standard state (4 isometric rotations: SE, NW, NE, SW)
 * - Row 1, Cols 0..3: Active / Dispensing state (~3.5s timed serve with pour + rising steam on Cols 1 & 2)
 * - Row 2, Cols 0..3: Out of Order / Glitched state (warning screen & red alerts; disables vending)
 */
-var HC_BEER_FURNI_SRC = "assets/aistudio/1796432162930_de91fe32.jpg";
+var HC_BEER_FURNI_SRC = "assets/aistudio/1796432162930_de91fe32.webp";
 /** Duration of the active Row 1 dispensing animation before auto-returning to Idle Row 0. */
 var HC_BEER_DISPENSE_DURATION_MS = 3500;
 var activeDispenseSessions = /* @__PURE__ */ new Map();
@@ -24936,7 +24936,7 @@ function applyOutOfOrderRearChassisEffectInPlace(data, width, height) {
 */
 function getProcessedHcBeerCell(row, col) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796432162930_de91fe32.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796432162930_de91fe32.webp")) {
 		spriteCache.loadImage(HC_BEER_FURNI_SRC).catch(() => {});
 		return null;
 	}
@@ -25048,7 +25048,7 @@ function isHcBeerOpaquePixel(sample, localX, localY, alphaThreshold = 32) {
 // src/game/cyberCoreSofaFurni.ts
 /**
 * Isometric 2-Seat Cyberpunk Hover Sofa ("Cyber-Core Sofa" / `cyber_core_sofa`)
-* - Asset: `assets/aistudio/1796493483417_b2c75259.jpg` (single sprite on solid #00FF00 chroma-key green)
+* - Asset: `assets/aistudio/1796493483417_b2c75259.webp` (single sprite on solid #00FF00 chroma-key green)
 * - 2-Way Directional Rotation:
 *   - Direction 0 (Default / South-East, gameDir 6): Rendered as-is (`flipX = false`), occupying 1x2 tiles along Y axis
 *     so both cushions face South-East (+X) with avatars sitting facing SE (direction 6).
@@ -25058,7 +25058,7 @@ function isHcBeerOpaquePixel(sample, localX, localY, alphaThreshold = 32) {
 *   bounce while preserving the dark outline, cyan/magenta/orange neon piping, purple/cyan hover thrusters, and interior trim.
 *   A secondary pure-green cavity pass strips `#00FF00` pockets inside the top-right and underside cable loops.
 */
-var CYBER_CORE_SOFA_SRC = "assets/aistudio/1796493483417_b2c75259.jpg";
+var CYBER_CORE_SOFA_SRC = "assets/aistudio/1796493483417_b2c75259.webp";
 /**
 * Resolves the 2-way orientation for `cyber_core_sofa`:
 * - Canonical directions `6` and `2` -> Default South-East (`dirIndex: 0`, `flipX: false`, `gameDir: 6`)
@@ -25179,7 +25179,7 @@ var cachedSofaSourceKey = "";
 */
 function getProcessedCyberCoreSofaSprite() {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796493483417_b2c75259.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796493483417_b2c75259.webp")) {
 		spriteCache.loadImage(CYBER_CORE_SOFA_SRC).catch(() => {});
 		return null;
 	}
@@ -25262,7 +25262,7 @@ function isCyberCoreSofaOpaquePixel(sample, localX, localY, alphaThreshold = 32)
 // src/game/hyperCoreScoreboardFurni.ts
 /**
 * Isometric 2x1 Floor-Standing Cyberpunk Scoreboard ("Hyper-Core Scoreboard" / `hyper_core_scoreboard`)
-* - Asset: `assets/aistudio/1796529936058_ccfb53a0.jpg` (2400x1792 multi-row sheet on light cool-grey background)
+* - Asset: `assets/aistudio/1796529936058_ccfb53a0.webp` (2400x1792 multi-row sheet on light cool-grey background)
 * - Exact 1-Indexed Row/Column Frame Mapping:
 *   - State "00": Row 1, Col 1
 *   - State "01": Row 1, Col 2
@@ -25286,7 +25286,7 @@ function isCyberCoreSofaOpaquePixel(sample, localX, localY, alphaThreshold = 32)
 *     (blue HOME display, 00..10) and right half (green AWAY display, 00..10) render independently in any combination,
 *     plus full "OFF" state.
 */
-var HYPER_CORE_SCOREBOARD_SRC = "assets/aistudio/1796529936058_ccfb53a0.jpg";
+var HYPER_CORE_SCOREBOARD_SRC = "assets/aistudio/1796529936058_ccfb53a0.webp";
 /** Reference spritesheet resolution (`2400 x 1792`) */
 var HYPER_CORE_SCOREBOARD_REF_WIDTH = 2400;
 var HYPER_CORE_SCOREBOARD_REF_HEIGHT = 1792;
@@ -25881,7 +25881,7 @@ function isHyperCoreScoreboardOpaquePixel(sample, localX, localY, alphaThreshold
 // src/game/smartMediaWallFurni.ts
 /**
 * Animated 2.5D Isometric 3x1 Smart Media Wall & Fireplace (`smart_media_wall_fireplace`)
-* - Asset: `assets/aistudio/1796557336172_70b7a6fc.jpg` (2752x1536 spritesheet on solid `#222222` dark-grey background)
+* - Asset: `assets/aistudio/1796557336172_70b7a6fc.webp` (2752x1536 spritesheet on solid `#222222` dark-grey background)
 * - Sprite Slicing & Cleanup:
 *   - Crops out the left margin text labels (`DIR_0 (SE)` and `DIR_2 (SW)` at `x < 260`).
 *   - Slices the remaining sheet into a 2-row x 4-column grid (8 frames total):
@@ -25896,7 +25896,7 @@ function isHyperCoreScoreboardOpaquePixel(sample, localX, localY, alphaThreshold
 *     at ~7 FPS (`140ms` per step).
 *   - `state === 0` (Off / Idle): renders the static idle frame (`Col 0`) with the fireplace flames extinguished/cooled.
 */
-var SMART_MEDIA_WALL_SRC = "assets/aistudio/1796557336172_70b7a6fc.jpg";
+var SMART_MEDIA_WALL_SRC = "assets/aistudio/1796557336172_70b7a6fc.webp";
 /** Reference spritesheet resolution (`2752 x 1536`) */
 var SMART_MEDIA_WALL_REF_WIDTH = 2752;
 var SMART_MEDIA_WALL_REF_HEIGHT = 1536;
@@ -26321,7 +26321,7 @@ function buildShellConfig(params) {
 var CUSTOM_DISTRICT_SHELL_CONFIGS = {
 	cyber_hospital: buildShellConfig({
 		roomId: "cyber_hospital",
-		shellSrc: "assets/cyber_hospital_shell.jpg",
+		shellSrc: "assets/cyber_hospital_shell.webp",
 		width: 14,
 		height: 14,
 		rawFloorTopX: 512,
@@ -26385,7 +26385,7 @@ var CUSTOM_DISTRICT_SHELL_CONFIGS = {
 	}),
 	cyber_gym: buildShellConfig({
 		roomId: "cyber_gym",
-		shellSrc: "assets/cyber_gym_shell.jpg",
+		shellSrc: "assets/cyber_gym_shell.webp",
 		width: 16,
 		height: 16,
 		rawFloorTopX: 512,
@@ -26441,7 +26441,7 @@ var CUSTOM_DISTRICT_SHELL_CONFIGS = {
 	}),
 	cyber_cinema: buildShellConfig({
 		roomId: "cyber_cinema",
-		shellSrc: "assets/cyber_cinema_shell.jpg",
+		shellSrc: "assets/cyber_cinema_shell.webp",
 		width: 16,
 		height: 16,
 		rawFloorTopX: 512,
@@ -26497,7 +26497,7 @@ var CUSTOM_DISTRICT_SHELL_CONFIGS = {
 	}),
 	cyber_skate: buildShellConfig({
 		roomId: "cyber_skate",
-		shellSrc: "assets/cyber_skate_shell.jpg",
+		shellSrc: "assets/cyber_skate_shell.webp",
 		width: 12,
 		height: 12,
 		rawFloorTopX: 512,
@@ -26549,7 +26549,7 @@ var CUSTOM_DISTRICT_SHELL_CONFIGS = {
 	}),
 	cyber_garage: buildShellConfig({
 		roomId: "cyber_garage",
-		shellSrc: "assets/cyber_garage_shell.jpg",
+		shellSrc: "assets/cyber_garage_shell.webp",
 		width: 18,
 		height: 18,
 		rawFloorTopX: 512,
@@ -26812,14 +26812,14 @@ function drawCustomDistrictShellRoom(ctx, info, animTick) {
 // src/game/gta6PosterFurni.ts
 /**
 * Isometric Wall Decoration ("GTA VI Poster" / `gta6_poster`)
-* - Asset: `assets/aistudio/1796487322529_9fe9b2a9.jpg` (2 columns x 1 row on solid #00FF00 chroma-key green)
+* - Asset: `assets/aistudio/1796487322529_9fe9b2a9.webp` (2 columns x 1 row on solid #00FF00 chroma-key green)
 * - 2x1 Spritesheet Layout:
 *   - Left half  (col 0, dir 0): Mounted on the Left / SW–NE back wall (`wallAxis: 'left'`, facing SE / gameDir 6)
 *   - Right half (col 1, dir 1): Mounted on the Right / NW–SE back wall (`wallAxis: 'right'`, facing SW / gameDir 0)
 * - Background Removal: Strips solid `#00FF00` bright green + 2-pass green edge fringe + 1px spill decontamination
 *   while strictly preserving sunset magenta, purple, orange, gold, and cyan/teal skyline artwork inside the poster.
 */
-var GTA6_POSTER_SRC = "assets/aistudio/1796487322529_9fe9b2a9.jpg";
+var GTA6_POSTER_SRC = "assets/aistudio/1796487322529_9fe9b2a9.webp";
 /**
 * Resolves the wall orientation & spritesheet half from either an explicit `wallAxis`
 * or a canonical furniture `direction`:
@@ -27003,7 +27003,7 @@ function ensurePosterCacheMatchesImage(img) {
 */
 function getProcessedGta6PosterCell(col) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796487322529_9fe9b2a9.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796487322529_9fe9b2a9.webp")) {
 		spriteCache.loadImage(GTA6_POSTER_SRC).catch(() => {});
 		return null;
 	}
@@ -30334,22 +30334,22 @@ function drawChatBubble(ctx, text, screenX, screenY, senderName, type, ageMs, st
 	ctx.restore();
 }
 // src/game/paperDollSprites.ts
-var RHC_MANNEQUIN_ATLAS_SRC = "assets/sprites/rhc_mannequin_atlas.png";
+var RHC_MANNEQUIN_ATLAS_SRC = "assets/sprites/rhc_mannequin_atlas.webp";
 var RHC_LAYER_FACE_ATLAS_SRC = "assets/sprites/rhc_layer_face_atlas.png";
-var RHC_LAYER_HOODIE_ATLAS_SRC = "assets/sprites/rhc_layer_hoodie_atlas.png";
+var RHC_LAYER_HOODIE_ATLAS_SRC = "assets/sprites/rhc_layer_hoodie_atlas.webp";
 var RHC_LAYER_TSHIRT_ATLAS_SRC = "assets/sprites/rhc_layer_tshirt_atlas.png";
-var RHC_LAYER_JACKET_ATLAS_SRC = "assets/sprites/rhc_layer_jacket_atlas.png";
-var RHC_LAYER_BLAZER_ATLAS_SRC = "assets/sprites/rhc_layer_blazer_atlas.png";
+var RHC_LAYER_JACKET_ATLAS_SRC = "assets/sprites/rhc_layer_jacket_atlas.webp";
+var RHC_LAYER_BLAZER_ATLAS_SRC = "assets/sprites/rhc_layer_blazer_atlas.webp";
 var RHC_LAYER_JEANS_ATLAS_SRC = "assets/sprites/rhc_layer_jeans_atlas.png";
 var RHC_LAYER_SHORTS_ATLAS_SRC = "assets/sprites/rhc_layer_shorts_atlas.png";
 var RHC_LAYER_SNEAKERS_ATLAS_SRC = "assets/sprites/rhc_layer_sneakers_atlas.png";
-var RHC_LAYER_HAIR_SPIKY_ATLAS_SRC = "assets/sprites/rhc_layer_hair_spiky_atlas.png";
-var RHC_LAYER_HAIR_BOB_ATLAS_SRC = "assets/sprites/rhc_layer_hair_bob_atlas.png";
-var RHC_LAYER_HAIR_AFRO_ATLAS_SRC = "assets/sprites/rhc_layer_hair_afro_atlas.png";
-var RHC_LAYER_HAIR_BUN_ATLAS_SRC = "assets/sprites/rhc_layer_hair_bun_atlas.png";
+var RHC_LAYER_HAIR_SPIKY_ATLAS_SRC = "assets/sprites/rhc_layer_hair_spiky_atlas.webp";
+var RHC_LAYER_HAIR_BOB_ATLAS_SRC = "assets/sprites/rhc_layer_hair_bob_atlas.webp";
+var RHC_LAYER_HAIR_AFRO_ATLAS_SRC = "assets/sprites/rhc_layer_hair_afro_atlas.webp";
+var RHC_LAYER_HAIR_BUN_ATLAS_SRC = "assets/sprites/rhc_layer_hair_bun_atlas.webp";
 var RHC_LAYER_HAIR_MOHAWK_ATLAS_SRC = "assets/sprites/rhc_layer_hair_mohawk_atlas.png";
-var RHC_LAYER_HAIR_POMPADOUR_ATLAS_SRC = "assets/sprites/rhc_layer_hair_pompadour_atlas.png";
-var RHC_LAYER_HAIR_DREADS_ATLAS_SRC = "assets/sprites/rhc_layer_hair_dreads_atlas.png";
+var RHC_LAYER_HAIR_POMPADOUR_ATLAS_SRC = "assets/sprites/rhc_layer_hair_pompadour_atlas.webp";
+var RHC_LAYER_HAIR_DREADS_ATLAS_SRC = "assets/sprites/rhc_layer_hair_dreads_atlas.webp";
 var ALL_PAPERDOLL_ATLAS_SRCS = [
 	RHC_MANNEQUIN_ATLAS_SRC,
 	RHC_LAYER_FACE_ATLAS_SRC,
@@ -32403,14 +32403,14 @@ function drawFlipSafeSignageBadge(ctx, centerX, centerY, label, accentHex = "#38
 // src/game/spaceshipDoorFurni.ts
 /**
 * Interactive 2.5D Isometric Spaceship Bulkhead Door (`cyber_spaceship_door`)
-* - Asset: `assets/aistudio/1796450133257_dfa56f43.jpg` (4 columns x 2 rows = 8 frames)
+* - Asset: `assets/aistudio/1796450133257_dfa56f43.webp` (4 columns x 2 rows = 8 frames)
 * - Row 0 (Cols 0..3): Door opening facing Southeast ('SE', Bottom-Right, 1x2 tile strip)
 * - Row 1 (Cols 0..3): Door opening facing Southwest ('SW', Bottom-Left, 2x1 tile strip)
 * - Frame 0: Fully Closed (solid / blocking)
 * - Frames 1..2: Sliding transition states (solid / blocking until Frame 3 completes)
 * - Frame 3: Fully Open (transparent doorway cavity, collision becomes passable)
 */
-var SPACESHIP_DOOR_FURNI_SRC = "assets/aistudio/1796450133257_dfa56f43.jpg";
+var SPACESHIP_DOOR_FURNI_SRC = "assets/aistudio/1796450133257_dfa56f43.webp";
 var doorRuntimeStates = /* @__PURE__ */ new Map();
 /**
 * Maps canonical isometric furniture direction (`0 | 2 | 4 | 6`) to `'SE'` (Row 0) or `'SW'` (Row 1).
@@ -32706,7 +32706,7 @@ function ensureDoorCacheMatchesImage(img) {
 */
 function getProcessedSpaceshipDoorCell(row, col) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796450133257_dfa56f43.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796450133257_dfa56f43.webp")) {
 		spriteCache.loadImage(SPACESHIP_DOOR_FURNI_SRC).catch(() => {});
 		return null;
 	}
@@ -33765,18 +33765,18 @@ function drawPoliceStationFurniEffectsOverlay(ctx, sample, animTick) {
 /**
 * Custom District Bespoke Spritesheet Packs (Rooms #1, #3, #6, #8, #12)
 * - 5 freshly generated 1024x1024 isometric 2:1 pixel-art furniture sheets on pure #00FF00 green chroma-key:
-*   1. Cyber-Hospital & Bio-Med Clinic (`assets/cyber_hospital_furni_sheet.jpg`) — 9 items
-*   3. Cyber-Gym & Hologram Boxing Ring (`assets/cyber_gym_furni_sheet.jpg`) — 9 items
-*   6. Real HyperCity IMAX Cinema & Concessions (`assets/cyber_cinema_furni_sheet.jpg`) — 9 items
-*   8. Real HyperCity Skate Park & Sneaker Vault (`assets/cyber_skate_furni_sheet.jpg`) — 9 items
-*   12. Real HyperCity Super-Car Showroom & Auto Garage (`assets/cyber_garage_furni_sheet.jpg`) — 9 items
+*   1. Cyber-Hospital & Bio-Med Clinic (`assets/cyber_hospital_furni_sheet.webp`) — 9 items
+*   3. Cyber-Gym & Hologram Boxing Ring (`assets/cyber_gym_furni_sheet.webp`) — 9 items
+*   6. Real HyperCity IMAX Cinema & Concessions (`assets/cyber_cinema_furni_sheet.webp`) — 9 items
+*   8. Real HyperCity Skate Park & Sneaker Vault (`assets/cyber_skate_furni_sheet.webp`) — 9 items
+*   12. Real HyperCity Super-Car Showroom & Auto Garage (`assets/cyber_garage_furni_sheet.webp`) — 9 items
 * - Total: 45 bespoke isometric pixel-art furniture items wired through the unified perfected baking pipeline.
 */
-var CYBER_HOSPITAL_FURNI_SRC = "assets/cyber_hospital_furni_sheet.jpg";
-var CYBER_GYM_FURNI_SRC = "assets/cyber_gym_furni_sheet.jpg";
-var CYBER_CINEMA_FURNI_SRC = "assets/cyber_cinema_furni_sheet.jpg";
-var CYBER_SKATE_FURNI_SRC = "assets/cyber_skate_furni_sheet.jpg";
-var CYBER_GARAGE_FURNI_SRC = "assets/cyber_garage_furni_sheet.jpg";
+var CYBER_HOSPITAL_FURNI_SRC = "assets/cyber_hospital_furni_sheet.webp";
+var CYBER_GYM_FURNI_SRC = "assets/cyber_gym_furni_sheet.webp";
+var CYBER_CINEMA_FURNI_SRC = "assets/cyber_cinema_furni_sheet.webp";
+var CYBER_SKATE_FURNI_SRC = "assets/cyber_skate_furni_sheet.webp";
+var CYBER_GARAGE_FURNI_SRC = "assets/cyber_garage_furni_sheet.webp";
 var CUSTOM_DISTRICT_SHEET_WIDTH = 1024;
 var CUSTOM_DISTRICT_SHEET_HEIGHT = 1024;
 var CUSTOM_DISTRICT_SPRITESHEETS = [
@@ -46173,7 +46173,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "smart_media_wall_fireplace",
 		name: "Smart Media Wall & Fireplace",
-		src: "assets/aistudio/1796557336172_70b7a6fc.jpg",
+		src: "assets/aistudio/1796557336172_70b7a6fc.webp",
 		categoryLabel: "Modern House · 3×1 Wall Unit",
 		cols: 4,
 		rows: 2,
@@ -46249,7 +46249,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "fried_egg_rug",
 		name: "Surprised Fried Egg Rug",
-		src: "assets/aistudio/1796513673775_dd614cd1.jpg",
+		src: "assets/aistudio/1796513673775_dd614cd1.webp",
 		categoryLabel: "Club Furni · 2×2 Walkable Rug",
 		cols: 4,
 		rows: 6,
@@ -46279,7 +46279,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "cyber_spaceship_door",
 		name: "Spaceship Bulkhead Door",
-		src: "assets/aistudio/1796450133257_dfa56f43.jpg",
+		src: "assets/aistudio/1796450133257_dfa56f43.webp",
 		categoryLabel: "Cyber & Arcade · 2×1 Sliding Door",
 		cols: 4,
 		rows: 2,
@@ -46304,7 +46304,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "hc_beer_machine",
 		name: "HC Cyber-Beer Dispenser",
-		src: "assets/aistudio/1796432162930_de91fe32.jpg",
+		src: "assets/aistudio/1796432162930_de91fe32.webp",
 		categoryLabel: "Club Furni · 1×1 Beverage Unit",
 		cols: 4,
 		rows: 3,
@@ -46359,7 +46359,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "hyper_core_scoreboard",
 		name: "Hyper-Core Scoreboard",
-		src: "assets/aistudio/1796529936058_ccfb53a0.jpg",
+		src: "assets/aistudio/1796529936058_ccfb53a0.webp",
 		categoryLabel: "Cyber & Arcade · 1×1 Dual Scoreboard",
 		cols: 6,
 		rows: 3,
@@ -46384,7 +46384,7 @@ var ANIMATED_FURNI_CAL_CATALOG = [
 	{
 		typeId: "cyber_air_hockey",
 		name: "Cyber Air-Hockey Table",
-		src: "assets/aistudio/1796535499133_f47a8367.jpg",
+		src: "assets/aistudio/1796535499133_f47a8367.webp",
 		categoryLabel: "Cyber & Arcade · 2×1 Arcade Table",
 		cols: 2,
 		rows: 2,
@@ -47087,7 +47087,7 @@ function isCyberServerRackOpaquePixel(sample, localX, localY, alphaThreshold = 3
 * - Row 3: Medium Brown Curly High-Top Afro-Fade
 * - Row 4: Dark Ash Blonde Wavy Slicked Undercut
 */
-var MAIN_CHAR_HAIR_SHEET_SRC = "assets/aistudio/1796512845716_e6d55e7e.jpg";
+var MAIN_CHAR_HAIR_SHEET_SRC = "assets/aistudio/1796512845716_e6d55e7e.webp";
 var MAIN_CHAR_HAIR_OPTIONS = [
 	{
 		id: "orange_afro_curls",
@@ -47474,7 +47474,7 @@ function processMainCharHairSheetRgba(data, width, height, alphaThreshold = 28) 
 */
 function getProcessedMainCharHairSheet() {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796512845716_e6d55e7e.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796512845716_e6d55e7e.webp")) {
 		spriteCache.loadImage(MAIN_CHAR_HAIR_SHEET_SRC).catch(() => {});
 		return null;
 	}
@@ -47534,7 +47534,7 @@ function preloadMainCharHairSheet() {
 * - Row 5: Sit / Seated
 * - Row 6: Action / Wave Gesture
 */
-var MAIN_CHARACTER_SHEET_SRC = "assets/aistudio/1796743633718_f37fc558.jpg";
+var MAIN_CHARACTER_SHEET_SRC = "assets/aistudio/1796743633718_f37fc558.webp";
 /**
 * Curated skin-tone presets for the Figure customization menu.
 */
@@ -49024,11 +49024,11 @@ var CANONICAL_STRIP_INDEX = {
 	north: 4
 };
 var PLAYER_STRIP_SRCS = {
-	south: "assets/sprites/hires/player_strip_south_hires.png",
-	se: "assets/sprites/hires/player_strip_se_hires.png",
-	east: "assets/sprites/hires/player_strip_east_hires.png",
-	ne: "assets/sprites/hires/player_strip_ne_hires.png",
-	north: "assets/sprites/hires/player_strip_north_hires.png"
+	south: "assets/sprites/hires/player_strip_south_hires.webp",
+	se: "assets/sprites/hires/player_strip_se_hires.webp",
+	east: "assets/sprites/hires/player_strip_east_hires.webp",
+	ne: "assets/sprites/hires/player_strip_ne_hires.webp",
+	north: "assets/sprites/hires/player_strip_north_hires.webp"
 };
 var ALL_PLAYER_STRIP_SRCS = [
 	PLAYER_STRIP_SRCS.south,
@@ -49041,13 +49041,13 @@ var ALL_PLAYER_STRIP_SRCS = [
 * High-resolution lossless transparent PNG32 multi-angle pixel-art hairstyle & accessory spritesheets
 * (5 canonical isometric columns: Col 0: South, Col 1: South-East, Col 2: East, Col 3: North-East, Col 4: North).
 */
-var RHC_HAIR_SHEET_A_SRC = "assets/sprites/hires/hair_afro_mohawk_bun_hires.png";
-var RHC_HAIR_SHEET_B_SRC = "assets/sprites/hires/hair_pomp_dreads_bob_hires.png";
-var RHC_ACC_HEADGEAR_SHEET_SRC = "assets/sprites/hires/acc_headgear_hires.png";
-var RHC_ACC_EYEWEAR_BOARD_SHEET_SRC = "assets/sprites/hires/acc_eyewear_board_hires.png";
-var RHC_ACC_EYEWEAR_BOARD_V2_SRC = "assets/sprites/hires/acc_eyewear_board_fitted_hires.png";
-var RHC_ACC_BACKGEAR_SHEET_SRC = "assets/sprites/hires/acc_backgear_fitted_hires.png";
-var RHC_ACC_HANDPROPS_SHEET_SRC = "assets/sprites/hires/acc_handprops_fitted_hires.png";
+var RHC_HAIR_SHEET_A_SRC = "assets/sprites/hires/hair_afro_mohawk_bun_hires.webp";
+var RHC_HAIR_SHEET_B_SRC = "assets/sprites/hires/hair_pomp_dreads_bob_hires.webp";
+var RHC_ACC_HEADGEAR_SHEET_SRC = "assets/sprites/hires/acc_headgear_hires.webp";
+var RHC_ACC_EYEWEAR_BOARD_SHEET_SRC = "assets/sprites/hires/acc_eyewear_board_hires.webp";
+var RHC_ACC_EYEWEAR_BOARD_V2_SRC = "assets/sprites/hires/acc_eyewear_board_fitted_hires.webp";
+var RHC_ACC_BACKGEAR_SHEET_SRC = "assets/sprites/hires/acc_backgear_fitted_hires.webp";
+var RHC_ACC_HANDPROPS_SHEET_SRC = "assets/sprites/hires/acc_handprops_fitted_hires.webp";
 var ALL_WARDROBE_GEMINI_SHEET_SRCS = [
 	RHC_HAIR_SHEET_A_SRC,
 	RHC_HAIR_SHEET_B_SRC,
@@ -77001,7 +77001,7 @@ extensions.add(browserExt, webworkerExt);
 // src/game/oldWoodDividerFurni.ts
 /**
 * Isometric 2x1 / 1x2 Rustic Divider ("Old Wood Divider" / `old_wood_divider`)
-* - Asset: `assets/aistudio/1796483196652_757f1ed6.jpg` (2 columns x 2 rows on solid #00FF00 chroma-key green)
+* - Asset: `assets/aistudio/1796483196652_757f1ed6.webp` (2 columns x 2 rows on solid #00FF00 chroma-key green)
 * - 2x2 Spritesheet Cell Layout:
 *   - Top-Left  (col 0, row 0): SW–NE orientation (`1x2` footprint, Real HyperCity dir 2)
 *   - Top-Right (col 1, row 0): NW–SE orientation (`2x1` footprint, Real HyperCity dir 0)
@@ -77011,7 +77011,7 @@ extensions.add(browserExt, webworkerExt);
 *   + 1px green-spill decontamination so warm wooden tones and dark outlines stay clean and sharp,
 *   while both exterior green and the open green gap between the divider posts become transparent.
 */
-var OLD_WOOD_DIVIDER_SRC = "assets/aistudio/1796483196652_757f1ed6.jpg";
+var OLD_WOOD_DIVIDER_SRC = "assets/aistudio/1796483196652_757f1ed6.webp";
 /**
 * Maps canonical 4-way Real HyperCity furniture rotation (`0 | 2 | 4 | 6`) to its matching
 * 2x2 spritesheet quadrant so the wooden beam always aligns parallel to the occupied footprint:
@@ -77115,7 +77115,7 @@ function ensureWoodDividerCacheMatchesImage(img) {
 */
 function getProcessedOldWoodDividerCell(col, row) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796483196652_757f1ed6.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796483196652_757f1ed6.webp")) {
 		spriteCache.loadImage(OLD_WOOD_DIVIDER_SRC).catch(() => {});
 		return null;
 	}
@@ -77205,7 +77205,7 @@ function isOldWoodDividerOpaquePixel(sample, localX, localY, alphaThreshold = 32
 /**
 * Isometric 1x1 Rustic Structural Corner / End Post ("Old Wood Corner Post" / `old_wood_corner_post`)
 * - Companion piece to `old_wood_divider` (`2x1` / `1x2` timber rail divider).
-* - Asset: `assets/aistudio/1796483395753_db32ce73.jpg` (2 columns x 2 rows on solid #00FF00 chroma-key green)
+* - Asset: `assets/aistudio/1796483395753_db32ce73.webp` (2 columns x 2 rows on solid #00FF00 chroma-key green)
 * - 2x2 Spritesheet Cell Layout:
 *   - Top-Left  (col 0, row 0): dir 0 (SW–NE orientation, Real HyperCity dir 2)
 *   - Top-Right (col 1, row 0): dir 1 (NW–SE orientation, Real HyperCity dir 0)
@@ -77215,7 +77215,7 @@ function isOldWoodDividerOpaquePixel(sample, localX, localY, alphaThreshold = 32
 * - Calibrated to match the exact base molding width, height, and floor-grid seam of `old_wood_divider`
 *   so adjacent posts sit flush as natural structural corners or end-posts with zero visual clipping.
 */
-var OLD_WOOD_CORNER_POST_SRC = "assets/aistudio/1796483395753_db32ce73.jpg";
+var OLD_WOOD_CORNER_POST_SRC = "assets/aistudio/1796483395753_db32ce73.webp";
 /**
 * Maps canonical 4-way Real HyperCity furniture rotation (`0 | 2 | 4 | 6`) to its matching
 * 2x2 spritesheet quadrant, aligned identically to `old_wood_divider`:
@@ -77381,7 +77381,7 @@ function ensureCornerPostCacheMatchesImage(img) {
 */
 function getProcessedOldWoodCornerPostCell(col, row) {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796483395753_db32ce73.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796483395753_db32ce73.webp")) {
 		spriteCache.loadImage(OLD_WOOD_CORNER_POST_SRC).catch(() => {});
 		return null;
 	}
@@ -77469,7 +77469,7 @@ function isOldWoodCornerPostOpaquePixel(sample, localX, localY, alphaThreshold =
 // src/game/friedEggRugFurni.ts
 /**
 * Isometric 2x2 Walkable Carpet ("Surprised Fried Egg Rug" / `fried_egg_rug`)
-* - Asset: `assets/aistudio/1796513673775_dd614cd1.jpg`
+* - Asset: `assets/aistudio/1796513673775_dd614cd1.webp`
 * - Layout: 6 rows x 4 columns (24 frames total) on a solid medium-gray background (~#747474).
 * - 4-Way Rotation (`0°`, `90°`, `180°`, `270°` -> game directions `0 | 2 | 4 | 6`):
 *   Maps to Columns `0..3` of Row 0 when idle.
@@ -77479,7 +77479,7 @@ function isOldWoodCornerPostOpaquePixel(sample, localX, localY, alphaThreshold =
 * - Center Anchoring (`anchorX: 0.5`, `anchorY: 0.5`):
 *   Each frame is tightly trimmed and centered squarely on the 2x2 isometric floor diamond.
 */
-var FRIED_EGG_RUG_SRC = "assets/aistudio/1796513673775_dd614cd1.jpg";
+var FRIED_EGG_RUG_SRC = "assets/aistudio/1796513673775_dd614cd1.webp";
 var WIGGLE_ROW_SEQUENCE = [
 	1,
 	2,
@@ -77615,7 +77615,7 @@ var cachedRugSourceKey = "";
 */
 function getProcessedFriedEggRugCells() {
 	if (typeof document === "undefined") return null;
-	if (!spriteCache.isLoaded("assets/aistudio/1796513673775_dd614cd1.jpg")) {
+	if (!spriteCache.isLoaded("assets/aistudio/1796513673775_dd614cd1.webp")) {
 		spriteCache.loadImage(FRIED_EGG_RUG_SRC).catch(() => {});
 		return null;
 	}
@@ -77715,7 +77715,7 @@ function isFriedEggRugOpaquePixel(sample, localX, localY, alphaThreshold = 32) {
 * Isometric 2x2 Terrain Patch ("Modular Grass Patch" / `modular_grass_patch`)
 * Spritesheet Integration, Dark-Gray Background Removal, 2x2 Grid Slicing & Grounded Isometric Anchoring.
 *
-* Asset Layout (`assets/aistudio/1796514465432_c593ce16.jpg`, 2400x1792):
+* Asset Layout (`assets/aistudio/1796514465432_c593ce16.webp`, 2400x1792):
 * - 2 rows x 2 columns (4 isometric frames total, 1200x896 per cell) on a solid dark-gray background (~RGB 33, 33, 33),
 *   with zero text labels or clutter:
 *   - Top-Left     (Row 0, Col 0): Angle 0°   (South-East view: mushroom cluster on left, rocks, clovers, dirt patch on right) -> Direction 0
@@ -77735,7 +77735,7 @@ function isFriedEggRugOpaquePixel(sample, localX, localY, alphaThreshold = 32) {
 *   (`drawOffsetX = Math.round(-drawWidth * 0.5)`) and grounded bottom-vertex locking (`drawOffsetY = Math.round(47 - drawHeight)`)
 *   locks all 4 rotational angles onto the exact 2x2 floor diamond without any visual shift.
 */
-var MODULAR_GRASS_PATCH_SRC = "assets/aistudio/1796514465432_c593ce16.jpg";
+var MODULAR_GRASS_PATCH_SRC = "assets/aistudio/1796514465432_c593ce16.webp";
 /**
 * Removes the solid dark-gray background (`RGB ~33, 33, 33`) from an RGBA pixel buffer
 * using an edge-seeded flood-fill anchored to the top-left corner pixel.
@@ -77810,7 +77810,7 @@ function removeModularGrassPatchDarkBackground(data, width, height) {
 }
 var cachedCells$1 = null;
 /**
-* Slices `assets/aistudio/1796514465432_c593ce16.jpg` into its 2x2 grid (4 cells),
+* Slices `assets/aistudio/1796514465432_c593ce16.webp` into its 2x2 grid (4 cells),
 * strips the solid dark-gray background on each cell, and trims excess cell padding
 * so all 4 directional frames share a consistent centered 2x2 diamond bounding box.
 */
@@ -77967,7 +77967,7 @@ function isModularGrassPatchOpaquePixel(sample, localX, localY, alphaThreshold =
 * Isometric 1x1 2-Directional Award Sculpture ("Hyper-Core Trophy" / `hyper_core_trophy`)
 * Spritesheet Integration, Dark-Gray Background Removal, 1x2 Horizontal Slicing & Grounded Bottom-Center Anchoring.
 *
-* Asset Layout (`assets/aistudio/1796517571820_7124d61d.jpg`, 2400x1792):
+* Asset Layout (`assets/aistudio/1796517571820_7124d61d.webp`, 2400x1792):
 * - 1 row x 2 columns (2 frames side-by-side, 1200x1792 per frame, 50% width each) on a solid dark-gray background (~RGB 35, 35, 35):
 *   - Left Frame  (Col 0, Direction 0 / South-East): Trophy facing bottom-right, with the "HC" plaque on the front-right face of the marble base.
 *   - Right Frame (Col 1, Direction 1 / South-West): Trophy facing bottom-left, with the "HC" plaque on the front-left face of the marble base.
@@ -77980,7 +77980,7 @@ function isModularGrassPatchOpaquePixel(sample, localX, localY, alphaThreshold =
 *   `drawOffsetY = Math.round(bottomOffsetY - drawHeight + 6)` with `bottomOffsetY = 21`) so the bottom tip of the
 *   marble base sits flush on the floor tile or table surface with zero floating or clipping.
 */
-var HYPER_CORE_TROPHY_SRC = "assets/aistudio/1796517571820_7124d61d.jpg";
+var HYPER_CORE_TROPHY_SRC = "assets/aistudio/1796517571820_7124d61d.webp";
 /**
 * Removes the solid dark-gray background (`RGB ~35, 35, 35`) from an RGBA pixel buffer
 * using an edge-seeded BFS flood-fill anchored to the top-left corner pixel.
@@ -78056,7 +78056,7 @@ function removeHyperCoreTrophyDarkBackground(data, width, height) {
 }
 var cachedCells = null;
 /**
-* Slices `assets/aistudio/1796517571820_7124d61d.jpg` evenly into 2 horizontal frames (50% width each),
+* Slices `assets/aistudio/1796517571820_7124d61d.webp` evenly into 2 horizontal frames (50% width each),
 * strips the dark-gray background on each frame, and trims to tight opaque bounds so the bottom-center
 * of the marble base aligns identically across both orientations.
 */
@@ -78206,7 +78206,7 @@ function isHyperCoreTrophyOpaquePixel(sample, localX, localY, alphaThreshold = 3
 // src/game/airHockeyFurni.ts
 /**
 * Interactive 2.5D Isometric Air Hockey Table ("Cyber Air-Hockey Table" / `cyber_air_hockey`)
-* - Asset: `assets/aistudio/1796535499133_f47a8367.jpg` (2400x1792 2x2 grid on solid dark-charcoal `#222222` background)
+* - Asset: `assets/aistudio/1796535499133_f47a8367.webp` (2400x1792 2x2 grid on solid dark-charcoal `#222222` background)
 * - 4 Isometric Room Rotations (`0`, `2`, `4`, `6`):
 *   - `0` (Top-Left, Row 0 Col 0): Front-facing SW view (`2x1` tile footprint, overhead gantry slopes `\` at `+0.5`)
 *   - `2` (Top-Right, Row 0 Col 1): Front-facing SE view (`1x2` tile footprint, overhead gantry slopes `/` at `-0.5`)
@@ -78222,7 +78222,7 @@ function isHyperCoreTrophyOpaquePixel(sample, localX, localY, alphaThreshold = 3
 *   - Supports `'idle'` (`00 : 00`), `'playing'`, and `'gameover'` (when either team hits `10`, blinking the winning score
 *     until the next interaction resets the match to `00 : 00`).
 */
-var AIR_HOCKEY_FURNI_SRC = "assets/aistudio/1796535499133_f47a8367.jpg";
+var AIR_HOCKEY_FURNI_SRC = "assets/aistudio/1796535499133_f47a8367.webp";
 /** Reference spritesheet dimensions (`2400 x 1792`) */
 var AIR_HOCKEY_REF_WIDTH = 2400;
 var AIR_HOCKEY_REF_HEIGHT = 1792;
@@ -81971,9 +81971,9 @@ function hasStaffWallRole(player, roomInfo) {
 var HALF_W = 32;
 var HALF_H = 16;
 var OUTLINE$1 = "#090d16";
-var TRAIN_STATION_SHELL_SRC = "assets/train_station/train_station_shell.jpg";
-var CYBER_BULLET_TRAIN_SHEET_SRC = "assets/train_station/cyber_bullet_train_sheet.jpg";
-var TRAIN_STATION_FURNI_SHEET_SRC = "assets/train_station/train_station_furni_sheet.jpg";
+var TRAIN_STATION_SHELL_SRC = "assets/train_station/train_station_shell.webp";
+var CYBER_BULLET_TRAIN_SHEET_SRC = "assets/train_station/cyber_bullet_train_sheet.webp";
+var TRAIN_STATION_FURNI_SHEET_SRC = "assets/train_station/train_station_furni_sheet.webp";
 /**
 * Exact connected-component bounding boxes extracted from the 2x2 Nano Banana 3
 * Cyberpunk Maglev Bullet Train Spritesheet (`1376 x 768`).
@@ -83288,10 +83288,10 @@ var PixiRoomEngine = class {
 			if (f.typeId === "cyber_dice_table" && !queuedSheets.has("cyber_dice")) {
 				queuedSheets.add("cyber_dice");
 				getCyberDiceFurniSample(f.id, 0);
-			} else if (isCyberBarType(f.typeId) && !queuedSheets.has("assets/aistudio/1796428578873_18127f8f.jpg")) {
+			} else if (isCyberBarType(f.typeId) && !queuedSheets.has("assets/aistudio/1796428578873_18127f8f.webp")) {
 				queuedSheets.add(CYBER_BAR_FURNI_SRC);
 				spriteCache.prekeySheetAsync(CYBER_BAR_FURNI_SRC, "gray_shadow");
-			} else if (f.typeId === "cyber_spaceship_door" && !queuedSheets.has("assets/aistudio/1796450133257_dfa56f43.jpg")) {
+			} else if (f.typeId === "cyber_spaceship_door" && !queuedSheets.has("assets/aistudio/1796450133257_dfa56f43.webp")) {
 				queuedSheets.add(SPACESHIP_DOOR_FURNI_SRC);
 				spriteCache.prekeySheetAsync(SPACESHIP_DOOR_FURNI_SRC, "green");
 			}
@@ -83894,7 +83894,7 @@ var PixiRoomEngine = class {
 				state: previewFurni.state
 			}
 		};
-		const wallLoadedFlag = previewFurni.candidate.typeId === "gta6_poster" ? spriteCache.isLoaded("assets/aistudio/1796487322529_9fe9b2a9.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "cyber_core_sofa" ? spriteCache.isLoaded("assets/aistudio/1796493483417_b2c75259.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "fried_egg_rug" ? spriteCache.isLoaded("assets/aistudio/1796513673775_dd614cd1.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "modular_grass_patch" ? spriteCache.isLoaded("assets/aistudio/1796514465432_c593ce16.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "hyper_core_trophy" ? spriteCache.isLoaded("assets/aistudio/1796517571820_7124d61d.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "hyper_core_scoreboard" ? spriteCache.isLoaded("assets/aistudio/1796529936058_ccfb53a0.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "cyber_air_hockey" ? spriteCache.isLoaded("assets/aistudio/1796535499133_f47a8367.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "smart_media_wall_fireplace" ? spriteCache.isLoaded("assets/aistudio/1796557336172_70b7a6fc.jpg") ? 1 : 0 : previewFurni.candidate.typeId === "pool_day_memories_poster" ? spriteCache.isLoaded("assets/aistudio/pool_day_memories_poster.webp") ? 1 : 0 : isCyberKitchenType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796778719802_bae93ef2.webp") ? 1 : 0 : isLivingRoomType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796784573476_1af25985.webp") ? 1 : 0 : isHyperCityHotelType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796790502223_0b98877a.webp") ? 1 : 0 : isCentralPlazaFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796854699846_4c74d4f6.webp") ? 1 : 0 : isPoliceStationFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796868087808_0695ff35.webp") ? 1 : 0 : isInteriorWallFurniType(previewFurni.candidate.typeId) ? isInteriorWallSheetReady() || spriteCache.isLoaded("assets/aistudio/1796895454287_d5183270.webp") ? 1 : 0 : isCustomDistrictFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded(getCustomDistrictFurniMeta(previewFurni.candidate.typeId)?.sheetSrc ?? "") ? 1 : 0 : 1;
+		const wallLoadedFlag = previewFurni.candidate.typeId === "gta6_poster" ? spriteCache.isLoaded("assets/aistudio/1796487322529_9fe9b2a9.webp") ? 1 : 0 : previewFurni.candidate.typeId === "cyber_core_sofa" ? spriteCache.isLoaded("assets/aistudio/1796493483417_b2c75259.webp") ? 1 : 0 : previewFurni.candidate.typeId === "fried_egg_rug" ? spriteCache.isLoaded("assets/aistudio/1796513673775_dd614cd1.webp") ? 1 : 0 : previewFurni.candidate.typeId === "modular_grass_patch" ? spriteCache.isLoaded("assets/aistudio/1796514465432_c593ce16.webp") ? 1 : 0 : previewFurni.candidate.typeId === "hyper_core_trophy" ? spriteCache.isLoaded("assets/aistudio/1796517571820_7124d61d.webp") ? 1 : 0 : previewFurni.candidate.typeId === "hyper_core_scoreboard" ? spriteCache.isLoaded("assets/aistudio/1796529936058_ccfb53a0.webp") ? 1 : 0 : previewFurni.candidate.typeId === "cyber_air_hockey" ? spriteCache.isLoaded("assets/aistudio/1796535499133_f47a8367.webp") ? 1 : 0 : previewFurni.candidate.typeId === "smart_media_wall_fireplace" ? spriteCache.isLoaded("assets/aistudio/1796557336172_70b7a6fc.webp") ? 1 : 0 : previewFurni.candidate.typeId === "pool_day_memories_poster" ? spriteCache.isLoaded("assets/aistudio/pool_day_memories_poster.webp") ? 1 : 0 : isCyberKitchenType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796778719802_bae93ef2.webp") ? 1 : 0 : isLivingRoomType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796784573476_1af25985.webp") ? 1 : 0 : isHyperCityHotelType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796790502223_0b98877a.webp") ? 1 : 0 : isCentralPlazaFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796854699846_4c74d4f6.webp") ? 1 : 0 : isPoliceStationFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded("assets/aistudio/1796868087808_0695ff35.webp") ? 1 : 0 : isInteriorWallFurniType(previewFurni.candidate.typeId) ? isInteriorWallSheetReady() || spriteCache.isLoaded("assets/aistudio/1796895454287_d5183270.webp") ? 1 : 0 : isCustomDistrictFurniType(previewFurni.candidate.typeId) ? spriteCache.isLoaded(getCustomDistrictFurniMeta(previewFurni.candidate.typeId)?.sheetSrc ?? "") ? 1 : 0 : 1;
 		const pixelSnap = gameSettings.pixelSnapFilter !== false;
 		const key = `${previewFurni.candidate.typeId}|${previewFurni.candidate.direction}|${previewFurni.candidate.wallAxis ?? ""}|${previewFurni.state ?? 1}|L${wallLoadedFlag}|PS${pixelSnap ? 1 : 0}|${Math.floor(animTick / 4)}`;
 		if (this.previewEntry.lastKey !== key) {
@@ -89790,12 +89790,12 @@ var SPOTLIGHT_ROOM_IDS = [
 	"pool"
 ];
 var STUDIO_SHELL_IMAGE_PATHS = /* @__PURE__ */ new Set([
-	"assets/cyber_hospital_shell.jpg",
-	"assets/cyber_gym_shell.jpg",
-	"assets/cyber_cinema_shell.jpg",
-	"assets/cyber_skate_shell.jpg",
-	"assets/cyber_garage_shell.jpg",
-	"assets/aistudio/1796894836000_e0672a90.jpg"
+	"assets/cyber_hospital_shell.webp",
+	"assets/cyber_gym_shell.webp",
+	"assets/cyber_cinema_shell.webp",
+	"assets/cyber_skate_shell.webp",
+	"assets/cyber_garage_shell.webp",
+	"assets/aistudio/1796894836000_e0672a90.webp"
 ]);
 var PREVIEW_DIRECTIONS = [
 	6,
@@ -90291,7 +90291,7 @@ var HotelView = ({ player, coins, lastVisitedRoomId, secretRoomUnlocked, citizen
 			className: "relative w-full min-h-[410px] sm:min-h-[490px] flex flex-col justify-between overflow-hidden border-b border-slate-800 px-5 py-6 sm:px-8 sm:py-8 bg-gradient-to-br from-slate-950 via-cyan-950/35 to-indigo-950",
 			children: [
 				!failedImages["hero"] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: "assets/images/hypercity_hotel_view_1795923975376.jpg",
+					src: "assets/images/hypercity_hotel_view_1795923975376.webp",
 					alt: "Real HyperCity Hotel Isometric Skyline",
 					referrerPolicy: "no-referrer",
 					onLoad: () => markImageLoaded("hero"),
@@ -90904,7 +90904,7 @@ var HotelView = ({ player, coins, lastVisitedRoomId, secretRoomUnlocked, citizen
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "w-28 h-32 rounded-xl overflow-hidden shrink-0 border border-slate-700 bg-gradient-to-br from-slate-950 to-amber-950/70",
 							children: !failedImages["catalog"] ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: "assets/images/hypercity_furni_catalog_1795923977825.jpg",
+								src: "assets/images/hypercity_furni_catalog_1795923977825.webp",
 								alt: "Real HyperCity Furni Collection",
 								referrerPolicy: "no-referrer",
 								loading: "lazy",
@@ -114758,7 +114758,7 @@ var FurniThumbnailCanvas = ({ typeId, width = 68, height = 64, scale = 1, origin
 				effectiveScale = Math.max(.28, fitScale);
 				computedOriginY = (height / effectiveScale + spriteH) / 2 - (sample.bottomOffsetY + 9);
 			}
-			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.png";
+			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.webp";
 			return {
 				effectiveScale,
 				computedOriginY,
@@ -129352,12 +129352,12 @@ var ZONE_LABELS = {
 	secret: "Secret Vault"
 };
 var STUDIO_SHELL_PATHS = /* @__PURE__ */ new Set([
-	"assets/cyber_hospital_shell.jpg",
-	"assets/cyber_gym_shell.jpg",
-	"assets/cyber_cinema_shell.jpg",
-	"assets/cyber_skate_shell.jpg",
-	"assets/cyber_garage_shell.jpg",
-	"assets/aistudio/1796894836000_e0672a90.jpg"
+	"assets/cyber_hospital_shell.webp",
+	"assets/cyber_gym_shell.webp",
+	"assets/cyber_cinema_shell.webp",
+	"assets/cyber_skate_shell.webp",
+	"assets/cyber_garage_shell.webp",
+	"assets/aistudio/1796894836000_e0672a90.webp"
 ]);
 var MIN_ZOOM = .85;
 var MAX_ZOOM = 2.2;

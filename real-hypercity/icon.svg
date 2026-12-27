@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#050a12"/>
+  <rect x="24" y="24" width="464" height="464" rx="80" fill="#091422" stroke="#38f6ff" stroke-width="10"/>
+  <!-- Isometric Pixel Hotel Tower -->
+  <polygon points="256,88 396,160 396,360 256,432 116,360 116,160" fill="#0f172a" stroke="#38f6ff" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="256,88 396,160 256,232 116,160" fill="#1e293b" stroke="#38f6ff" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="116,160 256,232 256,432 116,360" fill="#0c192c" stroke="#38f6ff" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="396,160 256,232 256,432 396,360" fill="#07101d" stroke="#ff9b26" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Illuminated Windows -->
+  <g fill="#38f6ff">
+    <polygon points="150,215 190,235 190,265 150,245"/>
+    <polygon points="205,243 240,261 240,291 205,273"/>
+    <polygon points="150,275 190,295 190,325 150,305"/>
+    <polygon points="205,303 240,321 240,351 205,333"/>
+  </g>
+  <g fill="#ff9b26">
+    <polygon points="362,215 322,235 322,265 362,245"/>
+    <polygon points="307,243 272,261 272,291 307,273"/>
+    <polygon points="362,275 322,295 322,325 362,305"/>
+    <polygon points="307,303 272,321 272,351 307,333"/>
+  </g>
+  <!-- Rooftop Beacon -->
+  <polygon points="256,120 296,142 256,164 216,142" fill="#ff9b26"/>
+</svg>

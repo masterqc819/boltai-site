@@ -16272,7 +16272,7 @@ var INITIAL_ROOMS = [
 				typeId: "golden_throne",
 				gridX: 7,
 				gridY: 2,
-				direction: 2,
+				direction: 6,
 				ownerId: "hotel"
 			},
 			{
@@ -16286,8 +16286,8 @@ var INITIAL_ROOMS = [
 			{
 				id: "f-lob-tank",
 				typeId: "neon_fish_tank",
-				gridX: 9,
-				gridY: 8,
+				gridX: 10,
+				gridY: 5,
 				direction: 2,
 				ownerId: "hotel"
 			},
@@ -16393,7 +16393,7 @@ var INITIAL_ROOMS = [
 			{
 				id: "f-caf-dice",
 				typeId: "cyber_dice_table",
-				gridX: 4,
+				gridX: 8,
 				gridY: 6,
 				direction: 0,
 				ownerId: "hotel",
@@ -16531,7 +16531,7 @@ var INITIAL_ROOMS = [
 				ownerId: "hotel"
 			},
 			{
-				id: "f-dsc-tp",
+				id: "f-dsc-booth", typeId: "dj_booth", gridX: 4, gridY: 2, direction: 0, ownerId: "hotel" }, { id: "f-dsc-sofa", typeId: "vip_sofa", gridX: 1, gridY: 7, direction: 6, ownerId: "hotel" }, { id: "f-dsc-bar", typeId: "bar_counter", gridX: 7, gridY: 7, direction: 0, ownerId: "hotel" }, { id: "f-dsc-tp",
 				typeId: "teleporter_pad",
 				gridX: 2,
 				gridY: 8,
@@ -16567,16 +16567,6 @@ var INITIAL_ROOMS = [
 		}],
 		defaultFurni: [
 			{
-				id: "hp-rack-1",
-				typeId: "cyber_server_rack",
-				gridX: 1,
-				gridY: 0,
-				elevation: .5,
-				direction: 0,
-				ownerId: "hotel",
-				state: 1
-			},
-			{
 				id: "hp-scoreboard",
 				typeId: "hyper_core_scoreboard",
 				gridX: 4,
@@ -16592,48 +16582,6 @@ var INITIAL_ROOMS = [
 				gridX: 8,
 				gridY: 0,
 				elevation: .5,
-				direction: 0,
-				ownerId: "hotel"
-			},
-			{
-				id: "hp-beer-1",
-				typeId: "hc_beer_machine",
-				gridX: 11,
-				gridY: 0,
-				elevation: .5,
-				direction: 0,
-				ownerId: "hotel",
-				state: 0
-			},
-			{
-				id: "hp-torch-1",
-				typeId: "tiki_torch",
-				gridX: 3,
-				gridY: 3,
-				direction: 0,
-				ownerId: "hotel"
-			},
-			{
-				id: "hp-torch-2",
-				typeId: "tiki_torch",
-				gridX: 9,
-				gridY: 3,
-				direction: 0,
-				ownerId: "hotel"
-			},
-			{
-				id: "hp-torch-3",
-				typeId: "tiki_torch",
-				gridX: 3,
-				gridY: 9,
-				direction: 0,
-				ownerId: "hotel"
-			},
-			{
-				id: "hp-torch-4",
-				typeId: "tiki_torch",
-				gridX: 9,
-				gridY: 9,
 				direction: 0,
 				ownerId: "hotel"
 			},
@@ -17083,7 +17031,7 @@ var INITIAL_ROOMS = [
 			{
 				id: "mk-dice-1",
 				typeId: "cyber_dice_table",
-				gridX: 3,
+				gridX: 2,
 				gridY: 5,
 				direction: 0,
 				ownerId: "hotel",
@@ -17092,7 +17040,7 @@ var INITIAL_ROOMS = [
 			{
 				id: "mk-dice-2",
 				typeId: "cyber_dice_table",
-				gridX: 6,
+				gridX: 8,
 				gridY: 5,
 				direction: 0,
 				ownerId: "hotel",
@@ -17103,7 +17051,7 @@ var INITIAL_ROOMS = [
 				typeId: "plaza_bench",
 				gridX: 4,
 				gridY: 8,
-				direction: 0,
+				direction: 4,
 				ownerId: "hotel"
 			},
 			{
@@ -18530,10 +18478,10 @@ function getDefaultRoomNpcs(roomId) {
 			motto: "Stand clear of the yellow hazard line on Platform 1!",
 			badge: "STAFF",
 			isNpc: true,
-			gridX: 13,
-			gridY: 11,
+			gridX: 12,
+			gridY: 13,
 			elevation: .55,
-			direction: 2,
+			direction: 6,
 			action: "idle",
 			path: [],
 			currentRoomId: "train_station",
@@ -93037,7 +92985,7 @@ function drawFurni(ctx, furni, screenX, screenY, animTick, isSelected = false) {
 		return;
 	}
 	const prevAllowsShadow = currentFurniAllowsShadow;
-	currentFurniAllowsShadow = isFurniElevatedAboveGround(furni) || furni.typeId.startsWith("rot_");
+	currentFurniAllowsShadow = !def.isWallItem && !/(rug|_mat|_tile|grass_patch|spawn_pad)/.test(furni.typeId);
 	try {
 		drawFurniCore(ctx, furni, def, screenX, screenY, animTick, isSelected);
 	} finally {

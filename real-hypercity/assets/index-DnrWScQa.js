@@ -20978,7 +20978,7 @@ function getDeviceTunedDefaultSettings(defaults) {
 	return {
 		...defaults,
 		gfxPreset: "high",
-		resolutionScale: 1.5,
+		resolutionScale: 2,
 		dynamicLightIntensity: .9,
 		enableHaptics: true,
 		showVirtualJoystick: false,
@@ -83296,10 +83296,8 @@ function snapZoomForPixelLock(rawScale) {
 	return closest;
 }
 var ADAPTIVE_DPR_TIERS = [
-	1,
 	1.5,
-	2,
-	3
+	2
 ];
 function createAdaptiveResolutionState(targetMaxDpr) {
 	return {

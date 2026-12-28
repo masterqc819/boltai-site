@@ -2487,7 +2487,9 @@ html.rhc-fx-pixel canvas{image-rendering:pixelated}
 html.rhc-fx-smooth img{image-rendering:auto}
 html.rhc-fx-pixel img{image-rendering:pixelated}
 /* 18 high bloom: filter on game canvas only (never HUD) */
-html.rhc-fx-bloom-high canvas.rhc-fx-gamecanvas{filter:saturate(1.18) contrast(1.06) brightness(1.04)}
+/* brighter+sharper baseline (Yannick 2026-12-27): lift exposure, no blur */
+canvas.rhc-fx-gamecanvas{filter:brightness(1.14) saturate(1.08) contrast(1.03)}
+html.rhc-fx-bloom-high canvas.rhc-fx-gamecanvas{filter:brightness(1.2) saturate(1.16) contrast(1.05)}
 /* 14 enhanced pet contact shadow (pets layer draws its own; deepen it) */
 .rhc-pet-shadow{background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 72%)!important}
 /* expression + own-avatar ground glow */
@@ -2603,14 +2605,14 @@ function phaseNow(){
   if(h>=18&&h<21)return'dusk'; return'night';
 }
 var PHASES={
- dawn:{tint:'linear-gradient(180deg,rgba(251,146,60,.14),rgba(30,27,75,.10) 70%)',
+ dawn:{tint:'linear-gradient(180deg,rgba(251,146,60,.07),rgba(30,27,75,.04) 70%)',
    glow:'radial-gradient(60% 34% at 50% 0%,rgba(253,186,116,.35),transparent 70%)',go:.55},
  day:{tint:'linear-gradient(180deg,rgba(125,211,252,.05),transparent 55%)',
    glow:'radial-gradient(70% 40% at 50% 0%,rgba(186,230,253,.22),transparent 70%)',go:.4},
- dusk:{tint:'linear-gradient(180deg,rgba(124,58,237,.16),rgba(249,115,22,.10) 75%)',
+ dusk:{tint:'linear-gradient(180deg,rgba(124,58,237,.08),rgba(249,115,22,.05) 75%)',
    glow:'radial-gradient(46% 30% at 18% 12%,rgba(244,114,182,.4),transparent 70%),'+
         'radial-gradient(46% 30% at 82% 12%,rgba(34,211,238,.4),transparent 70%)',go:.8},
- night:{tint:'linear-gradient(180deg,rgba(8,15,45,.42),rgba(4,8,28,.30) 78%)',
+ night:{tint:'linear-gradient(180deg,rgba(8,15,45,.16),rgba(4,8,28,.09) 78%)',
    glow:'radial-gradient(40% 26% at 16% 14%,rgba(251,191,36,.42),transparent 70%),'+
         'radial-gradient(40% 26% at 84% 14%,rgba(251,191,36,.38),transparent 70%),'+
         'radial-gradient(52% 34% at 50% 6%,rgba(34,211,238,.34),transparent 72%)',go:1}
@@ -2637,10 +2639,10 @@ function applyBloom(){
   H.classList.toggle('rhc-fx-bloom-high',S.bloom==='high');
   if(S.bloom==='off'){vig.style.background='transparent';vig.style.opacity='0'}
   else if(S.bloom==='low'){
-    vig.style.background='radial-gradient(ellipse at center,transparent 58%,rgba(2,6,18,.38) 100%)';
+    vig.style.background='radial-gradient(ellipse at center,transparent 74%,rgba(2,6,18,.16) 100%)';
     vig.style.opacity='1';
   }else{
-    vig.style.background='radial-gradient(ellipse at center,rgba(186,230,253,.10) 0%,transparent 46%,rgba(2,6,18,.52) 100%)';
+    vig.style.background='radial-gradient(ellipse at center,rgba(186,230,253,.08) 0%,transparent 58%,rgba(2,6,18,.28) 100%)';
     vig.style.opacity='1';
   }
   tagGameCanvas();
@@ -4695,6 +4697,912 @@ if(openQ)setTimeout(function(){
   else if(openQ==="inventory")openInventory();
   else if(openQ==="profile")openProfile();
 },1200);
+})();
+</script>
+<!-- Real HyperCity CLEAN HUD (Yannick 2026-12-27: "Fix all that 10000 UI
+     hiding the game... redesign something way more professional and clean.
+     Even that double bar on the right side.")
+     Final layer injected LAST by build_dist.py. Game-first by DEFAULT:
+     one slim room pill (name + count + honest status dot), coins + ONE menu
+     button, ONE unified bottom bar (chat + dock), chat history collapsed,
+     events = one small fading toast + Events panel in the menu, NO right
+     rail (both bars gone), no stacked banners, no duplicate controls.
+     Every menu item proxies the real existing control/handler — no fake
+     buttons, no feature removed. Panels: one at a time, Esc/outside-tap. -->
+<style id="rhc-clean-style">
+:root{
+  --rhc-clean-panel:rgba(10,10,10,.86);
+  --rhc-clean-panel-2:rgba(13,17,23,.94);
+  --rhc-clean-border:rgba(148,163,184,.18);
+  --rhc-clean-border-strong:rgba(148,163,184,.32);
+  --rhc-clean-text:#f1f5f9;
+  --rhc-clean-muted:#a8b3c2;
+  --rhc-clean-hover:rgba(255,255,255,.06);
+  --rhc-clean-active:rgba(56,246,255,.12);
+  --rhc-clean-font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --rhc-clean-cyan:#38f6ff;
+  --rhc-clean-magenta:#e879f9;
+  --rhc-clean-amber:#f59e0b;
+  --rhc-clean-radius:14px;
+}
+/* ================= kill the clutter (default view) ================= */
+/* double right rail + floating rail buttons: gone, functions live in menu */
+html.rhc-inroom [data-rhc="rightbar"],
+html.rhc-inroom [data-rhc="zoombar"],
+html.rhc-inroom #rhc-uia-profile-btn,
+html.rhc-inroom #rhc-fx-btn,
+html.rhc-inroom #rhc-soc-launch,
+html.rhc-inroom #rhc-mega-gear,
+html.rhc-inroom #rhc-events-chip,
+html.rhc-inroom [data-rhc="events"],
+html.rhc-inroom [data-rhc="ticker"],
+html.rhc-inroom #rhc-local-badge{display:none!important}
+/* eye only returns as the tiny photo-mode exit while HUD is hidden */
+html.rhc-inroom:not(.rhc-hud-hidden) #rhc-eye{display:none!important}
+html.rhc-inroom.rhc-hud-hidden #rhc-eye{display:flex!important;right:10px!important;bottom:10px!important;
+  width:36px!important;height:36px!important;border-radius:12px!important;z-index:80!important;
+  background:var(--rhc-clean-panel)!important;border:1px solid var(--rhc-clean-border)!important;color:var(--rhc-clean-muted)!important;opacity:.75!important}
+/* starter tour: hidden until opened from the menu */
+html.rhc-inroom:not(.rhc-clean-tour) [data-rhc="tour"]{display:none!important}
+html.rhc-inroom.rhc-clean-tour [data-rhc="tour"]{left:8px!important;bottom:68px!important;top:auto!important;
+  width:min(260px,80vw)!important;max-height:none!important;border-radius:var(--rhc-clean-radius)!important;
+  background:var(--rhc-clean-panel-2)!important;border:1px solid var(--rhc-clean-border)!important;z-index:60!important}
+/* top bar: coins + ONE menu button, everything else lives in the sheet */
+html.rhc-inroom [data-rhc="topbar"]>*:not([data-rhc="coins"]):not(#rhc-more-btn){display:none!important}
+/* likes heart leaves the pill (it lives in the room panel) */
+html.rhc-inroom [data-rhc="roomcard"] button{display:none!important}
+html.rhc-inroom [data-rhc="roomcard"]>div>span:first-child{display:none!important} /* HOME HUB */
+
+/* ================= shared chrome ================= */
+html.rhc-inroom [data-rhc="roomcard"],html.rhc-inroom [data-rhc="topbar"],
+html.rhc-inroom [data-rhc="hud"]>div:last-child,html.rhc-inroom [data-rhc="chathist"],
+html.rhc-inroom [data-rhc="roominfo"]{font-family:var(--rhc-clean-font)!important;letter-spacing:0!important}
+html.rhc-inroom [data-rhc="hud"] button:focus-visible,html.rhc-inroom [data-rhc="chathist"] button:focus-visible,
+#rhc-clean-more button:focus-visible,#rhc-clean-events button:focus-visible{
+  outline:2px solid rgba(56,246,255,.75)!important;outline-offset:1px!important}
+html.rhc-inroom [data-rhc="hud"] button:active{transform:translateY(1px)}
+html.rhc-inroom [data-rhc="hud"]{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))!important}
+html.rhc-inroom [data-rhc="roomcard"],
+html.rhc-inroom [data-rhc="topbar"]{
+  background:var(--rhc-clean-panel)!important;border:1px solid var(--rhc-clean-border)!important;
+  border-radius:12px!important;box-shadow:0 6px 20px rgba(0,0,0,.32)!important;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+/* room pill: status dot+text · room name · player count */
+html.rhc-inroom [data-rhc="roomcard"]{flex-direction:row!important;align-items:center!important;gap:7px!important;
+  height:36px!important;padding:0 10px!important;width:max-content!important;max-width:min(46vw,340px)!important;cursor:pointer}
+html.rhc-inroom [data-rhc="roomcard"]>*:last-child{order:-2!important;margin:0!important;
+  font-size:13px!important;font-weight:600!important;letter-spacing:0!important;color:var(--rhc-clean-text)!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:30vw!important}
+html.rhc-inroom [data-rhc="roomcard"]>div{gap:0!important;min-width:0!important;order:-1!important}
+html.rhc-inroom [data-rhc="roomcard"]>div>span{background:transparent!important;border:0!important;
+  color:var(--rhc-clean-muted)!important;font-size:11px!important;padding:0!important}
+html.rhc-inroom [data-rhc="roomcard"]>div>span svg{color:var(--rhc-clean-muted)!important;width:12px!important;height:12px!important}
+#rhc-clean-status{display:inline-flex;align-items:center;gap:5px;order:0;flex:none;
+  font:600 10px var(--rhc-clean-font);letter-spacing:.04em;text-transform:uppercase;color:var(--rhc-clean-muted)}
+#rhc-clean-status i{width:7px;height:7px;border-radius:50%;background:var(--rhc-clean-amber);flex:none}
+#rhc-clean-status.rhc-clean-online{color:#6ee7b7}
+#rhc-clean-status.rhc-clean-online i{background:#34d399}
+#rhc-clean-status.rhc-clean-local{color:#fcd34d}
+/* coins + menu */
+html.rhc-inroom [data-rhc="topbar"]{height:36px!important;padding:0 4px 0 10px!important;gap:6px!important;align-items:center!important}
+html.rhc-inroom [data-rhc="coins"]{background:transparent!important;border:0!important;padding:0!important;
+  font-size:13px!important;font-weight:650!important;color:#fcd34d!important}
+html.rhc-inroom #rhc-more-btn{position:relative;width:30px!important;height:30px!important;border-radius:9px!important;
+  background:rgba(255,255,255,.05)!important;border:1px solid var(--rhc-clean-border)!important;
+  color:var(--rhc-clean-text)!important;font-size:14px!important;letter-spacing:1px}
+html.rhc-inroom #rhc-more-btn:hover{background:rgba(255,255,255,.1)!important}
+html.rhc-inroom #rhc-more-btn.rhc-clean-dot::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;
+  border-radius:50%;background:var(--rhc-clean-amber);border:1.5px solid #0a0e14}
+
+/* ================= unified bottom bar ================= */
+html.rhc-inroom [data-rhc="hud"]>div:last-child{
+  align-self:center!important;width:min(560px,calc(100vw - 16px))!important;margin:0 auto max(8px,env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;
+  height:46px!important;max-height:46px!important;box-sizing:border-box!important;
+  background:var(--rhc-clean-panel)!important;border:1px solid var(--rhc-clean-border)!important;
+  border-radius:var(--rhc-clean-radius)!important;padding:2px!important;pointer-events:auto!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.36)!important;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+html.rhc-inroom [data-rhc="chatcol"]{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;gap:0!important}
+html.rhc-inroom [data-rhc="chatform"]{background:transparent!important;border:0!important;padding:0!important;
+  height:42px!important;gap:4px!important;border-radius:10px!important;align-items:center!important}
+/* SAY cycle, sparkle emotes, emoji picker: off the bar, live in Menu */
+html.rhc-inroom [data-rhc="chatform"] button[title^="Switch Say"],
+html.rhc-inroom [data-rhc="chatform"] button[title^="Emotes, Reactions"],
+html.rhc-inroom #rhc-uib-emoji-btn{display:none!important}
+html.rhc-inroom [data-rhc="chatform"]>div{background:rgba(255,255,255,.04)!important;
+  border:1px solid var(--rhc-clean-border)!important;border-radius:10px!important;height:38px!important;
+  display:flex!important;align-items:center!important;overflow:hidden!important}
+html.rhc-inroom [data-rhc="chatform"]>div:focus-within{border-color:rgba(56,246,255,.5)!important}
+html.rhc-inroom [data-rhc="chatform"] input{flex:1 1 auto!important;min-width:0!important;height:36px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  color:var(--rhc-clean-text)!important;font:400 13.5px var(--rhc-clean-font)!important;padding:0 10px!important;outline:none!important}
+html.rhc-inroom [data-rhc="chatform"] input::placeholder{color:var(--rhc-clean-muted)!important}
+html.rhc-inroom [data-rhc="chatform"] button{min-height:38px!important;height:38px!important;min-width:38px!important;
+  padding:0 5px!important;border-radius:10px!important;background:transparent!important;border:1px solid transparent!important;
+  color:var(--rhc-clean-muted)!important;font-size:11px!important;font-weight:650!important}
+html.rhc-inroom [data-rhc="chatform"] button:hover{background:rgba(255,255,255,.06)!important;color:var(--rhc-clean-text)!important}
+html.rhc-inroom [data-rhc="chatform"] button[type="submit"]{color:var(--rhc-clean-cyan)!important;flex:none!important;
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(56,246,255,.10)!important;border-color:rgba(56,246,255,.32)!important;padding:0!important}
+html.rhc-inroom [data-rhc="chatform"] button[type="submit"]:hover{background:rgba(56,246,255,.18)!important}
+html.rhc-inroom [data-rhc="chatform"] button[type="submit"] svg{width:17px!important;height:17px!important}
+html.rhc-inroom [data-rhc="chatform"] button[type="submit"]:disabled{opacity:.38!important}
+html.rhc-inroom [data-rhc="dock"]{background:transparent!important;border:0!important;padding:0!important;gap:2px!important;
+  flex:none!important;width:max-content!important;margin:0!important}
+html.rhc-inroom [data-rhc="dock"] button{width:40px!important;min-width:40px!important;height:42px!important;min-height:42px!important;
+  padding:0!important;border-radius:10px!important;background:transparent!important;border:1px solid transparent!important;
+  color:var(--rhc-clean-muted)!important;position:relative!important}
+html.rhc-inroom [data-rhc="dock"] button:hover{background:var(--rhc-clean-hover)!important;color:var(--rhc-clean-text)!important}
+html.rhc-inroom [data-rhc="dock"] button.rhc-clean-dock-active{background:var(--rhc-clean-active)!important;color:var(--rhc-clean-cyan)!important}
+html.rhc-inroom [data-rhc="dock"] svg{width:19px!important;height:19px!important}
+html.rhc-inroom [data-rhc="dock"] .rhc-clean-docklabel{display:none!important}
+html.rhc-inroom [data-rhc="dock"] button>div>svg:last-child{display:none!important} /* Rooms chevron */
+
+/* ================= chat history: one clean panel ================= */
+html:not(.rhc-show-chat) [data-rhc="chathist"]{display:none!important}
+html.rhc-inroom.rhc-show-chat [data-rhc="chathist"]{position:fixed!important;left:max(8px,calc(50vw - 320px))!important;bottom:62px!important;
+  width:min(340px,42vw)!important;max-height:min(46dvh,320px)!important;z-index:55!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:var(--rhc-clean-panel-2)!important;border:1px solid var(--rhc-clean-border)!important;
+  border-radius:var(--rhc-clean-radius)!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+html.rhc-inroom [data-rhc="chathist"]>div:last-child{overflow-y:auto!important;max-height:none!important;flex:1 1 auto!important;font-size:12.5px!important}
+html.rhc-inroom [data-rhc="chathist"] button{min-height:32px!important;font:600 11.5px var(--rhc-clean-font)!important}
+html.rhc-inroom [data-rhc="chathist"]{color:var(--rhc-clean-text)!important}
+html.rhc-inroom [data-rhc="chathist"] input{font:400 13px var(--rhc-clean-font)!important;color:var(--rhc-clean-text)!important}
+.rhc-clean-hide{display:none!important}
+html.rhc-show-chat #rhc-mega-rotate{display:none!important}
+html.rhc-inroom [data-rhc="chathist"] *{min-width:0!important}
+html.rhc-inroom [data-rhc="chathist"] input{flex:1 1 auto!important}
+html.rhc-inroom [data-rhc="chathist"]>div:last-child span,html.rhc-inroom [data-rhc="chathist"]>div:last-child p{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important}
+
+/* ================= room panel (tap the pill) ================= */
+html:not(.rhc-show-roominfo) [data-rhc="roominfo"]{display:none!important}
+html.rhc-inroom [data-rhc="roominfo"]{position:fixed!important;top:52px!important;left:8px!important;right:auto!important;
+  transform:none!important;z-index:60!important;width:min(280px,calc(100vw - 16px))!important;pointer-events:auto!important}
+html.rhc-inroom [data-rhc="roominfo"]>div{display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:2px!important;padding:8px!important;overflow-y:auto!important;max-height:calc(100dvh - 124px)!important;
+  background:var(--rhc-clean-panel-2)!important;border:1px solid var(--rhc-clean-border)!important;
+  border-radius:var(--rhc-clean-radius)!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+html.rhc-inroom [data-rhc="roominfo"]>div>span{display:none!important}
+html.rhc-inroom [data-rhc="roominfo"] button{display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;min-height:40px!important;padding:6px 10px!important;border-radius:10px!important;
+  background:transparent!important;border:1px solid transparent!important;color:var(--rhc-clean-text)!important;
+  font-size:13px!important;font-weight:500!important;text-align:left!important;white-space:normal!important}
+html.rhc-inroom [data-rhc="roominfo"] button:hover{background:rgba(255,255,255,.06)!important}
+#rhc-clean-roommeta{padding:2px 10px 8px;font:600 11.5px var(--rhc-clean-font);color:var(--rhc-clean-muted);
+  border-bottom:1px solid var(--rhc-clean-border);margin-bottom:6px;line-height:1.5}
+
+/* ================= More sheet + Events panel + toast ================= */
+#rhc-clean-more,#rhc-clean-events{position:fixed;z-index:70;display:none;flex-direction:column;
+  background:var(--rhc-clean-panel-2);border:1px solid var(--rhc-clean-border);border-radius:var(--rhc-clean-radius);
+  box-shadow:0 14px 36px rgba(0,0,0,.46);color:var(--rhc-clean-text);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  font-family:var(--rhc-clean-font)}
+#rhc-clean-more.rhc-clean-open,#rhc-clean-events.rhc-clean-open{display:flex}
+html:not(.rhc-inroom) #rhc-clean-more,html:not(.rhc-inroom) #rhc-clean-events,
+html.rhc-hud-hidden #rhc-clean-more,html.rhc-hud-hidden #rhc-clean-events,
+html.rhc-hud-hidden #rhc-clean-toast{display:none!important}
+#rhc-clean-more{top:52px;right:8px;width:min(296px,calc(100vw - 16px));max-height:calc(100dvh - 118px)}
+#rhc-clean-events{top:52px;left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 124px)}
+.rhc-clean-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 4px;flex:none}
+.rhc-clean-head h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rhc-clean-text)}
+.rhc-clean-x{width:28px;height:28px;border-radius:9px;border:1px solid var(--rhc-clean-border);
+  background:rgba(255,255,255,.04);color:var(--rhc-clean-muted);cursor:pointer;font-size:14px;line-height:1}
+.rhc-clean-x:hover{color:#fff;background:rgba(255,255,255,.09)}
+.rhc-clean-body{overflow-y:auto;padding:0 8px 10px;min-height:0;flex:1 1 auto;scrollbar-width:thin}
+.rhc-clean-sec{position:sticky;top:0;z-index:1;margin:0;padding:9px 6px 4px;font-size:9.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--rhc-clean-muted);background:var(--rhc-clean-panel-2)}
+.rhc-clean-sec:first-child{padding-top:4px}
+.rhc-clean-grid{display:flex;flex-direction:column;gap:1px}
+.rhc-clean-item{display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 8px;border-radius:9px;
+  border:1px solid transparent;background:transparent;color:var(--rhc-clean-text);
+  font:500 13px var(--rhc-clean-font);text-align:left;cursor:pointer;position:relative;width:100%}
+.rhc-clean-item::after{content:"›";margin-left:auto;color:var(--rhc-clean-muted);font-size:15px;line-height:1;flex:none}
+.rhc-clean-item:hover{background:var(--rhc-clean-hover)}
+.rhc-clean-item:active{background:var(--rhc-clean-active)}
+.rhc-clean-item svg{width:16px;height:16px;flex:none;color:var(--rhc-clean-cyan)}
+.rhc-clean-item.rhc-clean-mag svg{color:var(--rhc-clean-magenta)}
+.rhc-clean-item.rhc-clean-amb svg{color:var(--rhc-clean-amber)}
+.rhc-clean-item[disabled]{opacity:.38;cursor:default}
+.rhc-clean-item .rhc-clean-badge{margin-left:auto;margin-right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fcd34d;
+  font:700 10px var(--rhc-clean-font);display:inline-flex;align-items:center;justify-content:center}
+.rhc-clean-zoom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:0 2px}
+.rhc-clean-zoom .rhc-clean-item{justify-content:center;min-height:36px;border-color:var(--rhc-clean-border)}
+.rhc-clean-zoom .rhc-clean-item::after{content:none}
+.rhc-clean-evrow{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--rhc-clean-border);
+  border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:6px;font-size:12.5px;line-height:1.45}
+.rhc-clean-evrow svg{width:17px;height:17px;flex:none;color:var(--rhc-clean-amber)}
+.rhc-clean-evrow button{margin-left:auto;flex:none;min-height:36px;padding:0 14px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(245,158,11,.5);background:rgba(245,158,11,.12);color:#fcd34d;font:600 12px var(--rhc-clean-font)}
+.rhc-clean-empty{padding:14px 10px;color:var(--rhc-clean-muted);font-size:12.5px;text-align:center}
+#rhc-clean-toast{position:fixed;top:52px;left:50%;transform:translate(-50%,-6px);z-index:65;max-width:min(440px,92vw);
+  padding:8px 16px;border-radius:999px;background:var(--rhc-clean-panel-2);border:1px solid var(--rhc-clean-border);
+  color:var(--rhc-clean-text);font:600 12px var(--rhc-clean-font);text-align:center;pointer-events:none;
+  opacity:0;transition:opacity .35s ease,transform .35s ease;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#rhc-clean-toast.rhc-clean-on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= existing panels: consistent caps ================= */
+.rhc-mega-panel,#rhc-soc-panel,#rhc-fx-panel,.rhc-uia-panel,[data-rhc-mega-window]{
+  border-radius:var(--rhc-clean-radius)!important;border:1px solid var(--rhc-clean-border)!important;
+  max-height:calc(100dvh - 116px)!important}
+#rhc-soc-panel{width:min(380px,94vw)!important}
+#rhc-mega-nav,#rhc-mega-games,#rhc-mega-quality{max-height:calc(100dvh - 116px)!important}
+#rhc-mega-nav{width:min(560px,94vw)!important}
+#rhc-fx-panel{top:52px!important;bottom:68px!important}
+
+/* ================= desktop: same design, slightly roomier ================= */
+@media (min-width:901px){
+  html.rhc-inroom [data-rhc="roomcard"],html.rhc-inroom [data-rhc="topbar"]{height:38px!important}
+  html.rhc-inroom [data-rhc="hud"]>div:last-child{width:min(680px,calc(100vw - 24px))!important;height:50px!important;max-height:50px!important}
+  html.rhc-inroom [data-rhc="chathist"]{left:max(12px,calc(50vw - 360px))!important;width:360px!important}
+  html.rhc-inroom [data-rhc="dock"] button{width:auto!important;min-width:52px!important;height:44px!important;min-height:44px!important;padding:2px 6px!important}
+  html.rhc-inroom [data-rhc="dock"] .rhc-clean-docklabel{display:block!important;font:600 9.5px var(--rhc-clean-font)!important;color:var(--rhc-clean-muted)!important;margin-top:1px!important}
+  html.rhc-inroom [data-rhc="dock"] button:hover .rhc-clean-docklabel{color:var(--rhc-clean-text)!important}
+}
+/* ================= small landscape (740x360) ================= */
+@media (max-height:500px){
+  html.rhc-inroom [data-rhc="roomcard"],html.rhc-inroom [data-rhc="topbar"]{height:34px!important}
+  html.rhc-inroom [data-rhc="chatform"]{height:42px!important}
+  html.rhc-inroom [data-rhc="dock"] button{height:42px!important;min-height:42px!important}
+  #rhc-clean-more,#rhc-clean-events{top:48px;max-height:calc(100dvh - 116px)}
+  html.rhc-inroom [data-rhc="roominfo"]{top:48px!important}
+  html.rhc-inroom [data-rhc="roominfo"]>div{max-height:calc(100dvh - 116px)!important}
+  #rhc-clean-toast{top:48px}
+}
+/* ================= portrait ================= */
+@media (max-width:560px){
+  html.rhc-inroom [data-rhc="roomcard"]{max-width:54vw!important;padding:0 10px!important}
+  html.rhc-inroom [data-rhc="roomcard"]>*:last-child{max-width:26vw!important;font-size:12px!important}
+  #rhc-clean-status span{display:none}
+  html.rhc-inroom [data-rhc="hud"]>div:last-child{flex-wrap:wrap!important;width:calc(100vw - 16px)!important;
+    height:auto!important;max-height:none!important;gap:2px!important}
+  html.rhc-inroom [data-rhc="chatcol"]{flex:1 1 100%!important;order:1!important}
+  html.rhc-inroom [data-rhc="hud"]>div:last-child>div:last-child{order:2!important;margin:0 auto!important}
+  html.rhc-inroom [data-rhc="dock"]{margin:0 auto!important}
+  #rhc-clean-toast{font-size:11.5px;padding:7px 12px;border-radius:12px;max-width:88vw}
+  html.rhc-inroom.rhc-show-chat [data-rhc="chathist"]{left:8px!important;right:8px!important;width:auto!important;bottom:118px!important;max-height:44dvh!important}
+  #rhc-clean-more{width:min(300px,calc(100vw - 16px))}
+  html.rhc-inroom.rhc-clean-tour [data-rhc="tour"]{bottom:118px!important}
+}
+@media (prefers-reduced-motion:reduce){#rhc-clean-toast{transition:none}}
+</style>
+<div id="rhc-clean-more" role="dialog" aria-label="Menu">
+  <div class="rhc-clean-head"><h2>Menu</h2><button type="button" class="rhc-clean-x" data-clean-close aria-label="Close menu">✕</button></div>
+  <div class="rhc-clean-body">
+    <div class="rhc-clean-sec">Play</div>
+    <div class="rhc-clean-grid">
+      <button type="button" class="rhc-clean-item" data-proxy="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
+      <button type="button" class="rhc-clean-item" data-proxy="citymap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>City Map</button>
+      <button type="button" class="rhc-clean-item rhc-clean-mag" data-proxy="shifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Shifts &amp; Games</button>
+      <button type="button" class="rhc-clean-item rhc-clean-mag" data-proxy="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.5A3 3 0 0 0 8.6 17l1.7-1.7h3.4L15.4 17a3 3 0 0 0 5.6-1.9l.9-4.5A4.7 4.7 0 0 0 17.3 5Z"/></svg>Mini-Games</button>
+      <button type="button" class="rhc-clean-item rhc-clean-amb" data-proxy="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>Events<span class="rhc-clean-badge" id="rhc-clean-events-badge" hidden>!</span></button>
+      <button type="button" class="rhc-clean-item rhc-clean-amb" data-proxy="duck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 19 5"/></svg>Duck Radar · Jump</button>
+    </div>
+    <div class="rhc-clean-sec">Social</div>
+    <div class="rhc-clean-grid">
+      <button type="button" class="rhc-clean-item" data-proxy="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>People &amp; Pets<span class="rhc-clean-badge" id="rhc-clean-people-badge" hidden></span></button>
+      <button type="button" class="rhc-clean-item rhc-clean-amb" data-proxy="emotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>Emotes &amp; Reactions</button>
+      <button type="button" class="rhc-clean-item rhc-clean-mag" data-proxy="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>Emoji &amp; Bubbles</button>
+      <button type="button" class="rhc-clean-item" data-proxy="chatmode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span id="rhc-clean-chatmode-label">Chat Mode: Say</span></button>
+      <button type="button" class="rhc-clean-item" data-proxy="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>My Profile</button>
+    </div>
+    <div class="rhc-clean-sec">World</div>
+    <div class="rhc-clean-grid">
+      <button type="button" class="rhc-clean-item" data-proxy="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3-3L21 6.6l-3 3"/><path d="m13 8-8.5 8.5a2.1 2.1 0 0 0 3 3L16 11"/><path d="M5 21h14"/></svg>Build Mode</button>
+      <button type="button" class="rhc-clean-item" data-proxy="cityhub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>City Hub</button>
+      <button type="button" class="rhc-clean-item" data-proxy="citytools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>City Tools</button>
+      <button type="button" class="rhc-clean-item" data-proxy="moretools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More Tools</button>
+      <button type="button" class="rhc-clean-item" data-proxy="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>Starter Tour</button>
+    </div>
+    <div class="rhc-clean-sec">View</div>
+    <div class="rhc-clean-zoom">
+      <button type="button" class="rhc-clean-item" data-proxy="zoomout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="rhc-clean-item" data-proxy="zoomcenter" aria-label="Center room view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <button type="button" class="rhc-clean-item" data-proxy="zoomin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div class="rhc-clean-sec">System</div>
+    <div class="rhc-clean-grid">
+      <button type="button" class="rhc-clean-item rhc-clean-mag" data-proxy="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><path d="M12 21c4 0 3-3.5 6-3.5"/></svg>Graphics FX</button>
+      <button type="button" class="rhc-clean-item" data-proxy="quality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Quality &amp; FPS</button>
+      <button type="button" class="rhc-clean-item" data-proxy="gamesettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>Game Settings</button>
+      <button type="button" class="rhc-clean-item" data-proxy="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg><span id="rhc-clean-sound-label">Sound</span></button>
+      <button type="button" class="rhc-clean-item" data-proxy="thumbstick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>Thumbstick</button>
+      <button type="button" class="rhc-clean-item" data-proxy="fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>Fullscreen</button>
+      <button type="button" class="rhc-clean-item" data-proxy="hidehud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Hide HUD</button>
+    </div>
+  </div>
+</div>
+<div id="rhc-clean-events" role="dialog" aria-label="Events">
+  <div class="rhc-clean-head"><h2>Events</h2><button type="button" class="rhc-clean-x" data-clean-close aria-label="Close events">✕</button></div>
+  <div class="rhc-clean-body" id="rhc-clean-events-body"></div>
+</div>
+<div id="rhc-clean-toast" role="status" aria-live="polite"></div>
+<script id="rhc-clean-js">
+(function(){
+"use strict";
+var H=document.documentElement;
+function q(sel,root){return (root||document).querySelector(sel);}
+function qa(sel,root){return [].slice.call((root||document).querySelectorAll(sel));}
+function byTitle(prefix){return qa("button[title]").find(function(b){return b.title.indexOf(prefix)===0;})||null;}
+function byText(txt){return qa("button").find(function(b){return (b.textContent||"").trim().replace(/\s+/g," ")===txt;})||null;}
+function duckBtn(){return q('[data-rhc="events"] button');}
+var PROXIES={
+  search:function(){return byTitle("Quick Find");},
+  citymap:function(){return byTitle("Real HyperCity Overworld");},
+  shifts:function(){return byTitle("City Shifts");},
+  citytools:function(){return byTitle("City Tools");},
+  moretools:function(){return byTitle("More Tools");},
+  people:function(){return q("#rhc-soc-launch");},
+  profile:function(){return q("#rhc-uia-profile-btn");},
+  duck:function(){return duckBtn();},
+  games:function(){return q("#rhc-mega-games-btn");},
+  build:function(){return byTitle("Build Mode");},
+  cityhub:function(){return byTitle("City Hub");},
+  fx:function(){return q("#rhc-fx-btn");},
+  quality:function(){return q("#rhc-mega-gear");},
+  gamesettings:function(){return byTitle("Settings: GFX");},
+  sound:function(){return byTitle("Mute Sound")||byTitle("Unmute Sound");},
+  thumbstick:function(){return byTitle("Toggle On-Screen Thumbstick");},
+  fullscreen:function(){return byTitle("Enter Fullscreen")||byTitle("Exit Fullscreen");},
+  hidehud:function(){return q("#rhc-eye");},
+  emotes:function(){return byTitle("Emotes, Reactions");},
+  emoji:function(){return q("#rhc-uib-emoji-btn");},
+  chatmode:function(){return byTitle("Switch Say");},
+  zoomin:function(){return byTitle("Zoom In");},
+  zoomout:function(){return byTitle("Zoom Out");},
+  zoomcenter:function(){return byTitle("Center Room View");}
+};
+var KEEP_OPEN={zoomin:1,zoomout:1,zoomcenter:1,sound:1,thumbstick:1,chatmode:1};
+var proxying=false;
+function moreEl(){return q("#rhc-clean-more");}
+function eventsEl(){return q("#rhc-clean-events");}
+function isOpen(el){return !!(el&&el.classList.contains("rhc-clean-open"));}
+function closeSheet(){var m=moreEl();if(m)m.classList.remove("rhc-clean-open");
+  var b=q("#rhc-more-btn");if(b)b.setAttribute("aria-expanded","false");}
+function closeEvents(){var e=eventsEl();if(e)e.classList.remove("rhc-clean-open");}
+function closeOthers(except){
+  if(except!=="more")closeSheet();
+  if(except!=="events")closeEvents();
+  if(except!=="chat")H.classList.remove("rhc-show-chat");
+  if(except!=="room")H.classList.remove("rhc-show-roominfo");
+}
+function refreshSheet(){
+  qa("#rhc-clean-more [data-proxy]").forEach(function(item){
+    var key=item.getAttribute("data-proxy");
+    if(key==="events"||key==="tour"){item.disabled=false;return;}
+    var target=PROXIES[key]?PROXIES[key]():null;
+    item.disabled=!target;
+  });
+  var eb=q("#rhc-clean-events-badge"); if(eb)eb.hidden=!duckBtn();
+  var pb=q("#rhc-clean-people-badge"), pc=q("#rhc-soc-launch-count");
+  if(pb){var n=pc?(pc.textContent||"").trim():""; pb.hidden=!n||n==="0"; pb.textContent=n;}
+  var cm=q("#rhc-clean-chatmode-label"), cb=PROXIES.chatmode();
+  if(cm&&cb){var mode=(cb.textContent||"say").trim();cm.textContent="Chat Mode: "+mode.charAt(0).toUpperCase()+mode.slice(1);}
+  var sl=q("#rhc-clean-sound-label"), sb=PROXIES.sound();
+  if(sl)sl.textContent=sb&&/Unmute/.test(sb.title)?"Sound: Off":"Sound: On";
+}
+function openSheet(){closeOthers("more");refreshSheet();moreEl().classList.add("rhc-clean-open");
+  var b=q("#rhc-more-btn");if(b)b.setAttribute("aria-expanded","true");}
+function buildEvents(){
+  var body=q("#rhc-clean-events-body"); if(!body)return;
+  body.innerHTML="";
+  var rows=[];
+  var ev=q('[data-rhc="events"]');
+  if(ev)qa(":scope > *",ev).forEach(function(k){
+    var t=(k.textContent||"").trim().replace(/\s+/g," ");
+    if(t)rows.push({text:t.replace(/([A-Za-z])(\d+%)/g,"$1 $2"),duck:k.tagName==="BUTTON"||!!k.querySelector("button")});
+  });
+  var tk=q('[data-rhc="ticker"]');
+  if(tk){var tt=(tk.textContent||"").trim().replace(/\s+/g," ").replace(/^LIVE\s*/i,"");
+    if(tt)rows.push({text:tt,duck:false});}
+  if(!rows.length){body.innerHTML='<div class="rhc-clean-empty">No active events right now.</div>';return;}
+  rows.forEach(function(r){
+    var row=document.createElement("div");row.className="rhc-clean-evrow";
+    row.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>';
+    var span=document.createElement("span");span.textContent=r.text.replace(/JUMP$/,"").trim();row.appendChild(span);
+    if(r.duck&&duckBtn()){
+      var btn=document.createElement("button");btn.type="button";btn.textContent="Jump";
+      btn.addEventListener("click",function(){closeEvents();proxyClick(duckBtn());});
+      row.appendChild(btn);
+    }
+    body.appendChild(row);
+  });
+}
+function openEvents(){closeOthers("events");buildEvents();eventsEl().classList.add("rhc-clean-open");}
+function proxyClick(target){
+  if(!target)return;
+  proxying=true;
+  try{target.click();}finally{proxying=false;}
+}
+/* ---------- toast: one small message at a time, auto-fade ---------- */
+var toastQueue=[],toastBusy=false,lastToastAt=0,lastToastText="";
+function showToast(text){
+  text=(text||"").trim().replace(/\s+/g," ");
+  if(!text||text===lastToastText&&Date.now()-lastToastAt<60000)return;
+  toastQueue.push(text); pumpToast();
+}
+function pumpToast(){
+  if(toastBusy||!toastQueue.length)return;
+  var el=q("#rhc-clean-toast"); if(!el)return;
+  toastBusy=true;
+  var text=toastQueue.shift();
+  lastToastText=text; lastToastAt=Date.now();
+  el.textContent=text; el.classList.add("rhc-clean-on");
+  setTimeout(function(){
+    el.classList.remove("rhc-clean-on");
+    setTimeout(function(){toastBusy=false;pumpToast();},380);
+  },4000);
+}
+function eventHeadline(){
+  var tk=q('[data-rhc="ticker"]');
+  if(tk){var t=(tk.textContent||"").trim().replace(/\s+/g," ").replace(/^LIVE\s*/i,"");if(t)return t;}
+  var d=duckBtn();
+  if(d)return (d.textContent||"").trim().replace(/\s+/g," ").replace(/JUMP$/,"").trim();
+  return "";
+}
+/* ---------- status pill mirrors the real socket badge ---------- */
+function syncStatus(){
+  var card=q('[data-rhc="roomcard"]'); if(!card)return;
+  var st=q("#rhc-clean-status",card);
+  if(!st){
+    st=document.createElement("span");st.id="rhc-clean-status";
+    st.innerHTML="<i></i><span>Connecting</span>";
+    card.insertBefore(st,card.firstChild);
+  }
+  var badge=q("#rhc-local-badge");
+  var txt=badge?(badge.textContent||""):"";
+  var label="Connecting",cls="";
+  if(/· ONLINE/.test(txt)){label="Online";cls="rhc-clean-online";}
+  else if(/OFFLINE|LOCAL/.test(txt)){label="Local";cls="rhc-clean-local";}
+  else if(/RECONNECTING/.test(txt)){label="Local";cls="rhc-clean-local";}
+  st.className=cls;
+  var span=st.querySelector("span");
+  if(span&&span.textContent!==label)span.textContent=label;
+  st.title=badge?txt:"";
+}
+function labelRoomButtons(){
+  qa('[data-rhc="roominfo"] button').forEach(function(b){
+    if(!(b.textContent||"").trim()&&b.title&&!b.querySelector(".rhc-clean-btnlabel")){
+      var s=document.createElement("span");s.className="rhc-clean-btnlabel";s.textContent=b.title;b.appendChild(s);
+    }
+  });
+}
+function syncRoomMeta(){
+  var ri=q('[data-rhc="roominfo"]'); if(!ri)return;
+  var inner=ri.firstElementChild; if(!inner)return;
+  var meta=q("#rhc-clean-roommeta",inner);
+  if(!meta){meta=document.createElement("div");meta.id="rhc-clean-roommeta";inner.insertBefore(meta,inner.firstChild);}
+  var infoBtn=qa("button",inner).find(function(b){return (b.textContent||"").trim()==="Room Info";});
+  var txt=infoBtn&&infoBtn.title?infoBtn.title:"";
+  if(txt&&meta.textContent!==txt)meta.textContent=txt;
+}
+var DOCK_LABELS={Rooms:1,Hand:1,Chat:1,Figure:1,Catalog:1,Exit:1};
+function tidyBottomBar(){
+  qa('[data-rhc="dock"] button').forEach(function(b){
+    qa(":scope > span",b).forEach(function(sp){
+      var t=(sp.textContent||"").trim();
+      if(DOCK_LABELS[t]){sp.classList.add("rhc-clean-docklabel");
+        if(!b.getAttribute("aria-label"))b.setAttribute("aria-label",t);
+        if(!b.title)b.title=t;}
+    });
+    var active=/bg-(sky|cyan|emerald)-500/.test(b.className||"");
+    b.classList.toggle("rhc-clean-dock-active",active);
+  });
+  var send=q('[data-rhc="chatform"] button[type="submit"]');
+  if(send&&!send.querySelector("svg")){
+    send.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+    send.setAttribute("aria-label","Send");send.title="Send";
+  }
+}
+function tidyChatHeader(){
+  qa('[data-rhc="chathist"] button').forEach(function(b){
+    var t=(b.textContent||"").trim();
+    if(/^\d+%$/.test(t)||t==="History")b.classList.add("rhc-clean-hide");
+  });
+}
+function syncDot(){
+  var b=q("#rhc-more-btn"); if(!b)return;
+  b.classList.toggle("rhc-clean-dot",!!duckBtn());
+  if(!b.getAttribute("aria-haspopup")){b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");b.title="Menu";}
+}
+/* ---------- room-entry headline toast (once, not stacked) ---------- */
+var lastRoom="",wasInroom=false,lastTicker="";
+function scan(){
+  var inroom=H.classList.contains("rhc-inroom");
+  if(inroom){syncStatus();syncRoomMeta();labelRoomButtons();tidyChatHeader();tidyBottomBar();syncDot();
+    var inp=q('[data-rhc="chatform"] input');
+    if(inp){var ph="Chat or @Name";
+      if(inp.placeholder!==ph&&inp.placeholder.length>10)inp.placeholder=ph;}}
+  else{closeSheet();closeEvents();}
+  var card=q('[data-rhc="roomcard"]');
+  var room=card&&card.lastElementChild?(card.lastElementChild.textContent||"").trim():"";
+  if(inroom&&room&&room!==lastRoom){
+    var first=!wasInroom;
+    lastRoom=room;
+    setTimeout(function(){if(H.classList.contains("rhc-inroom"))showToast(eventHeadline());},first?1600:900);
+  }
+  if(!inroom)lastRoom="";
+  wasInroom=inroom;
+  var tk=q('[data-rhc="ticker"]');
+  var ticker=tk?(tk.textContent||"").trim():"";
+  if(inroom&&ticker&&lastTicker&&ticker!==lastTicker&&Date.now()-lastToastAt>30000){
+    showToast(ticker.replace(/\s+/g," ").replace(/^LIVE\s*/i,""));
+  }
+  if(ticker)lastTicker=ticker;
+}
+var pending=false;
+new MutationObserver(function(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;scan();});
+}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+setInterval(scan,1500);
+scan();
+/* ---------- interactions: one panel at a time ---------- */
+document.addEventListener("click",function(e){
+  if(proxying)return;
+  var t=e.target;
+  if(!t.closest)return;
+  var closeBtn=t.closest("[data-clean-close]");
+  if(closeBtn){closeSheet();closeEvents();return;}
+  var item=t.closest("#rhc-clean-more [data-proxy]");
+  if(item){
+    var key=item.getAttribute("data-proxy");
+    if(key==="events"){openEvents();return;}
+    if(key==="tour"){
+      closeSheet();closeOthers(null);
+      H.classList.toggle("rhc-clean-tour");
+      if(H.classList.contains("rhc-clean-tour"))H.classList.add("rhc-show-tour");
+      return;
+    }
+    var target=PROXIES[key]?PROXIES[key]():null;
+    if(!target){refreshSheet();return;}
+    if(KEEP_OPEN[key]){proxyClick(target);setTimeout(refreshSheet,120);return;}
+    closeSheet();closeOthers(null);
+    proxyClick(target);
+    return;
+  }
+  if(t.closest("#rhc-more-btn")){
+    H.classList.remove("rhc-show-more");
+    if(isOpen(moreEl()))closeSheet();else openSheet();
+    return;
+  }
+  if(t.closest('[data-rhc="chatbtn"]')){closeOthers("chat");return;}
+  var dockBtn=t.closest('[data-rhc="dock"] button');
+  if(dockBtn){closeOthers(null);return;}
+  var card=t.closest('[data-rhc="roomcard"]');
+  if(card&&!t.closest("button")){closeOthers("room");setTimeout(syncRoomMeta,60);return;}
+  /* outside tap closes our sheets + room panel (game click still works) */
+  if(isOpen(moreEl())&&!t.closest("#rhc-clean-more"))closeSheet();
+  if(isOpen(eventsEl())&&!t.closest("#rhc-clean-events"))closeEvents();
+  if(H.classList.contains("rhc-show-roominfo")&&!t.closest('[data-rhc="roominfo"]'))H.classList.remove("rhc-show-roominfo");
+},true);
+document.addEventListener("focusin",function(e){
+  if(e.target.closest&&e.target.closest('[data-rhc="chatform"] input')){closeSheet();closeEvents();}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeSheet();closeEvents();H.classList.remove("rhc-show-roominfo");}
+},true);
+})();
+</script>
+<!-- Real HyperCity Android touch controls (2026-12-27, Yannick: best android
+     control, double tap, multi finger). Bundle already provides: tap walk/select,
+     1-finger pan + inertia, pinch zoom anchored at midpoint (+2-finger pan),
+     double-tap zoom toggle, long-press radial menu, thumbstick.
+     This layer adds: two-finger tap = context/rotate, three-finger tap =
+     HUD hide/show, two-finger twist = rotate furni, double-tap on a selected
+     object = its actions, swipe-up bottom bar = chat, swipe-down panel =
+     close, long-press haptic + ring, gesture help + one-time hint.
+     Marker: rhc-touch-style. QA: window.RHC_TOUCH.state(). -->
+<style id="rhc-touch-style">
+html,body{overscroll-behavior:none}
+html.rhc-inroom canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.rhc-inroom [data-rhc="hud"]{overscroll-behavior:contain}
+#rhc-touch-help{position:fixed;z-index:96;top:52px;right:8px;width:min(320px,calc(100vw - 16px));
+  max-height:calc(100dvh - 120px);display:none;flex-direction:column;overflow:hidden;
+  background:rgba(13,17,23,.96);border:1px solid rgba(148,163,184,.28);border-radius:14px;
+  color:#f1f5f9;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#rhc-touch-help.rhc-touch-open{display:flex}
+html.rhc-hud-hidden #rhc-touch-help{display:none!important}
+.rhc-touch-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.rhc-touch-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em}
+.rhc-touch-x{width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);
+  background:rgba(255,255,255,.05);color:#f1f5f9;font-size:14px;cursor:pointer}
+.rhc-touch-body{overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 14px;-webkit-overflow-scrolling:touch}
+.rhc-touch-row{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(148,163,184,.12)}
+.rhc-touch-row:first-child{border-top:0}
+.rhc-touch-ico{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:rgba(56,246,255,.1);color:#38f6ff}
+.rhc-touch-ico svg{width:19px;height:19px}
+.rhc-touch-row b{display:block;font-size:13px;font-weight:650}
+.rhc-touch-row span{display:block;font-size:12px;line-height:1.45;color:#a8b3c2;margin-top:1px}
+#rhc-touch-hint{position:fixed;z-index:95;left:50%;bottom:66px;transform:translate(-50%,8px);
+  max-width:min(440px,92vw);padding:9px 14px;border-radius:999px;text-align:center;
+  background:rgba(10,10,10,.88);border:1px solid rgba(56,246,255,.35);color:#e2f6ff;
+  font:600 12px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#rhc-touch-hint.rhc-touch-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#rhc-touch-ring{position:fixed;z-index:94;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  border:2px solid rgba(56,246,255,.85);box-shadow:0 0 0 4px rgba(56,246,255,.15);
+  pointer-events:none;display:none}
+@media (prefers-reduced-motion:reduce){#rhc-touch-hint{transition:none}}
+</style>
+<div id="rhc-touch-help" role="dialog" aria-label="Touch controls">
+  <div class="rhc-touch-head"><h2>Touch Controls</h2>
+    <button type="button" class="rhc-touch-x" id="rhc-touch-close" aria-label="Close touch controls">✕</button></div>
+  <div class="rhc-touch-body" id="rhc-touch-body"></div>
+</div>
+<div id="rhc-touch-hint" role="status"></div>
+<div id="rhc-touch-ring" aria-hidden="true"></div>
+<script id="rhc-touch-js">
+(function(){
+"use strict";
+if(window.__rhcTouch)return; window.__rhcTouch=1;
+var H=document.documentElement;
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function vibrate(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+var lastGesture="none", counts={};
+function note(g){lastGesture=g;counts[g]=(counts[g]||0)+1;}
+window.RHC_TOUCH={state:function(){return{last:lastGesture,counts:counts,
+  hudHidden:H.classList.contains("rhc-hud-hidden"),
+  helpOpen:!!q("#rhc-touch-help.rhc-touch-open")};},
+  openHelp:function(){openHelp();}};
+
+/* ---------- help panel + menu entry ---------- */
+var ROWS=[
+ ["Tap","Walk to a tile, or select an avatar or furniture."],
+ ["Double-tap","Zoom in/out on the room. On a selected object, opens its actions."],
+ ["Pinch","Zoom smoothly around your fingers. Drag with two fingers to pan."],
+ ["Drag","One finger pans the camera with inertia."],
+ ["Long-press","Hold an avatar, furniture or tile for its action wheel."],
+ ["Two-finger tap","Context actions for what is under your fingers. In build mode, rotates the piece."],
+ ["Two-finger twist","Rotate the selected or placing furniture."],
+ ["Three-finger tap","Hide or show the HUD for a clean view."],
+ ["Swipe up / down","Swipe up on the bottom bar for chat. Swipe down on a panel to close it."]];
+function ico(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';}
+var ICONS=[ico('<path d="M9 11.5V5a2 2 0 1 1 4 0v5l4.5 1.2c1 .3 1.6 1.3 1.3 2.3l-1.2 4.6A4 4 0 0 1 13.7 21h-1.2a5 5 0 0 1-4-2L5.6 15a1.8 1.8 0 0 1 2.7-2.2L9 14"/>'),
+ ico('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>'),
+ ico('<path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/>'),
+ ico('<path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>'),
+ ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+ ico('<circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="15" r="3.2"/><path d="M8 12.2v3.3M16.5 11.8V8.5"/>'),
+ ico('<path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/>'),
+ ico('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
+ ico('<path d="M12 19V5M5 12l7-7 7 7"/>')];
+function buildHelp(){
+  var body=q("#rhc-touch-body"); if(!body||body.children.length)return;
+  ROWS.forEach(function(r,i){
+    var row=document.createElement("div");row.className="rhc-touch-row";
+    row.innerHTML='<div class="rhc-touch-ico">'+ICONS[i]+'</div><div><b></b><span></span></div>';
+    row.querySelector("b").textContent=r[0];
+    row.querySelector("span").textContent=r[1];
+    body.appendChild(row);
+  });
+}
+function closeHelp(){var el=q("#rhc-touch-help");if(el)el.classList.remove("rhc-touch-open");}
+function openHelp(){
+  buildHelp();
+  var m=q("#rhc-clean-more");if(m)m.classList.remove("rhc-clean-open");
+  var e=q("#rhc-clean-events");if(e)e.classList.remove("rhc-clean-open");
+  H.classList.remove("rhc-show-chat");H.classList.remove("rhc-show-roominfo");
+  q("#rhc-touch-help").classList.add("rhc-touch-open");note("help-open");
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#rhc-touch-close")){closeHelp();return;}
+  if(e.target.closest&&e.target.closest("#rhc-touch-menu-item")){openHelp();return;}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();},true);
+function injectMenuItem(){
+  var grid=q("#rhc-clean-more .rhc-clean-grid:last-of-type")||qa("#rhc-clean-more .rhc-clean-grid").pop();
+  if(!grid||q("#rhc-touch-menu-item"))return;
+  var b=document.createElement("button");b.type="button";b.id="rhc-touch-menu-item";
+  b.className="rhc-clean-item";
+  b.innerHTML=ico('<path d="M9 11.5V5a2 2 0 1 1 4 0v5l4.5 1.2c1 .3 1.6 1.3 1.3 2.3l-1.2 4.6A4 4 0 0 1 13.7 21h-1.2a5 5 0 0 1-4-2L5.6 15a1.8 1.8 0 0 1 2.7-2.2L9 14"/>')+"Touch Controls";
+  grid.appendChild(b);
+}
+new MutationObserver(injectMenuItem).observe(document.documentElement,{childList:true,subtree:true});
+injectMenuItem();
+
+/* ---------- one-time hint ---------- */
+var hintShown=false;
+function maybeHint(){
+  if(hintShown)return;
+  try{if(localStorage.getItem("rhc_touch_hint_v1"))return;}catch(e){}
+  if(!H.classList.contains("rhc-inroom"))return;
+  hintShown=true;
+  var el=q("#rhc-touch-hint");
+  el.textContent="Pinch to zoom · Long-press for actions · Three-finger tap hides HUD";
+  el.classList.add("rhc-touch-on");note("hint");
+  var done=function(){el.classList.remove("rhc-touch-on");
+    try{localStorage.setItem("rhc_touch_hint_v1","1");}catch(e){}};
+  el.addEventListener("click",done);
+  setTimeout(done,6000);
+}
+
+/* ---------- gesture tracking on the game surface ---------- */
+function isGameTarget(t){
+  if(!t||!t.closest)return false;
+  if(t.closest("button,input,textarea,select,a,[data-rhc],#rhc-clean-more,#rhc-clean-events,#rhc-touch-help,#rhc-eye"))return false;
+  if(t.closest('[title="Drag thumbstick to walk"]'))return false;
+  return t.tagName==="CANVAS"||!!t.closest("canvas")||t===document.body;
+}
+function canvasHost(){
+  var c=q("canvas");return c?(c.parentElement||c):null;
+}
+function fireContext(x,y){
+  var host=canvasHost();if(!host)return false;
+  var ev;
+  try{ev=new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:x,clientY:y,button:2});}
+  catch(e){ev=document.createEvent("MouseEvents");
+    ev.initMouseEvent("contextmenu",true,true,window,0,x,y,x,y,false,false,false,false,2,null);}
+  host.dispatchEvent(ev);return true;
+}
+function visibleBtn(sel){
+  return qa(sel).find(function(b){var r=b.getBoundingClientRect(),cs=getComputedStyle(b);
+    return cs.display!=="none"&&cs.visibility!=="hidden"&&r.width>0&&r.height>0;})||null;
+}
+function rotateBtn(){
+  return visibleBtn('button[aria-label="Rotate Furniture"]')||
+         visibleBtn('button[aria-label="Rotate Preview"]');
+}
+var g=null,lastTap=null,ringTimer=null;
+function showRing(x,y){
+  var r=q("#rhc-touch-ring");if(!r)return;
+  r.style.left=x+"px";r.style.top=y+"px";r.style.display="block";
+  clearTimeout(ringTimer);ringTimer=setTimeout(function(){r.style.display="none";},450);
+}
+document.addEventListener("touchstart",function(e){
+  maybeHint();
+  var t=e.touches[0];
+  if(!g){
+    if(!isGameTarget(e.target))return;
+    g={start:Date.now(),max:0,pts:{},moved:0,dist0:0,ang0:0,angAcc:0,twisted:0,midX:0,midY:0,longTimer:null};
+  }
+  g.max=Math.max(g.max,e.touches.length);
+  for(var i=0;i<e.touches.length;i++){
+    var p=e.touches[i];
+    if(!g.pts[p.identifier])g.pts[p.identifier]={x:p.clientX,y:p.clientY,sx:p.clientX,sy:p.clientY};
+  }
+  if(e.touches.length===2){
+    var a=e.touches[0],b=e.touches[1];
+    g.dist0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+    g.ang0=Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX);
+    g.midX=(a.clientX+b.clientX)/2;g.midY=(a.clientY+b.clientY)/2;
+    if(g.longTimer){clearTimeout(g.longTimer);g.longTimer=null;}
+  }
+  if(e.touches.length===1&&g.max===1){
+    var sx=t.clientX,sy=t.clientY;
+    g.longTimer=setTimeout(function(){
+      if(g&&g.max===1&&g.moved<12){showRing(sx,sy);vibrate(12);note("longpress-haptic");}
+    },460);
+  }
+},{passive:true,capture:true});
+document.addEventListener("touchmove",function(e){
+  if(!g)return;
+  for(var i=0;i<e.touches.length;i++){
+    var p=e.touches[i],s=g.pts[p.identifier];
+    if(s)g.moved=Math.max(g.moved,Math.hypot(p.clientX-s.sx,p.clientY-s.sy));
+  }
+  if(e.touches.length===2){
+    var a=e.touches[0],b=e.touches[1];
+    var ang=Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX);
+    var d=ang-g.ang0;
+    while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    g.angAcc+=d;g.ang0=ang;
+    g.midX=(a.clientX+b.clientX)/2;g.midY=(a.clientY+b.clientY)/2;
+    /* twist rotate: one step per ~40 degrees, real rotate handler only */
+    if(Math.abs(g.angAcc)>0.7){
+      var rb=rotateBtn();
+      if(rb){rb.click();vibrate(10);note("twist-rotate");g.twisted++;}
+      g.angAcc=0;
+    }
+  }
+},{passive:true,capture:true});
+document.addEventListener("touchend",function(e){
+  if(!g)return;
+  var done=g;
+  if(e.touches.length>0)return; /* wait for all fingers up */
+  g=null;
+  if(done.longTimer)clearTimeout(done.longTimer);
+  var dur=Date.now()-done.start;
+  if(done.max===3&&dur<450&&done.moved<20){
+    var eye=q("#rhc-eye");
+    if(eye)eye.click();else H.classList.toggle("rhc-hud-hidden");
+    vibrate(15);note("three-finger-hud");return;
+  }
+  if(done.max===2&&dur<380&&done.moved<16&&!done.twisted){
+    if(fireContext(done.midX,done.midY)){vibrate(10);note("two-finger-tap");}
+    return;
+  }
+  if(done.max===1&&dur<350&&done.moved<14){
+    var p=e.changedTouches[0];
+    var now=Date.now();
+    if(lastTap&&now-lastTap.time<480&&Math.hypot(p.clientX-lastTap.x,p.clientY-lastTap.y)<32){
+      lastTap=null;
+      /* double-tap on a selected object: its actions, not zoom.
+         Bundle zoom toggle also fires on this touchend; if a selection
+         bar is up we intercept in capture phase below via flag. */
+      if(rotateBtn()||visibleBtn('button[aria-label="Pick Up Furniture"]')){
+        done.objectDoubleTap={x:p.clientX,y:p.clientY};
+        window.__rhcTouchObjectDT=done.objectDoubleTap;
+        note("double-tap-object");
+      }else{
+        note("double-tap-zoom");
+        /* Fallback: bundle double-tap zoom can miss on some Android
+           WebViews; if scale did not change shortly after, drive the
+           real Zoom In/Out buttons (toggle). */
+        var pct=function(){var b=qa('button[title^="Zoom In"]')[0];
+          var s=b&&b.parentElement?b.parentElement.textContent:"";
+          var m=/(\d+)%/.exec(s||"");return m?parseInt(m[1],10):null;};
+        var before=pct();
+        setTimeout(function(){
+          if(pct()!==before)return;
+          var btn=qa('button[title^="'+(before>70?"Zoom Out":"Zoom In")+'"]')[0];
+          if(btn){btn.click();note("double-tap-zoom-fallback");}
+        },380);
+      }
+    }else{
+      lastTap={x:p.clientX,y:p.clientY,time:now};
+      note("tap");
+    }
+  }
+},{passive:true,capture:true});
+document.addEventListener("touchcancel",function(){
+  if(g&&g.longTimer)clearTimeout(g.longTimer);g=null;
+},{passive:true,capture:true});
+/* Intercept bundle double-tap zoom when an object is selected: capture
+   touchend runs before React's handler on the host; stop it and open
+   the object's action wheel instead. */
+document.addEventListener("touchend",function(e){
+  var dt=window.__rhcTouchObjectDT;
+  if(dt&&Date.now()-(dt.at||0)<50){
+    window.__rhcTouchObjectDT=null;
+    e.stopPropagation();e.preventDefault();
+    fireContext(dt.x,dt.y);vibrate(10);
+  }
+},{passive:false,capture:true});
+/* stamp object double-tap time (set in handler above) */
+var origNote=note;
+note=function(g2){origNote(g2);
+  if(g2==="double-tap-object"&&window.__rhcTouchObjectDT)
+    window.__rhcTouchObjectDT.at=Date.now();};
+
+/* ---------- edge swipes ---------- */
+var swipe=null;
+document.addEventListener("touchstart",function(e){
+  if(e.touches.length!==1)return;
+  var t=e.touches[0],el=e.target;
+  var bar=el.closest&&el.closest('[data-rhc="hud"]>div:last-child');
+  var panel=el.closest&&el.closest("#rhc-clean-more,#rhc-clean-events,#rhc-touch-help");
+  var chat=el.closest&&el.closest('[data-rhc="chathist"]');
+  if(bar&&!el.closest("input"))swipe={kind:"bar",y:t.clientY,x:t.clientX};
+  else if(panel)swipe={kind:"panel",y:t.clientY,x:t.clientX,el:panel};
+  else if(chat&&!el.closest("input"))swipe={kind:"chat",y:t.clientY,x:t.clientX};
+  else swipe=null;
+},{passive:true,capture:true});
+document.addEventListener("touchend",function(e){
+  if(!swipe||e.changedTouches.length!==1)return;
+  var t=e.changedTouches[0],dy=t.clientY-swipe.y,dx=Math.abs(t.clientX-swipe.x);
+  var s=swipe;swipe=null;
+  if(dx>60)return;
+  if(s.kind==="bar"&&dy<-45){
+    var cb=q('[data-rhc="chatbtn"]');
+    if(cb&&!H.classList.contains("rhc-show-chat")){cb.click();note("swipe-up-chat");}
+  }else if(s.kind==="panel"&&dy>55){
+    var body=s.el.querySelector(".rhc-clean-body,.rhc-touch-body");
+    if(!body||body.scrollTop<=2){
+      s.el.classList.remove("rhc-clean-open");s.el.classList.remove("rhc-touch-open");
+      note("swipe-down-close");
+    }
+  }else if(s.kind==="chat"&&dy>55){
+    H.classList.remove("rhc-show-chat");note("swipe-down-close");
+  }
+},{passive:true,capture:true});
 })();
 </script>
 <!-- Real HyperCity mega GFX rooms layer (Track C, items 19 + 15).

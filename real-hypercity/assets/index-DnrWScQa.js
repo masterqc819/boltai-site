@@ -16177,7 +16177,7 @@ var INITIAL_ROOMS = [
 		doorY: 11,
 		floorTheme: "checker",
 		wallColor: "#2b1b17",
-		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.webp",
+		backdropImage: "assets/sprites/rhc_lobby_shell_v2.webp",
 		defaultFurni: [
 			{
 				id: "f-lob-desk",
@@ -16316,7 +16316,7 @@ var INITIAL_ROOMS = [
 		doorY: 10,
 		floorTheme: "wood",
 		wallColor: "#1e293b",
-		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.webp",
+		backdropImage: "assets/sprites/rhc_cafe_shell_v2.webp",
 		defaultFurni: [
 			{
 				id: "f-caf-bar",
@@ -17038,7 +17038,7 @@ var INITIAL_ROOMS = [
 		floorTheme: "neon",
 		wallColor: "#1e1b4b",
 		moodLight: "cyber_neon",
-		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.webp",
+		backdropImage: "assets/sprites/rhc_market_shell_v2.webp",
 		defaultFurni: [
 			{
 				id: "mk-bar-1",
@@ -20443,7 +20443,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "full_rect",
 		defaultTags: ["lounge", "chill"],
 		accentHex: "#38f6ff",
-		backdropImage: "assets/images/hypercity_grand_lobby_1795923975329.webp",
+		backdropImage: "assets/sprites/rhc_lobby_shell_v2.webp",
 		starterFurni: [
 			{
 				typeId: "cyber_core_sofa",
@@ -20528,7 +20528,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "courtyard_atrium",
 		defaultTags: ["chill", "arcade"],
 		accentHex: "#f59e0b",
-		backdropImage: "assets/images/hypercity_cyber_cafe_1795923976942.webp",
+		backdropImage: "assets/sprites/rhc_cafe_shell_v2.webp",
 		starterFurni: [
 			{
 				typeId: "bar_counter",
@@ -20568,7 +20568,7 @@ var CUSTOM_ROOM_TEMPLATES = [
 		floorPresetId: "l_penthouse",
 		defaultTags: ["lounge", "roleplay"],
 		accentHex: "#a78bfa",
-		backdropImage: "assets/images/hypercity_furni_catalog_1795923977825.webp",
+		backdropImage: "assets/sprites/rhc_market_shell_v2.webp",
 		starterFurni: [
 			{
 				typeId: "grand_piano",
@@ -21698,10 +21698,10 @@ function getCurrentAnimationFrame(anim, elapsedTimeMs) {
 	return anim.frames[currentIdx % anim.frames.length];
 }
 var RHC_AVATAR_ATLAS_SRC = "assets/sprites/rhc_avatar_atlas.webp";
-var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.webp";
-var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.webp";
-var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.webp";
-var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.webp";
+var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.png";
+var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.png";
+var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.png";
+var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.png";
 var RHC_FURNI_ATLAS_5_SRC = "assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp";
 var RHC_FURNI_ATLAS_6_SRC = "assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp";
 /**
@@ -23004,7 +23004,7 @@ function getRhcFurniAtlasFrame(typeId, direction, animTick) {
 	if (spec.mode === "animated") frameIndex = Math.floor(animTick / (typeId === "cyber_lava_lamp" ? 14 : typeId === "disco_tile" ? 12 : typeId === "cocktail_table" ? 24 : 9)) % 4;
 	else if (spec.directionMap) frameIndex = spec.directionMap[primaryDir] ?? 0;
 	return {
-		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.webp",
+		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.png",
 		chromaKey: spec.chromaKey,
 		flipX,
 		frame: spec.frames[frameIndex],
@@ -26593,7 +26593,10 @@ var CUSTOM_DISTRICT_SHELL_ROOM_IDS = [
 	"cyber_gym",
 	"cyber_cinema",
 	"cyber_skate",
-	"cyber_garage"
+	"cyber_garage",
+	"cafe",
+	"lobby",
+	"market_district"
 ];
 var RAW_W = 1024;
 var RAW_H = 1024;
@@ -26631,6 +26634,42 @@ function buildShellConfig(params) {
 * each room's grid dimensions locked 1:1 to its painted floor tile grout lines.
 */
 var CUSTOM_DISTRICT_SHELL_CONFIGS = {
+	cafe: buildShellConfig({
+		roomId: "cafe",
+		shellSrc: "assets/sprites/rhc_cafe_shell_v2.webp",
+		width: 11,
+		height: 11,
+		rawFloorTopX: 512,
+		rawFloorTopY: 348,
+		rawFloorLeftX: 20,
+		rawFloorRightX: 1004,
+		rawFloorBotY: 878,
+		portal: { id: "cafe_none", label: "", targetRoomId: "central_plaza", triggerTiles: [], doorwayClickTiles: [], approachTile: { x: 0, y: 0 } }
+	}),
+	lobby: buildShellConfig({
+		roomId: "lobby",
+		shellSrc: "assets/sprites/rhc_lobby_shell_v2.webp",
+		width: 12,
+		height: 12,
+		rawFloorTopX: 512,
+		rawFloorTopY: 348,
+		rawFloorLeftX: 20,
+		rawFloorRightX: 1004,
+		rawFloorBotY: 878,
+		portal: { id: "lobby_none", label: "", targetRoomId: "central_plaza", triggerTiles: [], doorwayClickTiles: [], approachTile: { x: 0, y: 0 } }
+	}),
+	market_district: buildShellConfig({
+		roomId: "market_district",
+		shellSrc: "assets/sprites/rhc_market_shell_v2.webp",
+		width: 11,
+		height: 11,
+		rawFloorTopX: 512,
+		rawFloorTopY: 348,
+		rawFloorLeftX: 20,
+		rawFloorRightX: 1004,
+		rawFloorBotY: 878,
+		portal: { id: "market_district_none", label: "", targetRoomId: "central_plaza", triggerTiles: [], doorwayClickTiles: [], approachTile: { x: 0, y: 0 } }
+	}),
 	cyber_hospital: buildShellConfig({
 		roomId: "cyber_hospital",
 		shellSrc: "assets/cyber_hospital_shell.webp",
@@ -91372,7 +91411,7 @@ var HotelView = ({ player, coins, lastVisitedRoomId, secretRoomUnlocked, citizen
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "w-28 h-32 rounded-xl overflow-hidden shrink-0 border border-slate-700 bg-gradient-to-br from-slate-950 to-amber-950/70",
 							children: !failedImages["catalog"] ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: "assets/images/hypercity_furni_catalog_1795923977825.webp",
+								src: "assets/sprites/rhc_market_shell_v2.webp",
 								alt: "Real HyperCity Furni Collection",
 								referrerPolicy: "no-referrer",
 								loading: "lazy",
@@ -99147,7 +99186,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 		const usableCenterY = hudTopPad + usableH / 2;
 		if (isPlazaRoom) {
 			const focusPos = isoToScreen(CENTRAL_PLAZA_GRID_CONFIG.cameraFocusX, CENTRAL_PLAZA_GRID_CONFIG.cameraFocusY, CENTRAL_PLAZA_GRID_CONFIG.pitElevation * .45);
-			const fitScale = Math.min(isNarrow ? .85 : 1.05, Math.max(.45, Math.min(usableW / 2120, usableH / 1280)));
+			const fitScale = Math.min(isNarrow ? .85 : 1.05, Math.max(isNarrow ? .3 : ch < 500 ? .27 : .45, Math.min(usableW / 2120, usableH / (ch < 500 ? 760 : 1280))));
 			setCamera({
 				x: Math.round(usableCenterX - focusPos.x * fitScale),
 				y: Math.round(usableCenterY - focusPos.y * fitScale),
@@ -99157,7 +99196,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 		}
 		if (isPoliceRoom) {
 			const focusPos = isoToScreen(POLICE_STATION_GRID_CONFIG.cameraFocusX, POLICE_STATION_GRID_CONFIG.cameraFocusY, 0);
-			const fitScale = isNarrow ? Math.min(.56, Math.max(.45, Math.min(usableW / 860, usableH / 820))) : Math.min(1.05, Math.max(.58, Math.min(usableW / 1260, usableH / 960)));
+			const fitScale = isNarrow ? Math.min(.56, Math.max(.3, Math.min(usableW / 860, usableH / 820))) : Math.min(1.05, Math.max(ch < 500 ? .3 : .58, Math.min(usableW / 1260, usableH / 960)));
 			setCamera({
 				x: Math.round(usableCenterX - focusPos.x * fitScale),
 				y: Math.round(usableCenterY - focusPos.y * fitScale),
@@ -99167,7 +99206,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 		}
 		if (isTrainStationRoom(roomState.info)) {
 			const focusPos = isoToScreen(TRAIN_STATION_GRID_CONFIG.cameraFocusX, TRAIN_STATION_GRID_CONFIG.cameraFocusY, TRAIN_STATION_PLATFORM_Z);
-			const fitScale = Math.min(isNarrow ? .74 : .98, Math.max(.4, Math.min(usableW / 1960, usableH / 1120)));
+			const fitScale = Math.min(isNarrow ? .74 : .98, Math.max(isNarrow || ch < 500 ? .24 : .4, Math.min(usableW / 1960, usableH / (ch < 500 ? 760 : 1120))));
 			setCamera({
 				x: Math.round(usableCenterX - focusPos.x * fitScale),
 				y: Math.round(usableCenterY - focusPos.y * fitScale),
@@ -99180,7 +99219,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 		const roomIsoW = (rw + rh) * 32 + 48;
 		const roomIsoH = (rw + rh) * 16;
 		const totalVisualH = roomIsoH + wallHeadroom + slabFoot;
-		const fitScale = Math.min(isNarrow ? 1.25 : 1.5, Math.max(.55, Math.min(usableW / roomIsoW, usableH / totalVisualH)));
+		const fitScale = Math.min(isNarrow ? 1.25 : 1.5, Math.max(isNarrow || ch < 500 ? .36 : .55, Math.min(usableW / roomIsoW, usableH / totalVisualH)));
 		const midX = (rw - rh) * 16;
 		const midY = roomIsoH / 2 + (slabFoot - wallHeadroom) / 2;
 		setCamera({
@@ -99197,7 +99236,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 		const localY = anchorY ?? vh / 2;
 		const crispLock = Boolean(gameSettings.crispPixelLock);
 		setCamera((prev) => {
-			const rawTarget = Math.max(.5, Math.min(3, Number((prev.scale + deltaScale).toFixed(3))));
+			const rawTarget = Math.max(.22, Math.min(3, Number((prev.scale + deltaScale).toFixed(3))));
 			let nextScale = rawTarget;
 			if (crispLock) {
 				const tiers = [
@@ -99214,7 +99253,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 					const dir = deltaScale > 0 ? 1 : -1;
 					nextScale = tiers[Math.max(0, Math.min(tiers.length - 1, curIdx + dir))];
 				} else nextScale = snapZoomForPixelLock(rawTarget);
-			} else nextScale = Math.max(.55, Math.min(2.5, rawTarget));
+			} else nextScale = Math.max(.22, Math.min(2.5, rawTarget));
 			if (Math.abs(nextScale - prev.scale) < .001) return prev;
 			if (!crispLock) {
 				smoothZoomTargetRef.current = {
@@ -115226,7 +115265,7 @@ var FurniThumbnailCanvas = ({ typeId, width = 68, height = 64, scale = 1, origin
 				effectiveScale = Math.max(.28, fitScale);
 				computedOriginY = (height / effectiveScale + spriteH) / 2 - (sample.bottomOffsetY + 9);
 			}
-			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.webp";
+			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.png";
 			return {
 				effectiveScale,
 				computedOriginY,

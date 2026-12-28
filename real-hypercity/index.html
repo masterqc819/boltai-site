@@ -23,11 +23,13 @@
     <link rel="stylesheet" crossorigin href="assets/index-3r57UCia.css">
   <link rel="manifest" href="manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="registerSW.js"></script><style id="rhc-mobile-fix">
 @media (max-width:900px){
-  header{padding-left:12px!important;padding-right:12px!important;gap:8px!important}
-  header>a{font-size:15px!important}
-  header nav{gap:9px!important;font-size:11px!important}
-  header nav button.text-amber-300{font-size:0!important}
-  header nav button.text-amber-300::after{content:"GFX";font-size:11px}
+  header{padding-left:10px!important;padding-right:10px!important;gap:6px!important}
+  header>a{font-size:14px!important}
+  header nav{gap:7px!important;font-size:10.5px!important}
+  header nav button{min-height:40px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+  header>div>button:first-child{font-size:0!important;padding-left:8px!important;padding-right:8px!important;min-height:40px!important}
+  header>div>button:first-child kbd{display:none!important}
+  header>div>button:last-child{min-height:40px!important;white-space:nowrap!important}
   #rhc-local-badge{right:8px!important;font-size:10px!important;padding:4px 9px!important}
 }
 @media (max-width:900px) and (max-height:560px){
@@ -40,11 +42,10 @@
 }
 </style><!-- perf-diet: preload hero art, lazy-load the rest (inject in <head>) -->
 <link rel="preload" as="image" href="assets/images/hypercity_hotel_view_1795923975376.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/images/hypercity_grand_lobby_1795923975329.webp" fetchpriority="high">
 <script>
 /* perf-diet lazy layer: non-critical bundle images load lazily; hero stays eager. */
 (function(){function tag(){document.querySelectorAll('img:not([loading])').forEach(function(i){
-  i.loading=/hotel_view|grand_lobby|central/i.test(i.src||'')?'eager':'lazy';
+  i.loading=/hotel_view|rhc_lobby_shell|rhc_cafe_shell|central/i.test(i.src||'')?'eager':'lazy';
   i.decoding='async';});}
   new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true});tag();})();
 </script>
@@ -2236,13 +2237,15 @@ window.RHC_PETS={
   [data-rhc="roominfo"]{top:46px!important}
   /* tour: 40px chip, expand on tap (declutter rhc-show-tour).
      Width fits content: 104px clipped "Tour · 0/4 Skip" (2026-12-27). */
-  [data-rhc="tour"]{width:max-content!important;max-width:min(168px,46vw)!important;max-height:40px!important;
+  [data-rhc="tour"]{width:max-content!important;max-width:min(230px,62vw)!important;max-height:40px!important;
+    left:max(8px,env(safe-area-inset-left))!important;
     font-size:10px!important;padding:4px 10px!important;opacity:.92;box-sizing:border-box!important}
   [data-rhc="tour"] *{font-size:10px!important;white-space:nowrap!important}
   [data-rhc="tour"] button{padding:2px 4px!important;min-height:32px!important}
   html.rhc-show-tour [data-rhc="tour"]{max-width:220px!important;max-height:none!important}
   /* guide card compact */
-  [data-rhc="guide"]{max-width:calc(100vw - 16px)!important}
+  /* guide card leaves the right-edge stack (gear/People) and its own Skip clear */
+  [data-rhc="guide"]{max-width:calc(100vw - 118px)!important;margin-right:auto!important}
   [data-rhc="guide"] p{font-size:13px!important;line-height:1.35!important}
   /* bottom: ONE row chat + dock, 48px band */
   [data-rhc="hud"]>div:last-child{flex-direction:row!important;align-items:flex-end!important;gap:6px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
@@ -2257,17 +2260,23 @@ window.RHC_PETS={
   [data-rhc="chathist"]>div:last-child{max-height:30dvh!important;font-size:12px!important}
   [data-rhc="chathist"] button{min-height:40px!important;font-size:12px!important}
   [data-rhc="dock"]{padding:2px!important;gap:1px!important;flex:none!important;width:max-content!important;margin-left:0!important}
-  [data-rhc="dock"] button{min-height:44px!important;min-width:44px!important;width:44px!important;flex:0 0 44px!important;padding:1px 2px!important;font-size:10px!important}
+  [data-rhc="dock"] button{min-height:44px!important;min-width:44px!important;width:auto!important;flex:0 0 auto!important;padding:1px 6px!important;font-size:9.5px!important;white-space:nowrap!important;overflow:visible!important}
+  [data-rhc="dock"] button span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
   [data-rhc="dock"] svg{width:20px!important;height:20px!important}
-  /* right edge: People 44 round, eye 40, gear merged into eye long-press */
-  #rhc-soc-launch{right:max(6px,env(safe-area-inset-right))!important;bottom:58px!important;
+  /* right edge stack (bottom up): People 44, eye 40, FX 44, profile 40;
+     gear 40 sits left of People. Every slot clear of the next, all tappable. */
+  #rhc-soc-launch{right:max(6px,env(safe-area-inset-right))!important;bottom:56px!important;
     width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;
     font-size:0!important;justify-content:center!important}
   #rhc-soc-launch>span:not(#rhc-soc-dot){display:none!important}
   #rhc-soc-launch::after{content:attr(data-count);position:absolute;top:-4px;right:-4px;background:#0891b2;color:#fff;border-radius:999px;font-size:9px;font-weight:700;padding:1px 5px}
   #rhc-soc-launch-count{font-size:9px!important;position:absolute!important;top:-4px!important;right:-4px!important}
-  #rhc-eye{right:max(8px,env(safe-area-inset-right))!important;bottom:110px!important;width:40px!important;height:40px!important}
-  #rhc-mega-gear{display:none!important}
+  #rhc-eye{right:max(8px,env(safe-area-inset-right))!important;bottom:106px!important;width:40px!important;height:40px!important}
+  html.rhc-inroom #rhc-mega-gear{display:flex!important;right:calc(max(6px,env(safe-area-inset-right)) + 50px)!important;
+    bottom:58px!important;width:40px!important;height:40px!important;z-index:41!important}
+  html.rhc-hud-hidden #rhc-mega-gear,html.rhc-fx-photo #rhc-mega-gear{display:none!important}
+  #rhc-fx-btn{bottom:152px!important}
+  #rhc-uia-profile-btn{bottom:202px!important}
   #rhc-soc-panel{right:4px!important;top:4px!important;bottom:4px!important;width:min(360px,94vw)!important}
   .rhc-soc-tab{min-height:40px!important;font-size:12px!important}
   /* eye hides EVERYTHING incl tour/guide/toasts/chips/people */
@@ -2299,8 +2308,8 @@ window.RHC_PETS={
 }
 /* short landscape incl 740x360: bottom bar always on-screen */
 @media (max-width:900px) and (max-height:500px){
-  [data-rhc="chatcol"]{max-width:52vw!important}
-  [data-rhc="dock"] button{min-width:42px!important}
+  [data-rhc="chatcol"]{max-width:50vw!important}
+  [data-rhc="dock"] button{min-width:44px!important;padding:1px 5px!important}
   #rhc-events-chip{top:44px!important}
   [data-rhc="events"]{top:44px!important}
 }
@@ -2311,8 +2320,11 @@ window.RHC_PETS={
   [data-rhc="chatform"] button{min-height:38px!important;min-width:38px!important}
   [data-rhc="dock"] button{min-height:42px!important;min-width:40px!important;font-size:9px!important}
   [data-rhc="dock"] svg{width:18px!important;height:18px!important}
-  #rhc-soc-launch{bottom:52px!important}
+  #rhc-soc-launch{bottom:54px!important}
   #rhc-eye{bottom:104px!important}
+  html.rhc-inroom #rhc-mega-gear{bottom:56px!important}
+  #rhc-fx-btn{bottom:150px!important}
+  #rhc-uia-profile-btn{bottom:200px!important}
 }
 /* portrait */
 @media (max-width:560px) and (orientation:portrait){
@@ -2321,22 +2333,32 @@ window.RHC_PETS={
   [data-rhc="chatcol"]{width:100%!important;max-width:100%!important}
   [data-rhc="dock"]{align-self:flex-end!important;max-width:100%!important;overflow-x:auto!important}
   [data-rhc="dock"] button{min-width:44px!important;font-size:9px!important}
-  [data-rhc="tour"]{max-width:96px!important}
+  [data-rhc="tour"]{max-width:min(230px,62vw)!important}
   [data-rhc="guide"]{max-height:120px!important;overflow-y:auto!important}
-  #rhc-events-chip{top:44px!important}
-  [data-rhc="events"]{top:44px!important;max-width:92vw!important}
-  [data-rhc="events"]>*{max-width:92vw!important}
+  #rhc-events-chip{top:44px!important;max-width:calc(100vw - 12px)!important}
+  [data-rhc="events"]{top:44px!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important}
+  [data-rhc="events"]>*{max-width:calc(100vw - 16px)!important;height:auto!important;min-height:28px!important;
+    white-space:normal!important;text-overflow:clip!important;text-align:center!important;line-height:1.3!important}
   #rhc-soc-launch{bottom:118px!important}
-  #rhc-eye{bottom:170px!important}
+  #rhc-eye{bottom:168px!important}
+  html.rhc-inroom #rhc-mega-gear{bottom:120px!important}
+  #rhc-fx-btn{bottom:214px!important}
+  #rhc-uia-profile-btn{bottom:264px!important}
   #rhc-soc-panel{width:calc(100vw - 8px)!important}
   #rhc-mega-rotate{bottom:118px!important;left:8px!important;transform:none!important;
-    max-width:calc(100vw - 76px)!important;font-size:12px!important;padding:2px 4px 2px 10px!important}
+    max-width:calc(100vw - 124px)!important;font-size:12px!important;line-height:1.3!important;
+    padding:2px 4px 2px 10px!important;box-sizing:border-box!important}
   #rhc-mega-rotate button{width:40px!important;height:40px!important;min-width:40px!important}
   [data-rhc-mega-window]{width:calc(100vw - 16px)!important}
 }
 /* landing landscape: hero smaller, console slim */
 @media (max-width:900px) and (orientation:landscape){
   html:not(.rhc-inroom) h1{font-size:28px!important;line-height:1.1!important}
+}
+/* panels never bottom-clipped on mobile: list area scrolls, footer stays */
+@media (max-width:900px){
+  #rhc-mega-nav,#rhc-mega-games{max-height:calc(100dvh - 16px)!important}
+  #rhc-mega-navlist{min-height:0!important;flex:1 1 auto!important}
 }
 </style>
 <script id="rhc-mobile-js">
@@ -2424,6 +2446,2415 @@ new MutationObserver(function(){
   requestAnimationFrame(function(){pending=false;try{scan();}catch(err){}});
 }).observe(document.documentElement,{childList:true,subtree:true});
 try{scan();}catch(err){}
+})();
+</script>
+<!-- Real HyperCity GFX FX layer (Track D, Yannick 2026-12-27 mega UI+GFX
+     items 12,13,14,16,17,18,20). Coordinator: inject AFTER mega-mobile.html,
+     before </body> (classic script). Self-contained, prefix rhc-fx-.
+     12 avatar hi-res: sharpened same-size atlases in gfx-fx-assets/ are
+        drop-in replacements (frame coords unchanged) + rendering toggle +
+        expression glyph bubbles over own avatar (WS-tracked, pets-style
+        projection). 13 furni hi-res: sharpened furni/rotpack atlases,
+        same drop-in. 14 lighting: neon glow/flicker overlays, floor sheen,
+        enhanced pet shadow (avatar shadow already in bundle pxShadow).
+     16 particles canvas (sakura/rain/confetti/sparkles, capped).
+     17 day/night tint by local time + manual override + window glow.
+     18 bloom/vignette off/low/high (low=overlay only, S25-safe).
+     20 photo mode: hide UI, filters, capture game canvas to a download
+        card (honest fallback if canvas readback is blank/tainted).
+     Settings persisted rhc_fx_settings_v1. Reduced-motion respected.
+     QA: ?rhc_fx_demo=night,sakura,high,photo  window.RHC_FX.state()/set() -->
+<style id="rhc-fx-style">
+#rhc-fx-tint,#rhc-fx-glow,#rhc-fx-vig,#rhc-fx-parts{position:fixed;inset:0;pointer-events:none}
+#rhc-fx-tint{z-index:30;transition:background 1.2s ease}
+#rhc-fx-glow{z-index:31;mix-blend-mode:screen;transition:opacity 1.2s ease}
+#rhc-fx-parts{z-index:32}
+#rhc-fx-vig{z-index:33;transition:opacity .4s ease}
+html.rhc-hud-hidden #rhc-fx-btn{display:none!important}
+html.rhc-fx-photo [data-rhc="hud"],html.rhc-fx-photo [data-rhc="roominfo"],
+html.rhc-fx-photo [data-rhc="rightbar"],html.rhc-fx-photo [data-rhc="zoombar"],
+html.rhc-fx-photo [data-rhc="tour"],html.rhc-fx-photo #rhc-local-badge,
+html.rhc-fx-photo #rhc-eye,html.rhc-fx-photo #rhc-mega-gear,
+html.rhc-fx-photo #rhc-events-chip,html.rhc-fx-photo #rhc-fx-btn,
+html.rhc-fx-photo #rhc-soc-launch,html.rhc-fx-photo #rhc-uia-profile-btn,
+html.rhc-fx-photo #rhc-mega-rotate,html.rhc-fx-photo #rhc-gfx-billboard,
+html.rhc-fx-photo #rhc-soc-companion,html.rhc-fx-photo [data-rhc="npcchip"],
+html.rhc-fx-photo .rhc-uia-toast,html.rhc-fx-photo #rhc-uib-toast,
+html.rhc-fx-photo #rhc-mega-toast,html.rhc-fx-photo .rhc-soc-toast{display:none!important}
+/* 12/13 sharper rendering */
+html.rhc-fx-smooth canvas{image-rendering:auto}
+html.rhc-fx-pixel canvas{image-rendering:pixelated}
+html.rhc-fx-smooth img{image-rendering:auto}
+html.rhc-fx-pixel img{image-rendering:pixelated}
+/* 18 high bloom: filter on game canvas only (never HUD) */
+html.rhc-fx-bloom-high canvas.rhc-fx-gamecanvas{filter:saturate(1.18) contrast(1.06) brightness(1.04)}
+/* 14 enhanced pet contact shadow (pets layer draws its own; deepen it) */
+.rhc-pet-shadow{background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 72%)!important}
+/* expression + own-avatar ground glow */
+#rhc-fx-actor{position:fixed;inset:0;z-index:34;pointer-events:none;overflow:hidden}
+.rhc-fx-expr{position:absolute;transform:translate(-50%,-100%);background:rgba(248,250,252,.96);
+  color:#0f172a;border-radius:999px;padding:2px 10px;font:700 15px Inter,system-ui,sans-serif;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap;animation:rhcFxPop .25s ease}
+@keyframes rhcFxPop{from{transform:translate(-50%,-80%) scale(.7);opacity:0}}
+.rhc-fx-ground{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(34,211,238,.30),rgba(34,211,238,0) 70%)}
+/* launcher + panel */
+#rhc-fx-btn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:158px;z-index:41;width:44px;height:44px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;color:#a5f3fc;background:rgba(2,6,16,.72);
+  border:1px solid rgba(103,232,249,.45);cursor:pointer;padding:0;font:700 11px Inter,system-ui,sans-serif;
+  letter-spacing:.06em}
+html.rhc-inroom #rhc-fx-btn{display:flex}
+#rhc-fx-panel{position:fixed;right:8px;top:56px;bottom:64px;z-index:82;width:min(320px,94vw);
+  max-height:none;overflow-y:auto;overscroll-behavior:contain;display:none;flex-direction:column;
+  background:rgba(4,10,24,.97);border:1px solid rgba(103,232,249,.35);border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);color:#e2e8f0;font:400 13px/1.45 Inter,system-ui,sans-serif}
+#rhc-fx-panel.rhc-fx-open{display:flex}
+#rhc-fx-panel .rhc-fx-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 4px}
+#rhc-fx-panel h2{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;color:#a5f3fc;text-transform:uppercase}
+#rhc-fx-panel .rhc-fx-x{border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.8);color:#cbd5e1;
+  border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:15px}
+.rhc-fx-row{padding:7px 14px}
+.rhc-fx-row .rhc-fx-lab{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:5px}
+.rhc-fx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.rhc-fx-chip{border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1;border-radius:999px;
+  padding:6px 12px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px;min-width:44px}
+.rhc-fx-chip.rhc-fx-on{background:rgba(8,145,178,.55);color:#fff;border-color:rgba(103,232,249,.75)}
+.rhc-fx-wide{width:100%;border:1px solid rgba(103,232,249,.5);background:rgba(8,47,73,.9);color:#cffafe;
+  border-radius:12px;padding:10px 14px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;min-height:46px}
+.rhc-fx-note{color:#64748b;font-size:11px;padding:2px 14px 12px}
+/* photo bar */
+#rhc-fx-photobar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  z-index:83;display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  background:rgba(4,10,24,.94);border:1px solid rgba(103,232,249,.4);border-radius:22px;
+  padding:8px 10px;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;font:600 12px Inter,system-ui,sans-serif;color:#e2e8f0}
+html.rhc-fx-photo #rhc-fx-photobar{display:flex}
+#rhc-fx-photobar button{border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1;
+  border-radius:999px;padding:8px 13px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;
+  min-height:44px;white-space:nowrap}
+#rhc-fx-photobar button.rhc-fx-on{background:rgba(8,145,178,.55);color:#fff;border-color:rgba(103,232,249,.75)}
+#rhc-fx-shutter{background:#e0f2fe!important;color:#082f49!important;border-color:#e0f2fe!important;font-weight:800!important}
+#rhc-fx-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:95;display:none;
+  background:rgba(4,10,24,.95);border:1px solid rgba(103,232,249,.5);color:#cffafe;border-radius:999px;
+  padding:8px 16px;font:600 12.5px Inter,system-ui,sans-serif;max-width:92vw;text-align:center}
+#rhc-fx-toast.rhc-fx-on{display:block}
+@media (max-width:900px){
+  #rhc-fx-btn{bottom:152px}
+  #rhc-fx-panel{top:8px;bottom:8px;width:min(320px,94vw);max-height:none}
+  #rhc-fx-photobar button{padding:8px 11px}
+}
+@media (max-width:560px) and (orientation:portrait){
+  #rhc-fx-btn{bottom:214px}
+  #rhc-fx-panel{left:8px;right:8px;width:auto;top:56px;bottom:118px}
+  #rhc-fx-photobar{bottom:max(10px,env(safe-area-inset-bottom))}
+  #rhc-fx-photobar button{min-height:42px;padding:7px 10px;font-size:11.5px}
+}
+@media (max-height:430px){
+  #rhc-fx-panel{top:6px;bottom:6px;max-height:none}
+  #rhc-fx-btn{bottom:152px}
+}
+@media (prefers-reduced-motion:reduce){
+  #rhc-fx-tint,#rhc-fx-glow,#rhc-fx-vig{transition:none}
+  .rhc-fx-expr{animation:none}
+}
+</style>
+<div id="rhc-fx-tint" aria-hidden="true"></div>
+<div id="rhc-fx-glow" aria-hidden="true"></div>
+<canvas id="rhc-fx-parts" aria-hidden="true"></canvas>
+<div id="rhc-fx-vig" aria-hidden="true"></div>
+<div id="rhc-fx-actor" aria-hidden="true"></div>
+<button id="rhc-fx-btn" type="button" aria-label="Graphics effects">FX</button>
+<div id="rhc-fx-panel" role="dialog" aria-label="Graphics effects"></div>
+<div id="rhc-fx-photobar" role="toolbar" aria-label="Photo mode"></div>
+<div id="rhc-fx-toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+if(window.__rhcFx)return; window.__rhcFx=1;
+var H=document.documentElement;
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var qs=new URLSearchParams(location.search);
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=Object.assign({particles:reduced?'off':'sparkles',daynight:'auto',bloom:'low',
+  lighting:true,render:'smooth',photoFilter:'none'},lsGet('rhc_fx_settings_v1',{}));
+var demo=(qs.get('rhc_fx_demo')||'').split(',').filter(Boolean);
+demo.forEach(function(d){
+  if(['sakura','rain','confetti','sparkles','off'].indexOf(d)>-1)S.particles=d;
+  if(['day','dusk','night','dawn'].indexOf(d)>-1)S.daynight=d;
+  if(['low','high'].indexOf(d)>-1)S.bloom=d;
+  if(d==='bloomoff')S.bloom='off';
+});
+function save(){lsSet('rhc_fx_settings_v1',S)}
+var tint=document.getElementById('rhc-fx-tint'),glow=document.getElementById('rhc-fx-glow'),
+    vig=document.getElementById('rhc-fx-vig'),parts=document.getElementById('rhc-fx-parts'),
+    actor=document.getElementById('rhc-fx-actor'),panel=document.getElementById('rhc-fx-panel'),
+    btn=document.getElementById('rhc-fx-btn'),photobar=document.getElementById('rhc-fx-photobar'),
+    toastEl=document.getElementById('rhc-fx-toast');
+var toastT=null;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('rhc-fx-on');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('rhc-fx-on')},3400)}
+
+/* ---------- 17 day/night + 14 lighting ---------- */
+function phaseNow(){
+  if(S.daynight!=='auto')return S.daynight;
+  var h=new Date().getHours();
+  if(h>=6&&h<8)return'dawn'; if(h>=8&&h<18)return'day';
+  if(h>=18&&h<21)return'dusk'; return'night';
+}
+var PHASES={
+ dawn:{tint:'linear-gradient(180deg,rgba(251,146,60,.14),rgba(30,27,75,.10) 70%)',
+   glow:'radial-gradient(60% 34% at 50% 0%,rgba(253,186,116,.35),transparent 70%)',go:.55},
+ day:{tint:'linear-gradient(180deg,rgba(125,211,252,.05),transparent 55%)',
+   glow:'radial-gradient(70% 40% at 50% 0%,rgba(186,230,253,.22),transparent 70%)',go:.4},
+ dusk:{tint:'linear-gradient(180deg,rgba(124,58,237,.16),rgba(249,115,22,.10) 75%)',
+   glow:'radial-gradient(46% 30% at 18% 12%,rgba(244,114,182,.4),transparent 70%),'+
+        'radial-gradient(46% 30% at 82% 12%,rgba(34,211,238,.4),transparent 70%)',go:.8},
+ night:{tint:'linear-gradient(180deg,rgba(8,15,45,.42),rgba(4,8,28,.30) 78%)',
+   glow:'radial-gradient(40% 26% at 16% 14%,rgba(251,191,36,.42),transparent 70%),'+
+        'radial-gradient(40% 26% at 84% 14%,rgba(251,191,36,.38),transparent 70%),'+
+        'radial-gradient(52% 34% at 50% 6%,rgba(34,211,238,.34),transparent 72%)',go:1}
+};
+var flickerT=null;
+function applyLighting(){
+  var p=PHASES[phaseNow()]||PHASES.day;
+  tint.style.background=S.lighting?p.tint:'transparent';
+  /* neon side glows + floor sheen layered over phase glow */
+  glow.style.background=p.glow+','+
+    'radial-gradient(34% 46% at 2% 42%,rgba(236,72,153,.20),transparent 72%),'+
+    'radial-gradient(34% 46% at 98% 42%,rgba(34,211,238,.22),transparent 72%),'+
+    'linear-gradient(180deg,transparent 62%,rgba(103,232,249,.10) 88%,rgba(167,139,250,.12))';
+  glow.style.opacity=S.lighting?String(p.go):'0';
+  clearInterval(flickerT);
+  if(S.lighting&&!reduced&&(phaseNow()==='night'||phaseNow()==='dusk')){
+    flickerT=setInterval(function(){ /* subtle neon flicker, never strobe */
+      glow.style.opacity=String(p.go*(0.92+Math.random()*0.08));
+    },420);
+  }
+}
+/* ---------- 18 bloom / vignette ---------- */
+function applyBloom(){
+  H.classList.toggle('rhc-fx-bloom-high',S.bloom==='high');
+  if(S.bloom==='off'){vig.style.background='transparent';vig.style.opacity='0'}
+  else if(S.bloom==='low'){
+    vig.style.background='radial-gradient(ellipse at center,transparent 58%,rgba(2,6,18,.38) 100%)';
+    vig.style.opacity='1';
+  }else{
+    vig.style.background='radial-gradient(ellipse at center,rgba(186,230,253,.10) 0%,transparent 46%,rgba(2,6,18,.52) 100%)';
+    vig.style.opacity='1';
+  }
+  tagGameCanvas();
+}
+function tagGameCanvas(){
+  var best=null,area=0;
+  document.querySelectorAll('canvas').forEach(function(c){
+    if(c.id==='rhc-fx-parts')return;
+    var r=c.getBoundingClientRect(),a=r.width*r.height;
+    if(a>area){area=a;best=c}
+  });
+  document.querySelectorAll('canvas.rhc-fx-gamecanvas').forEach(function(c){
+    if(c!==best)c.classList.remove('rhc-fx-gamecanvas')});
+  if(best)best.classList.add('rhc-fx-gamecanvas');
+  return best;
+}
+function applyRender(){
+  H.classList.toggle('rhc-fx-smooth',S.render==='smooth');
+  H.classList.toggle('rhc-fx-pixel',S.render==='pixel');
+}
+/* ---------- 16 particles ---------- */
+var pctx=parts.getContext('2d'),plist=[],praf=null,plast=0;
+function pCap(){return innerWidth<=900?60:140}
+function pResize(){
+  var dpr=Math.min(devicePixelRatio||1,innerWidth<=900?1.5:2);
+  parts.width=Math.round(innerWidth*dpr);parts.height=Math.round(innerHeight*dpr);
+  parts.style.width=innerWidth+'px';parts.style.height=innerHeight+'px';
+  pctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function pSpawn(init){
+  var t=S.particles,W=innerWidth,Hh=innerHeight;
+  var p={x:Math.random()*W,y:init?Math.random()*Hh:-12,
+    s:2+Math.random()*4,ph:Math.random()*6.28,rot:Math.random()*6.28,
+    vr:(Math.random()-.5)*.04,hue:Math.random()};
+  if(t==='sakura'){p.vy=.35+Math.random()*.55;p.vx=-.25+Math.random()*.2;p.s=3.5+Math.random()*4.5}
+  else if(t==='rain'){p.vy=9+Math.random()*6;p.vx=-1.6;p.s=10+Math.random()*10}
+  else if(t==='confetti'){p.vy=1+Math.random()*1.6;p.vx=(Math.random()-.5)*.8;p.s=4+Math.random()*5}
+  else{p.vy=-.12-Math.random()*.3;p.vx=(Math.random()-.5)*.15;p.s=1.2+Math.random()*2.2}
+  return p;
+}
+function pStep(ts){
+  if(S.particles==='off'||document.hidden){praf=null;pctx.clearRect(0,0,innerWidth,innerHeight);return}
+  var dt=Math.min(50,ts-plast||16);plast=ts;
+  var cap=pCap();
+  while(plist.length<cap)plist.push(pSpawn(true));
+  if(plist.length>cap)plist.length=cap;
+  pctx.clearRect(0,0,innerWidth,innerHeight);
+  var t=S.particles;
+  for(var i=0;i<plist.length;i++){var p=plist[i];
+    p.ph+=dt*.0016;p.rot+=p.vr*dt*.06;
+    p.x+=p.vx*dt*.06+Math.sin(p.ph)* (t==='sakura'?.7:.15);
+    p.y+=p.vy*dt*.06;
+    if(p.y>innerHeight+16||p.y<-20||p.x<-20||p.x>innerWidth+20){plist[i]=pSpawn(false);continue}
+    pctx.save();pctx.translate(p.x,p.y);pctx.rotate(p.rot);
+    if(t==='sakura'){pctx.fillStyle='rgba(249,168,212,'+(.55+p.hue*.4)+')';
+      pctx.beginPath();pctx.ellipse(0,0,p.s,p.s*.62,0,0,6.29);pctx.fill()}
+    else if(t==='rain'){pctx.strokeStyle='rgba(165,243,252,.5)';pctx.lineWidth=1.2;
+      pctx.beginPath();pctx.moveTo(0,0);pctx.lineTo(2.5,p.s);pctx.stroke()}
+    else if(t==='confetti'){
+      pctx.fillStyle=['#22d3ee','#f472b6','#facc15','#a78bfa','#34d399'][Math.floor(p.hue*5)%5];
+      pctx.globalAlpha=.85;pctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+    else{var tw=.35+.65*Math.abs(Math.sin(p.ph*2));
+      pctx.fillStyle='rgba(165,243,252,'+(.75*tw)+')';
+      pctx.beginPath();pctx.arc(0,0,p.s,0,6.29);pctx.fill();
+      pctx.fillStyle='rgba(255,255,255,'+(.9*tw)+')';
+      pctx.beginPath();pctx.arc(0,0,p.s*.45,0,6.29);pctx.fill()}
+    pctx.restore();
+  }
+  praf=requestAnimationFrame(pStep);
+}
+function applyParticles(){
+  plist=[];pResize();
+  if(S.particles!=='off'&&!praf&&!document.hidden){plast=0;praf=requestAnimationFrame(pStep)}
+  if(S.particles==='off')pctx.clearRect(0,0,innerWidth,innerHeight);
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&S.particles!=='off'&&!praf){plast=0;praf=requestAnimationFrame(pStep)}});
+var rszT=null;
+addEventListener('resize',function(){clearTimeout(rszT);rszT=setTimeout(function(){
+  pResize();if(cam.roomId)fitCamera(cam.roomId)},180)});
+
+/* ---------- 12 expressions + ground glow: own-avatar tracking ----------
+   Projection replicates bundle fit-camera (same approach as mega-pets). */
+var ROOM_DIMS={central_plaza:[29,29],lobby:[12,12],cafe:[11,11],pool:[12,10],
+ disco:[10,10],skyline_helipad:[13,13],guest_suite:[8,8],guest_patio:[9,9],
+ guest_basement:[9,9],guest_vip_bedroom:[8,8],market_district:[11,11],
+ city_precinct:[30,25],cyber_hospital:[14,14],cyber_gym:[16,16],
+ cyber_cinema:[16,16],cyber_skate:[12,12],cyber_garage:[18,18],
+ secret_undercroft:[11,11]};
+var cam={x:0,y:0,scale:1,roomId:null},selfId=null,selfPos=null,exprEl=null,exprT=null,groundEl=null;
+function fitCamera(roomId){
+  var cw=innerWidth,ch=innerHeight,dims=ROOM_DIMS[roomId]||[12,12],rw=dims[0],rh=dims[1];
+  var narrow=cw<640,hudTop=narrow?58:72,hudBot=narrow?132:96;
+  var usableW=Math.max(200,cw-(narrow?16:96)),usableH=Math.max(200,ch-hudTop-hudBot);
+  var cx=cw/2,cy=hudTop+usableH/2,scale,fx,fy;
+  if(roomId==='central_plaza'){fx=0;fy=29*16+19.44;
+    scale=Math.min(narrow?.85:1.05,Math.max(.45,Math.min(usableW/2120,usableH/1280)));}
+  else{var roomIsoW=(rw+rh)*32+48,roomIsoH=(rw+rh)*16,totalH=roomIsoH+96+42;
+    scale=Math.min(narrow?1.25:1.5,Math.max(.55,Math.min(usableW/roomIsoW,usableH/totalH)));
+    fx=(rw-rh)*16;fy=roomIsoH/2+(42-96)/2;}
+  scale=Number(scale.toFixed(3));
+  cam={x:Math.round(cx-fx*scale),y:Math.round(cy-fy*scale),scale:scale,roomId:roomId};
+}
+function project(gx,gy,elev){
+  return{x:cam.x+(gx-gy)*32*cam.scale,y:cam.y+((gx+gy)*16-(elev||0)*32)*cam.scale};
+}
+var drag=null;
+addEventListener('pointerdown',function(e){
+  if(e.target.closest&&e.target.closest('#rhc-fx-panel,#rhc-fx-photobar,button,input,textarea,select,a'))return;
+  drag={x:e.clientX,y:e.clientY,camX:cam.x,camY:cam.y,moved:false};
+},true);
+addEventListener('pointermove',function(e){
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.hypot(dx,dy)>5)drag.moved=true;
+  if(drag.moved){cam.x=Math.round(drag.camX+dx);cam.y=Math.round(drag.camY+dy);placeActor()}
+},true);
+addEventListener('pointerup',function(){drag=null},true);
+addEventListener('wheel',function(e){
+  if(e.target.closest&&e.target.closest('#rhc-fx-panel'))return;
+  var step=e.ctrlKey?Math.min(.22,Math.max(.03,Math.abs(e.deltaY)*.012)):.14;
+  var next=Math.max(.5,Math.min(3,Number((cam.scale+(e.deltaY>0?-step:step)).toFixed(3))));
+  if(Math.abs(next-cam.scale)<1e-4)return;
+  var wx=(e.clientX-cam.x)/cam.scale,wy=(e.clientY-cam.y)/cam.scale;
+  cam.scale=next;cam.x=e.clientX-wx*next;cam.y=e.clientY-wy*next;placeActor();
+},{passive:true,capture:true});
+function placeActor(){
+  if(!selfPos||!cam.roomId)return;
+  var p=project(selfPos.x,selfPos.y,selfPos.elev);
+  if(groundEl&&S.lighting){
+    var w=74*cam.scale;
+    groundEl.style.display='block';
+    groundEl.style.left=p.x+'px';groundEl.style.top=(p.y+6*cam.scale)+'px';
+    groundEl.style.width=w+'px';groundEl.style.height=(w*.36)+'px';
+  }else if(groundEl)groundEl.style.display='none';
+  if(exprEl){exprEl.style.left=p.x+'px';exprEl.style.top=(p.y-118*cam.scale)+'px'}
+}
+function showExpr(glyph){
+  if(!exprEl){exprEl=document.createElement('div');exprEl.className='rhc-fx-expr';actor.appendChild(exprEl)}
+  exprEl.textContent=glyph;exprEl.style.display='block';
+  if(!selfPos){ /* offline / not tracked yet: float over lower-centre, honest fallback */
+    exprEl.style.left=(innerWidth/2)+'px';exprEl.style.top=(innerHeight*.62)+'px';
+  }else placeActor();
+  clearTimeout(exprT);exprT=setTimeout(function(){if(exprEl)exprEl.style.display='none'},2600);
+}
+function noteSelf(p,roomId){
+  if(!p)return;
+  if(roomId&&roomId!==cam.roomId){cam.roomId=roomId;fitCamera(roomId)}
+  if(typeof p.gridX==='number'&&typeof p.gridY==='number')
+    selfPos={x:p.gridX,y:p.gridY,elev:p.elevation||0};
+  placeActor();
+}
+(function(){
+  var OrigWS=window.WebSocket;if(!OrigWS)return;
+  window.WebSocket=function(url,protocols){
+    var ws=protocols?new OrigWS(url,protocols):new OrigWS(url);
+    if(String(url).indexOf('real-hypercity-server')>-1){
+      ws.addEventListener('message',function(ev){
+        try{var m=JSON.parse(ev.data);
+          if(m.type==='sync_room'&&m.room&&Array.isArray(m.room.players)){
+            var me=m.room.players.filter(function(p){return p.id===selfId})[0];
+            if(me)noteSelf(me,m.roomId);
+          }
+          if(m.type==='move'&&m.playerId===selfId&&typeof m.targetX==='number')
+            {selfPos={x:m.targetX,y:m.targetY,elev:(selfPos&&selfPos.elev)||0};placeActor()}
+        }catch(e){}
+      });
+      var origSend=ws.send.bind(ws);
+      ws.send=function(data){
+        try{var m=JSON.parse(data);
+          if(m.type==='join'&&m.player){selfId=m.player.id;noteSelf(m.player,m.roomId)}
+          if(m.type==='move'&&typeof m.targetX==='number')
+            {selfPos={x:m.targetX,y:m.targetY,elev:(selfPos&&selfPos.elev)||0};placeActor()}
+          if(m.type==='update_player')noteSelf(m.player);
+        }catch(e){}
+        return origSend(data);
+      };
+    }
+    return ws;
+  };
+  window.WebSocket.prototype=OrigWS.prototype;
+  window.WebSocket.CONNECTING=OrigWS.CONNECTING;window.WebSocket.OPEN=OrigWS.OPEN;
+  window.WebSocket.CLOSING=OrigWS.CLOSING;window.WebSocket.CLOSED=OrigWS.CLOSED;
+})();
+groundEl=document.createElement('div');groundEl.className='rhc-fx-ground';
+groundEl.style.display='none';actor.appendChild(groundEl);
+
+/* ---------- 20 photo mode ---------- */
+var FILTERS={none:'none',warm:'sepia(.35) saturate(1.25) contrast(1.05)',
+ neon:'saturate(1.55) contrast(1.12) hue-rotate(-8deg)',
+ mono:'grayscale(1) contrast(1.12)',vintage:'sepia(.55) contrast(.95) brightness(1.05)'};
+function setPhoto(on){
+  H.classList.toggle('rhc-fx-photo',on);
+  panel.classList.remove('rhc-fx-open');
+  var c=tagGameCanvas();
+  if(c)c.style.filter=on&&FILTERS[S.photoFilter]!=='none'?FILTERS[S.photoFilter]:'';
+  renderPhotobar();
+}
+function captureCard(){
+  var src=tagGameCanvas();
+  if(!src){toast('No game canvas found yet — enter a room first.');return}
+  var W=1280,Hh=800,out=document.createElement('canvas');out.width=W;out.height=Hh;
+  var x=out.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#0b1e3a');g.addColorStop(1,'#050811');
+  x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  var pad=28,iw=W-pad*2,ih=Hh-150;
+  var blank=true;
+  try{
+    var prev=src.style.filter;src.style.filter='';
+    x.save();x.beginPath();x.rect(pad,pad,iw,ih);x.clip();
+    if(FILTERS[S.photoFilter]!=='none')x.filter=FILTERS[S.photoFilter];
+    /* cover-fit the game canvas */
+    var sr=src.width/src.height,dr=iw/ih,sw,sh,sx,sy;
+    if(sr>dr){sh=src.height;sw=sh*dr;sx=(src.width-sw)/2;sy=0}
+    else{sw=src.width;sh=sw/dr;sx=0;sy=(src.height-sh)/2}
+    x.drawImage(src,sx,sy,sw,sh,pad,pad,iw,ih);
+    x.restore();src.style.filter=prev;
+    var px=x.getImageData(pad+iw/2,pad+ih/2,1,1).data;
+    blank=(px[0]+px[1]+px[2])<6;
+  }catch(e){blank=true}
+  if(blank){ /* honest fallback card, never a fake screenshot */
+    x.fillStyle='rgba(8,47,73,.9)';x.fillRect(pad,pad,iw,ih);
+    x.fillStyle='#a5f3fc';x.font='700 30px Inter,system-ui,sans-serif';x.textAlign='center';
+    x.fillText('Scene capture unavailable on this device',W/2,pad+ih/2-10);
+    x.fillStyle='#94a3b8';x.font='400 20px Inter,system-ui,sans-serif';
+    x.fillText('Use your device screenshot for a pixel-perfect shot.',W/2,pad+ih/2+28);
+  }
+  x.strokeStyle='rgba(103,232,249,.55)';x.lineWidth=2;x.strokeRect(pad,pad,iw,ih);
+  x.textAlign='left';x.fillStyle='#f8fafc';x.font='800 34px Inter,system-ui,sans-serif';
+  x.fillText('REAL HYPERCITY',pad,Hh-78);
+  x.fillStyle='#94a3b8';x.font='400 20px Inter,system-ui,sans-serif';
+  var room=(cam.roomId||'the city').replace(/_/g,' ');
+  x.fillText(room+' · '+phaseNow()+' · '+new Date().toLocaleDateString(),pad,Hh-42);
+  x.textAlign='right';x.fillStyle='#22d3ee';x.font='700 20px Inter,system-ui,sans-serif';
+  x.fillText('coreclips.xyz',W-pad,Hh-42);
+  var a=document.createElement('a');
+  a.download='real-hypercity-photo.png';a.href=out.toDataURL('image/png');a.click();
+  toast(blank?'Photo card saved (scene capture unavailable — see card).':'Photo card saved.');
+}
+function renderPhotobar(){
+  photobar.innerHTML='';
+  Object.keys(FILTERS).forEach(function(f){
+    var b=document.createElement('button');b.type='button';
+    b.textContent=f[0].toUpperCase()+f.slice(1);
+    if(S.photoFilter===f)b.className='rhc-fx-on';
+    b.onclick=function(){S.photoFilter=f;save();setPhoto(true)};
+    photobar.appendChild(b);
+  });
+  var sh=document.createElement('button');sh.type='button';sh.id='rhc-fx-shutter';
+  sh.textContent='Capture';sh.onclick=captureCard;photobar.appendChild(sh);
+  var ex=document.createElement('button');ex.type='button';ex.textContent='Exit';
+  ex.onclick=function(){setPhoto(false)};photobar.appendChild(ex);
+}
+
+/* ---------- panel ---------- */
+function chips(row,opts,key,after){
+  var wrap=document.createElement('div');wrap.className='rhc-fx-chips';
+  opts.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='rhc-fx-chip';
+    b.textContent=o[1];if(String(S[key])===String(o[0]))b.classList.add('rhc-fx-on');
+    b.onclick=function(){S[key]=o[0];save();after();renderPanel()};
+    wrap.appendChild(b);
+  });
+  row.appendChild(wrap);
+}
+function rowEl(label){
+  var r=document.createElement('div');r.className='rhc-fx-row';
+  var l=document.createElement('div');l.className='rhc-fx-lab';l.textContent=label;
+  r.appendChild(l);panel.appendChild(r);return r;
+}
+function renderPanel(){
+  panel.innerHTML='';
+  var head=document.createElement('div');head.className='rhc-fx-head';
+  head.innerHTML='<h2>Graphics FX</h2>';
+  var x=document.createElement('button');x.type='button';x.className='rhc-fx-x';
+  x.textContent='×';x.setAttribute('aria-label','Close graphics effects');
+  x.onclick=function(){panel.classList.remove('rhc-fx-open')};
+  head.appendChild(x);panel.appendChild(head);
+  chips(rowEl('Particles'),[['off','Off'],['sakura','Sakura'],['rain','Rain'],
+    ['confetti','Confetti'],['sparkles','Sparkles']],'particles',applyParticles);
+  chips(rowEl('Day / night'),[['auto','Auto'],['dawn','Dawn'],['day','Day'],
+    ['dusk','Dusk'],['night','Night']],'daynight',applyLighting);
+  chips(rowEl('Bloom + vignette'),[['off','Off'],['low','Low'],['high','High']],
+    'bloom',applyBloom);
+  chips(rowEl('Lighting'),[[true,'On'],[false,'Off']],'lighting',
+    function(){applyLighting();placeActor()});
+  chips(rowEl('Sprite rendering'),[['smooth','Smooth HD'],['pixel','Sharp pixels']],
+    'render',applyRender);
+  var er=rowEl('Expression'),ew=document.createElement('div');ew.className='rhc-fx-chips';
+  ['♥','★','!','?','♪','Zzz','...'].forEach(function(glyph){
+    var b=document.createElement('button');b.type='button';b.className='rhc-fx-chip';
+    b.textContent=glyph;b.onclick=function(){showExpr(glyph)};
+    ew.appendChild(b);
+  });
+  er.appendChild(ew);
+  var pr=rowEl('Photo mode'),pb=document.createElement('button');
+  pb.type='button';pb.className='rhc-fx-wide';pb.textContent='Open photo mode';
+  pb.onclick=function(){setPhoto(true)};pr.appendChild(pb);
+  var note=document.createElement('div');note.className='rhc-fx-note';
+  note.textContent='Now: '+phaseNow()+' (local time). Low bloom is overlay-only for phones; '+
+    'High adds a canvas filter. Particles are capped on mobile'+
+    (reduced?' and off by default for reduced motion.':'.');
+  panel.appendChild(note);
+}
+btn.addEventListener('click',function(){
+  renderPanel();panel.classList.toggle('rhc-fx-open')});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){panel.classList.remove('rhc-fx-open');
+    if(H.classList.contains('rhc-fx-photo'))setPhoto(false)}
+});
+/* keep game-canvas tag + phase fresh */
+setInterval(function(){tagGameCanvas();if(S.daynight==='auto')applyLighting()},60000);
+new MutationObserver(function(){tagGameCanvas()})
+  .observe(document.body,{childList:true,subtree:true});
+applyLighting();applyBloom();applyRender();applyParticles();renderPhotobar();
+if(demo.indexOf('photo')>-1)setTimeout(function(){setPhoto(true)},600);
+window.RHC_FX={
+  state:function(){return{settings:Object.assign({},S),phase:phaseNow(),
+    particles:plist.length,cap:pCap(),room:cam.roomId,
+    self:selfPos,photo:H.classList.contains('rhc-fx-photo'),reduced:reduced}},
+  set:function(patch){Object.assign(S,patch||{});save();
+    applyLighting();applyBloom();applyRender();applyParticles();renderPanel()},
+  expr:showExpr,photo:setPhoto,capture:captureCard
+};
+})();
+</script>
+<!-- Real HyperCity mega UI layer, Track B (Yannick 2026-12-27: perfect PC+mobile).
+     Items 6 chat 2.0, 7 settings, 8 loading screens, 9 slim single toast queue,
+     10 accessibility. Coordinator: inject LAST, after mega-mobile.html, before
+     </body> (classic script: runs before the deferred game module, so saved
+     settings are merged into hypercity_game_settings before the bundle reads
+     them). Self-contained, prefix rhc-uib-. No publish logic in here.
+     Supersedes the mega-hud quality panel: the gear (and mobile eye long-press,
+     which clicks the gear) opens this Settings panel instead; quality, reduced
+     effects and the FPS overlay all live here now. -->
+<style id="rhc-uib-style">
+:root{--rhc-uib-text:1;--rhc-uib-hud:1}
+/* mega-hud plain loading overlay is replaced by the art splash below */
+#rhc-mega-loading{display:none!important}
+
+/* ================= 8. loading splash ================= */
+#rhc-uib-splash{position:fixed;inset:0;z-index:210;display:none;color:#f1f5f9;
+  font:400 13px/1.45 Inter,system-ui,-apple-system,sans-serif;background:#050811}
+#rhc-uib-splash.rhc-uib-on{display:block}
+#rhc-uib-splash .rhc-uib-art{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:.82;transform:scale(1.04);transition:transform 6s ease}
+#rhc-uib-splash.rhc-uib-on .rhc-uib-art{transform:scale(1.12)}
+#rhc-uib-splash .rhc-uib-shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,8,17,.55) 0%,rgba(5,8,17,.18) 42%,rgba(5,8,17,.88) 100%)}
+#rhc-uib-splash .rhc-uib-splash-in{position:absolute;left:0;right:0;bottom:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#rhc-uib-splash .rhc-uib-brand{font-size:clamp(20px,4.6vw,32px);font-weight:800;letter-spacing:.2em;color:#f8fafc;
+  text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#rhc-uib-splash .rhc-uib-brand span{color:#22d3ee}
+#rhc-uib-splash .rhc-uib-room{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc}
+#rhc-uib-splash .rhc-uib-bar{width:min(420px,86vw);height:8px;border-radius:999px;overflow:hidden;
+  background:rgba(15,23,42,.85);border:1px solid rgba(103,232,249,.45)}
+#rhc-uib-splash .rhc-uib-fill{height:100%;width:4%;border-radius:999px;
+  background:linear-gradient(90deg,#0891b2,#22d3ee,#a78bfa);transition:width .3s ease}
+#rhc-uib-splash .rhc-uib-stage{font-size:12px;color:#e2e8f0;min-height:17px}
+#rhc-uib-splash .rhc-uib-tip{font-size:12px;color:#cbd5e1;max-width:460px;min-height:17px}
+#rhc-uib-splash .rhc-uib-skip{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;
+  min-width:64px;min-height:40px;padding:6px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(148,163,184,.5);background:rgba(2,6,16,.72);color:#e2e8f0;
+  font:600 12px Inter,system-ui,sans-serif}
+#rhc-uib-splash.rhc-uib-room-mode{pointer-events:none}
+#rhc-uib-splash.rhc-uib-room-mode .rhc-uib-skip{display:none}
+#rhc-uib-splash.rhc-uib-fade{opacity:0;transition:opacity .35s ease}
+
+/* ================= 9. slim single toast queue ================= */
+#rhc-uib-toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%) translateY(6px);
+  z-index:98;display:none;align-items:center;gap:8px;max-width:min(440px,92vw);box-sizing:border-box;
+  background:rgba(4,10,24,.94);border:1px solid rgba(103,232,249,.45);color:#e0f2fe;border-radius:999px;
+  padding:6px 14px;font:600 calc(12px*var(--rhc-uib-text))/1.35 Inter,system-ui,sans-serif;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);cursor:pointer;opacity:0;transition:opacity .18s ease,transform .18s ease}
+#rhc-uib-toast.rhc-uib-on{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
+#rhc-uib-toast .rhc-uib-toast-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rhc-uib-toast .rhc-uib-toast-n{flex:none;background:rgba(8,145,178,.55);color:#fff;border-radius:999px;
+  font-size:10px;padding:1px 7px;display:none}
+#rhc-uib-toast.rhc-uib-queued .rhc-uib-toast-n{display:block}
+html.rhc-hud-hidden #rhc-uib-toast,html.rhc-hud-hidden #rhc-uib-picker{display:none!important}
+
+/* ================= 6. chat 2.0 ================= */
+#rhc-uib-emoji-btn{flex:none;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  color:#fcd34d;background:rgba(14,42,64,.85);border:1px solid rgba(252,211,77,.4)}
+#rhc-uib-emoji-btn:hover,#rhc-uib-emoji-btn.rhc-uib-on{background:rgba(120,80,10,.75);color:#fff}
+#rhc-uib-picker{position:fixed;z-index:97;display:none;width:min(348px,94vw);box-sizing:border-box;
+  max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(4,10,24,.97);border:1px solid rgba(103,232,249,.4);border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);color:#e2e8f0;padding:10px;
+  font:400 13px Inter,system-ui,sans-serif}
+#rhc-uib-picker.rhc-uib-on{display:block}
+#rhc-uib-picker .rhc-uib-pick-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px}
+#rhc-uib-picker .rhc-uib-pick-title{font-size:11px;font-weight:700;letter-spacing:.12em;color:#a5f3fc;text-transform:uppercase}
+#rhc-uib-picker .rhc-uib-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;
+  max-height:38dvh;overflow-y:auto}
+#rhc-uib-picker .rhc-uib-grid button{min-width:40px;min-height:40px;border:0;border-radius:10px;cursor:pointer;
+  background:transparent;font-size:20px;line-height:1;padding:0}
+#rhc-uib-picker .rhc-uib-grid button:hover,#rhc-uib-picker .rhc-uib-grid button:focus-visible{background:rgba(14,42,64,.95);outline:2px solid rgba(103,232,249,.7)}
+#rhc-uib-picker .rhc-uib-recent{display:none;gap:2px;margin-bottom:4px}
+#rhc-uib-picker .rhc-uib-recent.rhc-uib-on{display:flex}
+#rhc-uib-picker .rhc-uib-recent button{min-width:40px;min-height:40px;border:0;border-radius:10px;cursor:pointer;
+  background:rgba(15,23,42,.8);font-size:20px;line-height:1;padding:0}
+#rhc-uib-picker .rhc-uib-bubbles{border-top:1px solid rgba(51,65,85,.8);margin-top:8px;padding-top:8px}
+#rhc-uib-picker .rhc-uib-bubbles .rhc-uib-pick-title{margin:0 2px 6px}
+#rhc-uib-picker .rhc-uib-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#rhc-uib-picker .rhc-uib-swatch{min-height:44px;border-radius:12px;cursor:pointer;padding:5px 4px;
+  font:700 10px Inter,system-ui,sans-serif;letter-spacing:.02em}
+.rhc-uib-swatch[data-b="cyber_cyan"]{background:rgba(8,47,73,.9);border:1px solid #22d3ee;color:#cffafe}
+.rhc-uib-swatch[data-b="classic"]{background:#f8fafc;border:1px solid #94a3b8;color:#0f172a}
+.rhc-uib-swatch[data-b="vip_gold"]{background:rgba(60,42,4,.92);border:1px solid #f59e0b;color:#fde68a}
+.rhc-uib-swatch[data-b="neon_club"]{background:rgba(46,8,64,.92);border:1px solid #e879f9;color:#fae8ff}
+#rhc-uib-picker .rhc-uib-swatch.rhc-uib-on{outline:2px solid #fff;outline-offset:1px}
+/* history rows become speech bubbles in the chosen style */
+[data-rhc-uib-rows]>div{border-radius:11px!important;padding:4px 8px!important;margin:1px 0;
+  font-size:calc(12px*var(--rhc-uib-text))!important;line-height:1.4!important}
+html[data-rhc-uib-bubble="cyber_cyan"] [data-rhc-uib-rows]>div{background:rgba(8,47,73,.55)!important;border:1px solid rgba(34,211,238,.35)}
+html[data-rhc-uib-bubble="classic"] [data-rhc-uib-rows]>div{background:rgba(248,250,252,.94)!important;border:1px solid rgba(148,163,184,.7)}
+html[data-rhc-uib-bubble="classic"] [data-rhc-uib-rows]>div span{color:#1e293b!important}
+html[data-rhc-uib-bubble="vip_gold"] [data-rhc-uib-rows]>div{background:rgba(60,42,4,.62)!important;border:1px solid rgba(245,158,11,.55)}
+html[data-rhc-uib-bubble="neon_club"] [data-rhc-uib-rows]>div{background:rgba(46,8,64,.62)!important;border:1px solid rgba(232,121,249,.5)}
+[data-rhc-uib-rows]>div.rhc-uib-own{border-width:1px;border-style:solid;box-shadow:inset 3px 0 0 rgba(34,211,238,.9)}
+[data-rhc-uib-rows]>div.rhc-uib-mentioned{background:rgba(120,80,10,.55)!important;border:1px solid rgba(252,211,77,.85)!important;
+  box-shadow:inset 3px 0 0 #f59e0b}
+mark.rhc-uib-mention{background:rgba(245,158,11,.4);color:#fef3c7;border-radius:4px;padding:0 3px;font-weight:700}
+mark.rhc-uib-mention-me{background:#f59e0b;color:#1c1005}
+[data-rhc-uib-rows] button.rhc-uib-mention-chip{background:rgba(245,158,11,.4)!important;color:#fef3c7!important;
+  border-radius:4px;padding:0 3px;font-weight:700}
+[data-rhc-uib-rows] button.rhc-uib-mention-chip-me{background:#f59e0b!important;color:#1c1005!important}
+[data-rhc-uib-rows]>div.rhc-uib-filtered{display:none!important}
+/* history search / filter row (inside history panel: zero idle cost) */
+#rhc-uib-searchrow{display:flex;align-items:center;gap:5px;padding:5px 8px;
+  border-bottom:1px solid rgba(51,65,85,.8);background:rgba(2,6,16,.55)}
+#rhc-uib-search{flex:1 1 auto;min-width:0;min-height:40px;box-sizing:border-box;border-radius:999px;
+  border:1px solid rgba(103,232,249,.35);background:rgba(2,6,16,.85);color:#f1f5f9;
+  padding:6px 12px;font:400 13px Inter,system-ui,sans-serif;outline:none}
+#rhc-uib-search:focus{border-color:#22d3ee}
+.rhc-uib-fchip{flex:none;min-height:40px;padding:4px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1;
+  font:600 11px Inter,system-ui,sans-serif;white-space:nowrap}
+.rhc-uib-fchip.rhc-uib-on{background:rgba(8,145,178,.55);color:#fff;border-color:rgba(103,232,249,.75)}
+#rhc-uib-search-n{flex:none;font-size:11px;color:#94a3b8;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ================= 7+10. settings + accessibility panel ================= */
+#rhc-uib-settings{position:fixed;right:8px;top:56px;bottom:64px;z-index:96;display:none;
+  width:min(344px,94vw);max-height:none;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
+  background:rgba(4,10,24,.97);border:1px solid rgba(103,232,249,.4);border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);color:#e2e8f0;padding:6px 14px 14px;
+  font:400 calc(13px*var(--rhc-uib-text))/1.45 Inter,system-ui,-apple-system,sans-serif}
+#rhc-uib-settings.rhc-uib-on{display:block}
+#rhc-uib-settings .rhc-uib-head{display:flex;align-items:center;justify-content:space-between;
+  padding:8px 0 4px;position:sticky;top:0;background:rgba(4,10,24,.97);z-index:1}
+#rhc-uib-settings h2{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;color:#a5f3fc;text-transform:uppercase}
+#rhc-uib-settings .rhc-uib-x{width:40px;height:40px;min-width:40px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.85);color:#e2e8f0;font-size:16px;line-height:1}
+#rhc-uib-settings h3{margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;
+  color:#7dd3fc;text-transform:uppercase}
+#rhc-uib-settings .rhc-uib-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:44px;padding:4px 0}
+#rhc-uib-settings .rhc-uib-lab{flex:1 1 auto;min-width:0}
+#rhc-uib-settings .rhc-uib-lab small{display:block;color:#94a3b8;font-size:11px}
+#rhc-uib-settings .rhc-uib-seg{display:flex;gap:4px;flex:none}
+#rhc-uib-settings .rhc-uib-seg button{min-height:40px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1;
+  font:600 12px Inter,system-ui,sans-serif}
+#rhc-uib-settings .rhc-uib-seg button.rhc-uib-on{background:rgba(8,145,178,.6);color:#fff;border-color:rgba(103,232,249,.8)}
+#rhc-uib-settings .rhc-uib-switch{flex:none;width:56px;height:40px;border-radius:999px;cursor:pointer;position:relative;
+  border:1px solid rgba(148,163,184,.45);background:rgba(15,23,42,.9);padding:0}
+#rhc-uib-settings .rhc-uib-switch::after{content:"";position:absolute;top:5px;left:6px;width:28px;height:28px;
+  border-radius:50%;background:#94a3b8;transition:left .15s ease,background .15s ease}
+#rhc-uib-settings .rhc-uib-switch.rhc-uib-on{background:rgba(8,145,178,.65);border-color:rgba(103,232,249,.8)}
+#rhc-uib-settings .rhc-uib-switch.rhc-uib-on::after{left:20px;background:#fff}
+#rhc-uib-settings .rhc-uib-slider{display:flex;align-items:center;gap:10px;flex:1 1 auto}
+#rhc-uib-settings input[type="range"]{flex:1 1 auto;min-width:0;height:40px;accent-color:#22d3ee;cursor:pointer}
+#rhc-uib-settings .rhc-uib-val{flex:none;min-width:44px;text-align:right;color:#a5f3fc;
+  font-weight:700;font-variant-numeric:tabular-nums}
+#rhc-uib-settings .rhc-uib-mini{min-height:40px;padding:5px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(103,232,249,.45);background:rgba(8,47,73,.85);color:#cffafe;
+  font:600 12px Inter,system-ui,sans-serif;flex:none}
+#rhc-uib-settings .rhc-uib-note{color:#64748b;font-size:11px;margin-top:10px}
+#rhc-uib-fps{position:fixed;left:8px;bottom:8px;z-index:90;display:none;background:rgba(2,6,16,.82);
+  border:1px solid rgba(103,232,249,.45);border-radius:8px;color:#a5f3fc;padding:3px 9px;
+  font:600 11px ui-monospace,monospace;pointer-events:none}
+#rhc-uib-fps.rhc-uib-on{display:block}
+
+/* gear = Settings entry: 40px and clear of the People pill (it sat under it) */
+@media (min-width:901px){
+  #rhc-mega-gear{width:40px!important;height:40px!important;right:56px!important;bottom:110px!important}
+  #rhc-eye{width:40px!important;height:40px!important;right:8px!important;bottom:110px!important}
+  html.rhc-inroom #rhc-soc-launch{right:8px!important;bottom:64px!important;min-height:40px!important}
+}
+/* landing: no People/badge pills over the cards, console bar in flow (no overlap) */
+html:not(.rhc-inroom) #rhc-soc-launch,html:not(.rhc-inroom) #rhc-local-badge{display:none!important}
+html:not(.rhc-inroom) footer{position:relative!important;flex:none!important}
+header nav button{min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+html.rhc-uib-splashing #rhc-local-badge{display:none!important}
+/* text size (10) reaches the main chrome, not just our panels */
+[data-rhc="dock"] button{font-size:calc(10px*var(--rhc-uib-text))!important}
+[data-rhc="roomcard"]{font-size:calc(12px*var(--rhc-uib-text))!important}
+[data-rhc="coins"]{font-size:calc(12px*var(--rhc-uib-text))!important}
+/* high contrast (10) */
+html.rhc-uib-contrast [data-rhc="roomcard"],html.rhc-uib-contrast [data-rhc="topbar"],
+html.rhc-uib-contrast [data-rhc="dock"],html.rhc-uib-contrast [data-rhc="chatform"],
+html.rhc-uib-contrast [data-rhc="chathist"],html.rhc-uib-contrast #rhc-events-chip{
+  background:rgba(0,0,0,.94)!important;border:1px solid #e2e8f0!important}
+html.rhc-uib-contrast [data-rhc="dock"] button,html.rhc-uib-contrast [data-rhc="topbar"] button,
+html.rhc-uib-contrast [data-rhc="chatform"] input{color:#fff!important}
+html.rhc-uib-contrast [data-rhc-uib-rows]>div{background:#000!important;border:1px solid #cbd5e1!important}
+html.rhc-uib-contrast [data-rhc-uib-rows]>div span{color:#f8fafc!important}
+html.rhc-uib-contrast #rhc-uib-settings,html.rhc-uib-contrast #rhc-uib-picker,
+html.rhc-uib-contrast #rhc-uib-toast{background:#000;border-color:#e2e8f0;color:#fff}
+html.rhc-uib-contrast :focus-visible{outline:3px solid #facc15!important;outline-offset:2px}
+/* reduced motion (10): calm everything, keep state changes instant */
+html.rhc-uib-reduced-motion *,html.rhc-uib-reduced-motion *::before,html.rhc-uib-reduced-motion *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.rhc-uib-reduced-motion #rhc-uib-splash .rhc-uib-art{transform:none}
+/* battery quality: drop expensive blur on chrome */
+html.rhc-uib-q-battery [data-rhc="chathist"],html.rhc-uib-q-battery .rhc-mega-panel,
+html.rhc-uib-q-battery #rhc-uib-settings,html.rhc-uib-q-battery #rhc-uib-picker{backdrop-filter:none!important}
+
+/* ================= mobile: no new idle band ================= */
+@media (max-width:900px){
+  /* room-invite button gives its slot to the emoji button (invite still
+     works by typing #room; desktop keeps both) */
+  [data-rhc="chatform"] button[title^="Insert clickable room invite"]{display:none!important}
+  #rhc-uib-toast{top:calc(80px + env(safe-area-inset-top));font-size:calc(11.5px*var(--rhc-uib-text))}
+  #rhc-uib-settings{right:6px;top:8px;bottom:calc(8px + env(safe-area-inset-bottom));
+    max-height:none;border-radius:14px}
+  #rhc-uib-picker .rhc-uib-grid{grid-template-columns:repeat(7,1fr);max-height:34dvh}
+  #rhc-uib-search{font-size:14px}
+}
+@media (max-width:560px) and (orientation:portrait){
+  #rhc-uib-settings{left:6px;right:6px;width:auto;top:56px;
+    bottom:calc(118px + env(safe-area-inset-bottom));max-height:none}
+}
+/* short landscape: slimmer idle chrome (buttons stay >=40px) */
+@media (max-width:900px) and (max-height:500px){
+  [data-rhc="chatform"]{min-height:44px!important}
+  [data-rhc="dock"]{padding:2px 4px!important}
+  [data-rhc="dock"] button{min-height:40px!important;padding:1px 6px!important}
+  [data-rhc="topbar"] button{min-height:40px!important}
+  [data-rhc="tour"]{font-size:10px!important;max-width:150px!important}
+}
+@media (max-height:400px){
+  #rhc-uib-settings{top:6px;bottom:6px;max-height:none}
+  #rhc-uib-picker .rhc-uib-grid{max-height:30dvh}
+  #rhc-uib-splash .rhc-uib-splash-in{gap:5px;padding-bottom:12px}
+  #rhc-uib-splash .rhc-uib-brand{font-size:20px}
+}
+</style>
+<script id="rhc-uib-js">
+(function(){
+"use strict";
+if(window.__rhcUib)return; window.__rhcUib=1;
+var H=document.documentElement;
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ================= settings store (7 + 10) =================
+   Own key + merged into the bundle's hypercity_game_settings BEFORE the
+   deferred game module reads it, so quality/sound/haptics/HUD scale/bubble/
+   reduced-motion are the bundle's real settings, not a parallel fake. */
+var SKEY="rhc_uib_settings_v1";
+function gameSettings(){try{return JSON.parse(lsGet("hypercity_game_settings")||"{}")||{};}catch(e){return{};}}
+function seedFromGame(){
+  var g=gameSettings();
+  var gfx=g.gfxPreset||"ultra";
+  return {
+    quality: gfx==="low"?"battery":(gfx==="medium"?"balanced":"high"),
+    sound: typeof g.masterVolume==="number"?g.masterVolume:80,
+    haptics: g.enableHaptics!==false,
+    hud: typeof g.uiScale==="number"?g.uiScale:1,
+    bubble: g.chatBubbleStyle||"cyber_cyan",
+    textSize: "m",
+    contrast: !!(window.matchMedia&&matchMedia("(prefers-contrast: more)").matches),
+    reducedMotion: !!g.reducedMotion||!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),
+    roomSplash: true,
+    fps: false
+  };
+}
+var S=seedFromGame(), hadSaved=false;
+try{var raw=JSON.parse(lsGet(SKEY)||"null"); if(raw&&typeof raw==="object"){for(var k in S)if(k in raw)S[k]=raw[k]; hadSaved=true;}}catch(e){}
+var GFX={battery:"low",balanced:"medium",high:"high"};
+function persist(){
+  lsSet(SKEY,JSON.stringify(S));
+  var g=gameSettings();
+  g.gfxPreset=GFX[S.quality]||"high";
+  g.masterVolume=S.sound;
+  g.enableHaptics=!!S.haptics;
+  g.uiScale=S.hud;
+  g.chatBubbleStyle=S.bubble;
+  g.reducedMotion=!!S.reducedMotion;
+  lsSet("hypercity_game_settings",JSON.stringify(g));
+  /* keep the superseded mega quality flag in sync so it never fights us */
+  lsSet("rhc_mega_reduced_v1",S.quality==="battery"?"1":"0");
+}
+if(hadSaved)persist(); /* apply saved choices to the bundle before it boots */
+
+/* ---- live appliers ---- */
+var origDpr=window.devicePixelRatio||1;
+function applyQuality(){
+  H.classList.toggle("rhc-uib-q-battery",S.quality==="battery");
+  H.classList.toggle("rhc-mega-reduced",S.quality==="battery");
+  var cap=S.quality==="battery"?1:(S.quality==="balanced"?1.5:0);
+  try{
+    Object.defineProperty(window,"devicePixelRatio",{configurable:true,
+      get:function(){return cap?Math.min(origDpr,cap):origDpr;}});
+    window.dispatchEvent(new Event("resize"));
+  }catch(e){}
+}
+function applySound(fromUser){
+  qa("audio,video").forEach(function(m){try{m.volume=Math.max(0,Math.min(1,S.sound/100));m.muted=S.sound===0;}catch(e){}});
+  if(!fromUser)return;
+  /* live mute/unmute through the bundle's own button; the exact volume is
+     in hypercity_game_settings and is read by the bundle on next load */
+  var mute=q('button[title="Mute Sound"]'),unmute=q('button[title="Unmute Sound"]');
+  if(S.sound===0&&mute)mute.click();
+  else if(S.sound>0&&unmute)unmute.click();
+}
+var origVibrate=navigator.vibrate?navigator.vibrate.bind(navigator):null;
+if(origVibrate){
+  navigator.vibrate=function(p){return S.haptics?origVibrate(p):false;};
+}
+function buzz(p){if(S.haptics&&origVibrate)try{origVibrate(p||12);}catch(e){}}
+function applyHud(){
+  H.style.setProperty("--rhc-uib-hud",String(S.hud));
+  H.style.fontSize=S.hud!==1?(16*S.hud)+"px":"";
+}
+function applyA11y(){
+  H.style.setProperty("--rhc-uib-text",S.textSize==="s"?"0.92":(S.textSize==="l"?"1.14":"1"));
+  H.classList.toggle("rhc-uib-contrast",!!S.contrast);
+  H.classList.toggle("rhc-uib-reduced-motion",!!S.reducedMotion);
+}
+function applyBubble(){H.setAttribute("data-rhc-uib-bubble",S.bubble);}
+function applyAll(fromUser){
+  applyQuality();applySound(fromUser);applyHud();applyA11y();applyBubble();
+}
+function setSetting(key,val,fromUser){
+  S[key]=val; persist(); applyAll(fromUser); syncSettingsUI(); syncPicker();
+}
+
+/* ================= 9. slim single toast queue =================
+   One pill, FIFO, deduped. Toasts from the mega-hud and social layers are
+   intercepted and re-queued here so two toasts can never stack. */
+var toastQ=[],toastBusy=false,toastTimer=null,lastToastTxt="",lastToastAt=0;
+function toastEl(){
+  var t=q("#rhc-uib-toast");
+  if(!t){
+    t=document.createElement("div");t.id="rhc-uib-toast";
+    t.setAttribute("role","status");t.setAttribute("aria-live","polite");
+    t.title="Dismiss";
+    t.innerHTML='<span class="rhc-uib-toast-txt"></span><span class="rhc-uib-toast-n"></span>';
+    t.addEventListener("click",function(){advanceToast();});
+    document.body.appendChild(t);
+  }
+  return t;
+}
+function toast(msg){
+  msg=String(msg||"").trim(); if(!msg)return;
+  var now=Date.now();
+  if(msg===lastToastTxt&&now-lastToastAt<3000)return;
+  if(toastQ.indexOf(msg)>-1)return;
+  lastToastTxt=msg;lastToastAt=now;
+  toastQ.push(msg);
+  if(toastQ.length>5)toastQ.splice(0,toastQ.length-5);
+  if(!toastBusy)showNextToast(); else paintToastCount();
+}
+function paintToastCount(){
+  var t=toastEl(),n=q(".rhc-uib-toast-n",t);
+  t.classList.toggle("rhc-uib-queued",toastQ.length>0);
+  if(n)n.textContent="+"+toastQ.length;
+}
+function showNextToast(){
+  var t=toastEl();
+  if(!toastQ.length){toastBusy=false;t.classList.remove("rhc-uib-on");return;}
+  toastBusy=true;
+  q(".rhc-uib-toast-txt",t).textContent=toastQ.shift();
+  t.classList.add("rhc-uib-on");
+  paintToastCount();
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(advanceToast,3400);
+}
+function advanceToast(){
+  clearTimeout(toastTimer);
+  var t=toastEl();
+  if(toastQ.length){showNextToast();return;}
+  toastBusy=false;t.classList.remove("rhc-uib-on");
+}
+var interceptSeen={};
+function interceptToasts(){
+  [["#rhc-mega-toast","rhc-mega-on"],["#rhc-soc-toast",null]].forEach(function(pair){
+    var el=q(pair[0]); if(!el)return;
+    var visible=pair[1]?el.classList.contains(pair[1]):(el.style.display==="block");
+    var txt=(el.textContent||"").trim();
+    if(!visible||!txt)return;
+    var sig=pair[0]+"|"+txt+"|"+Math.floor(Date.now()/2500);
+    if(interceptSeen[sig])return;
+    interceptSeen[sig]=1;
+    if(pair[1])el.classList.remove(pair[1]); else el.style.display="none";
+    toast(txt);
+  });
+}
+
+/* ================= 8. loading splash =================
+   Real hooks only: resource-timing count, WebSocket state (chained wrap),
+   landing CHECK IN / in-room + canvas detection, room-card changes.
+   The bar never claims 100% before a ready signal; hard timeouts and a
+   Skip button mean it can never trap the player. */
+var TIPS=["Tip: press Ctrl+K to quick-find rooms, items and commands.",
+  "Tip: type @Name in chat to whisper, or tap a name in the chat log.",
+  "Tip: the eye button hides the whole HUD for a clean view of the room.",
+  "Tip: Settings (gear) has quality, sound, HUD size and accessibility.",
+  "Tip: player counts only count real citizens - NPCs are labelled NPC.",
+  "Tip: R rotates placed furni; the catalogue preview shows every side."];
+var ART=[
+  [/plaza/i,"assets/sprites/rhc_central_plaza_v2.webp"],
+  [/lobby/i,"assets/sprites/rhc_lobby_shell_v2.webp"],
+  [/cafe|arcade/i,"assets/sprites/rhc_cafe_shell_v2.webp"],
+  [/cinema|movie/i,"assets/cyber_cinema_shell.webp"],
+  [/gym|fitness/i,"assets/cyber_gym_shell.webp"],
+  [/garage/i,"assets/cyber_garage_shell.webp"],
+  [/hospital|clinic/i,"assets/cyber_hospital_shell.webp"],
+  [/skate/i,"assets/cyber_skate_shell.webp"],
+  [/train|metro|station/i,"assets/train_station/train_station_shell.webp"],
+  [/pool|rooftop/i,"assets/aistudio/pool_day_memories_poster.webp"]];
+var HOTEL_ART="assets/images/hypercity_hotel_view_1795923975376.webp";
+function artFor(room){
+  for(var i=0;i<ART.length;i++)if(ART[i][0].test(room||""))return ART[i][1];
+  return HOTEL_ART;
+}
+var wsState="connecting";
+(function(){
+  var OrigWS=window.WebSocket; if(!OrigWS)return;
+  window.WebSocket=function(url,protocols){
+    var ws=protocols?new OrigWS(url,protocols):new OrigWS(url);
+    if(String(url).indexOf("real-hypercity-server")>-1){
+      wsState="connecting";
+      ws.addEventListener("open",function(){wsState="online";});
+      ws.addEventListener("close",function(){wsState="offline";});
+      ws.addEventListener("error",function(){wsState="offline";});
+    }
+    return ws;
+  };
+  window.WebSocket.prototype=OrigWS.prototype;
+  window.WebSocket.CONNECTING=OrigWS.CONNECTING;window.WebSocket.OPEN=OrigWS.OPEN;
+  window.WebSocket.CLOSING=OrigWS.CLOSING;window.WebSocket.CLOSED=OrigWS.CLOSED;
+})();
+var splash={el:null,tipTimer:null,poll:null,t0:0,mode:null,pct:0,resBase:0,done:true};
+function buildSplash(){
+  if(splash.el)return splash.el;
+  var el=document.createElement("div");el.id="rhc-uib-splash";
+  el.setAttribute("role","status");el.setAttribute("aria-label","Loading");
+  el.innerHTML='<div class="rhc-uib-art"></div><div class="rhc-uib-shade"></div>'+
+    '<button type="button" class="rhc-uib-skip">Skip</button>'+
+    '<div class="rhc-uib-splash-in">'+
+    '<div class="rhc-uib-brand">REAL <span>HYPERCITY</span></div>'+
+    '<div class="rhc-uib-room"></div>'+
+    '<div class="rhc-uib-bar"><div class="rhc-uib-fill"></div></div>'+
+    '<div class="rhc-uib-stage">Loading…</div>'+
+    '<div class="rhc-uib-tip"></div></div>';
+  q(".rhc-uib-skip",el).addEventListener("click",function(){finishSplash();});
+  document.body.appendChild(el);
+  splash.el=el; return el;
+}
+function resourceCount(){try{return performance.getEntriesByType("resource").length;}catch(e){return 0;}}
+function showSplash(mode,room){
+  var el=buildSplash();
+  splash.mode=mode;splash.done=false;splash.t0=Date.now();splash.pct=4;
+  splash.resBase=resourceCount();
+  el.classList.remove("rhc-uib-fade");
+  el.classList.toggle("rhc-uib-room-mode",mode==="room");
+  el.classList.add("rhc-uib-on");
+  H.classList.add("rhc-uib-splashing");
+  q(".rhc-uib-art",el).style.backgroundImage='url("'+artFor(room)+'")';
+  q(".rhc-uib-room",el).textContent=mode==="room"?(room||""): "Checking in";
+  var tip=q(".rhc-uib-tip",el),ti=Math.floor(Math.random()*TIPS.length);
+  tip.textContent=TIPS[ti];
+  clearInterval(splash.tipTimer);
+  if(!S.reducedMotion)splash.tipTimer=setInterval(function(){
+    ti=(ti+1)%TIPS.length;tip.textContent=TIPS[ti];},3400);
+  clearInterval(splash.poll);
+  splash.poll=setInterval(function(){pollSplash(room);},180);
+  pollSplash(room);
+}
+function setSplash(pct,label){
+  if(pct<splash.pct)pct=splash.pct; /* monotonic */
+  splash.pct=Math.min(100,pct);
+  var el=splash.el; if(!el)return;
+  q(".rhc-uib-fill",el).style.width=splash.pct+"%";
+  q(".rhc-uib-stage",el).textContent=label;
+}
+function pollSplash(room){
+  if(splash.done)return;
+  var elapsed=Date.now()-splash.t0;
+  var res=resourceCount();
+  var inroom=H.classList.contains("rhc-inroom");
+  var canvas=!!q("canvas");
+  var landing=/CHECK IN TO PLAZA/i.test((document.body&&document.body.innerText)||"");
+  if(splash.mode==="boot"){
+    if((landing||(inroom&&canvas))&&elapsed>800&&!window.__RHC_UIB_HOLD_LOADING){
+      setSplash(100,inroom?"Welcome to Real HyperCity":"Hotel ready");
+      finishSplash();return;
+    }
+    if(elapsed>12000&&!window.__RHC_UIB_HOLD_LOADING){finishSplash();return;}
+    var pct=Math.min(86,6+res*2.2);
+    var label="Loading hotel files… "+res+" loaded";
+    if(wsState==="online"){pct=Math.max(pct,72);label="Connected - building the hotel…";}
+    else if(wsState==="offline"){label="Offline - local play, loading files… "+res+" loaded";}
+    if(canvas){pct=Math.max(pct,88);label="Building the hotel…";}
+    setSplash(pct,label);
+  }else{ /* room transition: brief, input never blocked */
+    var fresh=res-splash.resBase;
+    var ready=inroom&&canvas&&roomName()===room;
+    if((ready&&elapsed>1100)||elapsed>2400){
+      setSplash(100,room||"");
+      finishSplash();return;
+    }
+    setSplash(Math.min(92,30+fresh*9+elapsed/28),
+      fresh>0?("Loading "+(room||"room")+"… "+fresh+" files"):("Entering "+(room||"room")+"…"));
+  }
+}
+function finishSplash(){
+  if(splash.done)return; splash.done=true;
+  clearInterval(splash.poll);clearInterval(splash.tipTimer);
+  var el=splash.el; if(!el)return;
+  setSplash(100,q(".rhc-uib-stage",el).textContent||"Ready");
+  el.classList.add("rhc-uib-fade");
+  setTimeout(function(){el.classList.remove("rhc-uib-on","rhc-uib-fade","rhc-uib-room-mode");H.classList.remove("rhc-uib-splashing");},S.reducedMotion?30:380);
+}
+function roomName(){
+  var card=q('[data-rhc="roomcard"]'); if(!card)return "";
+  var nameEl=card.children[card.children.length-1];
+  return ((nameEl&&nameEl.textContent)||card.textContent||"").trim().replace(/\s+/g," ");
+}
+var lastRoom="",enteredAt=0;
+function watchRoom(){
+  if(!H.classList.contains("rhc-inroom"))return;
+  var name=roomName(); if(!name)return;
+  if(!lastRoom){lastRoom=name;enteredAt=Date.now();return;}
+  if(name!==lastRoom){
+    lastRoom=name;
+    if(S.roomSplash&&Date.now()-enteredAt>4000&&splash.done)showSplash("room",name);
+  }
+}
+
+/* ================= 6. chat 2.0 ================= */
+var EMOJI=["😀","😄","😂","🙂","😉","😍","😎","🤩","😴","🤔","😅","🙃","😇","🥳","😭","😡",
+  "👍","👎","👏","🙌","🙏","💪","👋","✌️","🤞","👌","🔥","✨","⭐","💯","🎉","🎈",
+  "❤️","💙","💜","💛","🖤","💎","👑","🎮","🎧","🎵","🍕","🍔","☕","🍩","🌆","🌙",
+  "🐤","🦆","🐱","🐶","🚀","💡","📌","✅"];
+var BUBBLES=[["cyber_cyan","Cyber Cyan"],["classic","Classic"],["vip_gold","VIP Gold"],["neon_club","Neon Club"]];
+function myName(){
+  try{var p=JSON.parse(lsGet("hypercity_player_profile")||"null");
+    if(p&&p.username)return String(p.username);}catch(e){}
+  try{var me=JSON.parse(lsGet("rhc_soc_me")||"null");
+    if(me&&me.username)return String(me.username);}catch(e){}
+  return "";
+}
+function chatInput(){return q('[data-rhc="chatform"] input');}
+function insertIntoChat(text){
+  var inp=chatInput(); if(!inp)return false;
+  var start=typeof inp.selectionStart==="number"?inp.selectionStart:inp.value.length;
+  var end=typeof inp.selectionEnd==="number"?inp.selectionEnd:inp.value.length;
+  var next=inp.value.slice(0,start)+text+inp.value.slice(end);
+  var desc=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value");
+  if(desc&&desc.set)desc.set.call(inp,next); else inp.value=next;
+  inp.dispatchEvent(new Event("input",{bubbles:true}));
+  inp.focus();
+  try{inp.setSelectionRange(start+text.length,start+text.length);}catch(e){}
+  return true;
+}
+function recentEmoji(){
+  try{return JSON.parse(lsGet("rhc_uib_recent_emoji")||"[]")||[];}catch(e){return[];}
+}
+function pushRecent(e){
+  var r=recentEmoji().filter(function(x){return x!==e;});
+  r.unshift(e); lsSet("rhc_uib_recent_emoji",JSON.stringify(r.slice(0,8)));
+  renderRecent();
+}
+function renderRecent(){
+  var box=q("#rhc-uib-picker .rhc-uib-recent"); if(!box)return;
+  var r=recentEmoji();
+  box.classList.toggle("rhc-uib-on",r.length>0);
+  box.innerHTML="";
+  r.forEach(function(e){
+    var b=document.createElement("button");b.type="button";b.textContent=e;
+    b.setAttribute("aria-label","Insert "+e);
+    b.addEventListener("click",function(){insertIntoChat(e);pushRecent(e);});
+    box.appendChild(b);
+  });
+}
+function buildPicker(){
+  if(q("#rhc-uib-picker"))return;
+  var p=document.createElement("div");p.id="rhc-uib-picker";
+  p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji and chat bubble style");
+  var grid=EMOJI.map(function(e){
+    return '<button type="button" data-e="'+e+'" aria-label="Insert '+e+'">'+e+"</button>";}).join("");
+  var sw=BUBBLES.map(function(b){
+    return '<button type="button" class="rhc-uib-swatch" data-b="'+b[0]+'">'+b[1]+"</button>";}).join("");
+  p.innerHTML='<div class="rhc-uib-pick-head"><span class="rhc-uib-pick-title">Emoji</span>'+
+    '<button type="button" class="rhc-uib-fchip" id="rhc-uib-picker-x">Close</button></div>'+
+    '<div class="rhc-uib-recent"></div><div class="rhc-uib-grid">'+grid+"</div>"+
+    '<div class="rhc-uib-bubbles"><div class="rhc-uib-pick-title">Chat bubble style</div>'+
+    '<div class="rhc-uib-swatches">'+sw+"</div></div>";
+  document.body.appendChild(p);
+  qa(".rhc-uib-grid button",p).forEach(function(b){
+    b.addEventListener("click",function(){
+      var e=b.getAttribute("data-e"); insertIntoChat(e); pushRecent(e); buzz(8);
+    });
+  });
+  qa(".rhc-uib-swatch",p).forEach(function(b){
+    b.addEventListener("click",function(){
+      setSetting("bubble",b.getAttribute("data-b"),true);
+      toast("Chat bubbles: "+b.textContent);
+    });
+  });
+  q("#rhc-uib-picker-x",p).addEventListener("click",closePicker);
+  renderRecent(); syncPicker();
+}
+function syncPicker(){
+  qa("#rhc-uib-picker .rhc-uib-swatch").forEach(function(b){
+    b.classList.toggle("rhc-uib-on",b.getAttribute("data-b")===S.bubble);
+    b.setAttribute("aria-pressed",b.getAttribute("data-b")===S.bubble?"true":"false");
+  });
+}
+function pickerOpen(){var p=q("#rhc-uib-picker");return !!(p&&p.classList.contains("rhc-uib-on"));}
+function openPicker(){
+  buildPicker();
+  var p=q("#rhc-uib-picker"),form=q('[data-rhc="chatform"]');
+  p.classList.add("rhc-uib-on");
+  var r=form?form.getBoundingClientRect():{left:8,top:window.innerHeight-60};
+  var w=p.offsetWidth,h=p.offsetHeight;
+  var left=Math.max(6,Math.min(r.left,window.innerWidth-w-6));
+  var top=Math.max(6,r.top-h-8);
+  p.style.left=left+"px";p.style.top=top+"px";
+  var btn=q("#rhc-uib-emoji-btn"); if(btn)btn.classList.add("rhc-uib-on");
+  closeSettings();
+}
+function closePicker(){
+  var p=q("#rhc-uib-picker"); if(p)p.classList.remove("rhc-uib-on");
+  var btn=q("#rhc-uib-emoji-btn"); if(btn)btn.classList.remove("rhc-uib-on");
+}
+function ensureEmojiBtn(){
+  var form=q('[data-rhc="chatform"]'); if(!form||q("#rhc-uib-emoji-btn",form))return;
+  var b=document.createElement("button");
+  b.id="rhc-uib-emoji-btn";b.type="button";
+  b.title="Emoji and chat bubble style";b.setAttribute("aria-label","Emoji and chat bubble style");
+  b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>';
+  b.addEventListener("click",function(e){
+    e.preventDefault();e.stopPropagation();
+    pickerOpen()?closePicker():openPicker();
+  });
+  var emotes=q('button[title="Emotes, Reactions & Stickers"]',form);
+  if(emotes&&emotes.nextSibling)form.insertBefore(b,emotes.nextSibling);
+  else if(emotes)form.appendChild(b);
+  else form.appendChild(b);
+}
+/* history search + filter */
+var chatFilter="all",chatQuery="";
+function ensureSearchRow(){
+  var hist=q('[data-rhc="chathist"]'); if(!hist)return;
+  var rows=hist.children[hist.children.length-1];
+  if(rows&&rows!==hist.children[0])rows.setAttribute("data-rhc-uib-rows","1");
+  if(q("#rhc-uib-searchrow",hist)||!rows||hist.children.length<2)return;
+  var row=document.createElement("div");row.id="rhc-uib-searchrow";
+  row.innerHTML='<input id="rhc-uib-search" type="search" placeholder="Search chat…" aria-label="Search chat history">'+
+    '<button type="button" class="rhc-uib-fchip rhc-uib-on" data-f="all">All</button>'+
+    '<button type="button" class="rhc-uib-fchip" data-f="mentions">Mentions</button>'+
+    '<button type="button" class="rhc-uib-fchip" data-f="mine">Mine</button>'+
+    '<span id="rhc-uib-search-n" aria-live="polite"></span>';
+  hist.insertBefore(row,rows);
+  q("#rhc-uib-search",row).addEventListener("input",function(e){
+    chatQuery=e.target.value.trim().toLowerCase(); applyChatFilter();
+  });
+  qa(".rhc-uib-fchip",row).forEach(function(c){
+    c.addEventListener("click",function(){
+      chatFilter=c.getAttribute("data-f");
+      qa(".rhc-uib-fchip",row).forEach(function(x){x.classList.toggle("rhc-uib-on",x===c);});
+      applyChatFilter();
+    });
+  });
+}
+function rowSender(row){
+  var el=q("button,span.font-bold",row);
+  var t=el?(el.textContent||"").trim():"";
+  return t.replace(/:\s*$/,"");
+}
+function applyChatFilter(){
+  var rows=qa("[data-rhc-uib-rows]>div"),shown=0,me=myName().toLowerCase();
+  rows.forEach(function(row){
+    var txt=(row.textContent||"").toLowerCase();
+    var ok=true;
+    if(chatQuery&&txt.indexOf(chatQuery)===-1)ok=false;
+    if(chatFilter==="mentions"&&!row.classList.contains("rhc-uib-mentioned")&&
+       txt.indexOf("@")===-1)ok=false;
+    if(chatFilter==="mine"&&rowSender(row).toLowerCase()!==me)ok=false;
+    row.classList.toggle("rhc-uib-filtered",!ok);
+    if(ok)shown++;
+  });
+  var n=q("#rhc-uib-search-n");
+  if(n)n.textContent=(chatQuery||chatFilter!=="all")?(shown+"/"+rows.length):"";
+}
+/* @mention highlight + own-row styling; new mentions toast + buzz */
+var seenRows={},firstChatScan=true;
+function processChatRows(){
+  var me=myName(),meLow=me.toLowerCase();
+  qa("[data-rhc-uib-rows]>div").forEach(function(row){
+    var sig=(row.textContent||"").trim();
+    if(row.getAttribute("data-rhc-uib-sig")===sig){
+      /* React may re-render row internals and drop our marks: redo if gone */
+      if(sig.indexOf("@")===-1||q("mark.rhc-uib-mention,button.rhc-uib-mention-chip",row))return;
+    }
+    row.setAttribute("data-rhc-uib-sig",sig);
+    var sender=rowSender(row);
+    row.classList.toggle("rhc-uib-own",!!me&&sender.toLowerCase()===meLow);
+    var mentioned=false;
+    /* bundle may render @mentions as chip buttons: style those in place */
+    qa("button",row).forEach(function(b){
+      var bt=(b.textContent||"").trim();
+      if(bt.charAt(0)!=="@")return;
+      var isMe=me&&bt.slice(1).toLowerCase()===meLow;
+      b.classList.add("rhc-uib-mention-chip");
+      if(isMe){b.classList.add("rhc-uib-mention-chip-me");mentioned=true;}
+    });
+    /* wrap @tokens in message text nodes only (skip sender button) */
+    var senderBtn=q("button",row); if(senderBtn&&!/:\s*$/.test(senderBtn.textContent||""))senderBtn=null;
+    var walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
+    var nodes=[];var n;
+    while((n=walker.nextNode())){
+      if(n.parentElement&&n.parentElement.closest("mark"))continue;
+      if(senderBtn&&senderBtn.contains(n))continue;
+      if(n.parentElement&&n.parentElement.closest("button.rhc-uib-mention-chip"))continue;
+      if(n.textContent.indexOf("@")>-1)nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var parts=node.textContent.split(/(@[\w.-]+)/g);
+      if(parts.length<2)return;
+      var frag=document.createDocumentFragment();
+      parts.forEach(function(part){
+        if(/^@[\w.-]+$/.test(part)){
+          var mark=document.createElement("mark");
+          var isMe=me&&part.slice(1).toLowerCase()===meLow;
+          mark.className="rhc-uib-mention"+(isMe?" rhc-uib-mention-me":"");
+          mark.textContent=part;
+          if(isMe)mentioned=true;
+          frag.appendChild(mark);
+        }else frag.appendChild(document.createTextNode(part));
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+    if(me&&new RegExp("@"+me.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(sig))mentioned=true;
+    row.classList.toggle("rhc-uib-mentioned",mentioned&&sender.toLowerCase()!==meLow);
+    if(mentioned&&sender.toLowerCase()!==meLow&&!firstChatScan&&!seenRows[sig]){
+      toast(sender+" mentioned you");
+      buzz([30,40,30]);
+    }
+    seenRows[sig]=1;
+  });
+  firstChatScan=false;
+  if(chatQuery||chatFilter!=="all")applyChatFilter();
+}
+
+/* ================= 7+10. settings panel ================= */
+var fpsOn=false,fpsRaf=0,frames=0,fpsLast=0;
+function setFps(on){
+  fpsOn=on;
+  var el=q("#rhc-uib-fps");
+  if(!el){el=document.createElement("div");el.id="rhc-uib-fps";document.body.appendChild(el);}
+  el.classList.toggle("rhc-uib-on",on);
+  cancelAnimationFrame(fpsRaf);
+  if(on){
+    frames=0;fpsLast=performance.now();
+    var loop=function(t){
+      if(!fpsOn)return;
+      frames++;
+      if(t-fpsLast>=500){
+        el.textContent=Math.round(frames*1000/Math.max(1,t-fpsLast))+" FPS";
+        frames=0;fpsLast=t;
+      }
+      fpsRaf=requestAnimationFrame(loop);
+    };
+    fpsRaf=requestAnimationFrame(loop);
+  }
+}
+function segHTML(key,opts){
+  return '<span class="rhc-uib-seg" data-seg="'+key+'">'+opts.map(function(o){
+    return '<button type="button" data-v="'+o[0]+'">'+o[1]+"</button>";}).join("")+"</span>";
+}
+function switchHTML(key,label){
+  return '<button type="button" class="rhc-uib-switch" role="switch" data-switch="'+key+'" aria-label="'+label+'"></button>';
+}
+function buildSettings(){
+  if(q("#rhc-uib-settings"))return;
+  var p=document.createElement("div");p.id="rhc-uib-settings";
+  p.setAttribute("role","dialog");p.setAttribute("aria-label","Settings");
+  p.innerHTML=
+    '<div class="rhc-uib-head"><h2>Settings</h2>'+
+    '<button type="button" class="rhc-uib-x" id="rhc-uib-settings-x" aria-label="Close settings">×</button></div>'+
+    "<h3>Quality</h3>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Graphics quality<small>Battery caps pixel ratio and calms effects</small></span>'+
+      segHTML("quality",[["battery","Battery"],["balanced","Balanced"],["high","High"]])+"</div>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">FPS overlay</span>'+switchHTML("fps","FPS overlay")+"</div>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Room loading splash<small>Art card while entering a room</small></span>'+
+      switchHTML("roomSplash","Room loading splash")+"</div>"+
+    "<h3>Sound &amp; touch</h3>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Sound</span>'+
+      '<span class="rhc-uib-slider"><input type="range" id="rhc-uib-sound" min="0" max="100" step="5" aria-label="Sound volume">'+
+      '<span class="rhc-uib-val" id="rhc-uib-sound-val"></span></span></div>'+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Haptics<small>Vibration on mentions and taps</small></span>'+
+      '<button type="button" class="rhc-uib-mini" id="rhc-uib-buzz">Test</button>'+switchHTML("haptics","Haptics")+"</div>"+
+    "<h3>Display</h3>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">HUD size</span>'+
+      '<span class="rhc-uib-slider"><input type="range" id="rhc-uib-hud" min="85" max="115" step="5" aria-label="HUD size percent">'+
+      '<span class="rhc-uib-val" id="rhc-uib-hud-val"></span></span></div>'+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Chat bubble style</span>'+
+      '<button type="button" class="rhc-uib-mini" id="rhc-uib-bubble-btn"></button></div>'+
+    "<h3>Accessibility</h3>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Text size</span>'+
+      segHTML("textSize",[["s","Small"],["m","Medium"],["l","Large"]])+"</div>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">High contrast<small>Solid panels, brighter text and focus rings</small></span>'+
+      switchHTML("contrast","High contrast")+"</div>"+
+    '<div class="rhc-uib-row"><span class="rhc-uib-lab">Reduced motion<small>Calms animation across the hotel</small></span>'+
+      switchHTML("reducedMotion","Reduced motion")+"</div>"+
+    '<div class="rhc-uib-note">Settings save on this device and apply right away. '+
+    "Exact sound volume and graphics preset are also read by the game on next load.</div>";
+  document.body.appendChild(p);
+  q("#rhc-uib-settings-x",p).addEventListener("click",closeSettings);
+  qa("[data-seg]",p).forEach(function(seg){
+    var key=seg.getAttribute("data-seg");
+    qa("button",seg).forEach(function(b){
+      b.addEventListener("click",function(){setSetting(key,b.getAttribute("data-v"),true);buzz(8);});
+    });
+  });
+  qa("[data-switch]",p).forEach(function(sw){
+    var key=sw.getAttribute("data-switch");
+    sw.addEventListener("click",function(){
+      setSetting(key,!S[key],true);
+      if(key==="fps")setFps(S.fps);
+      if(key==="haptics"&&S.haptics)buzz(20);
+    });
+  });
+  q("#rhc-uib-sound",p).addEventListener("input",function(e){
+    setSetting("sound",parseInt(e.target.value,10),true);
+  });
+  q("#rhc-uib-hud",p).addEventListener("input",function(e){
+    setSetting("hud",parseInt(e.target.value,10)/100,true);
+  });
+  q("#rhc-uib-buzz",p).addEventListener("click",function(){
+    if(S.haptics)buzz([25,40,25]); else toast("Haptics are off");
+  });
+  q("#rhc-uib-bubble-btn",p).addEventListener("click",function(){
+    closeSettings(); openPicker();
+    var inp=chatInput(); if(inp)inp.focus();
+  });
+  syncSettingsUI();
+}
+function syncSettingsUI(){
+  var p=q("#rhc-uib-settings"); if(!p)return;
+  qa("[data-seg]",p).forEach(function(seg){
+    var key=seg.getAttribute("data-seg");
+    qa("button",seg).forEach(function(b){
+      var on=b.getAttribute("data-v")===String(S[key]);
+      b.classList.toggle("rhc-uib-on",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  });
+  qa("[data-switch]",p).forEach(function(sw){
+    var on=!!S[sw.getAttribute("data-switch")];
+    sw.classList.toggle("rhc-uib-on",on);
+    sw.setAttribute("aria-checked",on?"true":"false");
+  });
+  var snd=q("#rhc-uib-sound",p);
+  if(snd&&document.activeElement!==snd)snd.value=S.sound;
+  var sv=q("#rhc-uib-sound-val",p); if(sv)sv.textContent=S.sound===0?"Muted":S.sound+"%";
+  var hud=q("#rhc-uib-hud",p);
+  if(hud&&document.activeElement!==hud)hud.value=Math.round(S.hud*100);
+  var hv=q("#rhc-uib-hud-val",p); if(hv)hv.textContent=Math.round(S.hud*100)+"%";
+  var bb=q("#rhc-uib-bubble-btn",p);
+  if(bb){
+    var found=BUBBLES.filter(function(b){return b[0]===S.bubble;})[0];
+    bb.textContent=found?found[1]:S.bubble;
+  }
+}
+function settingsOpen(){var p=q("#rhc-uib-settings");return !!(p&&p.classList.contains("rhc-uib-on"));}
+var lastFocus=null;
+function openSettings(){
+  buildSettings(); syncSettingsUI();
+  closePicker();
+  /* single-panel on mobile, same rule as the mobile layer */
+  if(window.innerWidth<=900){
+    H.classList.remove("rhc-show-chat");
+    ["#rhc-mega-nav","#rhc-mega-games","#rhc-mega-quality"].forEach(function(s){
+      var el=q(s); if(el)el.classList.remove("rhc-mega-open");});
+    var soc=q("#rhc-soc-panel"); if(soc)soc.classList.remove("rhc-soc-open");
+  }
+  lastFocus=document.activeElement;
+  q("#rhc-uib-settings").classList.add("rhc-uib-on");
+  var x=q("#rhc-uib-settings-x"); if(x)x.focus();
+}
+function closeSettings(){
+  var p=q("#rhc-uib-settings"); if(p)p.classList.remove("rhc-uib-on");
+  if(lastFocus&&document.contains(lastFocus)&&lastFocus.focus)try{lastFocus.focus();}catch(e){}
+  lastFocus=null;
+}
+
+/* ================= wiring ================= */
+function scan(){
+  ensureEmojiBtn();
+  ensureSearchRow();
+  processChatRows();
+  interceptToasts();
+  watchRoom();
+  var gear=q("#rhc-mega-gear");
+  if(gear&&gear.title!=="Settings"){
+    gear.title="Settings";gear.setAttribute("aria-label","Settings");
+  }
+}
+/* window-capture so we pre-empt the mega quality panel + mobile Esc order */
+window.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.closest&&t.closest("#rhc-mega-gear")){
+    e.preventDefault();e.stopPropagation();
+    settingsOpen()?closeSettings():openSettings();
+    return;
+  }
+  if(pickerOpen()&&!(t.closest&&t.closest("#rhc-uib-picker"))&&
+     !(t.closest&&t.closest("#rhc-uib-emoji-btn")))closePicker();
+  if(settingsOpen()&&window.innerWidth<=900&&
+     !(t.closest&&t.closest("#rhc-uib-settings"))&&
+     !(t.closest&&t.closest("#rhc-mega-gear"))&&
+     !(t.closest&&t.closest("#rhc-eye")))closeSettings();
+},true);
+window.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    if(pickerOpen()){closePicker();e.preventDefault();e.stopPropagation();return;}
+    if(settingsOpen()){closeSettings();e.preventDefault();e.stopPropagation();return;}
+    if(splash.el&&splash.el.classList.contains("rhc-uib-on")&&splash.mode==="boot"){
+      finishSplash();e.preventDefault();e.stopPropagation();return;}
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key===","){
+    e.preventDefault(); settingsOpen()?closeSettings():openSettings();
+  }
+},true);
+window.addEventListener("resize",function(){if(pickerOpen())openPicker();});
+var pending=false,lastScan=0;
+new MutationObserver(function(){
+  if(pending)return;pending=true;
+  var wait=Math.max(0,350-(Date.now()-lastScan));
+  setTimeout(function(){pending=false;lastScan=Date.now();try{scan();}catch(err){}},wait);
+}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,
+  attributeFilter:["class","style"]});
+setInterval(function(){try{interceptToasts();watchRoom();}catch(e){}},1200);
+
+/* boot: apply saved settings before the bundle paints, show the splash */
+applyAll(false);
+if(S.fps)setFps(true);
+if(document.body)showSplash("boot","");
+try{scan();}catch(e){}
+window.RHC_UI_B={
+  toast:toast,openSettings:openSettings,closeSettings:closeSettings,
+  openEmoji:openPicker,closeEmoji:closePicker,
+  showRoomSplash:function(room){showSplash("room",room||roomName());},
+  settings:function(){var o={};for(var k in S)o[k]=S[k];return o;},
+  version:"ui-b-1"
+};
+})();
+</script>
+<!-- Real HyperCity UI Track A layer (Yannick 2026-12-27 mega UI+GFX):
+     design system + Catalogue 2.0 + Inventory 2.0 + Navigator 2.0 thumbs/
+     favorites/recent + Profile card. Coordinator: inject AFTER mega-mobile.html
+     (last, before </body>) so design tokens win; copy ui-a-assets/rooms/*.webp
+     to dist/assets/ui-a/rooms/. Self-contained, prefix rhc-uia-. No publish.
+     Buy: signed-in = real POST /api/economy/purchase (server price); guest =
+     delegates to the bundle catalogue (guest local economy). Sell-back and
+     account wishlist have NO server API yet - shown honestly, never faked. -->
+<style id="rhc-uia-style">
+/* ===== 1. DESIGN SYSTEM ===== */
+:root{
+  --rhc-bg:#050811;--rhc-glass:rgba(6,13,28,.94);--rhc-glass-2:rgba(10,22,42,.88);
+  --rhc-line:rgba(103,232,249,.32);--rhc-line-soft:rgba(148,163,184,.22);
+  --rhc-ink:#e8f2fb;--rhc-ink-2:#a9bdd1;--rhc-ink-3:#6f87a0;
+  --rhc-cyan:#22d3ee;--rhc-cyan-soft:#a5f3fc;--rhc-violet:#a78bfa;--rhc-amber:#fcd34d;
+  --rhc-mint:#34d399;--rhc-rose:#fb7185;
+  --rhc-fs-title:15px;--rhc-fs-body:13px;--rhc-fs-small:11.5px;--rhc-fs-micro:10.5px;
+  --rhc-sp-1:4px;--rhc-sp-2:8px;--rhc-sp-3:12px;--rhc-sp-4:16px;
+  --rhc-r-panel:18px;--rhc-r-card:14px;--rhc-r-chip:999px;--rhc-r-input:11px;
+  --rhc-shadow:0 24px 64px rgba(0,0,0,.66),0 0 0 1px rgba(103,232,249,.06) inset;
+  --rhc-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rhc-touch:40px;
+}
+@media (max-width:900px){:root{
+  --rhc-fs-title:14px;--rhc-fs-body:12.5px;--rhc-fs-small:11px;--rhc-fs-micro:10px;
+  --rhc-r-panel:15px;--rhc-r-card:12px;
+}}
+/* apply tokens to every existing panel/HUD surface */
+.rhc-mega-panel,#rhc-soc-panel,[data-rhc-mega-window]{
+  background:var(--rhc-glass)!important;border:1px solid var(--rhc-line)!important;
+  border-radius:var(--rhc-r-panel)!important;box-shadow:var(--rhc-shadow)!important;
+  color:var(--rhc-ink)!important;font-family:var(--rhc-font)!important;
+  font-size:var(--rhc-fs-body)!important;backdrop-filter:blur(12px) saturate(1.15)}
+.rhc-mega-panel h2,#rhc-soc-panel h3{font-size:var(--rhc-fs-title)!important;letter-spacing:.1em}
+.rhc-mega-sub,.rhc-soc-sub{color:var(--rhc-ink-2)!important;font-size:var(--rhc-fs-small)!important}
+.rhc-mega-btn,.rhc-soc-btn,.rhc-soc-btn2{border-radius:var(--rhc-r-chip)!important;
+  font-family:var(--rhc-font)!important;min-height:var(--rhc-touch)}
+.rhc-mega-chip,.rhc-soc-chip,.rhc-soc-tab{border-radius:var(--rhc-r-chip)!important;font-family:var(--rhc-font)!important}
+.rhc-mega-x,#rhc-soc-close{min-width:var(--rhc-touch);min-height:var(--rhc-touch);border-radius:50%}
+[data-rhc="dock"],[data-rhc="chatform"],[data-rhc="topbar"],[data-rhc="roomcard"],[data-rhc="coins"]{
+  background:var(--rhc-glass-2)!important;border:1px solid var(--rhc-line-soft)!important;
+  border-radius:var(--rhc-r-chip)!important;backdrop-filter:blur(10px);font-family:var(--rhc-font)!important}
+[data-rhc="chathist"]{background:var(--rhc-glass-2)!important;border-radius:var(--rhc-r-card)!important;
+  border:1px solid var(--rhc-line-soft)!important}
+.rhc-mega-panel input,.rhc-mega-panel select,#rhc-soc-panel input,[data-rhc-mega-window] input,
+[data-rhc-mega-window] select{border-radius:var(--rhc-r-input)!important;font-family:var(--rhc-font)!important}
+.rhc-mega-panel :focus-visible,#rhc-soc-panel :focus-visible,.rhc-uia-panel :focus-visible,
+[data-rhc-mega-window] :focus-visible{outline:2px solid var(--rhc-cyan);outline-offset:2px}
+.rhc-mega-panel ::-webkit-scrollbar,#rhc-soc-panel ::-webkit-scrollbar,.rhc-uia-panel ::-webkit-scrollbar,
+[data-rhc-mega-window] ::-webkit-scrollbar{width:8px;height:8px}
+.rhc-mega-panel ::-webkit-scrollbar-thumb,#rhc-soc-panel ::-webkit-scrollbar-thumb,
+.rhc-uia-panel ::-webkit-scrollbar-thumb,[data-rhc-mega-window] ::-webkit-scrollbar-thumb{
+  background:rgba(103,232,249,.35);border-radius:999px}
+.rhc-mega-room{border-radius:var(--rhc-r-card)!important}
+html.rhc-mega-reduced .rhc-uia-panel,html.rhc-mega-reduced [data-rhc="dock"]{backdrop-filter:none!important}
+
+/* ===== shared Track A panel ===== */
+.rhc-uia-panel{position:fixed;z-index:86;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(920px,96vw);max-height:min(760px,94dvh);display:none;flex-direction:column;
+  background:var(--rhc-glass);border:1px solid var(--rhc-line);border-radius:var(--rhc-r-panel);
+  box-shadow:var(--rhc-shadow);color:var(--rhc-ink);font:400 var(--rhc-fs-body)/1.45 var(--rhc-font);
+  backdrop-filter:blur(12px) saturate(1.15);overflow:hidden}
+.rhc-uia-panel.rhc-uia-open{display:flex}
+.rhc-uia-head{display:flex;align-items:flex-start;gap:var(--rhc-sp-3);
+  padding:14px 16px 10px;border-bottom:1px solid var(--rhc-line-soft)}
+.rhc-uia-head h2{margin:0;font-size:var(--rhc-fs-title);font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--rhc-cyan-soft)}
+.rhc-uia-sub{color:var(--rhc-ink-2);font-size:var(--rhc-fs-small);margin-top:2px;overflow-wrap:anywhere}
+.rhc-uia-x{margin-left:auto;flex:none;width:var(--rhc-touch);height:var(--rhc-touch);border-radius:50%;
+  border:1px solid var(--rhc-line-soft);background:rgba(15,23,42,.85);color:var(--rhc-ink);
+  cursor:pointer;font-size:16px;line-height:1}
+.rhc-uia-head,.rhc-uia-tools,.rhc-uia-cats,.rhc-uia-note{flex:none}
+.rhc-uia-grid{flex:1;min-height:0}
+.rhc-uia-tools{display:flex;flex-wrap:wrap;gap:var(--rhc-sp-2);align-items:center;padding:10px 16px}
+.rhc-uia-tools input[type="search"],.rhc-uia-tools select{min-height:var(--rhc-touch);
+  background:rgba(2,6,16,.88);border:1px solid var(--rhc-line);border-radius:var(--rhc-r-input);
+  color:var(--rhc-ink);padding:8px 11px;font:400 14px var(--rhc-font);outline:none;box-sizing:border-box}
+.rhc-uia-tools input[type="search"]{flex:1 1 180px;min-width:140px}
+.rhc-uia-chip{border:1px solid var(--rhc-line-soft);background:transparent;color:var(--rhc-ink-2);
+  border-radius:var(--rhc-r-chip);padding:6px 12px;font:600 var(--rhc-fs-small) var(--rhc-font);
+  cursor:pointer;min-height:var(--rhc-touch);white-space:nowrap}
+.rhc-uia-chip.rhc-uia-on{background:rgba(8,145,178,.55);color:#fff;border-color:var(--rhc-cyan)}
+.rhc-uia-cats{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;scrollbar-width:none}
+.rhc-uia-grid,#rhc-mega-navlist{overscroll-behavior:contain;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent)}
+#rhc-mega-nav{max-height:min(680px,calc(100dvh - 24px))}
+#rhc-mega-navlist{min-height:0;flex:1 1 auto}
+#rhc-mega-navfoot{flex:none}
+.rhc-uia-art{display:block;width:auto;height:auto;max-width:94%;max-height:94%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.rhc-uia-fallback{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rhc-uia-tilecat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rhc-ink-3)}
+.rhc-uia-cats::-webkit-scrollbar{display:none}
+.rhc-uia-grid{overflow-y:auto;padding:2px 16px 16px;display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));align-content:start}
+.rhc-uia-card{background:rgba(15,23,42,.62);border:1px solid var(--rhc-line-soft);
+  border-radius:var(--rhc-r-card);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rhc-uia-card:hover{border-color:var(--rhc-line)}
+.rhc-uia-prev{height:112px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(90% 90% at 50% 78%,rgba(34,211,238,.20),rgba(2,6,16,.55) 72%);
+  overflow:hidden;position:relative}
+.rhc-uia-prev .rhc-uia-sprite{background-repeat:no-repeat;image-rendering:auto;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.rhc-uia-tile{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:800;color:rgba(255,255,255,.92);
+  background:linear-gradient(145deg,hsl(var(--h,200) 72% 42%),hsl(calc(var(--h,200) + 46) 72% 30%));
+  box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.rhc-uia-count{position:absolute;top:6px;right:6px;background:rgba(2,6,16,.85);color:var(--rhc-amber);
+  border:1px solid rgba(252,211,77,.5);border-radius:999px;padding:2px 8px;
+  font:700 var(--rhc-fs-micro) var(--rhc-font)}
+.rhc-uia-name{font-weight:700;color:#f8fafc;font-size:var(--rhc-fs-body);line-height:1.25;overflow-wrap:anywhere}
+.rhc-uia-meta{color:var(--rhc-ink-3);font-size:var(--rhc-fs-micro);text-transform:uppercase;letter-spacing:.06em}
+.rhc-uia-price{color:var(--rhc-amber);font-weight:800}
+.rhc-uia-row{display:flex;gap:6px;align-items:center;margin-top:auto}
+.rhc-uia-btn{flex:1;border:1px solid rgba(103,232,249,.5);background:rgba(8,47,73,.9);color:#cffafe;
+  border-radius:var(--rhc-r-chip);padding:7px 10px;font:700 var(--rhc-fs-small) var(--rhc-font);
+  cursor:pointer;min-height:var(--rhc-touch);white-space:nowrap}
+.rhc-uia-btn:hover{background:rgba(14,116,144,.95);color:#fff}
+.rhc-uia-btn[disabled]{opacity:.45;cursor:default}
+.rhc-uia-iconbtn{flex:none;width:var(--rhc-touch);height:var(--rhc-touch);border-radius:50%;
+  border:1px solid var(--rhc-line-soft);background:rgba(2,6,16,.7);color:var(--rhc-ink-2);
+  cursor:pointer;font-size:16px;line-height:1;padding:0}
+.rhc-uia-iconbtn.rhc-uia-on{color:var(--rhc-rose);border-color:rgba(251,113,133,.65)}
+.rhc-uia-note{padding:0 16px 12px;color:var(--rhc-ink-3);font-size:var(--rhc-fs-small)}
+.rhc-uia-empty{grid-column:1/-1;padding:22px 10px;text-align:center;color:var(--rhc-ink-2)}
+.rhc-uia-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:96;display:none;
+  background:var(--rhc-glass);border:1px solid rgba(252,211,77,.55);color:#fde68a;border-radius:999px;
+  padding:8px 16px;font:600 12px var(--rhc-font);max-width:92vw;text-align:center}
+.rhc-uia-toast.rhc-uia-on{display:block}
+
+/* ===== navigator 2.0 (augments mega-hud rows) ===== */
+.rhc-mega-room .rhc-uia-thumb{flex:none;width:86px;height:52px;object-fit:cover;border-radius:9px;
+  border:1px solid var(--rhc-line-soft);background:#0b1e3a}
+.rhc-mega-room .rhc-uia-fav{display:flex;align-items:center;justify-content:center;flex:none;width:var(--rhc-touch);height:var(--rhc-touch);border-radius:50%;
+  border:1px solid var(--rhc-line-soft);background:rgba(2,6,16,.65);color:var(--rhc-ink-2);
+  cursor:pointer;font-size:17px;line-height:1;padding:0}
+.rhc-mega-room .rhc-uia-fav.rhc-uia-on{color:var(--rhc-amber);border-color:rgba(252,211,77,.65)}
+#rhc-mega-nav{width:min(640px,96vw)}
+
+/* ===== profile ===== */
+#rhc-uia-profile-btn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:210px;z-index:41;width:40px;height:40px;
+  border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;
+  background:var(--rhc-glass-2);border:1px solid var(--rhc-line);color:var(--rhc-cyan-soft);
+  font:800 14px var(--rhc-font);padding:0;backdrop-filter:blur(8px)}
+html.rhc-inroom #rhc-uia-profile-btn{display:flex}
+html.rhc-hud-hidden #rhc-uia-profile-btn{display:none!important}
+#rhc-uia-profile{width:min(460px,96vw)}
+.rhc-uia-prof{display:flex;gap:14px;padding:16px;align-items:center}
+.rhc-uia-ring{position:relative;flex:none;width:104px;height:104px}
+.rhc-uia-ring>svg{transform:rotate(-90deg)}
+.rhc-uia-ring .rhc-uia-avatar{position:absolute;inset:12px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(90% 90% at 50% 20%,#164e63,#050811 78%);
+  display:flex;align-items:center;justify-content:center}
+.rhc-uia-avatar svg{width:72%;height:auto;max-height:92%}
+.rhc-uia-lvl{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);white-space:nowrap;
+  background:#082f49;border:1px solid var(--rhc-line);color:var(--rhc-cyan-soft);border-radius:999px;
+  padding:2px 9px;font:800 10.5px var(--rhc-font)}
+.rhc-uia-profmain{min-width:0;flex:1}
+.rhc-uia-profmain h3{margin:0;font-size:18px;color:#f8fafc;overflow-wrap:anywhere}
+.rhc-uia-motto{padding-left:2px;color:var(--rhc-ink-2);font-size:var(--rhc-fs-small);overflow-wrap:anywhere;margin:2px 0 8px}
+.rhc-uia-badges{display:flex;flex-wrap:wrap;gap:6px}
+.rhc-uia-badge{border:1px solid rgba(252,211,77,.5);color:var(--rhc-amber);border-radius:999px;
+  padding:3px 9px;font:700 var(--rhc-fs-micro) var(--rhc-font)}
+.rhc-uia-badge.rhc-uia-dim{border-color:var(--rhc-line-soft);color:var(--rhc-ink-2)}
+.rhc-uia-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 8px}
+.rhc-uia-stat{background:rgba(15,23,42,.62);border:1px solid var(--rhc-line-soft);
+  border-radius:var(--rhc-r-card);padding:8px 4px;text-align:center;min-width:0}
+.rhc-uia-stat b{display:block;color:#f8fafc;font-size:15px;overflow-wrap:anywhere}
+.rhc-uia-stat span{color:var(--rhc-ink-3);font-size:var(--rhc-fs-micro);text-transform:uppercase;letter-spacing:.06em}
+.rhc-uia-actions{display:flex;gap:8px;padding:8px 16px 16px;flex-wrap:wrap}
+.rhc-uia-actions .rhc-uia-btn{flex:1 1 120px}
+
+/* ===== mobile: smaller text, one panel, no clipping ===== */
+@media (max-width:900px){
+  .rhc-uia-panel{width:calc(100vw - 16px);max-height:94dvh}
+  .rhc-uia-head{padding:10px 12px 8px}.rhc-uia-tools{padding:8px 12px}
+  .rhc-uia-cats{flex-wrap:nowrap;overflow-x:auto;padding:0 12px 8px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .rhc-uia-cats .rhc-uia-chip{flex:none}.rhc-uia-grid{padding:2px 12px 12px;gap:8px;
+    grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+  .rhc-uia-prev{height:84px}.rhc-uia-tile{width:42px;height:42px;font-size:17px;border-radius:12px}
+  .rhc-uia-note{padding:0 12px 10px}
+  .rhc-mega-room .rhc-uia-thumb{width:64px;height:42px}
+  #rhc-uia-profile-btn{right:max(8px,env(safe-area-inset-right));bottom:202px}
+  .rhc-uia-toast{top:80px;font-size:11px;max-width:92vw}
+  .rhc-uia-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px) and (max-height:500px){
+  .rhc-uia-panel{max-height:calc(100dvh - 12px)}
+  .rhc-uia-grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));padding:2px 12px 8px;gap:7px}
+  .rhc-uia-prev{height:50px}.rhc-uia-tile{width:34px;height:34px;font-size:15px;border-radius:10px}
+  .rhc-uia-tilecat{display:none}
+  .rhc-uia-card{padding:7px;gap:3px}
+  .rhc-uia-name{font-size:12px;line-height:1.15}
+  .rhc-uia-meta{font-size:9px}
+  .rhc-uia-head{padding:6px 12px 4px}.rhc-uia-sub{display:none}
+  .rhc-uia-tools{padding:5px 12px;gap:6px}
+  .rhc-uia-tools input[type="search"],.rhc-uia-tools select{min-height:36px;padding:5px 10px}
+  .rhc-uia-tools .rhc-uia-chip{min-height:36px;padding:4px 10px}
+  .rhc-uia-cats{padding-bottom:5px}
+  .rhc-uia-cats .rhc-uia-chip{min-height:32px;padding:3px 10px;font-size:11px}
+  .rhc-uia-note{padding:3px 12px 6px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rhc-uia-prof{padding:10px 14px}.rhc-uia-ring{width:78px;height:78px}
+  #rhc-uia-profile-btn{bottom:202px}
+}
+@media (max-width:900px){
+  [data-rhc="dock"] button{min-height:40px!important;height:40px!important}
+  [data-rhc="chatform"]{min-height:44px!important}
+  html:not(.rhc-show-tour) [data-rhc="tour"]{width:max-content!important;
+    max-width:min(230px,62vw)!important;left:max(8px,env(safe-area-inset-left))!important;
+    overflow:hidden!important;padding:4px 10px!important}
+  #rhc-events-chip{max-width:62vw}
+}
+@media (max-width:560px) and (orientation:portrait){
+  #rhc-uia-profile-btn{bottom:264px}
+  .rhc-uia-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+}
+</style>
+<script id="rhc-uia-js">
+(function(){
+"use strict";
+if(window.__rhcUiA)return;
+var H=document.documentElement;
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var API=(window.RHC_SOC_API||"https://real-hypercity-server.yannicklaflamme25.workers.dev").replace(/\/$/,"");
+
+/* catalogue snapshot extracted from the v5 bundle FURNI_CATALOG (268 items):
+   [typeId,name,category,price,width,height,canSit] - prices are display only;
+   the server price table is authoritative for signed-in purchases. */
+var CATALOG=[["sig_holo_aquarium","Holo Aquarium","cyber",240,2,1,0],["sig_claw_machine","Cyber Claw Machine","disco",185,1,1,0],["sig_neon_vending","Neon Vending Machine","cyber_kitchen",110,1,1,0],["sig_capsule_gachapon","Capsule Gachapon","disco",210,1,1,0],["sig_smart_jukebox","Smart Jukebox Booth","disco",195,2,1,0],["sig_laser_tripwire","Laser Tripwire Gate","cyber",95,1,1,0],["sig_hover_bed","Hover Bed","luxury",260,2,2,1],["sig_rain_window","Rain Window","wall_decor",130,0,0,0],["sig_espresso_station","Espresso Barista Station","cyber_kitchen",165,2,1,0],["sig_lantern_string","Floating Lantern String","wall_decor",75,0,0,0],["rot_arcade","Neon Arcade Cabinet","cyber",95,1,1,0],["rot_sofa","Cyber Lounge Sofa","cyber",110,2,1,1],["rot_holo_plant","Hologram Plant Dome","cyber",65,1,1,0],["rot_dice_table","High Roller Dice Table","cyber",120,2,2,0],["rot_dj_booth","Neon DJ Booth","cyber",140,2,1,0],["rot_bubble_chair","Bubble Pod Chair","cyber",95,1,1,1],["rot_ramen_vending","Ramen Vending Machine","cyber",90,1,1,0],["rot_tv_stack","Retro TV Stack","cyber",85,1,1,0],["rot_crystal_lamp","Crystal Chandelier Lamp","cyber",75,1,1,0],["rot_gaming_desk","Pro Gaming Desk","cyber",150,2,1,1],["rot_neon_heart","Neon Heart Sign","cyber",60,1,1,0],["rot_robot_butler","Robot Butler","cyber",180,1,1,0],["chair_club_red","Retro Club Armchair","club",15,1,1,1],["chair_club_black","Executive Armchair","club",20,1,1,1],["plaza_bench","Wooden Plaza Park Bench","central_plaza",25,2,1,1],["desk_oak","Executive Oak Desk","luxury",45,2,1,0],["jukebox_neon","Real HyperCity Jukebox","cyber",75,1,1,0],["disco_tile","Prism Dance Floor","disco",25,1,1,0],["holo_stage_tile","Holo-Stage Floor","disco",35,1,1,0],["dj_booth","Neon DJ Turntable","disco",90,1,1,0],["plant_bonsai","Zen Bonsai Tree","nature",30,1,1,0],["plaza_tree","Real HyperCity Planter Tree","nature",45,1,1,0],["rubber_duck","HyperDuck Mascot","luxury",50,1,1,0],["pet_dog","Pixel Puppy","nature",65,1,1,0],["pet_cat","Pixel Alley Cat","nature",65,1,1,0],["mirror_ball","Sparkle Disco Ball","disco",40,1,1,0],["speaker_wall","Club Bass Woofer","disco",35,1,1,0],["lamp_retro","Ambient Brass Lamp","club",18,1,1,0],["bar_counter","Cyber Bar Counter","cyber",60,2,1,0],["bar_stool","Neon Bar Stool","cyber",15,1,1,1],["cocktail_table","Neon Lounge Table","cyber",28,1,1,0],["vending_machine","Cyber Snack Machine","cyber",55,1,1,0],["teleporter_pad","Holo Teleporter Pad","cyber",95,1,1,0],["teleporter_booth","Glass Teleport Pod","cyber",110,1,1,0],["trash_bin","Metro Steel Bin","club",10,1,1,0],["sun_lounger","Rooftop Sun Lounger","luxury",35,2,1,1],["arcade_cabinet","Real HyperCity Arcade Cab","cyber",80,1,1,0],["vip_sofa","Real HyperCity Club VIP Sofa","club",60,2,1,1],["cyber_lava_lamp","Neon Cyber Lava Lamp","cyber",35,1,1,0],["pixel_fireplace","Grand Hearth Fireplace","luxury",85,2,1,0],["plant_monstera","Swiss Cheese Monstera","nature",35,1,1,0],["plant_palm","Geometric Potted Palm","nature",40,1,1,0],["holo_globe","Cyber Hologram Terminal","cyber",85,1,1,0],["golden_throne","Royal Golden Throne","luxury",150,1,1,1],["neon_fish_tank","Neon Coral Aquarium","nature",95,2,1,0],["pool_table","Champion Billiard Table","club",110,2,1,0],["grand_piano","Lacquered Grand Piano","luxury",180,2,1,1],["gaming_setup","RGB Cyber Gaming Desk","cyber",125,2,1,1],["espresso_bar","Artisan Espresso Bar","cyber",130,2,1,0],["fountain_plaza","Plaza Crystal Fountain","nature",140,2,2,0],["bubble_chair","Cyan Bubble Pod Chair","club",85,1,1,1],["holo_pet_bed","Holo-Shield Pet Bed","nature",55,1,1,0],["tiki_torch","Carved Tiki Torch","nature",40,1,1,0],["trophy_cabinet","Glass Trophy Showcase","luxury",120,1,1,0],["disco_mirror_pedestal","Laser Disco Pedestal","disco",135,1,1,0],["sectional_sofa","Teal Corner Sectional","luxury",115,2,2,1],["coffee_table","Oak Lounge Coffee Table","club",35,2,1,0],["arc_floor_lamp","Brushed Steel Arc Lamp","luxury",45,1,1,0],["smart_tv_console","Widescreen Media Console","cyber",95,2,1,0],["persian_rug","Vintage Persian Rug","luxury",40,2,1,0],["cyber_dice_table","Cyberpunk Holo-Dice Table","cyber",90,1,1,0],["cyber_bar_straight","Cyber Bar Desk","cyber",55,2,1,0],["cyber_bar_corner","Cyber Bar Corner","cyber",70,2,2,0],["cyber_bar_hatch","Cyber Bar Hatch","cyber",65,2,1,0],["hc_beer_machine","HC Beer Machine","cyber",85,1,1,0],["cyber_spaceship_door","Spaceship Bulkhead Door","cyber",95,2,1,0],["hypercore_retro_tv","Hypercore Retro TV","cyber",110,2,1,0],["cyber_server_rack","Cyberpunk Server Rack","cyber",120,1,1,0],["old_wood_divider","Old Wood Divider","club",35,2,1,0],["old_wood_corner_post","Old Wood Corner Post","club",20,1,1,0],["gta6_poster","GTA VI Poster","club",55,1,1,0],["pool_day_memories_poster","Pool Day Memories Poster","wall_decor",65,0,0,0],["cyber_core_sofa","Cyber-Core Sofa","cyber",95,2,1,1],["fried_egg_rug","Surprised Fried Egg Rug","luxury",55,2,2,0],["modular_grass_patch","Modular Grass Patch","nature",40,2,2,0],["hyper_core_trophy","Hyper-Core Trophy","luxury",135,1,1,0],["hyper_core_scoreboard","Hyper-Core Scoreboard","cyber",165,2,1,0],["cyber_air_hockey","Cyber Air-Hockey Table","cyber",175,2,1,0],["smart_media_wall_fireplace","Smart Media Wall & Fireplace","modern_house",185,3,1,0],["sticky_note_pad","Cyber Post-It Sticky Pad","wall_decor",5,0,0,0],["fridge","Smart Cyber Fridge","cyber_kitchen",95,1,1,0],["mini_fridge","Beverage Mini-Fridge","cyber_kitchen",55,1,1,0],["cyber_stove","Induction Cyber Range & Oven","cyber_kitchen",110,1,1,0],["exhaust_hood","Cyber Vent Exhaust Hood","cyber_kitchen",60,0,0,0],["kitchen_sink","Stainless Cyber Basin Sink","cyber_kitchen",75,1,1,0],["dishwasher","Sonic Cyber Dishwasher","cyber_kitchen",85,1,1,0],["counter_straight","Butcher-Block Cyber Counter","cyber_kitchen",45,1,1,0],["counter_corner","L-Corner LED Kitchen Counter","cyber_kitchen",75,2,2,0],["counter_drawer","4-Drawer Prep Counter","cyber_kitchen",50,1,1,0],["pantry_cupboard","Tall Armored Pantry Cupboard","cyber_kitchen",80,1,1,0],["wall_cabinet","Glass-Door Upper Wall Cabinet","cyber_kitchen",55,0,0,0],["spice_shelf","Wall-Mounted Spice & Herb Rack","cyber_kitchen",35,0,0,0],["hanging_pots","Suspended Skillet & Pot Rail","cyber_kitchen",40,0,0,0],["cyber_trash","Smart Bio-Recycle Bin","cyber_kitchen",30,1,1,0],["kitchen_island","Neon Cyber Kitchen Island","cyber_kitchen",115,2,1,0],["barstool","Teal Cyber Barstool","cyber_kitchen",25,1,1,1],["dining_table","Industrial Timber Dining Table","cyber_kitchen",85,2,1,0],["dining_chair","Upholstered Teal Dining Chair","cyber_kitchen",30,1,1,1],["microwave","Digital Cyber Microwave","cyber_kitchen",35,1,1,0],["espresso_machine","Barista Cyber Espresso Brewer","cyber_kitchen",45,1,1,0],["toaster","Twin-Slot Chrome Toaster","cyber_kitchen",20,1,1,0],["blender","High-Torque Cyber Blender","cyber_kitchen",25,1,1,0],["kettle","Electric Temp-Control Kettle","cyber_kitchen",20,1,1,0],["knife_block","Damascus Chef Knife Block","cyber_kitchen",25,1,1,0],["dish_rack","Chrome Countertop Dish Rack","cyber_kitchen",20,1,1,0],["cutting_board","Veggie Prep Cutting Board","cyber_kitchen",15,1,1,0],["cyber_sectional","Neon Cyber L-Sectional","cyber_living",135,2,2,1],["cyber_sofa","Cyber Lounge 3-Seat Sofa","cyber_living",105,3,1,1],["cyber_loveseat","Cyber Lounge Loveseat","cyber_living",80,2,1,1],["cyber_armchair","Cyber Neon Armchair","cyber_living",50,1,1,1],["cyber_tv_stand","Cyber Media TV Stand","cyber_living",75,2,1,0],["cyber_holo_tv","Cyber Holographic Display TV","cyber_living",95,1,1,0],["cyber_speaker_tower","Cyber Sub-Tower Speaker","cyber_living",45,1,1,0],["cyber_speaker_slim","Cyber Slim Column Speaker","cyber_living",35,1,1,0],["cyber_coffee_table","Cyber Glass Coffee Table","cyber_living",55,2,1,0],["cyber_end_table","Cyber Glass End Table","cyber_living",35,1,1,0],["cyber_arc_lamp","Cyber Neon Arc Floor Lamp","cyber_living",50,1,1,0],["cyber_floor_lamp_a","Cyber Drum Floor Lamp","cyber_living",40,1,1,0],["cyber_floor_lamp_b","Cyber Tapered Floor Lamp","cyber_living",40,1,1,0],["cyber_desk_lamp","Cyber Articulated Desk Lamp","cyber_living",25,1,1,0],["cyber_table_lamp","Cyber Accent Table Lamp","cyber_living",25,1,1,0],["cyber_bookshelf","Cyber Armored Bookshelf","cyber_living",65,1,1,0],["cyber_display_cabinet","Cyber Holo-Display Cabinet","cyber_living",75,1,1,0],["cyber_fireplace","Cyber Neon Hearth Fireplace","cyber_living",120,2,1,0],["cyber_beanbag","Cyber Plush Beanbag","cyber_living",35,1,1,1],["cyber_pod_chair","Cyber Egg Pod Chair","cyber_living",65,1,1,1],["cyber_plant_tall","Cyber Planter Palm","cyber_living",35,1,1,0],["cyber_plant_monstera","Cyber Hydro Monstera","cyber_living",35,1,1,0],["cyber_storage_trunk","Cyber Armored Storage Trunk","cyber_living",45,1,1,0],["retro_sectional","Retro Cognac L-Sectional","retro_lounge",135,2,2,1],["retro_sofa","Retro Ochre 3-Seat Sofa","retro_lounge",105,3,1,1],["retro_loveseat","Retro Leather Loveseat","retro_lounge",80,2,1,1],["retro_wingback","Retro Tufted Wingback Chair","retro_lounge",55,1,1,1],["retro_credenza","Mid-Century Walnut Credenza","retro_lounge",75,2,1,0],["retro_crt_tv","Vintage Woodgrain CRT TV","retro_lounge",85,1,1,0],["retro_turntable","Vintage Vinyl Turntable Console","retro_lounge",65,1,1,0],["retro_wood_speaker","Retro Walnut Hi-Fi Speaker","retro_lounge",40,1,1,0],["retro_coffee_table","Retro Walnut Coffee Table","retro_lounge",55,2,1,0],["retro_end_table","Retro Drawer End Table","retro_lounge",35,1,1,0],["retro_floor_lamp_a","Retro Pleated Floor Lamp","retro_lounge",40,1,1,0],["retro_floor_lamp_b","Retro Cream Shade Floor Lamp","retro_lounge",40,1,1,0],["retro_arch_lamp","Retro Brass Arch Lamp","retro_lounge",50,1,1,0],["retro_banker_lamp","Classic Brass Banker Lamp","retro_lounge",25,1,1,0],["retro_table_lamp","Retro Warm Table Lamp","retro_lounge",25,1,1,0],["retro_bookshelf","Vintage Oak Library Bookshelf","retro_lounge",65,1,1,0],["retro_fireplace","Classic Brick Hearth Fireplace","retro_lounge",120,2,1,0],["retro_bar_cart","Mid-Century Rolling Bar Cart","retro_lounge",60,1,1,0],["retro_plant_monstera","Terracotta Lounge Monstera","retro_lounge",35,1,1,0],["retro_plant_tall","Terracotta Potted Palm","retro_lounge",35,1,1,0],["retro_grandfather_clock","Heirloom Grandfather Clock","retro_lounge",95,1,1,0],["hc_neon_wall_sign","HC Neon Wall Sign","hc_essentials",45,0,0,0],["hc_luggage_trolley","HC Bellhop Luggage Trolley","hc_essentials",55,1,1,0],["hc_vending_machine","HC Cyber Vending Machine","hc_essentials",85,1,1,0],["hc_welcome_mat","Real HyperCity Hotel Welcome Mat","hc_essentials",35,2,1,0],["hc_lounge_chair","HC Embroidered Lounge Chair","hc_essentials",60,1,1,1],["hc_kiosk_terminal","HC Check-In Kiosk Terminal","hc_essentials",75,1,1,0],["hc_neon_clock","Real HyperCity Neon Wall Clock","hc_essentials",50,0,0,0],["hc_mini_bar","HC Suite Mini-Bar Fridge","hc_essentials",70,1,1,0],["hc_executive_sofa","HC Executive Velvet Sofa","hc_executive",165,3,1,1],["hc_arcade_cabinet","Real HyperCity Branded Arcade","hc_executive",150,1,1,0],["hc_executive_desk","HC Executive Holo-Desk","hc_executive",145,2,1,0],["hc_security_safe","HC Gold Deposit Vault Safe","hc_executive",135,1,1,0],["hc_vip_coffee_table","HC Monogram VIP Coffee Table","hc_executive",115,2,1,0],["hc_sleeping_pod","HC Cyber Sleeping Pod","hc_executive",175,2,1,1],["hc_dj_booth","HC Neon Equalizer DJ Booth","hc_executive",195,2,1,0],["hc_luggage_wardrobe","HC Brass Valet Wardrobe","hc_executive",120,1,1,0],["hc_reception_desk","Real HyperCity Grand Reception Desk","hc_prestige",260,2,1,0],["hc_golden_throne","HC Crowned Golden Throne","hc_prestige",340,1,1,1],["hc_holo_projector","HC 3D Holo-Projector","hc_prestige",290,1,1,0],["hc_cyber_jukebox","HC Prestige Cyber Jukebox","hc_prestige",275,1,1,0],["hc_teleporter_elevator","HC Teleporter Lift Pod","hc_prestige",350,1,1,0],["hc_banquet_table","HC Royal Banquet Table","hc_prestige",240,2,1,0],["hc_bar_cabinet","HC Illuminated Bar Cabinet","hc_prestige",255,1,1,0],["hc_tiered_fountain","HC Grand Tiered Fountain","hc_prestige",390,2,2,0],["hc_dragon_throne","HC Cyber-Dragon Throne","hc_collectibles",750,1,1,1],["hc_golden_trophy","Real HyperCity Championship Trophy","hc_collectibles",550,1,1,0],["hc_mech_emperor_throne","HC Mech-Emperor Wing Throne","hc_collectibles",820,1,1,1],["hc_hotel_entrance_arch","Real HyperCity Grand Entrance Arch","hc_collectibles",680,2,1,0],["hc_grand_aquarium","HC Bioluminescent Aquarium","hc_collectibles",790,2,1,0],["hc_phoenix_statue","HC Flaming Phoenix Monument","hc_collectibles",880,1,1,0],["hc_treasure_vault_chest","HC Overflowing Vault Chest","hc_collectibles",720,1,1,0],["hc_celestial_piano","Real HyperCity Celestial Grand Piano","hc_collectibles",990,2,1,1],["plaza_spawn_pad_active","HC Holo Spawn Platform (Active)","central_plaza",160,2,2,0],["plaza_hc_fountain","Grand HC Crowned Cyber Fountain","central_plaza",380,2,2,0],["plaza_fountain","Classic 2-Tier Plaza Fountain","central_plaza",195,2,2,0],["plaza_spawn_pad_idle","HC Plaza Spawn Pad (Idle)","central_plaza",110,2,2,0],["plaza_info_desk","Plaza Concierge Info Counter","central_plaza",135,2,1,0],["plaza_info_canopy","Information \u2022 Help Desk Canopy","central_plaza",120,2,1,0],["plaza_info_kiosk","Digital Plaza Directory Kiosk","central_plaza",75,1,1,0],["plaza_holo_terminal","Angled Holo Directory Terminal","central_plaza",90,1,1,0],["plaza_newsstand","Real HyperCity Newsstand Booth","central_plaza",145,2,1,0],["plaza_magazine_rack","Plaza Magazine & Brochure Rack","central_plaza",45,1,1,0],["plaza_food_cart","Street Food Vendor Cart","central_plaza",125,2,1,0],["plaza_coffee_cart","Artisan Espresso Coffee Cart","central_plaza",130,2,1,0],["plaza_cafe_table_set","Umbrella Caf\u00e9 Table & Chairs Set","central_plaza",150,2,2,1],["plaza_bistro_table","Outdoor Bistro Condo Table","central_plaza",40,1,1,0],["plaza_patio_chair","Teal Outdoor Caf\u00e9 Chair","central_plaza",22,1,1,1],["plaza_hc_vending","HC Neon Drink Dispenser","central_plaza",85,1,1,0],["plaza_snack_vending","Dark Slate Plaza Snack Machine","central_plaza",70,1,1,0],["plaza_ticket_machine","Metro Transit Ticket Kiosk","central_plaza",65,1,1,0],["plaza_atm","HyperCoin (HC) Cyber ATM","central_plaza",95,1,1,0],["plaza_arch_hotel","Portal Arch: Hotel Rooms & Elevators","central_plaza",185,2,1,0],["plaza_arch_arcade","Portal Arch: Cyber Patio & Arcade","central_plaza",185,2,1,0],["plaza_arch_market","Portal Arch: Market & Shopping District","central_plaza",185,2,1,0],["plaza_arch_precinct","Portal Arch: City Precinct","central_plaza",185,2,1,0],["plaza_cyber_tree","Bioluminescent Plaza Cyber Tree","central_plaza",85,1,1,0],["plaza_shrub_planter","Topiary Shrub & Tree Planter","central_plaza",60,1,1,0],["plaza_flower_planter","Stone Flowerbed Planter","central_plaza",55,2,1,0],["plaza_potted_plant","Decorative Potted Cyber Palm","central_plaza",42,1,1,0],["plaza_streetlamp","Ornate Plaza Streetlamp","central_plaza",68,1,1,0],["plaza_banner_pole","Welcome Home Neon Banner Pole","central_plaza",64,1,1,0],["plaza_trash_bin","Plaza Recycling & Trash Bin","central_plaza",25,1,1,0],["plaza_stanchion","Brass Queue Stanchion & Rope","central_plaza",30,1,1,0],["police_bunk_bed","Precinct Steel Bunk Bed","hc_precinct",75,2,1,1],["police_cell_bars","Holding Cell Steel Bars","hc_precinct",65,2,1,0],["police_cell_door_open","Holding Cell Sliding Gate","hc_precinct",70,2,1,0],["police_cell_toilet_sink","Cell Toilet & Sink Combo","hc_precinct",55,1,1,1],["police_interrogation_table","Interrogation Table & Lamp","hc_precinct",85,2,1,0],["police_interrogation_chair","Bolted Interrogation Chair","hc_precinct",45,1,1,1],["police_oneway_mirror","One-Way Observation Mirror","hc_precinct",90,2,1,0],["police_mugshot_backdrop","Mugshot Height Chart Backdrop","hc_precinct",80,2,1,0],["police_booking_desk","Security Booking Counter","hc_precinct",95,2,1,0],["police_dispatch_console","HC Cops Dispatch Console","hc_precinct",135,2,1,0],["police_detective_desk","Detective Case Desk","hc_precinct",105,2,1,0],["police_reception_counter","Precinct Glass Reception Desk","hc_precinct",120,2,1,0],["police_filing_cabinet_closed","Steel Case Filing Bank","hc_precinct",60,2,1,0],["police_filing_cabinet_open","Open Case Filing Cabinet","hc_precinct",60,1,1,0],["police_lockers_closed","Officer Equipment Lockers","hc_precinct",85,2,1,0],["police_locker_open","Open Uniform Duty Locker","hc_precinct",85,2,1,0],["police_gun_cabinet","Armory Security Cabinet","hc_precinct",115,1,1,0],["police_riot_rack","HC Cops Riot Shield Rack","hc_precinct",110,2,1,0],["police_evidence_cage","Wire-Mesh Evidence Cage","hc_precinct",100,2,1,0],["police_evidence_table","Forensics Evidence Table","hc_precinct",80,2,1,0],["police_corkboard","Detective Evidence Corkboard","hc_precinct",75,2,1,0],["police_tactical_board","Tactical Briefing Chalkboard","hc_precinct",90,2,1,0],["police_mugshot_camera","Booking Tripod Camera","hc_precinct",65,1,1,0],["police_podium","HC Cops Briefing Podium","hc_precinct",95,1,1,0],["police_waiting_bench","Precinct Lobby Bench","hc_precinct",60,2,1,1],["police_barricade","HC Cops Crowd Barricade","hc_precinct",45,2,1,0],["police_stanchion","Hazard Tape Queue Stanchion","hc_precinct",40,2,1,0],["police_siren_beacon","Emergency Siren Beacon","hc_precinct",70,1,1,0],["police_hc_badge_crest","HC Cops Wall Crest Shield","hc_precinct",125,1,1,0],["police_evidence_markers","Crime Scene Evidence Markers","hc_precinct",35,2,2,0],["police_water_cooler","Precinct Water Cooler","hc_precinct",45,1,1,0],["police_trash_bin","Precinct Metal Trash Bin","hc_precinct",25,1,1,0],["wall_interrogation_window","Interrogation Window Wall (\\","staff_walls",0,3,1,0],["wall_lobby_door","Hotel Lobby Door Wall (\\","staff_walls",0,3,1,0],["wall_interior_corner","Tall Interior Corner Wall (L-Shape)","staff_walls",0,2,2,0],["wall_tall_a","Tall Solid Partition Wall A","staff_walls",0,3,1,0],["wall_tall_b","Tall Solid Partition Wall B (Alternate)","staff_walls",0,3,1,0],["wall_cell_concrete","Concrete Cell Wall with Barred Window","staff_walls",0,1,3,0],["wall_half_med_sw","Medium Half-Wall Divider (SW-Facing)","staff_walls",0,1,2,0],["wall_half_med_se","Medium Half-Wall Divider (SE-Facing)","staff_walls",0,2,1,0],["wall_half_short_sw","Short Half-Wall Divider (SW-Facing)","staff_walls",0,1,1,0],["wall_half_short_se","Short Half-Wall Divider (SE-Facing)","staff_walls",0,1,1,0],["cyber_pressure_plate","Cyber Pressure Plate","cyber",180,1,1,0],["laser_security_gate","Laser Security Barrier","cyber",320,1,1,0],["vip_turnstile_gate","One-Way VIP Turnstile","club",280,1,1,0]];
+var BY_ID={};CATALOG.forEach(function(c){BY_ID[c[0]]=c;});
+/* rotpack atlas frames (assets/sprites/rhc_furni_rotpack.webp, 768x2880) */
+var ROT={"rot_arcade":[[8,8,175,224],[200,8,175,224],[392,11,176,221],[584,13,176,219]],"rot_sofa":[[8,270,176,202],[200,270,176,202],[392,270,176,202],[584,270,176,202]],"rot_holo_plant":[[27,488,138,224],[218,488,139,224],[411,488,138,224],[603,488,138,224]],"rot_dice_table":[[8,806,176,146],[200,806,176,146],[392,805,176,147],[584,806,176,146]],"rot_dj_booth":[[8,1027,176,165],[200,1028,176,164],[392,1016,176,176],[584,1018,176,174]],"rot_bubble_chair":[[27,1208,137,224],[218,1208,140,224],[409,1208,141,224],[602,1208,139,224]],"rot_ramen_vending":[[36,1448,119,224],[229,1448,118,224],[419,1448,121,224],[611,1448,121,224]],"rot_tv_stack":[[27,1688,137,224],[219,1688,138,224],[414,1688,132,224],[598,1688,148,224]],"rot_crystal_lamp":[[36,1928,119,224],[230,1928,116,224],[421,1928,117,224],[612,1928,120,224]],"rot_gaming_desk":[[8,2230,176,162],[200,2227,176,165],[392,2214,176,178],[584,2212,176,180]],"rot_neon_heart":[[32,2408,127,224],[225,2408,126,224],[416,2408,127,224],[609,2408,126,224]],"rot_robot_butler":[[12,2648,167,224],[206,2648,164,224],[397,2648,166,224],[588,2648,168,224]]};
+var CAT_LABEL={cyber:"Cyber",hc_precinct:"Precinct",cyber_kitchen:"Kitchen",
+  cyber_living:"Living",retro_lounge:"Retro",luxury:"Luxury",club:"Club",
+  central_plaza:"Plaza",nature:"Nature",disco:"Disco",wall_decor:"Wall",modern_house:"Home",
+  staff_walls:"Walls",hc_essentials:"Essentials",hc_executive:"Executive",
+  hc_prestige:"Prestige",hc_collectibles:"Collectibles"};
+var CAT_HUE={cyber:190,hc_precinct:215,cyber_kitchen:28,cyber_living:265,retro_lounge:38,
+  luxury:45,club:300,central_plaza:160,nature:130,disco:320,wall_decor:250,modern_house:200};
+function catLabel(c){return CAT_LABEL[c]||c.replace(/_/g," ");}
+
+var toastTimer=null;
+function toast(msg){var t=q("#rhc-uia-toast");
+  if(!t){t=document.createElement("div");t.id="rhc-uia-toast";t.className="rhc-uia-toast";
+    document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add("rhc-uia-on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("rhc-uia-on");},4200);}
+
+function coins(){var v=parseInt(localStorage.getItem("hypercity_coins")||"",10);
+  return isNaN(v)?null:v;}
+function inventoryIds(){var v=lsGet("hypercity_inventory",[]);
+  if(Array.isArray(v))return v.filter(function(x){return typeof x==="string";});
+  if(v&&Array.isArray(v.items))return v.items;return [];}
+function wishlist(){return lsGet("rhc_uia_wishlist_v1",[]);}
+function toggleWish(id){var w=wishlist(),i=w.indexOf(id);
+  if(i>-1)w.splice(i,1);else w.push(id);lsSet("rhc_uia_wishlist_v1",w);return i===-1;}
+
+/* furni atlas art (frames extracted from the bundle's own frame table):
+   id -> [atlasSrc, chromaKey, [[x,y,w,h] x4 directions]] */
+var ART={"chair_club_red":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[52,23,153,178],[308,23,152,178],[564,44,154,154],[818,44,155,154]]],"disco_tile":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[6,251,245,142],[262,251,245,142],[518,251,245,142],[774,251,244,142]]],"plant_bonsai":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[48,440,192,172],[291,440,211,172],[534,441,205,171],[792,440,192,172]]],"vip_sofa":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[20,828,212,180],[281,828,212,180],[535,828,213,180],[792,828,212,180]]],"plaza_bench":["assets/sprites/rhc_furni_atlas.webp","",[[23,378,162,146],[233,380,158,144],[444,383,151,141],[649,380,157,144]]],"desk_oak":["assets/sprites/rhc_furni_atlas.webp","",[[16,542,176,158],[225,541,173,159],[432,541,176,159],[640,540,175,160]]],"plaza_tree":["assets/sprites/rhc_furni_atlas.webp","",[[45,711,117,165],[254,713,116,163],[462,713,116,163],[669,713,117,163]]],"bar_counter":["assets/sprites/rhc_furni_atlas.webp","",[[5,908,197,144],[218,906,188,146],[426,908,187,144],[639,905,178,147]]],"arcade_cabinet":["assets/sprites/rhc_furni_atlas.webp","",[[47,1063,113,165],[258,1064,107,164],[468,1065,103,163],[675,1064,105,164]]],"pixel_fireplace":["assets/sprites/rhc_furni_atlas.webp","",[[61,1252,86,152],[269,1257,85,147],[477,1252,86,152],[685,1257,85,147]]],"cyber_lava_lamp":["assets/sprites/rhc_furni_atlas.webp","",[[79,1443,50,137],[287,1448,50,132],[495,1449,50,131],[702,1451,51,129]]],"dj_booth":["assets/sprites/rhc_furni_atlas.webp","",[[32,1650,143,106],[240,1650,143,106],[448,1650,143,106],[656,1650,143,106]]],"vending_machine":["assets/sprites/rhc_furni_atlas_2.webp","",[[79,4,100,168],[335,4,100,168],[588,4,100,168],[843,4,100,168]]],"jukebox_neon":["assets/sprites/rhc_furni_atlas_2.webp","",[[77,170,100,170],[333,170,100,170],[588,170,100,170],[842,170,101,170]]],"sun_lounger":["assets/sprites/rhc_furni_atlas_2.webp","",[[35,354,187,148],[291,354,187,148],[546,354,187,148],[802,354,187,148]]],"plant_palm":["assets/sprites/rhc_furni_atlas_2.webp","",[[76,505,105,175],[332,505,105,175],[587,505,105,175],[843,505,105,175]]],"cocktail_table":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[57,658,137,139],[320,648,136,149],[574,656,136,141],[833,648,136,149]]],"holo_globe":["assets/sprites/rhc_furni_atlas_2.webp","",[[55,840,149,181],[311,840,149,181],[567,840,149,181],[823,840,149,181]]],"golden_throne":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[88,8,80,156],[344,8,80,156],[596,10,88,152],[851,10,90,152]]],"neon_fish_tank":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[83,180,90,152],[341,178,86,154],[597,178,86,154],[851,179,90,153]]],"pool_table":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[52,355,152,147],[308,354,152,147],[561,350,158,151],[822,356,148,144]]],"grand_piano":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[75,522,106,151],[334,519,101,155],[583,525,114,140],[839,525,114,140]]],"gaming_setup":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[63,694,131,150],[320,693,129,150],[575,694,131,149],[830,688,133,156]]],"espresso_bar":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[68,858,120,155],[321,860,126,154],[575,858,131,155],[836,860,121,154]]],"fountain_plaza":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[56,16,144,138],[312,16,144,137],[568,16,144,138],[824,16,144,138]]],"bubble_chair":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[79,188,99,136],[335,188,98,135],[591,188,98,135],[847,188,98,136]]],"holo_pet_bed":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[65,411,126,83],[321,410,126,84],[577,411,126,83],[833,411,126,83]]],"tiki_torch":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[111,518,34,145],[368,518,32,145],[624,518,33,146],[879,518,34,145]]],"trophy_cabinet":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[87,688,83,146],[343,688,83,146],[599,688,83,146],[855,688,83,146]]],"disco_mirror_pedestal":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[100,866,57,136],[356,866,56,138],[610,866,60,137],[868,866,57,135]]],"sectional_sofa":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[10,10,241,139],[261,10,240,139],[520,40,233,121],[780,39,232,123]]],"coffee_table":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[40,191,175,131],[296,191,176,131],[552,190,176,132],[809,190,175,132]]],"arc_floor_lamp":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[59,345,137,145],[316,345,137,144],[572,344,118,164],[844,343,121,157]]],"smart_tv_console":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[55,516,147,177],[311,515,147,178],[567,516,147,182],[823,516,147,182]]],"persian_rug":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[14,704,229,115],[270,704,228,115],[527,704,228,116],[782,704,227,115]]],"plant_monstera":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[59,828,140,192],[323,833,132,187],[573,829,134,191],[827,829,137,190]]],"cyber_dice_table":["assets/cyber_dice_furni.png","green",[[0,0,485,720]]]};
+function hasArt(id){return !!(ROT[id]||ART[id]);}
+function artFrames(id){return ROT[id]||(ART[id]&&ART[id][2]);}
+/* preview: real furni art (rotpack CSS sprite / atlas canvas, chroma-keyed)
+   or a small honest category tile when no atlas frame exists */
+function previewHTML(item,dir){
+  var id=item[0];
+  if(ART[id]){
+    var a=ART[id],fr=a[2][((dir||0)%4+4)%4]||a[2][0];
+    var s2=Math.min(124/fr[2],96/fr[3]);
+    return '<canvas class="rhc-uia-art" role="img" aria-label="'+esc(item[1])+' preview"'+
+      ' data-uia-art="'+esc(id)+'" data-uia-dir="'+(((dir||0)%4+4)%4)+'"'+
+      ' width="'+Math.max(2,Math.round(fr[2]*s2*2))+'" height="'+Math.max(2,Math.round(fr[3]*s2*2))+'"'+
+      ' style="width:'+Math.round(fr[2]*s2)+'px;height:'+Math.round(fr[3]*s2)+'px"></canvas>';
+  }
+  if(ROT[id]){
+    var f=ROT[id][((dir||0)%4+4)%4].slice(),boxW=124,boxH=96;
+    if(id==="rot_sofa"){f[1]+=Math.round(f[3]*0.16);f[3]=Math.round(f[3]*0.80);} /* atlas row above intrudes frame top */
+    var s=Math.min(boxW/f[2],boxH/f[3]);
+    var w=Math.round(f[2]*s),h=Math.round(f[3]*s);
+    return '<div class="rhc-uia-sprite" role="img" aria-label="'+esc(item[1])+' preview" style="width:'+w+
+      'px;height:'+h+'px;background-image:url(assets/sprites/rhc_furni_rotpack.webp);background-size:'+
+      Math.round(768*s)+'px '+Math.round(2880*s)+'px;background-position:-'+Math.round(f[0]*s)+
+      'px -'+Math.round(f[1]*s)+'px"></div>';
+  }
+  return '<div class="rhc-uia-fallback" aria-hidden="true"><div class="rhc-uia-tile" style="--h:'+
+    (CAT_HUE[item[2]]||200)+'">'+esc(item[1].replace(/^[^A-Za-z]*/,"").charAt(0)||"R")+
+    '</div><span class="rhc-uia-tilecat">'+esc(catLabel(item[2]))+"</span></div>";
+}
+var artCache={},artImgs={};
+function hydrateArt(root){
+  qa("canvas[data-uia-art]",root||document).forEach(function(cv){
+    var id=cv.getAttribute("data-uia-art"),dir=parseInt(cv.getAttribute("data-uia-dir"),10)||0;
+    var key=id+"|"+dir;
+    if(artCache[key]){paintArt(cv,artCache[key]);return;}
+    var a=ART[id];if(!a)return;
+    var fr=a[2][dir]||a[2][0];
+    function draw(img){
+      try{
+        var off=document.createElement("canvas");off.width=fr[2];off.height=fr[3];
+        var ox=off.getContext("2d");ox.drawImage(img,fr[0],fr[1],fr[2],fr[3],0,0,fr[2],fr[3]);
+        if(a[1]==="magenta"||a[1]==="green"){
+          var d=ox.getImageData(0,0,fr[2],fr[3]),px=d.data;
+          for(var i=0;i<px.length;i+=4){
+            var r=px[i],g=px[i+1],b=px[i+2];
+            if(a[1]==="magenta"&&r>150&&b>110&&g<130&&r-g>70&&b-g>40)px[i+3]=0;
+            else if(a[1]==="green"&&g>150&&r<130&&b<130&&g-r>70&&g-b>70)px[i+3]=0;
+          }
+          ox.putImageData(d,0,0);
+        }
+        artCache[key]=off;paintArt(cv,off);
+      }catch(e){}
+    }
+    if(artImgs[a[0]]&&artImgs[a[0]].complete&&artImgs[a[0]].naturalWidth)draw(artImgs[a[0]]);
+    else{
+      var img=artImgs[a[0]]||(artImgs[a[0]]=new Image());
+      img.addEventListener("load",function(){draw(img);});
+      if(!img.src)img.src=a[0];
+    }
+  });
+}
+function paintArt(cv,off){
+  var x=cv.getContext("2d");if(!x)return;
+  x.clearRect(0,0,cv.width,cv.height);
+  x.imageSmoothingEnabled=true;
+  x.drawImage(off,0,0,cv.width,cv.height);
+}
+function cardHTML(item,opts){
+  opts=opts||{};var id=item[0],wish=wishlist().indexOf(id)>-1;
+  var meta=catLabel(item[2])+" · "+item[4]+"×"+item[5]+(item[6]?" · sittable":"")+
+    (hasArt(id)&&artFrames(id).length>1?" · rotates ×4":"");
+  var h='<article class="rhc-uia-card" data-uia-id="'+esc(id)+'">'+
+    '<div class="rhc-uia-prev">'+previewHTML(item,opts.dir||0)+
+    (opts.count>1?'<span class="rhc-uia-count">×'+opts.count+"</span>":"")+"</div>"+
+    '<div class="rhc-uia-name">'+esc(item[1])+"</div>"+
+    '<div class="rhc-uia-meta">'+esc(meta)+"</div>";
+  if(opts.mode==="catalog"){
+    h+='<div><span class="rhc-uia-price">'+item[3]+" HC</span></div>"+
+      '<div class="rhc-uia-row">'+
+      (hasArt(id)&&artFrames(id).length>1?'<button type="button" class="rhc-uia-iconbtn" data-uia-act="rotate" data-dir="0" '+
+        'title="Rotate preview" aria-label="Rotate '+esc(item[1])+' preview">⟳</button>':"")+
+      '<button type="button" class="rhc-uia-iconbtn'+(wish?" rhc-uia-on":"")+'" data-uia-act="wish" '+
+        'title="Wishlist (this device)" aria-label="Wishlist '+esc(item[1])+'">'+(wish?"♥":"♡")+"</button>"+
+      '<button type="button" class="rhc-uia-btn" data-uia-act="buy">Buy</button></div>';
+  }else{
+    h+='<div class="rhc-uia-row">'+
+      (hasArt(id)&&artFrames(id).length>1?'<button type="button" class="rhc-uia-iconbtn" data-uia-act="rotate" data-dir="0" '+
+        'title="Rotate preview" aria-label="Rotate '+esc(item[1])+' preview">⟳</button>':"")+
+      '<button type="button" class="rhc-uia-btn" data-uia-act="place">Place</button>'+
+      '<button type="button" class="rhc-uia-btn" data-uia-act="sell" disabled '+
+        'title="Sell-back is not live yet">Sell</button></div>';
+  }
+  return h+"</article>";
+}
+
+/* ---------- panel shell ---------- */
+function makePanel(id,title,sub){
+  var p=document.createElement("section");p.id=id;p.className="rhc-uia-panel";
+  p.setAttribute("role","dialog");p.setAttribute("aria-label",title);
+  p.innerHTML='<div class="rhc-uia-head"><div><h2>'+esc(title)+'</h2>'+
+    '<div class="rhc-uia-sub">'+esc(sub)+'</div></div>'+
+    '<button type="button" class="rhc-uia-x" aria-label="Close">×</button></div><div class="rhc-uia-body"></div>';
+  /* body must flex/scroll like the panel */
+  var body=p.querySelector(".rhc-uia-body");
+  body.style.cssText="display:flex;flex-direction:column;min-height:0;flex:1";
+  p.querySelector(".rhc-uia-x").addEventListener("click",function(){closeAll();});
+  document.body.appendChild(p);return p;
+}
+function closeAll(){qa(".rhc-uia-panel.rhc-uia-open").forEach(function(p){
+  p.classList.remove("rhc-uia-open");});}
+function anyOpen(){return !!q(".rhc-uia-panel.rhc-uia-open");}
+function openPanel(p){
+  ["#rhc-mega-nav","#rhc-mega-games","#rhc-mega-quality"].forEach(function(s){
+    var el=q(s);if(el)el.classList.remove("rhc-mega-open");});
+  var soc=q("#rhc-soc-panel");if(soc)soc.classList.remove("rhc-soc-open");
+  H.classList.remove("rhc-show-chat");
+  closeAll();p.classList.add("rhc-uia-open");
+}
+
+/* delegate to a bundle window (guest buy / place) with its search prefilled */
+var bypass=false;
+function delegateWindow(dockTitle,searchText,fallbackMsg){
+  closeAll();
+  var btn=q('button[title="'+dockTitle+'"]');
+  if(!btn){toast(fallbackMsg);return;}
+  bypass=true;btn.click();bypass=false;
+  var tries=0;
+  (function poll(){tries++;
+    var win=q("[data-rhc-mega-window]");
+    var input=win?q('input[type="search"],input[placeholder*="earch" i],input',win):null;
+    if(input){
+      try{var setter=Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,"value").set;
+        setter.call(input,searchText);
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        input.dispatchEvent(new Event("change",{bubbles:true}));
+      }catch(e){input.value=searchText;}
+      return;
+    }
+    if(tries<24)setTimeout(poll,180);
+  })();
+}
+
+/* ---------- 2. Catalogue 2.0 ---------- */
+var catState={q:"",cat:"all",sort:"featured",wishOnly:false,rotOnly:false,affordOnly:false};
+function buildCatalog(){
+  if(q("#rhc-uia-catalog"))return q("#rhc-uia-catalog");
+  var p=makePanel("rhc-uia-catalog","Furni Catalogue",
+    "Big previews · rotatable pieces turn in-card · wishlist saves on this device");
+  var cats=["all"];CATALOG.forEach(function(c){if(cats.indexOf(c[2])===-1)cats.push(c[2]);});
+  p.querySelector(".rhc-uia-body").innerHTML=
+    '<div class="rhc-uia-tools">'+
+    '<input type="search" id="rhc-uia-catsearch" placeholder="Search furni…" aria-label="Search furni">'+
+    '<select id="rhc-uia-catsort" aria-label="Sort catalogue">'+
+    '<option value="featured">Featured</option><option value="price-asc">Price ↑</option>'+
+    '<option value="price-desc">Price ↓</option><option value="name">Name A–Z</option></select>'+
+    '<button type="button" class="rhc-uia-chip" data-uia-filter="wishOnly">♥ Wishlist</button>'+
+    '<button type="button" class="rhc-uia-chip" data-uia-filter="rotOnly">⟳ Rotatable</button>'+
+    '<button type="button" class="rhc-uia-chip" data-uia-filter="affordOnly">Can afford</button></div>'+
+    '<div class="rhc-uia-cats">'+cats.map(function(c){
+      return '<button type="button" class="rhc-uia-chip'+(c==="all"?" rhc-uia-on":"")+
+        '" data-uia-cat="'+esc(c)+'">'+(c==="all"?"All":esc(catLabel(c)))+"</button>";}).join("")+"</div>"+
+    '<div class="rhc-uia-grid" id="rhc-uia-catgrid"></div>'+
+    '<div class="rhc-uia-note" id="rhc-uia-catnote"></div>';
+  q("#rhc-uia-catsearch",p).addEventListener("input",function(e){
+    catState.q=e.target.value.trim().toLowerCase();renderCatalog();});
+  q("#rhc-uia-catsort",p).addEventListener("change",function(e){
+    catState.sort=e.target.value;renderCatalog();});
+  qa("[data-uia-filter]",p).forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-uia-filter");catState[k]=!catState[k];
+    b.classList.toggle("rhc-uia-on",catState[k]);renderCatalog();});});
+  qa("[data-uia-cat]",p).forEach(function(b){b.addEventListener("click",function(){
+    catState.cat=b.getAttribute("data-uia-cat");
+    qa("[data-uia-cat]",p).forEach(function(x){
+      x.classList.toggle("rhc-uia-on",x===b);});
+    renderCatalog();});});
+  q("#rhc-uia-catgrid",p).addEventListener("click",onCardClick);
+  return p;
+}
+function renderCatalog(){
+  var grid=q("#rhc-uia-catgrid");if(!grid)return;
+  var wish=wishlist(),bal=coins();
+  var items=CATALOG.filter(function(c){
+    if(catState.cat!=="all"&&c[2]!==catState.cat)return false;
+    if(catState.q&&c[1].toLowerCase().indexOf(catState.q)===-1&&
+       c[0].indexOf(catState.q)===-1)return false;
+    if(catState.wishOnly&&wish.indexOf(c[0])===-1)return false;
+    if(catState.rotOnly&&!(hasArt(c[0])&&artFrames(c[0]).length>1))return false;
+    if(catState.affordOnly&&(bal==null||c[3]>bal))return false;
+    return true;});
+  if(catState.sort==="price-asc")items.sort(function(a,b){return a[3]-b[3];});
+  else if(catState.sort==="price-desc")items.sort(function(a,b){return b[3]-a[3];});
+  else if(catState.sort==="name")items.sort(function(a,b){return a[1]<b[1]?-1:1;});
+  else items.sort(function(a,b){return (hasArt(b[0])?1:0)-(hasArt(a[0])?1:0);});
+  grid.innerHTML=items.length?items.slice(0,96).map(function(c){
+      return cardHTML(c,{mode:"catalog"});}).join("")
+    :'<div class="rhc-uia-empty">No furni match. Try another search or filter.</div>';
+  var note=q("#rhc-uia-catnote");
+  if(note)note.textContent=items.length+" pieces"+
+    (items.length>96?" · showing first 96, search to narrow":"")+
+    (bal!=null?" · balance "+bal+" HC":"")+
+    " · wishlist is saved on this device (account wishlist is not live yet).";
+  hydrateArt(grid);
+}
+function buyItem(item,btn){
+  var token=lsGet("rhc_soc_token",null);
+  if(!token){
+    toast("Opening the shop for "+item[1]+" — guest purchases use your local coins.");
+    delegateWindow("Furni Catalog Shop",item[1],
+      "Open the Shop from the dock to buy "+item[1]+".");
+    return;
+  }
+  btn.disabled=true;btn.textContent="Buying…";
+  fetch(API+"/api/economy/purchase",{method:"POST",
+    headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+    body:JSON.stringify({typeId:item[0],qty:1})})
+  .then(function(r){return r.json().catch(function(){return{};}).then(function(j){
+    if(!r.ok||j.ok===false)throw new Error(j.error||("server said "+r.status));return j;});})
+  .then(function(j){
+    if(typeof j.balance==="number")try{localStorage.setItem("hypercity_coins",String(j.balance));}catch(e){}
+    if(Array.isArray(j.inventory))lsSet("hypercity_inventory",j.inventory);
+    toast(item[1]+" is yours. Balance "+(j.balance!=null?j.balance+" HC":"updated")+
+      " — reopen Inventory to place it.");
+    btn.disabled=false;btn.textContent="Buy";renderCatalog();
+  })
+  .catch(function(e){btn.disabled=false;btn.textContent="Buy";
+    toast("Purchase not completed: "+e.message+". No coins moved.");});
+}
+function onCardClick(e){
+  var btn=e.target.closest?e.target.closest("[data-uia-act]"):null;if(!btn)return;
+  var card=btn.closest("[data-uia-id]");if(!card)return;
+  var item=BY_ID[card.getAttribute("data-uia-id")];if(!item)return;
+  var act=btn.getAttribute("data-uia-act");
+  if(act==="rotate"){
+    var dir=(parseInt(btn.getAttribute("data-dir"),10)+1)%4;
+    btn.setAttribute("data-dir",String(dir));
+    var prev=q(".rhc-uia-prev",card);
+    var count=q(".rhc-uia-count",prev);
+    prev.innerHTML=previewHTML(item,dir)+(count?count.outerHTML:"");
+    hydrateArt(prev);
+  }else if(act==="wish"){
+    var on=toggleWish(item[0]);
+    btn.classList.toggle("rhc-uia-on",on);btn.textContent=on?"♥":"♡";
+    toast(on?item[1]+" added to your wishlist (this device)."
+            :item[1]+" removed from your wishlist.");
+    if(catState.wishOnly)renderCatalog();
+  }else if(act==="buy"){buyItem(item,btn);}
+  else if(act==="place"){
+    toast("Opening your hand — pick "+item[1]+" to place it in this room.");
+    delegateWindow("Hand / Furni Inventory",item[1],
+      "Open Inventory from the dock to place "+item[1]+".");
+  }
+}
+function openCatalog(){var p=buildCatalog();renderCatalog();openPanel(p);}
+
+/* ---------- 3. Inventory 2.0 ---------- */
+var invState={q:"",sort:"name"};
+function buildInventory(){
+  if(q("#rhc-uia-inventory"))return q("#rhc-uia-inventory");
+  var p=makePanel("rhc-uia-inventory","My Inventory",
+    "Stacked counts · search · place from your hand");
+  p.querySelector(".rhc-uia-body").innerHTML=
+    '<div class="rhc-uia-tools">'+
+    '<input type="search" id="rhc-uia-invsearch" placeholder="Search your furni…" aria-label="Search inventory">'+
+    '<select id="rhc-uia-invsort" aria-label="Sort inventory">'+
+    '<option value="name">Name A–Z</option><option value="count">Most owned</option>'+
+    '<option value="price">Value ↓</option></select></div>'+
+    '<div class="rhc-uia-grid" id="rhc-uia-invgrid"></div>'+
+    '<div class="rhc-uia-note" id="rhc-uia-invnote"></div>';
+  q("#rhc-uia-invsearch",p).addEventListener("input",function(e){
+    invState.q=e.target.value.trim().toLowerCase();renderInventory();});
+  q("#rhc-uia-invsort",p).addEventListener("change",function(e){
+    invState.sort=e.target.value;renderInventory();});
+  q("#rhc-uia-invgrid",p).addEventListener("click",onCardClick);
+  return p;
+}
+function renderInventory(){
+  var grid=q("#rhc-uia-invgrid");if(!grid)return;
+  var counts={};inventoryIds().forEach(function(id){counts[id]=(counts[id]||0)+1;});
+  var rows=Object.keys(counts).map(function(id){
+    return {item:BY_ID[id]||[id,id.replace(/_/g," "),"cyber",0,1,1,0],count:counts[id]};});
+  if(invState.q)rows=rows.filter(function(r){
+    return r.item[1].toLowerCase().indexOf(invState.q)>-1;});
+  if(invState.sort==="count")rows.sort(function(a,b){return b.count-a.count;});
+  else if(invState.sort==="price")rows.sort(function(a,b){return b.item[3]-a.item[3];});
+  else rows.sort(function(a,b){return a.item[1]<b.item[1]?-1:1;});
+  grid.innerHTML=rows.length?rows.map(function(r){
+      return cardHTML(r.item,{mode:"inventory",count:r.count});}).join("")
+    :'<div class="rhc-uia-empty">Nothing here yet. Buy furni in the Catalogue and it lands in your hand.</div>';
+  var me=lsGet("rhc_soc_me",null);
+  var note=q("#rhc-uia-invnote");
+  if(note)note.textContent=inventoryIds().length+" items · "+Object.keys(counts).length+" kinds"+
+    (me&&Array.isArray(me.inventory)?" · account holds "+me.inventory.length+" items":"")+
+    " · Sell-back is not live yet, so Sell stays off — no coins are faked. Trade with players in People instead.";
+  hydrateArt(grid);
+}
+function openInventory(){var p=buildInventory();renderInventory();openPanel(p);}
+
+/* ---------- 4. Navigator 2.0: thumbs + favorites + recent ---------- */
+var ROOM_IDS={"Central Plaza":"central_plaza","Grand Hotel Lobby":"lobby",
+  "Cyber Cafe & Arcade":"cafe","Skyline Rooftop Pool":"pool",
+  "Neon Penthouse Club":"disco","Real HyperCity Train Station":"train_station",
+  "Market & Shopping District":"market_district",
+  "Skyline Helipad & Hover-Taxi Dock":"skyline_helipad",
+  "HC Cops Police Station":"city_precinct",
+  "Cyber-Hospital & Bio-Med Clinic":"cyber_hospital",
+  "Cyber-Gym & Boxing Arena":"cyber_gym","Real HyperCity IMAX Cinema":"cyber_cinema",
+  "Real HyperCity Skate Park & Sneaker Vault":"cyber_skate",
+  "Super-Car Showroom & Auto Garage":"cyber_garage","My Penthouse Suite":"guest_suite",
+  "Backyard Cyber Patio":"guest_patio","Arcade & Vault Basement":"guest_basement",
+  "VIP Penthouse Loft":"guest_vip_bedroom"};
+var navMode="all"; /* all | fav | recent */
+function favRooms(){return lsGet("rhc_uia_fav_rooms_v1",[]);}
+function recentRooms(){return lsGet("rhc_uia_recent_rooms_v1",[]);}
+function noteRecent(id){if(!id)return;var r=recentRooms().filter(function(x){return x!==id;});
+  r.unshift(id);lsSet("rhc_uia_recent_rooms_v1",r.slice(0,6));}
+function roomIdOfRow(row){var n=q(".rhc-mega-rname",row);
+  return n?ROOM_IDS[(n.textContent||"").trim()]:null;}
+function augmentNav(){
+  var nav=q("#rhc-mega-nav");if(!nav)return;
+  var filters=q("#rhc-mega-navfilters",nav);
+  if(filters&&!q("[data-uia-navmode]",filters)){
+    [["fav","★ Favorites"],["recent","Recent"]].forEach(function(pair){
+      var b=document.createElement("button");b.type="button";
+      b.className="rhc-mega-chip";b.setAttribute("data-uia-navmode",pair[0]);
+      b.textContent=pair[1];filters.appendChild(b);});
+  }
+  qa("[data-uia-navmode]",nav).forEach(function(b){
+    b.classList.toggle("rhc-mega-on",navMode===b.getAttribute("data-uia-navmode"));});
+  var favs=favRooms(),recent=recentRooms();
+  qa(".rhc-mega-room",nav).forEach(function(row){
+    var id=roomIdOfRow(row);if(!id)return;
+    row.setAttribute("data-uia-room",id);
+    if(!q(".rhc-uia-thumb",row)){
+      var img=document.createElement("img");img.className="rhc-uia-thumb";
+      img.loading="lazy";img.alt="";
+      img.src=id==="lobby"?"assets/sprites/rhc_lobby_shell_v2.webp":
+        id==="cafe"?"assets/sprites/rhc_cafe_shell_v2.webp":
+        "assets/ui-a/rooms/"+id+".webp";
+      img.addEventListener("error",function(){img.style.display="none";});
+      row.insertBefore(img,row.firstChild);
+    }
+    if(!q(".rhc-uia-fav",row)){
+      var star=document.createElement("span");star.className="rhc-uia-fav";
+      star.setAttribute("role","button");star.setAttribute("tabindex","0");
+      star.title="Favorite room";star.setAttribute("aria-label","Favorite room");
+      row.appendChild(star);
+    }
+    var fav=q(".rhc-uia-fav",row),on=favs.indexOf(id)>-1;
+    fav.textContent=on?"★":"☆";fav.classList.toggle("rhc-uia-on",on);
+    var show=navMode==="all"||(navMode==="fav"&&on)||
+      (navMode==="recent"&&recent.indexOf(id)>-1);
+    row.style.display=show?"":"none";
+  });
+  if(navMode==="recent"){
+    var list=q("#rhc-mega-navlist",nav);
+    if(list)qa(".rhc-mega-room",list).sort(function(a,b){
+      return recent.indexOf(a.getAttribute("data-uia-room"))-
+             recent.indexOf(b.getAttribute("data-uia-room"));
+    }).forEach(function(r){list.appendChild(r);});
+  }
+}
+
+/* ---------- 5. Profile card ---------- */
+function avatarSVG(c){
+  c=c||{};
+  var skin=c.skinColor||"#f2c38f",hair=c.hairColor||"#06b6d4",
+      top=c.topColor||"#ef4444",bottom=c.bottomColor||"#1e3a8a",
+      shoes=c.shoeColor||"#ffffff";
+  return '<svg width="76" height="92" viewBox="0 0 38 46" aria-hidden="true">'+
+    '<rect x="13" y="34" width="5" height="9" fill="'+esc(bottom)+'"/>'+
+    '<rect x="20" y="34" width="5" height="9" fill="'+esc(bottom)+'"/>'+
+    '<rect x="12" y="42" width="7" height="3" fill="'+esc(shoes)+'"/>'+
+    '<rect x="19" y="42" width="7" height="3" fill="'+esc(shoes)+'"/>'+
+    '<rect x="11" y="20" width="16" height="15" rx="3" fill="'+esc(top)+'"/>'+
+    '<rect x="7" y="21" width="4" height="12" rx="2" fill="'+esc(top)+'"/>'+
+    '<rect x="27" y="21" width="4" height="12" rx="2" fill="'+esc(top)+'"/>'+
+    '<rect x="12" y="6" width="14" height="14" rx="4" fill="'+esc(skin)+'"/>'+
+    '<rect x="11" y="3" width="16" height="7" rx="3" fill="'+esc(hair)+'"/>'+
+    '<rect x="15" y="13" width="2.4" height="2.4" fill="#0f172a"/>'+
+    '<rect x="21" y="13" width="2.4" height="2.4" fill="#0f172a"/>'+
+    '<rect x="16.5" y="17" width="5" height="1.6" rx=".8" fill="#9a3412"/></svg>';
+}
+function buildProfile(){
+  if(q("#rhc-uia-profile"))return q("#rhc-uia-profile");
+  var p=makePanel("rhc-uia-profile","Citizen Profile","Your look, level and badges");
+  return p;
+}
+function renderProfile(){
+  var p=buildProfile();
+  var profile=lsGet("hypercity_player_profile",{})||{};
+  var prog=lsGet("hypercity_citizen_progression_v1",{})||{};
+  var me=lsGet("rhc_soc_me",null);
+  var name=(me&&(me.username||me.name))||profile.username||profile.name||"Guest";
+  var level=prog.level!=null?prog.level:1;
+  var xp=prog.xpCurrent||0,target=prog.xpTarget||5000;
+  var pct=Math.max(0,Math.min(100,Math.round(xp/Math.max(1,target)*100)));
+  var C=2*Math.PI*46;
+  var badge=profile.badge?String(profile.badge).replace(/_/g," ").toLowerCase()
+    .replace(/\b\w/g,function(ch){return ch.toUpperCase();}):null;
+  var likes=me&&me.likes!=null?me.likes:null;
+  p.querySelector(".rhc-uia-body").innerHTML=
+    '<div class="rhc-uia-prof"><div class="rhc-uia-ring">'+
+    '<svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" '+
+    'fill="none" stroke="rgba(148,163,184,.25)" stroke-width="7"/>'+
+    '<circle cx="52" cy="52" r="46" fill="none" stroke="#22d3ee" stroke-width="7" '+
+    'stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+
+    (C*(1-pct/100)).toFixed(1)+'"/></svg>'+
+    '<div class="rhc-uia-avatar">'+avatarSVG(profile.customization)+"</div>"+
+    '<span class="rhc-uia-lvl">LEVEL '+esc(level)+" · "+pct+"%</span></div>"+
+    '<div class="rhc-uia-profmain"><h3>'+esc(name)+"</h3>"+
+    '<div class="rhc-uia-motto">'+esc(profile.motto||"Real HyperCity citizen")+"</div>"+
+    '<div class="rhc-uia-badges">'+
+    (badge?'<span class="rhc-uia-badge">★ '+esc(badge)+"</span>":"")+
+    (prog.badgesOwnedCount!=null?'<span class="rhc-uia-badge rhc-uia-dim">'+
+      esc(prog.badgesOwnedCount)+" badges</span>":"")+
+    (prog.achievedCount!=null?'<span class="rhc-uia-badge rhc-uia-dim">'+
+      esc(prog.achievedCount)+" achievements</span>":"")+
+    (profile.role?'<span class="rhc-uia-badge rhc-uia-dim">'+esc(profile.role)+"</span>":"")+
+    "</div></div></div>"+
+    '<div class="rhc-uia-stats">'+
+    '<div class="rhc-uia-stat"><b>'+(coins()!=null?coins():"—")+"</b><span>Coins</span></div>"+
+    '<div class="rhc-uia-stat"><b>'+inventoryIds().length+"</b><span>Items</span></div>"+
+    '<div class="rhc-uia-stat"><b>'+(prog.reputation!=null?prog.reputation:"—")+
+      "</b><span>Reputation</span></div>"+
+    '<div class="rhc-uia-stat"><b>'+(likes!=null?esc(likes):"—")+"</b><span>Likes</span></div></div>"+
+    '<div class="rhc-uia-note">XP '+esc(xp)+" / "+esc(target)+
+    (likes==null?" · profile likes appear here once the server reports them.":"")+"</div>"+
+    '<div class="rhc-uia-actions">'+
+    '<button type="button" class="rhc-uia-btn" data-uia-prof="like">♥ Like citizens</button>'+
+    '<button type="button" class="rhc-uia-btn" data-uia-prof="look">Edit look</button>'+
+    '<button type="button" class="rhc-uia-btn" data-uia-prof="account">Account</button></div>';
+  qa("[data-uia-prof]",p).forEach(function(b){b.addEventListener("click",function(){
+    var kind=b.getAttribute("data-uia-prof");closeAll();
+    if(kind==="look"){
+      var w=q('button[title="Avatar Wardrobe & Figure"]');
+      if(w){bypass=true;w.click();bypass=false;}
+      else toast("Open Wardrobe from the dock to edit your look.");
+    }else{
+      var launch=q("#rhc-soc-launch");
+      if(launch)launch.click();
+      else toast("People panel is not available right now.");
+      if(kind==="like")toast("Pick a citizen in People and tap Like — likes go through the server.");
+    }});});
+}
+function openProfile(){renderProfile();openPanel(buildProfile());}
+function ensureProfileBtn(){
+  if(!document.body||q("#rhc-uia-profile-btn"))return;
+  var profile=lsGet("hypercity_player_profile",{})||{};
+  var b=document.createElement("button");b.id="rhc-uia-profile-btn";b.type="button";
+  b.title="My profile";b.setAttribute("aria-label","My profile");
+  b.textContent=String(profile.username||profile.name||"R").charAt(0).toUpperCase();
+  b.addEventListener("click",function(){anyOpen()?closeAll():openProfile();});
+  document.body.appendChild(b);
+}
+
+/* ---------- wiring: dock intercepts, nav fav/recent, Escape ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target;if(!t.closest)return;
+  var fav=t.closest(".rhc-uia-fav");
+  if(fav){e.preventDefault();e.stopPropagation();
+    var row=fav.closest(".rhc-mega-room"),id=row&&roomIdOfRow(row);
+    if(id){var f=favRooms(),i=f.indexOf(id);
+      if(i>-1)f.splice(i,1);else f.push(id);
+      lsSet("rhc_uia_fav_rooms_v1",f);augmentNav();}
+    return;}
+  var mode=t.closest("[data-uia-navmode]");
+  if(mode){navMode=navMode===mode.getAttribute("data-uia-navmode")?"all"
+      :mode.getAttribute("data-uia-navmode");augmentNav();return;}
+  var roomRow=t.closest(".rhc-mega-room");
+  if(roomRow)noteRecent(roomIdOfRow(roomRow));
+  if(bypass)return;
+  if(t.closest('button[title="Furni Catalog Shop"]')){
+    e.preventDefault();e.stopPropagation();
+    q("#rhc-uia-catalog")&&q("#rhc-uia-catalog").classList.contains("rhc-uia-open")
+      ?closeAll():openCatalog();return;}
+  if(t.closest('button[title="Hand / Furni Inventory"]')){
+    e.preventDefault();e.stopPropagation();
+    q("#rhc-uia-inventory")&&q("#rhc-uia-inventory").classList.contains("rhc-uia-open")
+      ?closeAll():openInventory();return;}
+  if(anyOpen()&&(t.closest("#rhc-soc-launch")||
+      t.closest('button[title="Room Navigator"]')||t.closest("#rhc-mega-games-btn")))
+    closeAll();
+},true);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&anyOpen()){
+    e.preventDefault();e.stopPropagation();closeAll();}
+},true);
+
+/* track current room as recent + keep nav augmented + profile button alive */
+var lastRoomName="";
+function scan(){
+  ensureProfileBtn();
+  if(q("#rhc-mega-nav.rhc-mega-open"))augmentNav();
+  var card=q('[data-rhc="roomcard"]');
+  if(card){var name=(card.textContent||"").toUpperCase();
+    Object.keys(ROOM_IDS).forEach(function(n){
+      if(name.indexOf(n.toUpperCase())>-1&&lastRoomName!==n){
+        lastRoomName=n;noteRecent(ROOM_IDS[n]);}});}
+}
+var pending=false,lastScan=0;
+new MutationObserver(function(){
+  if(pending)return;pending=true;
+  var wait=Math.max(0,400-(Date.now()-lastScan));
+  setTimeout(function(){pending=false;lastScan=Date.now();
+    try{scan();}catch(err){}
+setInterval(function(){try{scan();}catch(err){}},800);},wait);
+}).observe(document.documentElement,{childList:true,subtree:true});
+try{scan();}catch(err){}
+setInterval(function(){try{scan();}catch(err){}},800);
+
+window.__rhcUiA={openCatalog:openCatalog,openInventory:openInventory,
+  openProfile:openProfile,closeAll:closeAll,version:"track-a-1"};
+var openQ=new URLSearchParams(location.search).get("rhc_uia_open");
+if(openQ)setTimeout(function(){
+  if(openQ==="catalog")openCatalog();
+  else if(openQ==="inventory")openInventory();
+  else if(openQ==="profile")openProfile();
+},1200);
+})();
+</script>
+<!-- Real HyperCity mega GFX rooms layer (Track C, items 19 + 15).
+     Animated neon signs/billboards + water/reflection ambience, room-aware.
+     Honest scope: this is a screen-space ambience layer over the game canvas.
+     It does NOT pretend to track the isometric camera, so effects are
+     edge/vignette glows, a sequenced neon billboard strip and caustic water
+     shimmer that read correctly at any pan/zoom. The painted shells carry
+     the in-world signs; this layer makes them feel alive (flicker/sequence).
+     Perf: one canvas, rAF throttled to ~30fps, DPR capped at 1.5 (1 on
+     small screens), pauses when tab hidden or no room card (landing),
+     particle count halved <=900px. prefers-reduced-motion: static glow,
+     no flicker/particles. pointer-events:none always. -->
+<style id="rhc-gfx-rooms-style">
+#rhc-gfx-rooms{position:fixed;inset:0;z-index:40;pointer-events:none}
+#rhc-gfx-billboard{position:fixed;left:50%;top:8px;transform:translateX(-50%);
+  z-index:41;pointer-events:none;font:700 11px/1 Inter,system-ui,sans-serif;
+  letter-spacing:.34em;text-indent:.34em;padding:6px 14px;border-radius:999px;
+  color:#a5f3fc;background:rgba(5,10,24,.55);border:1px solid rgba(103,232,249,.35);
+  text-shadow:0 0 8px rgba(34,211,238,.9),0 0 22px rgba(34,211,238,.45);
+  opacity:0;transition:opacity .6s ease;white-space:nowrap}
+#rhc-gfx-billboard.on{opacity:.92}
+@media (max-width:900px){#rhc-gfx-billboard{font-size:9px;top:82px;bottom:auto;padding:5px 10px;max-width:92vw}}
+@media (prefers-reduced-motion:reduce){#rhc-gfx-billboard{transition:none}}
+html.rhc-gfx-pool canvas.rhc-fx-gamecanvas{filter:brightness(1.22) saturate(1.14) contrast(1.03)}
+html.rhc-gfx-market canvas.rhc-fx-gamecanvas{filter:brightness(1.1) saturate(1.08)}
+html.rhc-gfx-pool.rhc-fx-bloom-high canvas.rhc-fx-gamecanvas{filter:brightness(1.26) saturate(1.3) contrast(1.08)}
+</style>
+<script id="rhc-gfx-rooms-script">
+(function(){
+"use strict";
+if(window.__rhcGfxRooms)return; window.__rhcGfxRooms=true;
+var reduced=false;
+try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+/* room id -> ambience. sign = billboard sequence frames (real room copy only) */
+var ROOMS={
+  central_plaza:{sign:["CENTRAL PLAZA","INFO","RAMEN"],a:"#22d3ee",b:"#f472b6",water:"fountain"},
+  cafe:{sign:["CAFE","ARCADE","OPEN"],a:"#22d3ee",b:"#fbbf24",water:null},
+  lobby:{sign:["LOBBY","CHECK IN","WELCOME"],a:"#fbbf24",b:"#67e8f9",water:null},
+  market_district:{sign:["MARKET","OPEN","RARES"],a:"#f472b6",b:"#22d3ee",water:null},
+  pool:{sign:["ROOFTOP POOL","BAR","OPEN"],a:"#22d3ee",b:"#f472b6",water:"pool"},
+  disco:{sign:["NEON CLUB","LIVE"],a:"#e879f9",b:"#22d3ee",water:null}
+};
+var NAMES=[["central_plaza","CENTRAL PLAZA"],["lobby","GRAND HOTEL LOBBY"],
+ ["cafe","CYBER CAFE"],["pool","SKYLINE ROOFTOP POOL"],["disco","NEON PENTHOUSE CLUB"],
+ ["market_district","MARKET & SHOPPING DISTRICT"]];
+function currentRoom(){
+  var card=document.querySelector('[data-rhc="roomcard"]');
+  if(!card)return null;
+  var t=(card.textContent||"").toUpperCase();
+  for(var i=0;i<NAMES.length;i++)if(t.indexOf(NAMES[i][1])>-1)return NAMES[i][0];
+  return null;
+}
+var canvas=document.createElement("canvas"); canvas.id="rhc-gfx-rooms";
+canvas.setAttribute("aria-hidden","true");
+var bill=document.createElement("div"); bill.id="rhc-gfx-billboard";
+bill.setAttribute("aria-hidden","true");
+function mount(){ if(document.body&&!canvas.parentNode){
+  document.body.appendChild(canvas); document.body.appendChild(bill); resize(); } }
+var ctx=canvas.getContext("2d");
+var W=0,H=0,DPR=1;
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1, window.innerWidth<=900?1:1.5);
+  W=window.innerWidth; H=window.innerHeight;
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  canvas.style.width=W+"px"; canvas.style.height=H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener("resize",resize);
+function hexRgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function rgba(h,a){var c=hexRgb(h);return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+/* deterministic pseudo-random per index (stable sparkles, no Math.random churn) */
+function prand(i,s){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x);}
+var room=null,cfg=null,signIdx=0,lastSign=0,lastFrame=0;
+function flicker(t,seed){
+  if(reduced)return 1;
+  /* mostly steady, occasional neon drop-out (never strobe: min .55, slow) */
+  var n=Math.sin(t*0.0011+seed)+Math.sin(t*0.00037+seed*2.7);
+  return n>1.82?0.55:0.92+0.08*Math.sin(t*0.004+seed);
+}
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  if(!cfg)return;
+  var f=flicker(t,room.length);
+  /* neon edge glow: left = colour A, right = colour B, top wash */
+  var gl=ctx.createLinearGradient(0,0,Math.min(180,W*0.22),0);
+  gl.addColorStop(0,rgba(cfg.a,0.16*f)); gl.addColorStop(1,rgba(cfg.a,0));
+  ctx.fillStyle=gl; ctx.fillRect(0,0,Math.min(180,W*0.22),H);
+  var gr=ctx.createLinearGradient(W,0,W-Math.min(180,W*0.22),0);
+  gr.addColorStop(0,rgba(cfg.b,0.16*f)); gr.addColorStop(1,rgba(cfg.b,0));
+  ctx.fillStyle=gr; ctx.fillRect(W-Math.min(180,W*0.22),0,Math.min(180,W*0.22),H);
+  if(room==="pool"||room==="market_district"){
+    var warm=ctx.createRadialGradient(W/2,H*0.42,40,W/2,H*0.42,Math.max(W,H)*0.62);
+    warm.addColorStop(0,room==="pool"?"rgba(125,211,252,0.20)":"rgba(251,191,36,0.13)");
+    warm.addColorStop(1,"rgba(125,211,252,0)");
+    ctx.fillStyle=warm; ctx.fillRect(0,0,W,H);
+  }
+  var gt=ctx.createLinearGradient(0,0,0,Math.min(140,H*0.3));
+  gt.addColorStop(0,rgba(cfg.a,0.10*f)); gt.addColorStop(1,rgba(cfg.a,0));
+  ctx.fillStyle=gt; ctx.fillRect(0,0,W,Math.min(140,H*0.3));
+  /* sequenced billboard text + flicker */
+  if(t-lastSign>2600&&!reduced){lastSign=t;signIdx=(signIdx+1)%cfg.sign.length;
+    bill.textContent=cfg.sign[signIdx];}
+  bill.style.opacity=String(0.92*f);
+  bill.style.color=cfg.a; bill.style.borderColor=rgba(cfg.a,0.4);
+  bill.style.textShadow="0 0 8px "+rgba(cfg.a,0.95)+",0 0 24px "+rgba(cfg.b,0.55);
+  if(!cfg.water||reduced)return;
+  var mobile=W<=900, N=mobile?26:52;
+  if(cfg.water==="pool"){
+    /* caustic shimmer bands drifting across lower half + ripple rings */
+    for(var i=0;i<N;i++){
+      var px=prand(i,1)*W, py=H*0.45+prand(i,2)*H*0.5;
+      var ph=(t*0.00035+prand(i,3))%1;
+      var wlen=24+prand(i,4)*70;
+      ctx.strokeStyle=rgba(i%3?cfg.a:cfg.b,0.10*(1-ph)+0.03);
+      ctx.lineWidth=1.4; ctx.beginPath();
+      ctx.moveTo(px-wlen/2+Math.sin(t*0.001+i)*6,py);
+      ctx.quadraticCurveTo(px,py-3-Math.sin(t*0.0016+i*2)*2,px+wlen/2,py);
+      ctx.stroke();
+    }
+    for(var r=0;r<(mobile?3:5);r++){
+      var rp=((t*0.00022)+prand(r,7))%1;
+      var cx=W*(0.3+prand(r,8)*0.4), cy=H*(0.58+prand(r,9)*0.3);
+      ctx.strokeStyle=rgba(cfg.a,0.20*(1-rp)); ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.ellipse(cx,cy,10+rp*70,(10+rp*70)*0.36,0,0,Math.PI*2); ctx.stroke();
+    }
+  }else{ /* fountain: sparkle droplets rising centre + mist glow */
+    var fx=W/2, fy=H*0.62;
+    var mist=ctx.createRadialGradient(fx,fy,4,fx,fy,Math.min(260,W*0.3));
+    mist.addColorStop(0,rgba(cfg.a,0.13)); mist.addColorStop(1,rgba(cfg.a,0));
+    ctx.fillStyle=mist; ctx.fillRect(fx-280,fy-280,560,560);
+    for(var d=0;d<N;d++){
+      var cyc=((t*0.00028)+prand(d,11))%1;
+      var ang=prand(d,12)*Math.PI*2, rad=cyc*(40+prand(d,13)*90);
+      var dx=fx+Math.cos(ang)*rad, dy=fy-cyc*120+cyc*cyc*90;
+      ctx.fillStyle=rgba(d%4?cfg.a:"#ffffff",0.5*(1-cyc));
+      ctx.beginPath(); ctx.arc(dx,dy,1.3,0,Math.PI*2); ctx.fill();
+    }
+  }
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(document.hidden||!cfg)return;
+  if(t-lastFrame<33)return; /* ~30fps cap */
+  lastFrame=t; draw(t);
+}
+function poll(){
+  mount();
+  var r=currentRoom();
+  if(r!==room){ room=r; cfg=r?ROOMS[r]||null:null; signIdx=0; lastSign=performance.now();
+    document.documentElement.classList.toggle("rhc-gfx-pool",r==="pool");
+    document.documentElement.classList.toggle("rhc-gfx-market",r==="market_district");
+    if(cfg){bill.textContent=cfg.sign[0];bill.classList.add("on");}
+    else{bill.classList.remove("on");ctx.clearRect(0,0,W,H);} }
+}
+mount(); poll();
+setInterval(poll,900);
+requestAnimationFrame(loop);
+window.__rhcGfxRoomsState=function(){return {room:room,reduced:reduced,
+  billboard:bill.textContent,canvas:[canvas.width,canvas.height]};};
 })();
 </script>
 </body>

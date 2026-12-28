@@ -5605,6 +5605,99 @@ document.addEventListener("touchend",function(e){
 },{passive:true,capture:true});
 })();
 </script>
+<!-- Real HyperCity auto-update checker (2026-12-27 v7.1 hotfix: Yannick's S25
+     kept loading the OLD HUD from the PWA precache after v7 published).
+     The game is online-only, so no precaching service worker ships anymore:
+     dist/sw.js is a self-destruct kill-switch and registerSW.js unregisters
+     leftovers. This layer polls version.json (no-store) on load, on
+     visibilitychange and every 5 min; if the served build differs from the
+     embedded one it shows a tap-to-reload toast. Embedded build/ts are
+     stamped by build_dist.py and match version.json in the same build.
+     Marker: rhc-update-style. QA: window.RHC_UPDATE. -->
+<style id="rhc-update-style">
+#rhc-update-toast{position:fixed;z-index:99998;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);
+  background:rgba(13,17,23,.96);border:1px solid rgba(56,246,255,.45);border-radius:14px;
+  padding:10px 12px 10px 14px;color:#f1f5f9;cursor:pointer;text-align:left;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
+#rhc-update-toast.rhc-update-on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#rhc-update-toast .rhc-update-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#38f6ff}
+#rhc-update-toast .rhc-update-txt{font-size:13px;font-weight:600;line-height:1.35}
+#rhc-update-toast .rhc-update-txt small{display:block;font-size:11px;font-weight:500;color:#a8b3c2}
+#rhc-update-toast .rhc-update-btn{flex:none;font-size:12px;font-weight:700;color:#0a0a0a;background:#38f6ff;
+  border-radius:9px;padding:7px 11px}
+#rhc-update-toast:focus-visible{outline:2px solid #38f6ff;outline-offset:2px}
+html.rhc-hud-hidden #rhc-update-toast{display:none!important}
+</style>
+<script id="rhc-update-script">
+(function(){
+  'use strict';
+  var BUILD = 'v7.1';
+  var BUILD_TS = '1798434323';
+  var shownFor = null;
+  var checking = false;
+
+  function toast(remote){
+    var key = remote.build + '@' + remote.ts;
+    if (shownFor === key) return;
+    try {
+      if (sessionStorage.getItem('rhc-update-reloaded-for') === key) return;
+    } catch (e) {}
+    shownFor = key;
+    var el = document.getElementById('rhc-update-toast');
+    if (!el) {
+      el = document.createElement('button');
+      el.id = 'rhc-update-toast';
+      el.type = 'button';
+      el.setAttribute('aria-label', 'Update available, tap to reload');
+      el.innerHTML = '<span class="rhc-update-dot"></span>' +
+        '<span class="rhc-update-txt">Update available<small>Real HyperCity ' +
+        String(remote.build).replace(/[<>&"]/g, '') + ' is ready</small></span>' +
+        '<span class="rhc-update-btn">Reload</span>';
+      el.addEventListener('click', function(){
+        try { sessionStorage.setItem('rhc-update-reloaded-for', key); } catch (e) {}
+        location.reload();
+      });
+      document.body.appendChild(el);
+    }
+    requestAnimationFrame(function(){ el.classList.add('rhc-update-on'); });
+  }
+
+  function check(){
+    if (checking || !window.fetch) return Promise.resolve(null);
+    checking = true;
+    // If any service worker somehow remains, ask it to update: the shipped
+    // sw.js is a kill-switch that clears caches, unregisters and reloads.
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(r){ if (r.update) r.update().catch(function(){}); });
+      }).catch(function(){});
+    }
+    return fetch('version.json', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(remote){
+        checking = false;
+        if (!remote || !remote.build) return null;
+        if (String(remote.build) !== BUILD || String(remote.ts) !== BUILD_TS) toast(remote);
+        return remote;
+      })
+      .catch(function(){ checking = false; return null; });
+  }
+
+  window.RHC_UPDATE = { build: BUILD, ts: BUILD_TS, check: check };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(check, 1500); });
+  } else {
+    setTimeout(check, 1500);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') check();
+  });
+  setInterval(check, 300000);
+})();
+</script>
 <!-- Real HyperCity mega GFX rooms layer (Track C, items 19 + 15).
      Animated neon signs/billboards + water/reflection ambience, room-aware.
      Honest scope: this is a screen-space ambience layer over the game canvas.

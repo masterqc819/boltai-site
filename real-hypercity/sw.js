@@ -1,1 +1,36 @@
-if(!self.define){let e,s={};const n=(n,i)=>(n=new URL(n+".js",i).href,s[n]||new Promise(s=>{if("document"in self){const e=document.createElement("script");e.src=n,e.onload=s,document.head.appendChild(e)}else e=n,importScripts(n),s()}).then(()=>{let e=s[n];if(!e)throw new Error(`Module ${n} didn’t register its module`);return e}));self.define=(i,r)=>{const l=e||("document"in self?document.currentScript.src:"")||location.href;if(s[l])return;let t={};const o=e=>n(e,l),a={module:{uri:l},exports:t,require:o};s[l]=Promise.all(i.map(e=>a[e]||o(e))).then(e=>(r(...e),t))}}define(["./workbox-835c8c05"],function(e){"use strict";self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"registerSW.js",revision:"1872c500de691dce40960bb85481de07"},{url:"index.html",revision:"b6d88a5407eaa0894ddf880e3d4c4247"},{url:"icon.svg",revision:"461133583210adcea5a3d2e35867540f"},{url:"assets/webworkerAll-DP8Nyuzt.js",revision:null},{url:"assets/init-lvNjLzCY.js",revision:null},{url:"assets/index-DnrWScQa.js",revision:null},{url:"assets/index-3r57UCia.css",revision:null},{url:"assets/getTexelRangeRects-Bz8vRcYB.js",revision:null},{url:"assets/chromaKeyWorker-DILUjDPA.js",revision:null},{url:"assets/browserAll-CVgbRbDL.js",revision:null},{url:"assets/WebGPURenderer-Wd_jfW0X.js",revision:null},{url:"assets/WebGLRenderer-B47KQm0d.js",revision:null},{url:"assets/RenderTargetSystem-D-TRtQl7.js",revision:null},{url:"assets/FirstPersonRoomView-DP_FZrFp.js",revision:null},{url:"assets/CanvasRenderer-BvRnQtjG.js",revision:null},{url:"assets/CanvasPool-CohsGDVy.js",revision:null},{url:"apple-touch-icon.png",revision:"13d3aef11382597269a80f1349dd26d1"},{url:"icon.svg",revision:"461133583210adcea5a3d2e35867540f"},{url:"pwa-192x192.png",revision:"d205f06da3f7ef7609908421f9b97c50"},{url:"pwa-512x512.png",revision:"a66991c40de169695cad8c8057ad6099"},{url:"pwa-maskable-512x512.png",revision:"b1228081e827d4cb435530e601be1fa3"},{url:"manifest.webmanifest",revision:"77cf1ab33505949d2bee7a052d12ef95"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("index.html"))),e.registerRoute(/\/assets\/.*\.(?:png|jpg|jpeg|webp|svg)$/i,new e.CacheFirst({cacheName:"hypercity-sprites-cache",plugins:[new e.ExpirationPlugin({maxEntries:120,maxAgeSeconds:2592e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i,new e.CacheFirst({cacheName:"google-fonts-cache",plugins:[new e.ExpirationPlugin({maxEntries:10,maxAgeSeconds:31536e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(/^https:\/\/fonts\.gstatic\.com\/.*/i,new e.CacheFirst({cacheName:"gstatic-fonts-cache",plugins:[new e.ExpirationPlugin({maxEntries:10,maxAgeSeconds:31536e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET")});
+/* Real HyperCity cache-killer service worker (v7.1+). The game is
+   online-only; the old precache SW trapped players on stale builds.
+   This worker deletes all caches, unregisters itself and reloads open
+   windows once onto the fresh build. Do NOT add precaching here. */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    } catch (e) {}
+    /* claim() first: WindowClient.navigate() rejects for clients this
+       worker does not control (verified headless — without claim the
+       reload silently never happens). Navigate, then unregister last. */
+    try { await self.clients.claim(); } catch (e) {}
+    try {
+      var clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      /* Do NOT await navigate(): navigation waits for this worker's
+         activation to finish, so awaiting it here deadlocks (verified
+         headless — navigate never commits). Fire-and-forget, then
+         unregister and let activation complete. */
+      clients.forEach(function (c) {
+        if (!('navigate' in c)) return;
+        /* Marker param: the fresh page's registerSW.js sees it, sets its
+           reload guard and strips it — otherwise it may find this
+           registration not-yet-unregistered and reload a second time. */
+        var target = c.url;
+        if (target.indexOf('rhc-sw-killed') === -1) {
+          target += (target.indexOf('?') === -1 ? '?' : '&') + 'rhc-sw-killed=1';
+        }
+        c.navigate(target).catch(function () {});
+      });
+    } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+  })());
+});

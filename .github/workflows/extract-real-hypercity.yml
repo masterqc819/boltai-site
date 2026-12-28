@@ -1,0 +1,93 @@
+name: Extract Real HyperCity
+# One-shot transport: real-hypercity-dist.zip.000 (v7.2.1,
+# uploaded via the GitHub web UI, < 25 MB), verifies SHA-256, extracts into
+# real-hypercity/, then removes the chunks and this workflow and commits.
+# Touches ONLY: real-hypercity/, real-hypercity-dist.zip.*, this workflow file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/extract-real-hypercity.yml'
+permissions:
+  contents: write
+concurrency:
+  group: extract-real-hypercity
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join, verify and extract
+        env:
+          EXPECTED_SHA256: e1d23b09477c67818b0681aa6a8c0f35bcd7a360c106db4aa8a00d4c05ab07ee
+        run: |
+          set -euo pipefail
+          if ! ls real-hypercity-dist.zip.0* >/dev/null 2>&1; then
+            if [ -f real-hypercity/index.html ]; then
+              echo "Chunks already extracted; nothing to do."
+              exit 0
+            fi
+            echo "ERROR: no chunks and no real-hypercity/index.html" >&2
+            exit 1
+          fi
+          cat real-hypercity-dist.zip.0* > /tmp/real-hypercity-dist.zip
+          echo "${EXPECTED_SHA256}  /tmp/real-hypercity-dist.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile, sys
+          z = zipfile.ZipFile('/tmp/real-hypercity-dist.zip')
+          bad = [n for n in z.namelist() if n.startswith('/') or '..' in n.split('/')]
+          if bad:
+              sys.exit(f'unsafe zip entries: {bad}')
+          if 'index.html' not in z.namelist():
+              sys.exit('index.html missing from zip')
+          print(f'{len(z.namelist())} entries, paths safe')
+          PY
+          rm -rf real-hypercity
+          mkdir -p real-hypercity
+          unzip -q /tmp/real-hypercity-dist.zip -d real-hypercity
+          test -f real-hypercity/index.html
+          grep -q 'rhc-declutter' real-hypercity/index.html
+          grep -q 'rhc-mega-' real-hypercity/index.html
+          grep -q 'rhc-soc-' real-hypercity/index.html
+          grep -q 'rhc-pets-' real-hypercity/index.html
+          grep -q 'rhc-uia-' real-hypercity/index.html
+          grep -q 'rhc-uib-' real-hypercity/index.html
+          grep -q 'rhc-fx-style' real-hypercity/index.html
+          grep -q 'rhc-gfx-rooms' real-hypercity/index.html
+          grep -q 'rhc-clean' real-hypercity/index.html
+          grep -q 'rhc-touch-style' real-hypercity/index.html
+          grep -q 'brightness(1.14)' real-hypercity/index.html
+          grep -q 'rhc-update-style' real-hypercity/index.html
+          grep -q 'rhc-fs-style' real-hypercity/index.html
+          grep -q 'data-uia-thumb' real-hypercity/index.html
+          test -f real-hypercity/assets/sprites/rhc_furni_thumbs.webp
+          grep -q 'rhc-crisp-style' real-hypercity/index.html
+          ! grep -q 'backdrop-filter:blur' real-hypercity/index.html
+          grep -q '"build":"v7.2.1"' real-hypercity/version.json
+          grep -q 'rhc-sw-killed' real-hypercity/sw.js
+          grep -q 'rhc-sw-killed' real-hypercity/registerSW.js
+          ! grep -rq 'precacheAndRoute' real-hypercity/
+          ! ls real-hypercity/workbox-*.js >/dev/null 2>&1
+          test -f real-hypercity/assets/sprites/rhc_cafe_shell_v2.webp
+          test -f real-hypercity/assets/ui-a/rooms/cafe.webp
+          test -f real-hypercity/assets/sprites/rhc_pets_atlas.webp
+          grep -q 'real-hypercity-server' real-hypercity/index.html
+          grep -qi 'Real HyperCity' real-hypercity/index.html
+          echo "Extracted $(find real-hypercity -type f | wc -l) files"
+          rm -f real-hypercity-dist.zip.0*
+          rm -f .github/workflows/extract-real-hypercity.yml
+      - name: Commit extracted site
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- real-hypercity .github/workflows/extract-real-hypercity.yml
+          git add -u -- real-hypercity-dist.zip.000 || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Real HyperCity v7.2.1: remove smoke blur/haze everywhere"
+          git push

@@ -21646,10 +21646,10 @@ function getCurrentAnimationFrame(anim, elapsedTimeMs) {
 	return anim.frames[currentIdx % anim.frames.length];
 }
 var RHC_AVATAR_ATLAS_SRC = "assets/sprites/rhc_avatar_atlas.webp";
-var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.png";
-var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.png";
-var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.png";
-var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.png";
+var RHC_FURNI_ATLAS_SRC = "assets/sprites/rhc_furni_atlas.webp";
+var RHC_FURNI_ATLAS_2_SRC = "assets/sprites/rhc_furni_atlas_2.webp";
+var RHC_FURNI_ATLAS_3_SRC = "assets/sprites/rhc_furni_atlas_3.webp";
+var RHC_FURNI_ATLAS_4_SRC = "assets/sprites/rhc_furni_atlas_4.webp";
 var RHC_FURNI_ATLAS_5_SRC = "assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp";
 var RHC_FURNI_ATLAS_6_SRC = "assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp";
 /**
@@ -21674,6 +21674,4038 @@ var fRect = (x, y, width, height) => ({
 	height
 });
 var RHC_FURNI_FRAMES = {
+	kn_bathtub: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 85, 192, 147),
+			fRect(216, 85, 192, 147),
+			fRect(424, 85, 192, 147),
+			fRect(632, 85, 192, 147)
+		]
+	},
+	kn_shower: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4496,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 21,
+			4: 21,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(40, 248, 128, 224),
+			fRect(248, 248, 128, 224),
+			fRect(456, 248, 128, 224),
+			fRect(663, 248, 129, 224)
+		]
+	},
+	kn_shower_round: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4173,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 14,
+			4: 21,
+			6: 22
+		},
+		offsetXMap: {
+			0: -7,
+			2: 0,
+			4: 7,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(35, 488, 138, 224),
+			fRect(265, 488, 93, 224),
+			fRect(450, 488, 139, 224),
+			fRect(681, 488, 93, 224)
+		]
+	},
+	kn_toilet: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.3853,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 13,
+			2: 16,
+			4: 16,
+			6: 13
+		},
+		offsetXMap: {
+			0: -2,
+			2: -2,
+			4: 2,
+			6: 2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(49, 847, 109, 105),
+			fRect(257, 847, 109, 105),
+			fRect(465, 810, 109, 142),
+			fRect(673, 810, 109, 142)
+		]
+	},
+	kn_toilet_square: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4286,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 13,
+			2: 16,
+			4: 16,
+			6: 13
+		},
+		offsetXMap: {
+			0: -2,
+			2: -2,
+			4: 2,
+			6: 2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(55, 1085, 98, 107),
+			fRect(263, 1085, 98, 107),
+			fRect(471, 1055, 98, 137),
+			fRect(679, 1055, 98, 137)
+		]
+	},
+	kn_sink_square: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4425,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 9,
+			4: 9,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(47, 1287, 113, 145),
+			fRect(255, 1287, 113, 145),
+			fRect(463, 1299, 113, 133),
+			fRect(671, 1299, 113, 133)
+		]
+	},
+	kn_bath_drawer: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4425,
+		bottomOffsetY: 20,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 20,
+			4: 20,
+			6: 20
+		},
+		offsetXMap: {
+			0: -1,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(48, 1536, 112, 136),
+			fRect(256, 1536, 112, 136),
+			fRect(463, 1536, 113, 136),
+			fRect(672, 1536, 112, 136)
+		]
+	},
+	kn_washer: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4522,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 19,
+			4: 19,
+			6: 21
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(46, 1764, 115, 148),
+			fRect(255, 1764, 114, 148),
+			fRect(463, 1764, 114, 148),
+			fRect(670, 1764, 115, 148)
+		]
+	},
+	kn_dryer: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4522,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 19,
+			4: 19,
+			6: 21
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(46, 2004, 115, 148),
+			fRect(255, 2004, 114, 148),
+			fRect(463, 2004, 114, 148),
+			fRect(670, 2004, 115, 148)
+		]
+	},
+	kn_washer_stack: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.486,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 19,
+			4: 19,
+			6: 21
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(50, 2168, 107, 224),
+			fRect(259, 2168, 106, 224),
+			fRect(467, 2168, 106, 224),
+			fRect(674, 2168, 107, 224)
+		]
+	},
+	kn_desk: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5146,
+		bottomOffsetY: 29,
+		bottomOffsetYMap: {
+			0: 29,
+			2: 29,
+			4: 29,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(18, 2472, 171, 160),
+			fRect(226, 2472, 171, 160),
+			fRect(434, 2472, 171, 160),
+			fRect(642, 2472, 171, 160)
+		]
+	},
+	kn_desk_corner: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5417,
+		bottomOffsetY: 44,
+		bottomOffsetYMap: {
+			0: 44,
+			2: 17,
+			4: 44,
+			6: 33
+		},
+		offsetXMap: {
+			0: -22,
+			2: 0,
+			4: 22,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 2756, 192, 116),
+			fRect(216, 2666, 192, 206),
+			fRect(424, 2756, 192, 116),
+			fRect(632, 2666, 192, 206)
+		]
+	},
+	kn_chair_desk: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4835,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(59, 2977, 90, 135),
+			fRect(267, 2977, 90, 135),
+			fRect(474, 2957, 91, 155),
+			fRect(683, 2957, 90, 155)
+		]
+	},
+	kn_monitor: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.6667,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: -1,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(68, 3269, 71, 83),
+			fRect(277, 3268, 70, 84),
+			fRect(484, 3265, 71, 87),
+			fRect(692, 3266, 72, 86)
+		]
+	},
+	kn_laptop: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4935,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 17,
+			4: 17,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(65, 3543, 77, 49),
+			fRect(274, 3543, 76, 49),
+			fRect(481, 3522, 77, 70),
+			fRect(689, 3522, 77, 70)
+		]
+	},
+	kn_bookcase_open: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5149,
+		bottomOffsetY: 20,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 20,
+			4: 20,
+			6: 20
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(54, 3609, 100, 223),
+			fRect(261, 3609, 101, 223),
+			fRect(469, 3609, 101, 223),
+			fRect(678, 3609, 100, 223)
+		]
+	},
+	kn_bookcase_low: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5149,
+		bottomOffsetY: 20,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 20,
+			4: 20,
+			6: 20
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(54, 3943, 100, 129),
+			fRect(262, 3943, 100, 129),
+			fRect(469, 3943, 101, 129),
+			fRect(678, 3943, 100, 129)
+		]
+	},
+	kn_bookcase_closed: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5149,
+		bottomOffsetY: 20,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 20,
+			4: 20,
+			6: 20
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(54, 4095, 100, 217),
+			fRect(262, 4095, 100, 217),
+			fRect(469, 4095, 101, 217),
+			fRect(677, 4095, 101, 217)
+		]
+	},
+	kn_bench: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.6022,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(57, 4425, 93, 127),
+			fRect(265, 4425, 93, 127),
+			fRect(473, 4413, 93, 139),
+			fRect(681, 4413, 93, 139)
+		]
+	},
+	kn_bench_cushion: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.6022,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(57, 4667, 93, 125),
+			fRect(265, 4667, 93, 125),
+			fRect(473, 4655, 93, 137),
+			fRect(681, 4655, 93, 137)
+		]
+	},
+	kn_lounge_chair: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.4148,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 21,
+			4: 21,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(36, 4894, 135, 138),
+			fRect(244, 4894, 135, 138),
+			fRect(452, 4881, 135, 151),
+			fRect(660, 4881, 135, 151)
+		]
+	},
+	kn_lounge_relax: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.3718,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 18,
+			4: 18,
+			6: 22
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(26, 5115, 156, 157),
+			fRect(234, 5115, 156, 157),
+			fRect(442, 5082, 156, 190),
+			fRect(650, 5082, 156, 190)
+		]
+	},
+	kn_design_chair: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.3765,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(19, 5365, 170, 147),
+			fRect(227, 5365, 170, 147),
+			fRect(435, 5363, 170, 149),
+			fRect(643, 5363, 170, 149)
+		]
+	},
+	kn_design_sofa: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5208,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 30,
+			4: 30,
+			6: 31
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 5605, 192, 147),
+			fRect(216, 5604, 192, 148),
+			fRect(424, 5603, 192, 149),
+			fRect(632, 5603, 192, 149)
+		]
+	},
+	kn_lounge_sofa: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 32,
+		bottomOffsetYMap: {
+			0: 32,
+			2: 31,
+			4: 31,
+			6: 32
+		},
+		offsetXMap: {
+			0: -1,
+			2: 0,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 5832, 192, 160),
+			fRect(216, 5831, 192, 161),
+			fRect(424, 5819, 192, 173),
+			fRect(632, 5818, 192, 174)
+		]
+	},
+	kn_ottoman: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.3529,
+		bottomOffsetY: 18,
+		bottomOffsetYMap: {
+			0: 18,
+			2: 18,
+			4: 18,
+			6: 18
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(36, 6121, 136, 111),
+			fRect(244, 6121, 136, 111),
+			fRect(452, 6121, 136, 111),
+			fRect(660, 6121, 136, 111)
+		]
+	},
+	kn_chair_rounded: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_a.webp",
+		mode: "directional",
+		scale: 0.6349,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 6369, 63, 103),
+			fRect(280, 6369, 63, 103),
+			fRect(488, 6357, 63, 115),
+			fRect(696, 6357, 63, 115)
+		]
+	},
+	kn_chair_cushion: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.6349,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 122, 63, 110),
+			fRect(280, 122, 63, 110),
+			fRect(488, 110, 63, 122),
+			fRect(696, 110, 63, 122)
+		]
+	},
+	kn_stool_bar: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.7018,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(75, 363, 57, 109),
+			fRect(283, 363, 57, 109),
+			fRect(491, 363, 57, 109),
+			fRect(699, 363, 57, 109)
+		]
+	},
+	kn_tv_cabinet: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5714,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 570, 161, 142),
+			fRect(232, 570, 160, 142),
+			fRect(439, 570, 161, 142),
+			fRect(648, 570, 160, 142)
+		]
+	},
+	kn_tv_modern: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.6182,
+		bottomOffsetY: 19,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 19,
+			4: 19,
+			6: 19
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(49, 815, 110, 137),
+			fRect(257, 815, 110, 137),
+			fRect(465, 817, 110, 135),
+			fRect(673, 817, 110, 135)
+		]
+	},
+	kn_tv_vintage: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5474,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 22,
+			4: 21,
+			6: 19
+		},
+		offsetXMap: {
+			0: 3,
+			2: 3,
+			4: -3,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(56, 1091, 95, 101),
+			fRect(265, 1091, 94, 101),
+			fRect(473, 1091, 94, 101),
+			fRect(680, 1092, 95, 100)
+		]
+	},
+	kn_speaker_tower: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.7234,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(80, 1284, 47, 148),
+			fRect(288, 1284, 47, 148),
+			fRect(496, 1283, 47, 149),
+			fRect(704, 1283, 47, 149)
+		]
+	},
+	kn_radio: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.6875,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(73, 1599, 62, 73),
+			fRect(280, 1599, 63, 73),
+			fRect(488, 1599, 64, 73),
+			fRect(696, 1599, 63, 73)
+		]
+	},
+	kn_kitchen_bar: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5657,
+		bottomOffsetY: 20,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 20,
+			4: 20,
+			6: 20
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(54, 1783, 99, 129),
+			fRect(262, 1783, 99, 129),
+			fRect(470, 1783, 99, 129),
+			fRect(678, 1783, 99, 129)
+		]
+	},
+	kn_coffee_machine: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.6667,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(77, 2096, 53, 56),
+			fRect(285, 2096, 53, 56),
+			fRect(493, 2090, 53, 62),
+			fRect(701, 2090, 54, 62)
+		]
+	},
+	kn_fridge_large: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.4878,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 21,
+			4: 21,
+			6: 23
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 2,
+			6: 2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(42, 2168, 123, 224),
+			fRect(250, 2168, 123, 224),
+			fRect(458, 2168, 123, 224),
+			fRect(666, 2168, 123, 224)
+		]
+	},
+	kn_microwave: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5526,
+		bottomOffsetY: 18,
+		bottomOffsetYMap: {
+			0: 18,
+			2: 18,
+			4: 18,
+			6: 18
+		},
+		offsetXMap: {
+			0: 1,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(66, 2558, 75, 74),
+			fRect(274, 2558, 76, 74),
+			fRect(482, 2558, 75, 74),
+			fRect(690, 2558, 76, 74)
+		]
+	},
+	kn_toaster: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.7111,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 1,
+			4: 1,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(81, 2825, 45, 47),
+			fRect(290, 2825, 44, 47),
+			fRect(497, 2825, 45, 47),
+			fRect(705, 2825, 45, 47)
+		]
+	},
+	kn_blender: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 1.0714,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 1,
+			2: 0,
+			4: -1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(90, 3055, 27, 57),
+			fRect(298, 3055, 28, 57),
+			fRect(506, 3055, 28, 57),
+			fRect(714, 3055, 28, 57)
+		]
+	},
+	kn_lamp_floor_round: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.9,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(84, 3166, 39, 186),
+			fRect(292, 3166, 40, 186),
+			fRect(500, 3166, 40, 186),
+			fRect(708, 3166, 40, 186)
+		]
+	},
+	kn_coat_rack: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.8,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(79, 3420, 50, 172),
+			fRect(287, 3420, 50, 172),
+			fRect(495, 3420, 50, 172),
+			fRect(703, 3420, 50, 172)
+		]
+	},
+	kn_trashcan: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.6667,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 16,
+			4: 16,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(78, 3728, 51, 104),
+			fRect(286, 3728, 51, 104),
+			fRect(494, 3726, 51, 106),
+			fRect(702, 3726, 51, 106)
+		]
+	},
+	kn_side_table: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.4828,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(46, 3939, 116, 133),
+			fRect(254, 3939, 116, 133),
+			fRect(462, 3939, 116, 133),
+			fRect(670, 3939, 116, 133)
+		]
+	},
+	kn_side_drawers: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.4828,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(46, 4179, 116, 133),
+			fRect(254, 4179, 116, 133),
+			fRect(462, 4179, 116, 133),
+			fRect(670, 4179, 116, 133)
+		]
+	},
+	kn_potted_plant: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.9091,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(82, 4405, 44, 147),
+			fRect(290, 4406, 44, 146),
+			fRect(498, 4405, 44, 147),
+			fRect(706, 4406, 44, 146)
+		]
+	},
+	kn_table_coffee: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.4198,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 24,
+			2: 24,
+			4: 24,
+			6: 24
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 4665, 162, 127),
+			fRect(231, 4665, 162, 127),
+			fRect(439, 4665, 162, 127),
+			fRect(647, 4665, 162, 127)
+		]
+	},
+	kn_table_coffee_glass: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.4198,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 24,
+			2: 24,
+			4: 24,
+			6: 24
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 4905, 162, 127),
+			fRect(231, 4905, 162, 127),
+			fRect(439, 4905, 162, 127),
+			fRect(647, 4905, 162, 127)
+		]
+	},
+	kn_rug_round: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.3333,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 23,
+			4: 23,
+			6: 23
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 5173, 192, 99),
+			fRect(216, 5174, 192, 98),
+			fRect(424, 5173, 192, 99),
+			fRect(632, 5174, 192, 98)
+		]
+	},
+	kn_rug_square: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.3333,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 23,
+			4: 23,
+			6: 23
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 5414, 192, 98),
+			fRect(216, 5414, 192, 98),
+			fRect(424, 5414, 192, 98),
+			fRect(632, 5414, 192, 98)
+		]
+	},
+	kn_box_closed: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5672,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(70, 5670, 67, 82),
+			fRect(279, 5671, 66, 81),
+			fRect(486, 5671, 67, 81),
+			fRect(695, 5670, 66, 82)
+		]
+	},
+	kn_box_open: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.5823,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 17,
+			4: 17,
+			6: 17
+		},
+		offsetXMap: {
+			0: -3,
+			2: 3,
+			4: -3,
+			6: 3
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(64, 5897, 79, 95),
+			fRect(273, 5897, 78, 95),
+			fRect(480, 5897, 79, 95),
+			fRect(689, 5897, 78, 95)
+		]
+	},
+	kn_bed_bunk: {
+		atlasSrc: "assets/sprites/rhc_furni_kenney_b.webp",
+		mode: "directional",
+		scale: 0.375,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 6010, 192, 222),
+			fRect(216, 6009, 192, 223),
+			fRect(424, 6010, 192, 222),
+			fRect(632, 6009, 192, 223)
+		]
+	},
+	v74_armchair_plain: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.4211,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(37, 114, 133, 118),
+			fRect(245, 114, 133, 118),
+			fRect(453, 120, 133, 112),
+			fRect(661, 120, 133, 112)
+		]
+	},
+	v74_bed_double_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5833,
+		bottomOffsetY: 35,
+		bottomOffsetYMap: {
+			0: 35,
+			2: 35,
+			4: 35,
+			6: 35
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 335, 192, 137),
+			fRect(216, 335, 192, 137),
+			fRect(424, 343, 192, 129),
+			fRect(632, 343, 192, 129)
+		]
+	},
+	v74_bed_single_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3956,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(13, 569, 182, 143),
+			fRect(221, 569, 182, 143),
+			fRect(429, 579, 182, 133),
+			fRect(637, 579, 182, 133)
+		]
+	},
+	v74_book_single: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.8889,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 14,
+			2: 13,
+			4: 13,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(91, 912, 26, 40),
+			fRect(298, 912, 27, 40),
+			fRect(506, 912, 27, 40),
+			fRect(714, 912, 27, 40)
+		]
+	},
+	v74_cabinet_small: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6341,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(63, 1105, 82, 87),
+			fRect(271, 1105, 82, 87),
+			fRect(479, 1105, 82, 87),
+			fRect(687, 1105, 82, 87)
+		]
+	},
+	v74_cactus_med_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.7547,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(77, 1373, 53, 59),
+			fRect(286, 1376, 52, 56),
+			fRect(493, 1381, 53, 51),
+			fRect(702, 1378, 52, 54)
+		]
+	},
+	v74_cactus_sml_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.9375,
+		bottomOffsetY: 12,
+		bottomOffsetYMap: {
+			0: 12,
+			2: 12,
+			4: 12,
+			6: 12
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 1634, 32, 38),
+			fRect(296, 1636, 32, 36),
+			fRect(504, 1638, 32, 34),
+			fRect(712, 1636, 32, 36)
+		]
+	},
+	v74_cactus_sml_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.9375,
+		bottomOffsetY: 12,
+		bottomOffsetYMap: {
+			0: 12,
+			2: 12,
+			4: 12,
+			6: 12
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 1874, 32, 38),
+			fRect(296, 1876, 32, 36),
+			fRect(504, 1878, 32, 34),
+			fRect(712, 1876, 32, 36)
+		]
+	},
+	v74_chair_a_slate: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6875,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 16,
+			4: 16,
+			6: 17
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 2058, 64, 94),
+			fRect(280, 2058, 64, 94),
+			fRect(488, 2071, 64, 81),
+			fRect(696, 2071, 64, 81)
+		]
+	},
+	v74_chair_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6875,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 16,
+			4: 16,
+			6: 17
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 2298, 64, 94),
+			fRect(280, 2298, 64, 94),
+			fRect(488, 2311, 64, 81),
+			fRect(696, 2311, 64, 81)
+		]
+	},
+	v74_chair_b_slate: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6875,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 16,
+			4: 16,
+			6: 17
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 2538, 64, 94),
+			fRect(280, 2538, 64, 94),
+			fRect(488, 2551, 64, 81),
+			fRect(696, 2551, 64, 81)
+		]
+	},
+	v74_stool_slate: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6557,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(73, 2818, 61, 54),
+			fRect(281, 2818, 61, 54),
+			fRect(489, 2818, 61, 54),
+			fRect(697, 2818, 61, 54)
+		]
+	},
+	v74_couch_plain: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5304,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 30,
+			2: 31,
+			4: 31,
+			6: 30
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(13, 2970, 181, 142),
+			fRect(221, 2970, 181, 142),
+			fRect(429, 2976, 181, 136),
+			fRect(637, 2976, 181, 136)
+		]
+	},
+	v74_lamp_table: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5753,
+		bottomOffsetY: 10,
+		bottomOffsetYMap: {
+			0: 10,
+			2: 10,
+			4: 10,
+			6: 10
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(67, 3286, 73, 66),
+			fRect(275, 3286, 73, 66),
+			fRect(483, 3286, 73, 66),
+			fRect(691, 3286, 73, 66)
+		]
+	},
+	v74_frame_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.9474,
+		bottomOffsetY: 13,
+		bottomOffsetYMap: {
+			0: 13,
+			2: 12,
+			4: 12,
+			6: 13
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 1,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(85, 3547, 38, 45),
+			fRect(293, 3547, 38, 45),
+			fRect(501, 3549, 37, 43),
+			fRect(709, 3549, 37, 43)
+		]
+	},
+	v74_pillow_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.9302,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(82, 3803, 43, 29),
+			fRect(290, 3803, 43, 29),
+			fRect(498, 3803, 43, 29),
+			fRect(706, 3803, 43, 29)
+		]
+	},
+	v74_pillow_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.9302,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: 1,
+			6: 1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(82, 4043, 43, 29),
+			fRect(290, 4043, 43, 29),
+			fRect(498, 4043, 43, 29),
+			fRect(706, 4043, 43, 29)
+		]
+	},
+	v74_rug_oval_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5614,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(18, 4222, 171, 90),
+			fRect(226, 4222, 171, 90),
+			fRect(434, 4222, 171, 90),
+			fRect(642, 4222, 171, 90)
+		]
+	},
+	v74_rug_oval_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5614,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(18, 4462, 171, 90),
+			fRect(226, 4462, 171, 90),
+			fRect(434, 4462, 171, 90),
+			fRect(642, 4462, 171, 90)
+		]
+	},
+	v74_rug_rect_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 4692, 192, 100),
+			fRect(216, 4692, 192, 100),
+			fRect(424, 4692, 192, 100),
+			fRect(632, 4692, 192, 100)
+		]
+	},
+	v74_rug_rect_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 4932, 192, 100),
+			fRect(216, 4932, 192, 100),
+			fRect(424, 4932, 192, 100),
+			fRect(632, 4932, 192, 100)
+		]
+	},
+	v74_rug_stripes_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 5172, 192, 100),
+			fRect(216, 5172, 192, 100),
+			fRect(424, 5172, 192, 100),
+			fRect(632, 5172, 192, 100)
+		]
+	},
+	v74_table_medium: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3951,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 5381, 162, 131),
+			fRect(231, 5381, 162, 131),
+			fRect(439, 5381, 162, 131),
+			fRect(647, 5381, 162, 131)
+		]
+	},
+	v74_rchair_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6984,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 5664, 63, 88),
+			fRect(280, 5664, 63, 88),
+			fRect(488, 5674, 63, 78),
+			fRect(696, 5674, 63, 78)
+		]
+	},
+	v74_rchair_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.6984,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 5904, 63, 88),
+			fRect(280, 5904, 63, 88),
+			fRect(488, 5914, 63, 78),
+			fRect(696, 5914, 63, 78)
+		]
+	},
+	v74_rstool: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.8696,
+		bottomOffsetY: 13,
+		bottomOffsetYMap: {
+			0: 13,
+			2: 13,
+			4: 13,
+			6: 13
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(81, 6189, 46, 43),
+			fRect(289, 6189, 46, 43),
+			fRect(497, 6189, 46, 43),
+			fRect(705, 6189, 46, 43)
+		]
+	},
+	v74_crate: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 6349, 161, 123),
+			fRect(231, 6349, 161, 123),
+			fRect(439, 6349, 161, 123),
+			fRect(647, 6349, 161, 123)
+		]
+	},
+	v74_crate_buns: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 6589, 161, 123),
+			fRect(231, 6589, 161, 123),
+			fRect(439, 6589, 161, 123),
+			fRect(647, 6589, 161, 123)
+		]
+	},
+	v74_crate_carrots: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 6829, 161, 123),
+			fRect(231, 6829, 161, 123),
+			fRect(439, 6829, 161, 123),
+			fRect(647, 6829, 161, 123)
+		]
+	},
+	v74_crate_cheese: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 7069, 161, 123),
+			fRect(231, 7069, 161, 123),
+			fRect(439, 7069, 161, 123),
+			fRect(647, 7069, 161, 123)
+		]
+	},
+	v74_crate_ham: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 7309, 161, 123),
+			fRect(231, 7309, 161, 123),
+			fRect(439, 7309, 161, 123),
+			fRect(647, 7309, 161, 123)
+		]
+	},
+	v74_crate_lettuce: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 7549, 161, 123),
+			fRect(231, 7549, 161, 123),
+			fRect(439, 7549, 161, 123),
+			fRect(647, 7549, 161, 123)
+		]
+	},
+	v74_crate_onions: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 7789, 161, 123),
+			fRect(231, 7789, 161, 123),
+			fRect(439, 7789, 161, 123),
+			fRect(647, 7789, 161, 123)
+		]
+	},
+	v74_crate_potatoes: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 8029, 161, 123),
+			fRect(231, 8029, 161, 123),
+			fRect(439, 8029, 161, 123),
+			fRect(647, 8029, 161, 123)
+		]
+	},
+	v74_crate_steak: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 8269, 161, 123),
+			fRect(231, 8269, 161, 123),
+			fRect(439, 8269, 161, 123),
+			fRect(647, 8269, 161, 123)
+		]
+	},
+	v74_crate_tomatoes: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.3727,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 22,
+			4: 22,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(23, 8509, 161, 123),
+			fRect(231, 8509, 161, 123),
+			fRect(439, 8509, 161, 123),
+			fRect(647, 8509, 161, 123)
+		]
+	},
+	v74_dishrack: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_a.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 19,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 19,
+			4: 19,
+			6: 19
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(56, 8794, 96, 78),
+			fRect(264, 8794, 96, 78),
+			fRect(472, 8794, 96, 78),
+			fRect(680, 8794, 96, 78)
+		]
+	},
+	v74_dishrack_plates: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 19,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 19,
+			4: 19,
+			6: 19
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(56, 140, 96, 92),
+			fRect(264, 140, 96, 92),
+			fRect(472, 144, 96, 88),
+			fRect(680, 144, 96, 88)
+		]
+	},
+	v74_fridge_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4051,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 22,
+			4: 22,
+			6: 20
+		},
+		offsetXMap: {
+			0: 2,
+			2: 2,
+			4: -2,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(26, 275, 156, 197),
+			fRect(233, 275, 158, 197),
+			fRect(441, 275, 157, 197),
+			fRect(649, 275, 157, 197)
+		]
+	},
+	v74_pot_large: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5474,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(56, 637, 95, 75),
+			fRect(264, 637, 95, 75),
+			fRect(472, 637, 95, 75),
+			fRect(680, 637, 95, 75)
+		]
+	},
+	v74_fridge_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4051,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 20,
+			2: 22,
+			4: 22,
+			6: 20
+		},
+		offsetXMap: {
+			0: 2,
+			2: 2,
+			4: -2,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(26, 755, 156, 197),
+			fRect(233, 755, 158, 197),
+			fRect(442, 755, 156, 197),
+			fRect(649, 755, 157, 197)
+		]
+	},
+	v74_counter_inner: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 23,
+			4: 23,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 1061, 164, 131),
+			fRect(230, 1057, 164, 135),
+			fRect(438, 1058, 164, 134),
+			fRect(646, 1057, 164, 135)
+		]
+	},
+	v74_counter_outer: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 23,
+			4: 22,
+			6: 20
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 1305, 164, 127),
+			fRect(230, 1302, 164, 130),
+			fRect(438, 1299, 164, 133),
+			fRect(646, 1302, 164, 130)
+		]
+	},
+	v74_counter_sink: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 24,
+			4: 24,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 1531, 164, 141),
+			fRect(230, 1531, 164, 141),
+			fRect(438, 1538, 164, 134),
+			fRect(646, 1538, 164, 134)
+		]
+	},
+	v74_counter_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 24,
+			4: 24,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 1781, 164, 131),
+			fRect(230, 1781, 164, 131),
+			fRect(438, 1778, 164, 134),
+			fRect(646, 1778, 164, 134)
+		]
+	},
+	v74_counter_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 24,
+			4: 24,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 2021, 164, 131),
+			fRect(230, 2021, 164, 131),
+			fRect(438, 2018, 164, 134),
+			fRect(646, 2018, 164, 134)
+		]
+	},
+	v74_counter_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 23,
+			4: 23,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 2230, 164, 162),
+			fRect(230, 2227, 164, 165),
+			fRect(438, 2249, 164, 143),
+			fRect(646, 2253, 164, 139)
+		]
+	},
+	v74_counter_a_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 24,
+			4: 24,
+			6: 21
+		},
+		offsetXMap: {
+			0: 2,
+			2: 2,
+			4: -2,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 2465, 164, 167),
+			fRect(230, 2471, 164, 161),
+			fRect(438, 2482, 164, 150),
+			fRect(646, 2471, 164, 161)
+		]
+	},
+	v74_ktable_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 2742, 164, 130),
+			fRect(230, 2742, 164, 130),
+			fRect(438, 2742, 164, 130),
+			fRect(646, 2742, 164, 130)
+		]
+	},
+	v74_ktable_a_large: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 29,
+		bottomOffsetYMap: {
+			0: 29,
+			2: 29,
+			4: 29,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 2971, 192, 141),
+			fRect(216, 2971, 192, 141),
+			fRect(424, 2971, 192, 141),
+			fRect(632, 2971, 192, 141)
+		]
+	},
+	v74_ktable_a_large_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 30,
+		bottomOffsetYMap: {
+			0: 30,
+			2: 30,
+			4: 30,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 3194, 192, 158),
+			fRect(216, 3191, 192, 161),
+			fRect(424, 3200, 192, 152),
+			fRect(632, 3204, 192, 148)
+		]
+	},
+	v74_ktable_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 3462, 164, 130),
+			fRect(230, 3462, 164, 130),
+			fRect(438, 3462, 164, 130),
+			fRect(646, 3462, 164, 130)
+		]
+	},
+	v74_ktable_b_large: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 29,
+		bottomOffsetYMap: {
+			0: 29,
+			2: 29,
+			4: 29,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 3691, 192, 141),
+			fRect(216, 3691, 192, 141),
+			fRect(424, 3691, 192, 141),
+			fRect(632, 3691, 192, 141)
+		]
+	},
+	v74_ktable_sink: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.3902,
+		bottomOffsetY: 22,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 21,
+			4: 21,
+			6: 22
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(22, 3931, 164, 141),
+			fRect(230, 3931, 164, 141),
+			fRect(438, 3942, 164, 130),
+			fRect(646, 3942, 164, 130)
+		]
+	},
+	v74_ktable_sink_large: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 29,
+		bottomOffsetYMap: {
+			0: 29,
+			2: 29,
+			4: 29,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 4159, 192, 153),
+			fRect(216, 4171, 192, 141),
+			fRect(424, 4171, 192, 141),
+			fRect(632, 4171, 192, 141)
+		]
+	},
+	v74_ktable_sink_large_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 29,
+		bottomOffsetYMap: {
+			0: 29,
+			2: 29,
+			4: 29,
+			6: 29
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 4399, 192, 153),
+			fRect(216, 4380, 192, 172),
+			fRect(424, 4392, 192, 160),
+			fRect(632, 4411, 192, 141)
+		]
+	},
+	v74_oven: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4121,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 25,
+			4: 25,
+			6: 22
+		},
+		offsetXMap: {
+			0: 2,
+			2: 1,
+			4: -2,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(21, 4608, 165, 184),
+			fRect(231, 4608, 161, 184),
+			fRect(437, 4608, 165, 184),
+			fRect(647, 4608, 161, 184)
+		]
+	},
+	v74_door_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.6265,
+		bottomOffsetY: 19,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 19,
+			4: 19,
+			6: 19
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(62, 4848, 83, 184),
+			fRect(270, 4848, 83, 184),
+			fRect(478, 4848, 83, 184),
+			fRect(686, 4848, 83, 184)
+		]
+	},
+	v74_door_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.6265,
+		bottomOffsetY: 19,
+		bottomOffsetYMap: {
+			0: 19,
+			2: 19,
+			4: 19,
+			6: 19
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(62, 5088, 83, 184),
+			fRect(270, 5088, 83, 184),
+			fRect(478, 5088, 83, 184),
+			fRect(686, 5088, 83, 184)
+		]
+	},
+	v74_stove_multi: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4072,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 24,
+			4: 24,
+			6: 23
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(20, 5378, 167, 134),
+			fRect(228, 5378, 167, 134),
+			fRect(436, 5378, 167, 134),
+			fRect(644, 5378, 167, 134)
+		]
+	},
+	v74_stove_multi_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4072,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 22,
+			2: 23,
+			4: 25,
+			6: 23
+		},
+		offsetXMap: {
+			0: -1,
+			2: 2,
+			4: 1,
+			6: -2
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(20, 5589, 167, 163),
+			fRect(228, 5609, 167, 143),
+			fRect(436, 5602, 167, 150),
+			fRect(644, 5609, 167, 143)
+		]
+	},
+	v74_stove_single: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.4072,
+		bottomOffsetY: 24,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 24,
+			4: 24,
+			6: 23
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(20, 5858, 167, 134),
+			fRect(228, 5858, 167, 134),
+			fRect(436, 5858, 167, 134),
+			fRect(644, 5858, 167, 134)
+		]
+	},
+	v74_table_round_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.6437,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 23,
+			4: 23,
+			6: 23
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(17, 6112, 174, 120),
+			fRect(225, 6112, 174, 120),
+			fRect(433, 6112, 174, 120),
+			fRect(641, 6112, 174, 120)
+		]
+	},
+	v74_table_round_a_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.6437,
+		bottomOffsetY: 23,
+		bottomOffsetYMap: {
+			0: 23,
+			2: 23,
+			4: 23,
+			6: 23
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(17, 6325, 174, 147),
+			fRect(225, 6325, 174, 147),
+			fRect(433, 6325, 174, 147),
+			fRect(641, 6325, 174, 147)
+		]
+	},
+	v74_table_round_sml: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5843,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(59, 6625, 89, 87),
+			fRect(267, 6625, 89, 87),
+			fRect(475, 6625, 89, 87),
+			fRect(683, 6625, 89, 87)
+		]
+	},
+	v74_table_round_sml_deco: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.5843,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 15,
+			4: 15,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(59, 6829, 89, 123),
+			fRect(267, 6829, 89, 123),
+			fRect(475, 6845, 89, 107),
+			fRect(683, 6845, 89, 107)
+		]
+	},
+	v74_table_round_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.6437,
+		bottomOffsetY: 30,
+		bottomOffsetYMap: {
+			0: 30,
+			2: 30,
+			4: 30,
+			6: 30
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(17, 7061, 174, 131),
+			fRect(225, 7061, 174, 131),
+			fRect(433, 7061, 174, 131),
+			fRect(641, 7061, 174, 131)
+		]
+	},
+	v74_jar_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.9677,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 14,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 7379, 31, 53),
+			fRect(296, 7379, 31, 53),
+			fRect(504, 7379, 31, 53),
+			fRect(712, 7379, 31, 53)
+		]
+	},
+	v74_jar_b: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.9677,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 14,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 7619, 31, 53),
+			fRect(296, 7619, 31, 53),
+			fRect(504, 7619, 31, 53),
+			fRect(712, 7619, 31, 53)
+		]
+	},
+	v74_jar_c: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.9677,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 14,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 7859, 31, 53),
+			fRect(296, 7859, 31, 53),
+			fRect(504, 7859, 31, 53),
+			fRect(712, 7859, 31, 53)
+		]
+	},
+	v74_jar_d: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.9677,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 14,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 8099, 31, 53),
+			fRect(296, 8099, 31, 53),
+			fRect(504, 8099, 31, 53),
+			fRect(712, 8099, 31, 53)
+		]
+	},
+	v74_menu: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 0.9412,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(87, 8335, 34, 57),
+			fRect(295, 8335, 34, 57),
+			fRect(503, 8335, 34, 57),
+			fRect(711, 8335, 34, 57)
+		]
+	},
+	v74_papertowel: {
+		atlasSrc: "assets/sprites/rhc_furni_v74_b.webp",
+		mode: "directional",
+		scale: 1.0323,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 15,
+			4: 16,
+			6: 15
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(88, 8574, 31, 58),
+			fRect(296, 8574, 31, 58),
+			fRect(504, 8574, 31, 58),
+			fRect(712, 8574, 31, 58)
+		]
+	},
 	v73_market_stall: {
 		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
 		mode: "directional",
@@ -23784,7 +27816,7 @@ function getRhcFurniAtlasFrame(typeId, direction, animTick) {
 	if (spec.mode === "animated") frameIndex = Math.floor(animTick / (typeId === "cyber_lava_lamp" ? 14 : typeId === "disco_tile" ? 12 : typeId === "cocktail_table" ? 24 : 9)) % 4;
 	else if (spec.directionMap) frameIndex = spec.directionMap[primaryDir] ?? 0;
 	return {
-		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.png",
+		atlasSrc: spec.atlasSrc || "assets/sprites/rhc_furni_atlas.webp",
 		chromaKey: spec.chromaKey,
 		flipX,
 		frame: spec.frames[frameIndex],
@@ -37203,6 +41235,1644 @@ function drawSignatureFurni({ ctx, furni, x, y, timeMs, bpm = 118 }) {
 }
 // src/game/furniCatalog.ts
 var FURNI_CATALOG = [
+	{
+		typeId: "kn_bathtub",
+		name: "Neon Soak Tub",
+		category: "cyber",
+		price: 220,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Deep soak tub, cyan rim. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_shower",
+		name: "Rain Shower Pod",
+		category: "cyber",
+		price: 240,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Glass rain-shower pod. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_shower_round",
+		name: "Round Shower Pod",
+		category: "cyber",
+		price: 260,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Round glass shower pod. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_toilet",
+		name: "Chrome Toilet",
+		category: "cyber",
+		price: 110,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Chrome toilet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_toilet_square",
+		name: "Square Toilet",
+		category: "cyber",
+		price: 120,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Square modern toilet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_sink_square",
+		name: "Vanity Sink",
+		category: "cyber",
+		price: 130,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Vanity sink with cabinet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bath_drawer",
+		name: "Bath Drawer Unit",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Bathroom drawer unit. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_washer",
+		name: "Neon Washer",
+		category: "cyber",
+		price: 180,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Front-load washer. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_dryer",
+		name: "Neon Dryer",
+		category: "cyber",
+		price: 180,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Front-load dryer. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_washer_stack",
+		name: "Laundry Tower",
+		category: "cyber",
+		price: 320,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Stacked washer and dryer. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_desk",
+		name: "Grid Desk",
+		category: "cyber",
+		price: 140,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate grid desk. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_desk_corner",
+		name: "Corner Command Desk",
+		category: "cyber",
+		price: 230,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "L-shaped command desk. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_chair_desk",
+		name: "Ergo Desk Chair",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Ergonomic desk chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_monitor",
+		name: "Holo Monitor",
+		category: "cyber",
+		price: 150,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Desktop holo monitor. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_laptop",
+		name: "Slate Laptop",
+		category: "cyber",
+		price: 130,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Open slate laptop. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bookcase_open",
+		name: "Data Bookcase",
+		category: "cyber",
+		price: 150,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall open bookcase. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bookcase_low",
+		name: "Low Bookcase",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low open bookcase. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bookcase_closed",
+		name: "Archive Cabinet",
+		category: "cyber",
+		price: 160,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Closed archive bookcase. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bench",
+		name: "District Bench",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate district bench. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bench_cushion",
+		name: "Cushion Bench",
+		category: "cyber",
+		price: 110,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Cushioned bench. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_lounge_chair",
+		name: "Lounge Chair",
+		category: "cyber",
+		price: 120,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low lounge chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_lounge_relax",
+		name: "Relax Lounger",
+		category: "cyber",
+		price: 150,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Reclined relax lounger. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_design_chair",
+		name: "Design Chair",
+		category: "cyber",
+		price: 160,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Sculpted design chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_design_sofa",
+		name: "Design Sofa",
+		category: "cyber",
+		price: 260,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Sculpted design sofa. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_lounge_sofa",
+		name: "Lounge Sofa",
+		category: "cyber",
+		price: 230,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low lounge sofa. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_ottoman",
+		name: "Lounge Ottoman",
+		category: "cyber",
+		price: 70,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Lounge ottoman. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_chair_rounded",
+		name: "Round Chair",
+		category: "cyber",
+		price: 55,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Rounded cafe chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_chair_cushion",
+		name: "Cushion Chair",
+		category: "cyber",
+		price: 60,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Cushioned chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_stool_bar",
+		name: "Neon Bar Stool",
+		category: "cyber",
+		price: 50,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall bar stool. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_tv_cabinet",
+		name: "Media Console",
+		category: "cyber",
+		price: 170,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low media console. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_tv_modern",
+		name: "Holo TV Modern",
+		category: "cyber",
+		price: 280,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Modern flat holo TV. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_tv_vintage",
+		name: "Retro TV",
+		category: "cyber",
+		price: 190,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Vintage retro TV. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_speaker_tower",
+		name: "Speaker Tower",
+		category: "cyber",
+		price: 140,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Floor speaker tower. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_radio",
+		name: "Neon Radio",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Neon table radio. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_kitchen_bar",
+		name: "Kitchen Bar",
+		category: "cyber",
+		price: 120,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen bar counter. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_coffee_machine",
+		name: "Coffee Machine",
+		category: "cyber",
+		price: 110,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Espresso coffee machine. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_fridge_large",
+		name: "Mega Fridge",
+		category: "cyber",
+		price: 240,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large double fridge. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_microwave",
+		name: "Neon Microwave",
+		category: "cyber",
+		price: 90,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Neon microwave. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_toaster",
+		name: "Chrome Toaster",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Chrome toaster. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_blender",
+		name: "Pulse Blender",
+		category: "cyber",
+		price: 55,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Pulse blender. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_lamp_floor_round",
+		name: "Orb Floor Lamp",
+		category: "cyber",
+		price: 80,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Round orb floor lamp. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_coat_rack",
+		name: "Coat Rack",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing coat rack. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_trashcan",
+		name: "Slate Trashcan",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate trashcan. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_side_table",
+		name: "Side Table",
+		category: "cyber",
+		price: 75,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate side table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_side_drawers",
+		name: "Drawer Side Table",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Side table with drawers. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_potted_plant",
+		name: "Holo Potted Plant",
+		category: "cyber",
+		price: 55,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall potted plant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_table_coffee",
+		name: "Coffee Table",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low coffee table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_table_coffee_glass",
+		name: "Glass Coffee Table",
+		category: "cyber",
+		price: 130,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Glass-top coffee table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_rug_round",
+		name: "Neon Round Rug",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Round rug, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_rug_square",
+		name: "Grid Square Rug",
+		category: "cyber",
+		price: 60,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Square rug, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_box_closed",
+		name: "Supply Box",
+		category: "cyber",
+		price: 30,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Closed supply box. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_box_open",
+		name: "Open Supply Box",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Open supply box. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "kn_bed_bunk",
+		name: "Capsule Bunk Bed",
+		category: "cyber",
+		price: 300,
+		width: 1,
+		height: 2,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Double-decker bunk bed. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_armchair_plain",
+		name: "Slate Armchair",
+		category: "cyber",
+		price: 75,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Plain slate armchair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_bed_double_b",
+		name: "Neon Penthouse Bed",
+		category: "cyber",
+		price: 180,
+		width: 2,
+		height: 2,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Double bed, neon bedding. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_bed_single_b",
+		name: "Capsule Bed B",
+		category: "cyber",
+		price: 130,
+		width: 1,
+		height: 2,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Single bed, magenta bedding. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_book_single",
+		name: "Data Book",
+		category: "cyber",
+		price: 15,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Single data book. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_cabinet_small",
+		name: "Slate Side Cabinet",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small plain cabinet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_cactus_med_b",
+		name: "Holo Cactus B",
+		category: "cyber",
+		price: 50,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Potted cactus variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_cactus_sml_a",
+		name: "Mini Holo Cactus A",
+		category: "cyber",
+		price: 30,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small potted cactus. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_cactus_sml_b",
+		name: "Mini Holo Cactus B",
+		category: "cyber",
+		price: 30,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small potted cactus variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_chair_a_slate",
+		name: "Slate Grid Chair A",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate-finish dining chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_chair_b",
+		name: "Grid Chair B",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Dining chair, cyan trim. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_chair_b_slate",
+		name: "Slate Grid Chair B",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate-finish dining chair B. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_stool_slate",
+		name: "Slate Bar Stool",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate-finish stool. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_couch_plain",
+		name: "District Couch",
+		category: "cyber",
+		price: 115,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Plain slate couch. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_lamp_table",
+		name: "Neon Cone Lamp",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Cone lamp, cyan-white shade. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_frame_a",
+		name: "Holo Photo Frame A",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing photo frame. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_pillow_a",
+		name: "Floor Cushion A",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Floor cushion. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_pillow_b",
+		name: "Floor Cushion B",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Floor cushion variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rug_oval_a",
+		name: "Neon Oval Rug A",
+		category: "cyber",
+		price: 60,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Oval rug, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rug_oval_b",
+		name: "Neon Oval Rug B",
+		category: "cyber",
+		price: 60,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Oval rug variant, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rug_rect_a",
+		name: "Grid Rug A",
+		category: "cyber",
+		price: 55,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Rectangle rug, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rug_rect_b",
+		name: "Grid Rug B",
+		category: "cyber",
+		price: 55,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Rectangle rug variant, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rug_stripes_b",
+		name: "Neon Rug B",
+		category: "cyber",
+		price: 55,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Neon rug variant, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_medium",
+		name: "Crew Table",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Square crew table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rchair_a",
+		name: "Bistro Chair A",
+		category: "cyber",
+		price: 40,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Bistro chair. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rchair_b",
+		name: "Bistro Chair B",
+		category: "cyber",
+		price: 40,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Bistro chair variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_rstool",
+		name: "Bistro Stool",
+		category: "cyber",
+		price: 30,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Bistro stool. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate",
+		name: "Supply Crate",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Empty supply crate. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_buns",
+		name: "Bun Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of buns. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_carrots",
+		name: "Carrot Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of carrots. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_cheese",
+		name: "Cheese Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of cheese. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_ham",
+		name: "Ham Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of ham. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_lettuce",
+		name: "Lettuce Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of lettuce. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_onions",
+		name: "Onion Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of onions. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_potatoes",
+		name: "Potato Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of potatoes. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_steak",
+		name: "Steak Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of steaks. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_crate_tomatoes",
+		name: "Tomato Crate",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Crate of tomatoes. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_dishrack",
+		name: "Dish Rack",
+		category: "cyber",
+		price: 40,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Empty dish rack. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_dishrack_plates",
+		name: "Plate Rack",
+		category: "cyber",
+		price: 55,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Dish rack with plates. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_fridge_a",
+		name: "Chrome Fridge A",
+		category: "cyber",
+		price: 140,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall chrome fridge. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_pot_large",
+		name: "Chef Pot",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large chef pot. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_fridge_b",
+		name: "Chrome Fridge B",
+		category: "cyber",
+		price: 150,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall fridge variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_inner",
+		name: "Counter Inner Corner",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen counter inner corner module. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_outer",
+		name: "Counter Outer Corner",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen counter outer corner module. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_sink",
+		name: "Counter Sink",
+		category: "cyber",
+		price: 130,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen counter with sink. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_a",
+		name: "Counter A",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Straight kitchen counter module. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_b",
+		name: "Counter B",
+		category: "cyber",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Straight counter variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_deco",
+		name: "Counter Deco",
+		category: "cyber",
+		price: 125,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Counter with kitchen decor. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_counter_a_deco",
+		name: "Counter A Deco",
+		category: "cyber",
+		price: 135,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Decorated counter with shelf items. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_a",
+		name: "Prep Table A",
+		category: "cyber",
+		price: 80,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen prep table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_a_large",
+		name: "Prep Table A Large",
+		category: "cyber",
+		price: 120,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long kitchen prep table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_a_large_deco",
+		name: "Prep Table Deco",
+		category: "cyber",
+		price: 160,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long prep table with ingredients. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_b",
+		name: "Prep Table B",
+		category: "cyber",
+		price: 80,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Kitchen prep table variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_b_large",
+		name: "Prep Table B Large",
+		category: "cyber",
+		price: 120,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long prep table variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_sink",
+		name: "Prep Sink Table",
+		category: "cyber",
+		price: 115,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Prep table with sink. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_sink_large",
+		name: "Prep Sink Large",
+		category: "cyber",
+		price: 150,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long prep table with sink. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_ktable_sink_large_deco",
+		name: "Prep Sink Deco",
+		category: "cyber",
+		price: 185,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long sink table with decor. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_oven",
+		name: "Neon Oven",
+		category: "cyber",
+		price: 160,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Restaurant oven. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_door_a",
+		name: "Portal Door A",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing portal door. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_door_b",
+		name: "Portal Door B",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing portal door variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_stove_multi",
+		name: "Multi Stove",
+		category: "cyber",
+		price: 170,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Multi-burner stove. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_stove_multi_deco",
+		name: "Chef Stove",
+		category: "cyber",
+		price: 195,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Multi stove with pots. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_stove_single",
+		name: "Single Stove",
+		category: "cyber",
+		price: 150,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Single stove unit. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_round_a",
+		name: "Round Table A",
+		category: "cyber",
+		price: 110,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large round table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_round_a_deco",
+		name: "Banquet Round Table",
+		category: "cyber",
+		price: 190,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Round table set for a banquet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_round_sml",
+		name: "Round Table Small",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small round table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_round_sml_deco",
+		name: "Cafe Table",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small round cafe table, set. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_table_round_b",
+		name: "Round Table B",
+		category: "cyber",
+		price: 110,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large round table variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_jar_a",
+		name: "Storage Jar A",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large storage jar. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_jar_b",
+		name: "Storage Jar B",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large storage jar variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_jar_c",
+		name: "Storage Jar C",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large storage jar variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_jar_d",
+		name: "Storage Jar D",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Large storage jar variant. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_menu",
+		name: "Menu Board",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing menu board. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v74_papertowel",
+		name: "Towel Stand",
+		category: "cyber",
+		price: 25,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Paper towel stand. Rotates in 4 directions.",
+		rotatable: true
+	},
 	{
 		typeId: "v73_market_stall",
 		name: "Neon Market Stall",
@@ -100020,6 +105690,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 	(0, import_react.useEffect)(() => {
 		cameraRef.current = camera;
 		effectiveCameraRef.current = camera;
+		try { window.__rhcCam = camera; } catch (e) {}
 	}, [camera]);
 	const [isPanning, setIsPanning] = (0, import_react.useState)(false);
 	const [pixiBackend, setPixiBackend] = (0, import_react.useState)("webgl");
@@ -101148,6 +106819,7 @@ var IsometricRoomView = ({ roomState, currentPlayer, onMovePlayer, onSyncPlayerP
 				}
 			}
 			const camera = cameraRef.current;
+			try { window.__rhcCam = camera; } catch (e) {}
 			const now = Date.now();
 			stepWorldTrailParticles(trailParticlesRef.current, elapsedMs);
 			worldPopupsRef.current = worldPopupsRef.current.filter((wp) => now - wp.createdAt < wp.durationMs);
@@ -116381,7 +122053,7 @@ var FurniThumbnailCanvas = ({ typeId, width = 68, height = 64, scale = 1, origin
 				effectiveScale = Math.max(.28, fitScale);
 				computedOriginY = (height / effectiveScale + spriteH) / 2 - (sample.bottomOffsetY + 9);
 			}
-			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.png";
+			const atlasSrc = typeId === "cyber_dice_table" ? CYBER_DICE_FURNI_SRC : sample?.atlasSrc || "assets/sprites/rhc_furni_atlas.webp";
 			return {
 				effectiveScale,
 				computedOriginY,

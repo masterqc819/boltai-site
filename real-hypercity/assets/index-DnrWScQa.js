@@ -21674,6 +21674,838 @@ var fRect = (x, y, width, height) => ({
 	height
 });
 var RHC_FURNI_FRAMES = {
+	v73_market_stall: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4571,
+		bottomOffsetY: 39,
+		bottomOffsetYMap: {
+			0: 39,
+			2: 39,
+			4: 39,
+			6: 39
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 44,
+		shadowRy: 20,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(52, 75, 280, 283),
+			fRect(436, 75, 280, 283),
+			fRect(820, 75, 280, 283),
+			fRect(1204, 75, 280, 283)
+		]
+	},
+	v73_imax_screen: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4954,
+		bottomOffsetY: 49,
+		bottomOffsetYMap: {
+			0: 49,
+			2: 49,
+			4: 49,
+			6: 49
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 55,
+		shadowRy: 25,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(30, 382, 323, 344),
+			fRect(414, 382, 323, 344),
+			fRect(798, 383, 323, 343),
+			fRect(1182, 383, 323, 343)
+		]
+	},
+	v73_boxing_ring: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.5275,
+		bottomOffsetY: 57,
+		bottomOffsetYMap: {
+			0: 57,
+			2: 57,
+			4: 57,
+			6: 57
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 64,
+		shadowRy: 30,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(10, 786, 364, 308),
+			fRect(394, 786, 364, 308),
+			fRect(778, 786, 364, 308),
+			fRect(1162, 786, 364, 308)
+		]
+	},
+	v73_punching_bag: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4885,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 22,
+		shadowRy: 10,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(126, 1256, 131, 206),
+			fRect(510, 1256, 131, 206),
+			fRect(894, 1259, 131, 203),
+			fRect(1278, 1259, 131, 203)
+		]
+	},
+	v73_helipad_lights: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4885,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 22,
+		shadowRy: 10,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(126, 1701, 131, 129),
+			fRect(510, 1701, 131, 129),
+			fRect(894, 1702, 131, 128),
+			fRect(1278, 1702, 131, 128)
+		]
+	},
+	v73_helipad_pad: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.5275,
+		bottomOffsetY: 57,
+		bottomOffsetYMap: {
+			0: 57,
+			2: 57,
+			4: 57,
+			6: 57
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(10, 2009, 364, 189),
+			fRect(394, 2009, 364, 189),
+			fRect(778, 2009, 364, 189),
+			fRect(1162, 2009, 364, 189)
+		]
+	},
+	v73_fuel_drum: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4885,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 22,
+		shadowRy: 10,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(126, 2453, 131, 113),
+			fRect(510, 2441, 131, 125),
+			fRect(894, 2446, 131, 120),
+			fRect(1278, 2448, 131, 118)
+		]
+	},
+	v73_helipad_barrier: {
+		atlasSrc: "assets/sprites/rhc_furni_v73_new.webp",
+		mode: "directional",
+		scale: 0.4923,
+		bottomOffsetY: 33,
+		bottomOffsetYMap: {
+			0: 33,
+			2: 33,
+			4: 33,
+			6: 33
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 33,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(94, 2767, 195, 167),
+			fRect(478, 2767, 195, 167),
+			fRect(862, 2767, 195, 167),
+			fRect(1246, 2767, 195, 167)
+		]
+	},
+	v73_couch: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5304,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 30,
+			2: 31,
+			4: 31,
+			6: 30
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(13, 90, 181, 142),
+			fRect(221, 90, 181, 142),
+			fRect(429, 96, 181, 136),
+			fRect(637, 96, 181, 136)
+		]
+	},
+	v73_armchair: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.4211,
+		bottomOffsetY: 21,
+		bottomOffsetYMap: {
+			0: 21,
+			2: 21,
+			4: 21,
+			6: 21
+		},
+		offsetXMap: {
+			0: 1,
+			2: 1,
+			4: -1,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(37, 354, 133, 118),
+			fRect(245, 354, 133, 118),
+			fRect(453, 360, 133, 112),
+			fRect(661, 360, 133, 112)
+		]
+	},
+	v73_chair_a: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.6875,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 16,
+			4: 16,
+			6: 17
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(72, 618, 64, 94),
+			fRect(280, 618, 64, 94),
+			fRect(488, 631, 64, 81),
+			fRect(696, 631, 64, 81)
+		]
+	},
+	v73_chair_c: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.6471,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 17,
+			2: 15,
+			4: 15,
+			6: 17
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(70, 860, 68, 92),
+			fRect(278, 860, 68, 92),
+			fRect(486, 877, 68, 75),
+			fRect(694, 877, 68, 75)
+		]
+	},
+	v73_stool: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.6557,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(73, 1138, 61, 54),
+			fRect(281, 1138, 61, 54),
+			fRect(489, 1138, 61, 54),
+			fRect(697, 1138, 61, 54)
+		]
+	},
+	v73_table_low: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5867,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(29, 1338, 150, 94),
+			fRect(237, 1338, 150, 94),
+			fRect(445, 1338, 150, 94),
+			fRect(653, 1338, 150, 94)
+		]
+	},
+	v73_table_long: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 30,
+		bottomOffsetYMap: {
+			0: 30,
+			2: 30,
+			4: 30,
+			6: 30
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 1528, 192, 144),
+			fRect(216, 1528, 192, 144),
+			fRect(424, 1528, 192, 144),
+			fRect(632, 1528, 192, 144)
+		]
+	},
+	v73_table_small: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5854,
+		bottomOffsetY: 18,
+		bottomOffsetYMap: {
+			0: 18,
+			2: 18,
+			4: 18,
+			6: 18
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(63, 1821, 82, 91),
+			fRect(271, 1821, 82, 91),
+			fRect(479, 1821, 82, 91),
+			fRect(687, 1821, 82, 91)
+		]
+	},
+	v73_cabinet_med: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.7213,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 24,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: -1,
+			2: 0,
+			4: 0,
+			6: -1
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(43, 2013, 122, 139),
+			fRect(251, 2029, 122, 123),
+			fRect(459, 2034, 122, 118),
+			fRect(667, 2020, 122, 132)
+		]
+	},
+	v73_cabinet_sml: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.6341,
+		bottomOffsetY: 17,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 17,
+			4: 17,
+			6: 15
+		},
+		offsetXMap: {
+			0: 2,
+			2: 1,
+			4: -2,
+			6: -1
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(63, 2281, 82, 111),
+			fRect(271, 2286, 82, 106),
+			fRect(479, 2294, 82, 98),
+			fRect(687, 2286, 82, 106)
+		]
+	},
+	v73_cabinet_plain: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.7213,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(43, 2525, 122, 107),
+			fRect(251, 2525, 122, 107),
+			fRect(459, 2525, 122, 107),
+			fRect(667, 2525, 122, 107)
+		]
+	},
+	v73_lamp_floor: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5753,
+		bottomOffsetY: 12,
+		bottomOffsetYMap: {
+			0: 12,
+			2: 12,
+			4: 12,
+			6: 12
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(67, 2725, 73, 147),
+			fRect(275, 2725, 73, 147),
+			fRect(483, 2725, 73, 147),
+			fRect(691, 2725, 73, 147)
+		]
+	},
+	v73_frame: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.9302,
+		bottomOffsetY: 15,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 14,
+			4: 14,
+			6: 15
+		},
+		offsetXMap: {
+			0: -1,
+			2: -1,
+			4: 1,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(82, 3072, 43, 40),
+			fRect(290, 3072, 43, 40),
+			fRect(498, 3072, 43, 40),
+			fRect(707, 3072, 42, 40)
+		]
+	},
+	v73_cactus: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.7547,
+		bottomOffsetY: 14,
+		bottomOffsetYMap: {
+			0: 15,
+			2: 14,
+			4: 14,
+			6: 14
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(77, 3293, 53, 59),
+			fRect(286, 3296, 52, 56),
+			fRect(493, 3301, 53, 51),
+			fRect(702, 3298, 52, 54)
+		]
+	},
+	v73_bed_single: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.4,
+		bottomOffsetY: 25,
+		bottomOffsetYMap: {
+			0: 25,
+			2: 25,
+			4: 25,
+			6: 25
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 26,
+		shadowRy: 12,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(14, 3452, 180, 140),
+			fRect(222, 3452, 180, 140),
+			fRect(430, 3477, 180, 115),
+			fRect(638, 3477, 180, 115)
+		]
+	},
+	v73_bed_double: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5833,
+		bottomOffsetY: 35,
+		bottomOffsetYMap: {
+			0: 34,
+			2: 35,
+			4: 35,
+			6: 34
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 32,
+		shadowRy: 15,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 3696, 192, 136),
+			fRect(216, 3696, 192, 136),
+			fRect(424, 3716, 192, 116),
+			fRect(632, 3716, 192, 116)
+		]
+	},
+	v73_rug: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.5,
+		bottomOffsetY: 31,
+		bottomOffsetYMap: {
+			0: 31,
+			2: 31,
+			4: 31,
+			6: 31
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 0,
+		shadowRy: 0,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(8, 3972, 192, 100),
+			fRect(216, 3972, 192, 100),
+			fRect(424, 3972, 192, 100),
+			fRect(632, 3972, 192, 100)
+		]
+	},
+	v73_books: {
+		atlasSrc: "assets/sprites/rhc_furni_v73.webp",
+		mode: "directional",
+		scale: 0.75,
+		bottomOffsetY: 16,
+		bottomOffsetYMap: {
+			0: 16,
+			2: 16,
+			4: 16,
+			6: 16
+		},
+		offsetXMap: {
+			0: 0,
+			2: 0,
+			4: 0,
+			6: 0
+		},
+		shadowRx: 15,
+		shadowRy: 7,
+		directionMap: {
+			0: 1,
+			2: 2,
+			4: 3,
+			6: 0
+		},
+		frames: [
+			fRect(80, 4262, 48, 50),
+			fRect(288, 4262, 48, 50),
+			fRect(496, 4262, 48, 50),
+			fRect(704, 4262, 48, 50)
+		]
+	},
 	rot_arcade: {
 		atlasSrc: "assets/sprites/rhc_furni_rotpack.webp",
 		mode: "directional",
@@ -36371,6 +37203,344 @@ function drawSignatureFurni({ ctx, furni, x, y, timeMs, bpm = 118 }) {
 }
 // src/game/furniCatalog.ts
 var FURNI_CATALOG = [
+	{
+		typeId: "v73_market_stall",
+		name: "Neon Market Stall",
+		category: "market",
+		price: 240,
+		width: 2,
+		height: 2,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Striped canopy stall with counter, lanterns and crates. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_imax_screen",
+		name: "IMAX Cinema Screen",
+		category: "cinema",
+		price: 450,
+		width: 4,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Giant glowing cinema screen with speaker towers. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_boxing_ring",
+		name: "Hyper Fight Boxing Ring",
+		category: "gym",
+		price: 380,
+		width: 3,
+		height: 3,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Full ring: canvas, corner pads and triple ropes. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_punching_bag",
+		name: "Neon Punching Bag",
+		category: "gym",
+		price: 95,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Heavy bag on a chrome stand with gloves. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_helipad_lights",
+		name: "Helipad Floodlights",
+		category: "helipad",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Triple-lens helipad floodlight mast. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_helipad_pad",
+		name: "Helipad Landing Pad",
+		category: "helipad",
+		price: 260,
+		width: 3,
+		height: 3,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Walk-over landing pad with glowing H marker. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_fuel_drum",
+		name: "Helipad Fuel Drums",
+		category: "helipad",
+		price: 70,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Twin fuel drums on a pallet with hose. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_helipad_barrier",
+		name: "Helipad Safety Barrier",
+		category: "helipad",
+		price: 90,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Hazard barrier with amber beacons. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_couch",
+		name: "Neon District Couch",
+		category: "cyber",
+		price: 130,
+		width: 2,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slate couch, magenta cushions. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_armchair",
+		name: "Chrome Armchair",
+		category: "cyber",
+		price: 85,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Deep armchair with neon pillows. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_chair_a",
+		name: "Grid Chair A",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Slim dining chair, cyan trim. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_chair_c",
+		name: "Grid Chair C",
+		category: "cyber",
+		price: 45,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Curved-back chair, magenta trim. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_stool",
+		name: "Bar Stool",
+		category: "cyber",
+		price: 35,
+		width: 1,
+		height: 1,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Compact stool for counters. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_table_low",
+		name: "Slate Coffee Table",
+		category: "cyber",
+		price: 70,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Low lounge table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_table_long",
+		name: "Banquet Table",
+		category: "cyber",
+		price: 95,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Long table for crews. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_table_small",
+		name: "Side Table",
+		category: "cyber",
+		price: 40,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small square table. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_cabinet_med",
+		name: "Display Cabinet",
+		category: "cyber",
+		price: 110,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Cabinet with shelves and decor. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_cabinet_sml",
+		name: "Storage Cabinet",
+		category: "cyber",
+		price: 75,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Small decorated cabinet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_cabinet_plain",
+		name: "Slate Cabinet",
+		category: "cyber",
+		price: 80,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Plain two-door cabinet. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_lamp_floor",
+		name: "Neon Floor Lamp",
+		category: "cyber",
+		price: 65,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Tall lamp, cyan glow shade. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_frame",
+		name: "Holo Photo Frame",
+		category: "cyber",
+		price: 40,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Standing photo frame. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_cactus",
+		name: "Holo Cactus",
+		category: "cyber",
+		price: 50,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Potted cactus, mint spines. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_bed_single",
+		name: "Capsule Bed",
+		category: "cyber",
+		price: 120,
+		width: 1,
+		height: 2,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Single bed, slate frame. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_bed_double",
+		name: "Penthouse Bed",
+		category: "cyber",
+		price: 170,
+		width: 2,
+		height: 2,
+		canSit: true,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Double bed for penthouse rooms. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_rug",
+		name: "Neon Stripe Rug",
+		category: "cyber",
+		price: 55,
+		width: 2,
+		height: 1,
+		canSit: false,
+		canWalkOver: true,
+		isAnimated: false,
+		description: "Flat rug, walk over it. Rotates in 4 directions.",
+		rotatable: true
+	},
+	{
+		typeId: "v73_books",
+		name: "Data Book Set",
+		category: "cyber",
+		price: 30,
+		width: 1,
+		height: 1,
+		canSit: false,
+		canWalkOver: false,
+		isAnimated: false,
+		description: "Stack of books. Rotates in 4 directions.",
+		rotatable: true
+	},
 	{
 		typeId: "rot_arcade",
 		name: "Neon Arcade Cabinet",

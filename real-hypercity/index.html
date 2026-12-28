@@ -1051,9 +1051,13 @@ window.__rhcMega={openNav:openNav,openGames:openGames,openQuality:openQuality,
      presence, pets, trade, parties, room rating/access, leaderboards/search/likes,
      rooftop pool scene, rares rotation, NPC guide. Self-contained injection layer,
      id prefix rhc-soc-. Coordinator injects AFTER declutter + mega-hud.
-     Opens its OWN second WebSocket + HTTPS to the Real HyperCity server; the bundle
-     socket is untouched. Server contract (agreed names, tracks A/B building in
-     parallel): POST /api/register /api/login, GET /api/me; WS pet_update, pet_emote,
+     Opens its OWN second WebSocket + HTTPS to the Real HyperCity server.
+     v7.3 socket-auth: the session token rides every social frame AND is
+     injected into bundle-socket join/protected frames (friends, tips,
+     furni/room mutations) so the server can bind the account to that
+     socket too; the server validates + strips it, never relays it.
+     Guests keep chat/walk; trade/presence-list/admin/economy need login.
+     Server contract: POST /api/register /api/login, GET /api/me; WS pet_update, pet_emote,
      mod_report, mod_block, mod_admin, presence_directory, trade_open/trade_offer/
      trade_confirm/trade_cancel/trade_state, party_create/party_join/party_leave/
      party_rsvp/party_list/party_cancel, room_rate, room_access_set,
@@ -1199,7 +1203,8 @@ var S={tab:'account',ws:null,wsOn:false,feat:{},token:ls.get('rhc_soc_token',nul
   me:ls.get('rhc_soc_me',null),people:null,parties:null,board:null,trade:null,
   pet:ls.get('rhc_soc_pet',null),otherPets:{},blocked:ls.get('rhc_soc_blocked',[]),
   ratings:ls.get('rhc_soc_ratings',{}),poolPeople:null,searchRes:null,pending:{},
-  tradeTarget:null,reportTarget:null,migrated:ls.get('rhc_soc_migrated',false),npcCool:0};
+  tradeTarget:null,reportTarget:null,migrated:ls.get('rhc_soc_migrated',false),npcCool:0,
+  presenceRestricted:false,playersOnline:null,bundleWs:null};
 var TABS=[['account','Account'],['people','People'],['pets','Pets'],['trade','Trade'],
   ['events','Events'],['room','Room'],['ranks','Ranks'],['shop','Rares'],
   ['pool','Rooftop Pool'],['guide','Guide']];
@@ -1239,6 +1244,54 @@ var ITEMS=[
   map:['..BBBB..BBBB..','.BWWBBBBBBWWB.','BBBBBBBBBBBBBB','BBPPPPPPPPPPBB','.BBBBBBBBBBBB.']}
 ];
 function weekNo(){var d=new Date();return Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/6048e5)}
+/* ---------- bundle-socket token injection (v7.3 socket-auth) ----------
+   The bundle socket never authenticates by itself. Wrap WebSocket (this
+   layer runs before the bundle module) and add the session token to
+   join + protected frames only — not chat/move. Server binds the
+   account to the socket and strips the token before any relay. */
+var TOKEN_FRAME_TYPES={join:1,presence_ping:1,friend_request:1,friend_accept:1,
+  friend_remove:1,tip_coins:1,custom_room_upsert:1,room_like_toggle:1,
+  place_furni:1,remove_furni:1,rotate_furni:1,move_furni:1,
+  toggle_furni_state:1,recolor_furni:1,link_furni_doorway:1,
+  link_furni_targets:1,set_furni_wired:1,update_room_custom:1,
+  sync_room_furni:1,sync_sticky_note:1,delete_sticky_note:1,
+  sync_room_media:1,mod_admin:1,economy_earn:1,economy_spend:1,
+  economy_purchase:1,quest_claim:1,pet_update:1,pet_feed:1};
+var creatingOwnWs=false;
+(function(){
+  var OrigWS=window.WebSocket;if(!OrigWS||OrigWS.__rhcSocWrapped)return;
+  var Wrapped=function(url,protocols){
+    var ws=protocols?new OrigWS(url,protocols):new OrigWS(url);
+    if(String(url).indexOf('real-hypercity-server')>-1&&!creatingOwnWs){
+      S.bundleWs=ws;
+      var origSend=ws.send.bind(ws);
+      ws.send=function(data){
+        try{
+          if(S.token&&typeof data==='string'){
+            var m=JSON.parse(data);
+            if(m&&TOKEN_FRAME_TYPES[m.type]&&!m.token){
+              m.token=S.token;data=JSON.stringify(m);
+            }
+          }
+        }catch(e){}
+        return origSend(data);
+      };
+    }
+    return ws;
+  };
+  Wrapped.prototype=OrigWS.prototype;
+  Wrapped.CONNECTING=OrigWS.CONNECTING;Wrapped.OPEN=OrigWS.OPEN;
+  Wrapped.CLOSING=OrigWS.CLOSING;Wrapped.CLOSED=OrigWS.CLOSED;
+  Wrapped.__rhcSocWrapped=1;
+  window.WebSocket=Wrapped;
+})();
+function authBundleSocket(){
+  /* After login while already in-room: bind the bundle socket now. */
+  try{
+    if(S.token&&S.bundleWs&&S.bundleWs.readyState===1)
+      S.bundleWs.send(JSON.stringify({type:'auth',token:S.token}));
+  }catch(e){}
+}
 /* ---------- transport: own WS + HTTPS, honest feature availability ---------- */
 function feat(name,ok,note){S.feat[name]={ok:ok,note:note||''};renderConn()}
 function renderConn(){
@@ -1262,9 +1315,12 @@ function wsSend(type,payload){
 }
 function connect(){
   if(MOCK){S.wsOn=true;renderConn();return}
+  creatingOwnWs=true;
   try{S.ws=new WebSocket(WSURL)}catch(e){S.wsOn=false;renderConn();return}
+  creatingOwnWs=false;
   S.ws.onopen=function(){S.wsOn=true;S.retry=4000;renderConn();
-    wsSend('presence_directory',{});wsSend('party_list',{});
+    if(S.token)wsSend('auth',{});
+    wsSend('request_presence_directory',{});wsSend('party_list',{});
     if(S.pet)wsSend('pet_update',{pet:{species:S.pet.kind,kind:S.pet.kind,name:S.pet.name},roomId:currentRoom()});render()};
   S.ws.onclose=function(){S.wsOn=false;renderConn();
     S.retry=Math.min(30000,(S.retry||4000)*1.6);setTimeout(connect,S.retry);render()};
@@ -1278,12 +1334,26 @@ function onMsg(m){
   if(m.error||m.ok===false){feat(t.replace(/_result$/,''),false,m.error||'server refused');render();return}
   switch(t){
     case 'presence_directory': case 'presence_directory_result':
-      S.people=m.players||m.people||m.online||[];feat('presence_directory',true);break;
+      S.people=m.players||m.people||m.online||[];
+      S.presenceRestricted=!!m.presenceRestricted;
+      S.playersOnline=(m.playersOnline!=null?m.playersOnline:S.people.length);
+      feat('presence_directory',true);break;
+    case 'social_error':
+      feat(m.forType||'social',false,m.code==='login_required'?'sign in required':(m.message||m.code||'server refused'));
+      if(m.code==='login_required')toast('Sign in first — guests can chat and walk, this needs an account.');
+      else if(m.message)toast(m.message);
+      break;
+    case 'pet_feed_result':
+      if(m.ok)toast('Fed '+(m.pet?m.pet.name:'your pet')+(m.happiness!=null?' · happiness '+m.happiness+'/100':''));
+      break;
+    case 'auth_result':
+      if(m.ok&&m.account){S.me=m.account;ls.set('rhc_soc_me',S.me)}
+      break;
     case 'party_list': case 'party_list_result':
       S.parties=m.parties||m.events||[];feat('party_list',true);break;
     case 'leaderboard_request': case 'leaderboard_result': case 'leaderboard':
       S.board=m;feat('leaderboard_request',true);break;
-    case 'profile_search': case 'profile_search_result':
+    case 'profile_search': case 'profile_search_result': case 'profile_search_results':
       S.searchRes=m.results||m.players||[];feat('profile_search',true);break;
     case 'trade_state': S.trade=m.trade||m;feat('trade_state',true);break;
     case 'pet_update': if(m.playerId&&m.playerId!==myId&&m.pet)S.otherPets[m.playerId]={name:m.username||m.name||'Player',pet:{kind:m.pet.species||m.pet.kind,name:m.pet.name},roomId:m.roomId};break;
@@ -1292,10 +1362,14 @@ function onMsg(m){
       feat(t,true);wsSend('party_list',{});break;
     case 'mod_report': feat('mod_report',true);toast('Report sent. Thank you.');break;
     case 'mod_block': feat('mod_block',true);break;
-    case 'mod_admin': feat('mod_admin',true);toast('Admin action confirmed by server.');break;
-    case 'room_rate': feat('room_rate',true);toast('Rating saved.');break;
-    case 'room_access_set': feat('room_access_set',true);toast('Room access updated.');break;
-    case 'profile_like': feat('profile_like',true);toast('Profile liked.');break;
+    case 'mod_result':
+      if(m.kind==='admin'){feat('mod_admin',!!m.ok,m.error||'');toast(m.ok?'Admin action confirmed by server.':'Admin action refused: '+(m.error||'unknown'))}
+      else if(m.kind==='report'){feat('mod_report',!!m.ok,m.error||'');if(m.ok)toast('Report sent. Thank you.')}
+      else if(m.kind==='block'){feat('mod_block',!!m.ok,m.error||'')}
+      break;
+    case 'room_rate': case 'room_rating': feat('room_rate',true);toast('Rating saved.');break;
+    case 'room_access_set': case 'room_access': feat('room_access_set',true);toast('Room access updated.');break;
+    case 'profile_like': case 'profile_like_state': feat('profile_like',true);toast('Profile liked.');break;
     default: return;
   }
   render();
@@ -1373,20 +1447,22 @@ function secAccount(){
 }
 function auth(kind){
   var u=($('rhc-soc-user')||{}).value||'',p=($('rhc-soc-pass')||{}).value||'';
-  if(u.trim().length<3||p.length<6){S.authErr='Username needs 3+ characters, password 6+.';render();return}
+  if(u.trim().length<3||p.length<8){S.authErr='Username needs 3+ characters, password 8+.';render();return}
   S.authErr='';toast(kind==='login'?'Logging in…':'Creating account…');
   api('/api/'+kind,{method:'POST',body:JSON.stringify({username:u.trim(),password:p,displayName:myName})})
    .then(function(j){
      S.token=j.token||j.sessionToken||(j.session&&j.session.token)||null;
-     S.me=j.user||j.profile||j.me||{username:u.trim()};
+     S.me=j.account||j.user||j.profile||j.me||{username:u.trim()};
      if(S.token)ls.set('rhc_soc_token',S.token); ls.set('rhc_soc_me',S.me);
+     if(S.ws&&S.ws.readyState===1)wsSend('auth',{});
+     authBundleSocket();
      toast('Welcome, '+(S.me.username||u.trim())); return refreshMe();
    }).catch(function(e){S.authErr=e.message;render()});
 }
 function refreshMe(){
   if(!S.token){render();return Promise.resolve()}
   return api('/api/me',{method:'GET'}).then(function(j){
-    S.me=j.user||j.profile||j.me||j;ls.set('rhc_soc_me',S.me);render();
+    S.me=j.account||j.user||j.profile||j.me||j;ls.set('rhc_soc_me',S.me);render();
   }).catch(function(e){S.authErr='Session check failed: '+e.message;render()});
 }
 /* ---------- 16. Presence + 14. Moderation ---------- */
@@ -1396,6 +1472,8 @@ function secPeople(){
   h+='<button class="rhc-soc-btn2" data-act="goto" data-room="rooftop_pool">Rooftop Pool</button>';
   if(S.people==null)h+=S.feat.presence_directory&&S.feat.presence_directory.ok===false?
     unavailable('Presence list'):loading('Who is online right now?');
+  else if(S.presenceRestricted)h+='<div class="rhc-soc-empty"><b>'+(S.playersOnline!=null?S.playersOnline+' player'+(S.playersOnline===1?'':'s')+' online':'Players are online')+'</b>'+
+    'Sign in on the Account tab to see who is where — the named presence list is account-only. Guest chat and walking still work.</div>';
   else if(!S.people.length)h+='<div class="rhc-soc-empty"><b>Nobody else online right now</b>The hotel is yours. Invite a friend and check back.</div>';
   else{
     var friends=S.people.filter(function(p){return p.friend});
@@ -1408,7 +1486,7 @@ function secPeople(){
        '<button class="rhc-soc-btn2" data-act="trade-with" data-id="'+id+'" data-name="'+esc(p.name||'')+'">Trade</button>'+
        '<button class="rhc-soc-btn2" data-act="like" data-id="'+id+'">Like</button>'+
        '<button class="rhc-soc-btn2" data-act="report" data-id="'+id+'" data-name="'+esc(p.name||'')+'">Report</button>'+
-       '<button class="rhc-soc-btn2 rhc-soc-danger" data-act="block" data-id="'+id+'">Block</button>');
+       '<button class="rhc-soc-btn2 rhc-soc-danger" data-act="block" data-id="'+id+'" data-name="'+esc(p.name||p.username||'')+'">Block</button>');
     }).join('');
   }
   if(S.reportTarget){
@@ -1447,6 +1525,7 @@ function secPets(){
      '<div class="rhc-soc-row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">'+
      ['wave','heart','dance','sleep','spin'].map(function(e){
        return '<button class="rhc-soc-btn2" data-act="pet-emote" data-emote="'+e+'">'+e+'</button>'}).join('')+
+     '<button class="rhc-soc-btn" data-act="pet-feed">Feed</button>'+
      '</div></div>'+
      '<input class="rhc-soc-input" id="rhc-soc-pet-rename" placeholder="Rename" maxlength="16" value="'+esc(S.pet.name)+'">'+
      '<button class="rhc-soc-btn2" data-act="pet-rename">Rename</button> '+
@@ -1487,6 +1566,13 @@ function secTrade(){
               'Sign in on the Account tab first.</div>';
   if(S.trade){
     var t=S.trade;
+    if(Array.isArray(t.parties)){
+      var mine=t.parties.filter(function(x){return x.playerId===myId})[0]||t.parties[0]||{};
+      var theirs=t.parties.filter(function(x){return x.playerId!==myId})[0]||{};
+      t={id:t.id,status:t.status,partnerName:theirs.username||'player',
+         myOffer:mine.offer,theirOffer:theirs.offer,
+         myConfirmed:mine.confirmed,theirConfirmed:theirs.confirmed};
+    }
     h+='<div class="rhc-soc-card"><div class="rhc-soc-kv"><span>Trading with</span><span>'+esc(t.partnerName||t.partnerId||'player')+'</span></div>'+
      '<div class="rhc-soc-kv"><span>State</span><span>'+esc(t.state||t.status||'open')+'</span></div>'+
      '<div class="rhc-soc-kv"><span>Your offer</span><span>'+esc(offerText(t.myOffer||t.offer))+'</span></div>'+
@@ -1509,7 +1595,7 @@ function secTrade(){
 }
 function offerText(o){if(!o)return 'nothing yet';
   var bits=[];if(o.coins)bits.push(o.coins+' coins');
-  if(o.items&&o.items.length)bits.push(o.items.map(function(i){return i.name||i.id||i}).join(', '));
+  if(o.items&&o.items.length)bits.push(o.items.map(function(i){return (i.name||i.itemId||i.id||i)+(i.qty>1?' x'+i.qty:'')}).join(', '));
   if(o.item)bits.push(o.item);return bits.length?bits.join(' + '):'nothing yet'}
 /* ---------- 9. Parties / events ---------- */
 function countdown(ts){var ms=new Date(ts)-Date.now();if(isNaN(ms))return '';
@@ -1578,10 +1664,10 @@ function secRanks(){
     unavailable('Leaderboards'):loading('Leaderboards');
   else{
     var b=S.board;
-    h+=boardList('Richest citizens',b.richest||b.coins,function(r){return (r.coins!=null?r.coins:'—')+' coins'});
-    h+=boardList('Most-liked rooms',b.rooms||b.likedRooms,function(r){return (r.likes!=null?r.likes:'—')+' likes'});
-    h+=boardList('Golden Duck hunters',b.ducks||b.duckHunters,function(r){return (r.ducks!=null?r.ducks:r.score!=null?r.score:'—')+' ducks'});
-    h+=boardList('Most-liked profiles',b.profiles||b.likedProfiles,function(r){return (r.likes!=null?r.likes:'—')+' likes'});
+    h+=boardList('Richest citizens',b.richest||b.coins,function(r){var v=r.balance!=null?r.balance:r.coins;return (v!=null?v:'—')+' coins'});
+    h+=boardList('Most-liked rooms',b.mostLikedRooms||b.rooms||b.likedRooms,function(r){return (r.likes!=null?r.likes:'—')+' likes'});
+    h+=boardList('Golden Duck hunters',b.duckHunters||b.ducks,function(r){return (r.score!=null?r.score:r.ducks!=null?r.ducks:'—')+' ducks'});
+    h+=boardList('Top-rated rooms',b.topRatedRooms||b.profiles||b.likedProfiles,function(r){return r.average!=null?r.average+'/5 ('+r.count+')':(r.likes!=null?r.likes+' likes':'—')});
   }
   return h;
 }
@@ -1685,15 +1771,15 @@ function render(){
   body.querySelectorAll('input').forEach(function(i){if(i.id)keep[i.id]=i.value});
   body.innerHTML='<div class="rhc-soc-sec rhc-soc-active">'+SECTIONS[S.tab]()+'</div>';
   body.querySelectorAll('input').forEach(function(i){if(i.id&&keep[i.id]&&!i.value)i.value=keep[i.id]});
-  var online=S.people?S.people.length:null;
+  var online=S.playersOnline!=null?S.playersOnline:(S.people?S.people.length:null);
   $('rhc-soc-launch-count').textContent=online==null?'':'· '+online+' online';
   renderCompanion();
 }
 function openTab(tab){S.tab=tab;$('rhc-soc-panel').className='rhc-soc-open';render();
-  if(tab==='people')wsSend('presence_directory',{});
+  if(tab==='people')wsSend('request_presence_directory',{});
   if(tab==='events')wsSend('party_list',{});
   if(tab==='ranks')wsSend('leaderboard_request',{});
-  if(tab==='pool')wsSend('presence_directory',{roomId:'rooftop_pool'});}
+  if(tab==='pool')wsSend('request_presence_directory',{roomId:'rooftop_pool'});}
 function closePanel(){$('rhc-soc-panel').className=''}
 document.addEventListener('click',function(ev){
   var tabBtn=ev.target.closest('#rhc-soc-tabs button');
@@ -1703,14 +1789,17 @@ document.addEventListener('click',function(ev){
   switch(act){
     case 'login':auth('login');break;
     case 'register':auth('register');break;
-    case 'logout':S.me=null;S.token=null;ls.del('rhc_soc_token');ls.del('rhc_soc_me');toast('Logged out. Guest play continues.');render();break;
+    case 'logout':S.me=null;S.token=null;ls.del('rhc_soc_token');ls.del('rhc_soc_me');
+      S.people=null;S.presenceRestricted=false;
+      if(S.ws){try{S.ws.close()}catch(e){}} /* reconnects as guest, bound auth dropped */
+      toast('Logged out. Guest play continues.');render();break;
     case 'refresh-me':refreshMe();break;
     case 'migrate':
       api('/api/migrate',{method:'POST',body:JSON.stringify({coins:localCoins(),inventory:localInventory(),profile:profile})})
        .then(function(){S.migrated=true;ls.set('rhc_soc_migrated',true);toast('Migration approved by server.');refreshMe()})
        .catch(function(e){toast('Migration not completed: '+e.message)});break;
     case 'migrate-skip':S.migrated=true;ls.set('rhc_soc_migrated',true);render();break;
-    case 'refresh-people':wsSend('presence_directory',{});toast('Refreshing…');break;
+    case 'refresh-people':wsSend('request_presence_directory',{});toast('Refreshing…');break;
     case 'refresh-parties':wsSend('party_list',{});break;
     case 'refresh-board':wsSend('leaderboard_request',{});break;
     case 'join':navigateRoom(el.getAttribute('data-room'));break;
@@ -1718,15 +1807,17 @@ document.addEventListener('click',function(ev){
     case 'like':wsSend('profile_like',{targetId:id});toast('Like sent.');break;
     case 'block':
       if(S.blocked.indexOf(id)<0)S.blocked.push(id);ls.set('rhc_soc_blocked',S.blocked);
-      wsSend('mod_block',{targetId:id,blocked:true});toast('Blocked. They are hidden for you now.');render();break;
+      wsSend('mod_block',{targetPlayerId:id,targetUsername:el.getAttribute('data-name')||undefined,blocked:true});toast('Blocked. They are hidden for you now.');render();break;
     case 'report':S.reportTarget={id:id,name:el.getAttribute('data-name')||id};render();break;
     case 'report-cancel':S.reportTarget=null;render();break;
     case 'report-send':
-      wsSend('mod_report',{targetId:S.reportTarget.id,reason:($('rhc-soc-report-why')||{}).value||''});
+      wsSend('mod_report',{targetPlayerId:S.reportTarget.id,targetUsername:S.reportTarget.name,reason:($('rhc-soc-report-why')||{}).value||''});
       S.reportTarget=null;toast('Report sent for review.');render();break;
     case 'admin':
+      var adminTarget=(($('rhc-soc-admin-target')||{}).value||'').trim();
       wsSend('mod_admin',{action:el.getAttribute('data-how'),
-        targetId:($('rhc-soc-admin-target')||{}).value||'',reason:($('rhc-soc-admin-why')||{}).value||''});
+        targetPlayerId:adminTarget,targetUsername:adminTarget,
+        reason:($('rhc-soc-admin-why')||{}).value||''});
       toast('Admin action sent — waiting for server confirmation.');break;
     case 'pet-pick':S.petPick=el.getAttribute('data-kind');render();break;
     case 'pet-adopt':{
@@ -1743,15 +1834,21 @@ document.addEventListener('click',function(ev){
       var em=el.getAttribute('data-emote');
       petBubble({wave:'waves a paw',heart:'loves you',dance:'dances',sleep:'is sleepy…',spin:'spins!',splash:'splashes!'}[em]||em);
       wsSend('pet_emote',{emote:em,pet:{species:S.pet.kind,kind:S.pet.kind,name:S.pet.name},roomId:currentRoom()});break}
+    case 'pet-feed':{
+      if(!S.pet){toast('Adopt a pet first.');break}
+      petBubble('is happily fed');
+      wsSend('pet_feed',{pet:{species:S.pet.kind,kind:S.pet.kind,name:S.pet.name},roomId:currentRoom()});
+      break}
     case 'trade-with':S.tradeTarget={id:id,name:el.getAttribute('data-name')};openTab('trade');break;
     case 'trade-open':{
       var target=(($('rhc-soc-trade-target')||{}).value||'').trim();
       if(!target){toast('Enter who you want to trade with.');break}
-      wsSend('trade_open',{targetId:target});toast('Trade request sent — waiting for the server.');break}
+      wsSend('trade_open',{targetPlayerId:target});toast('Trade request sent — waiting for the server.');break}
     case 'trade-offer':
+      var offerItem=(($('rhc-soc-trade-item')||{}).value||'').trim();
       wsSend('trade_offer',{tradeId:S.trade&&(S.trade.id||S.trade.tradeId),
         coins:parseInt(($('rhc-soc-trade-coins')||{}).value||'0',10)||0,
-        item:(($('rhc-soc-trade-item')||{}).value||'').trim()||undefined});
+        items:offerItem?[{itemId:offerItem,qty:1}]:[]});
       toast('Offer sent. Confirmations reset until both sides agree.');break;
     case 'trade-confirm':wsSend('trade_confirm',{tradeId:S.trade&&(S.trade.id||S.trade.tradeId)});
       toast('Confirmed. The swap completes only when both sides confirm.');break;
@@ -1760,32 +1857,35 @@ document.addEventListener('click',function(ev){
     case 'party-create':{
       var title=(($('rhc-soc-party-title')||{}).value||'').trim();
       if(!title){toast('Give your event a title.');break}
+      var whenVal=($('rhc-soc-party-when')||{}).value||'';
       wsSend('party_create',{title:title,roomId:(($('rhc-soc-party-room')||{}).value||'').trim()||currentRoom(),
-        startsAt:(($('rhc-soc-party-when')||{}).value||'')||undefined});
+        startsAt:whenVal?Date.parse(whenVal):Date.now()+3600000});
       toast('Event sent to the board.');break}
-    case 'party-rsvp':wsSend('party_rsvp',{partyId:id,going:true});toast('RSVP sent.');break;
+    case 'party-rsvp':wsSend('party_rsvp',{partyId:id,status:'going'});toast('RSVP sent.');break;
     case 'party-cancel':wsSend('party_cancel',{partyId:id});toast('Cancelling event…');break;
     case 'rate':{
       var n=parseInt(el.getAttribute('data-n'),10);
       S.ratings[currentRoom()]=n;ls.set('rhc_soc_ratings',S.ratings);
-      wsSend('room_rate',{roomId:currentRoom(),rating:n});render();break}
-    case 'room-access':
+      wsSend('room_rate',{roomId:currentRoom(),stars:n});render();break}
+    case 'room-access':{
+      var roomPass=(($('rhc-soc-room-pass')||{}).value||'').trim();
+      var roomLocked=!!($('rhc-soc-room-lock')||{}).checked;
       wsSend('room_access_set',{roomId:currentRoom(),
-        locked:!!($('rhc-soc-room-lock')||{}).checked,
-        password:(($('rhc-soc-room-pass')||{}).value||'')||undefined,
-        rights:(($('rhc-soc-room-rights')||{}).value||'').split(',').map(function(s){return s.trim()}).filter(Boolean),
-        banList:(($('rhc-soc-room-ban')||{}).value||'').split(',').map(function(s){return s.trim()}).filter(Boolean)});
-      toast('Access settings sent — the server verifies ownership.');break;
+        mode:roomPass?'password':(roomLocked?'locked':'open'),
+        password:roomPass||undefined,
+        rights:(($('rhc-soc-room-rights')||{}).value||'').split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean),
+        bans:(($('rhc-soc-room-ban')||{}).value||'').split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean)});
+      toast('Access settings sent — the server verifies ownership.');break}
     case 'search':{
       var q=(($('rhc-soc-search')||{}).value||'').trim();
       if(q)wsSend('profile_search',{query:q});break}
     case 'buy':
-      api('/api/purchase',{method:'POST',body:JSON.stringify({itemId:id})})
+      api('/api/economy/purchase',{method:'POST',body:JSON.stringify({typeId:id,qty:1})})
        .then(function(){toast('Purchased — check your inventory.');refreshMe()})
        .catch(function(e){toast('Purchase not completed: '+e.message+' No coins moved.')});break;
     case 'pool-enter':
       ls.set('rhc_soc_room','rooftop_pool');
-      wsSend('presence_directory',{roomId:'rooftop_pool'});
+      wsSend('request_presence_directory',{roomId:'rooftop_pool'});
       if(S.pet)wsSend('pet_update',{pet:{species:S.pet.kind,kind:S.pet.kind,name:S.pet.name},roomId:'rooftop_pool'});
       toast('Checked in to the Rooftop Pool.');render();break;
     case 'npc':{
@@ -1804,7 +1904,7 @@ setInterval(function(){renderCompanion();
 /* ---------- QA mock (labelled, only with ?rhc_soc_mock=1) ---------- */
 function mockSend(type,p){
   setTimeout(function(){
-    if(type==='presence_directory')onMsg({type:type,players:[
+    if(type==='request_presence_directory')onMsg({type:'presence_directory',playersOnline:3,players:[
       {id:'u1',name:'Corey',roomId:'Central Plaza',friend:true,likes:12},
       {id:'u2',name:'LunaGlow',roomId:'rooftop_pool',likes:8},
       {id:'u3',name:'PixelBeat',roomId:'Cyber Cafe',likes:5}]});
@@ -1822,6 +1922,7 @@ function mockSend(type,p){
     else if(type==='trade_open')onMsg({type:'trade_state',trade:{id:'t1',partnerName:p.targetId||'Corey',
       state:'open',myOffer:{coins:100},theirOffer:{items:[{name:'Neon Dice Table'}]},
       myConfirmed:false,theirConfirmed:true}});
+    else if(type==='pet_feed')onMsg({type:'pet_feed_result',ok:true,pet:p.pet,happiness:70});
     else if(type==='pet_update'&&p.pet){/* own pet echo ignored */}
     else onMsg({type:type,ok:true});
   },60);
@@ -2047,7 +2148,7 @@ function handleFrame(m,outgoing,ws){
 })();
 /* ---------- pet sim + DOM ---------- */
 function emoteText(e){return{wave:'waves a paw',heart:'loves you',dance:'dances',
-  sleep:'is sleepy…',spin:'spins!',splash:'splashes!'}[e]||e||''}
+  sleep:'is sleepy…',spin:'spins!',splash:'splashes!',feed:'is happily fed'}[e]||e||''}
 function makeEl(){
   var el=document.createElement('div');el.className='rhc-pet';
   el.innerHTML='<div class="rhc-pet-bubble"></div><div class="rhc-pet-name"></div>'+
@@ -4117,6 +4218,8 @@ var API=(window.RHC_SOC_API||"https://real-hypercity-server.yannicklaflamme25.wo
    [typeId,name,category,price,width,height,canSit] - prices are display only;
    the server price table is authoritative for signed-in purchases. */
 var CATALOG=[["sig_holo_aquarium","Holo Aquarium","cyber",240,2,1,0],["sig_claw_machine","Cyber Claw Machine","disco",185,1,1,0],["sig_neon_vending","Neon Vending Machine","cyber_kitchen",110,1,1,0],["sig_capsule_gachapon","Capsule Gachapon","disco",210,1,1,0],["sig_smart_jukebox","Smart Jukebox Booth","disco",195,2,1,0],["sig_laser_tripwire","Laser Tripwire Gate","cyber",95,1,1,0],["sig_hover_bed","Hover Bed","luxury",260,2,2,1],["sig_rain_window","Rain Window","wall_decor",130,0,0,0],["sig_espresso_station","Espresso Barista Station","cyber_kitchen",165,2,1,0],["sig_lantern_string","Floating Lantern String","wall_decor",75,0,0,0],["rot_arcade","Neon Arcade Cabinet","cyber",95,1,1,0],["rot_sofa","Cyber Lounge Sofa","cyber",110,2,1,1],["rot_holo_plant","Hologram Plant Dome","cyber",65,1,1,0],["rot_dice_table","High Roller Dice Table","cyber",120,2,2,0],["rot_dj_booth","Neon DJ Booth","cyber",140,2,1,0],["rot_bubble_chair","Bubble Pod Chair","cyber",95,1,1,1],["rot_ramen_vending","Ramen Vending Machine","cyber",90,1,1,0],["rot_tv_stack","Retro TV Stack","cyber",85,1,1,0],["rot_crystal_lamp","Crystal Chandelier Lamp","cyber",75,1,1,0],["rot_gaming_desk","Pro Gaming Desk","cyber",150,2,1,1],["rot_neon_heart","Neon Heart Sign","cyber",60,1,1,0],["rot_robot_butler","Robot Butler","cyber",180,1,1,0],["chair_club_red","Retro Club Armchair","club",15,1,1,1],["chair_club_black","Executive Armchair","club",20,1,1,1],["plaza_bench","Wooden Plaza Park Bench","central_plaza",25,2,1,1],["desk_oak","Executive Oak Desk","luxury",45,2,1,0],["jukebox_neon","Real HyperCity Jukebox","cyber",75,1,1,0],["disco_tile","Prism Dance Floor","disco",25,1,1,0],["holo_stage_tile","Holo-Stage Floor","disco",35,1,1,0],["dj_booth","Neon DJ Turntable","disco",90,1,1,0],["plant_bonsai","Zen Bonsai Tree","nature",30,1,1,0],["plaza_tree","Real HyperCity Planter Tree","nature",45,1,1,0],["rubber_duck","HyperDuck Mascot","luxury",50,1,1,0],["pet_dog","Pixel Puppy","nature",65,1,1,0],["pet_cat","Pixel Alley Cat","nature",65,1,1,0],["mirror_ball","Sparkle Disco Ball","disco",40,1,1,0],["speaker_wall","Club Bass Woofer","disco",35,1,1,0],["lamp_retro","Ambient Brass Lamp","club",18,1,1,0],["bar_counter","Cyber Bar Counter","cyber",60,2,1,0],["bar_stool","Neon Bar Stool","cyber",15,1,1,1],["cocktail_table","Neon Lounge Table","cyber",28,1,1,0],["vending_machine","Cyber Snack Machine","cyber",55,1,1,0],["teleporter_pad","Holo Teleporter Pad","cyber",95,1,1,0],["teleporter_booth","Glass Teleport Pod","cyber",110,1,1,0],["trash_bin","Metro Steel Bin","club",10,1,1,0],["sun_lounger","Rooftop Sun Lounger","luxury",35,2,1,1],["arcade_cabinet","Real HyperCity Arcade Cab","cyber",80,1,1,0],["vip_sofa","Real HyperCity Club VIP Sofa","club",60,2,1,1],["cyber_lava_lamp","Neon Cyber Lava Lamp","cyber",35,1,1,0],["pixel_fireplace","Grand Hearth Fireplace","luxury",85,2,1,0],["plant_monstera","Swiss Cheese Monstera","nature",35,1,1,0],["plant_palm","Geometric Potted Palm","nature",40,1,1,0],["holo_globe","Cyber Hologram Terminal","cyber",85,1,1,0],["golden_throne","Royal Golden Throne","luxury",150,1,1,1],["neon_fish_tank","Neon Coral Aquarium","nature",95,2,1,0],["pool_table","Champion Billiard Table","club",110,2,1,0],["grand_piano","Lacquered Grand Piano","luxury",180,2,1,1],["gaming_setup","RGB Cyber Gaming Desk","cyber",125,2,1,1],["espresso_bar","Artisan Espresso Bar","cyber",130,2,1,0],["fountain_plaza","Plaza Crystal Fountain","nature",140,2,2,0],["bubble_chair","Cyan Bubble Pod Chair","club",85,1,1,1],["holo_pet_bed","Holo-Shield Pet Bed","nature",55,1,1,0],["tiki_torch","Carved Tiki Torch","nature",40,1,1,0],["trophy_cabinet","Glass Trophy Showcase","luxury",120,1,1,0],["disco_mirror_pedestal","Laser Disco Pedestal","disco",135,1,1,0],["sectional_sofa","Teal Corner Sectional","luxury",115,2,2,1],["coffee_table","Oak Lounge Coffee Table","club",35,2,1,0],["arc_floor_lamp","Brushed Steel Arc Lamp","luxury",45,1,1,0],["smart_tv_console","Widescreen Media Console","cyber",95,2,1,0],["persian_rug","Vintage Persian Rug","luxury",40,2,1,0],["cyber_dice_table","Cyberpunk Holo-Dice Table","cyber",90,1,1,0],["cyber_bar_straight","Cyber Bar Desk","cyber",55,2,1,0],["cyber_bar_corner","Cyber Bar Corner","cyber",70,2,2,0],["cyber_bar_hatch","Cyber Bar Hatch","cyber",65,2,1,0],["hc_beer_machine","HC Beer Machine","cyber",85,1,1,0],["cyber_spaceship_door","Spaceship Bulkhead Door","cyber",95,2,1,0],["hypercore_retro_tv","Hypercore Retro TV","cyber",110,2,1,0],["cyber_server_rack","Cyberpunk Server Rack","cyber",120,1,1,0],["old_wood_divider","Old Wood Divider","club",35,2,1,0],["old_wood_corner_post","Old Wood Corner Post","club",20,1,1,0],["gta6_poster","GTA VI Poster","club",55,1,1,0],["pool_day_memories_poster","Pool Day Memories Poster","wall_decor",65,0,0,0],["cyber_core_sofa","Cyber-Core Sofa","cyber",95,2,1,1],["fried_egg_rug","Surprised Fried Egg Rug","luxury",55,2,2,0],["modular_grass_patch","Modular Grass Patch","nature",40,2,2,0],["hyper_core_trophy","Hyper-Core Trophy","luxury",135,1,1,0],["hyper_core_scoreboard","Hyper-Core Scoreboard","cyber",165,2,1,0],["cyber_air_hockey","Cyber Air-Hockey Table","cyber",175,2,1,0],["smart_media_wall_fireplace","Smart Media Wall & Fireplace","modern_house",185,3,1,0],["sticky_note_pad","Cyber Post-It Sticky Pad","wall_decor",5,0,0,0],["fridge","Smart Cyber Fridge","cyber_kitchen",95,1,1,0],["mini_fridge","Beverage Mini-Fridge","cyber_kitchen",55,1,1,0],["cyber_stove","Induction Cyber Range & Oven","cyber_kitchen",110,1,1,0],["exhaust_hood","Cyber Vent Exhaust Hood","cyber_kitchen",60,0,0,0],["kitchen_sink","Stainless Cyber Basin Sink","cyber_kitchen",75,1,1,0],["dishwasher","Sonic Cyber Dishwasher","cyber_kitchen",85,1,1,0],["counter_straight","Butcher-Block Cyber Counter","cyber_kitchen",45,1,1,0],["counter_corner","L-Corner LED Kitchen Counter","cyber_kitchen",75,2,2,0],["counter_drawer","4-Drawer Prep Counter","cyber_kitchen",50,1,1,0],["pantry_cupboard","Tall Armored Pantry Cupboard","cyber_kitchen",80,1,1,0],["wall_cabinet","Glass-Door Upper Wall Cabinet","cyber_kitchen",55,0,0,0],["spice_shelf","Wall-Mounted Spice & Herb Rack","cyber_kitchen",35,0,0,0],["hanging_pots","Suspended Skillet & Pot Rail","cyber_kitchen",40,0,0,0],["cyber_trash","Smart Bio-Recycle Bin","cyber_kitchen",30,1,1,0],["kitchen_island","Neon Cyber Kitchen Island","cyber_kitchen",115,2,1,0],["barstool","Teal Cyber Barstool","cyber_kitchen",25,1,1,1],["dining_table","Industrial Timber Dining Table","cyber_kitchen",85,2,1,0],["dining_chair","Upholstered Teal Dining Chair","cyber_kitchen",30,1,1,1],["microwave","Digital Cyber Microwave","cyber_kitchen",35,1,1,0],["espresso_machine","Barista Cyber Espresso Brewer","cyber_kitchen",45,1,1,0],["toaster","Twin-Slot Chrome Toaster","cyber_kitchen",20,1,1,0],["blender","High-Torque Cyber Blender","cyber_kitchen",25,1,1,0],["kettle","Electric Temp-Control Kettle","cyber_kitchen",20,1,1,0],["knife_block","Damascus Chef Knife Block","cyber_kitchen",25,1,1,0],["dish_rack","Chrome Countertop Dish Rack","cyber_kitchen",20,1,1,0],["cutting_board","Veggie Prep Cutting Board","cyber_kitchen",15,1,1,0],["cyber_sectional","Neon Cyber L-Sectional","cyber_living",135,2,2,1],["cyber_sofa","Cyber Lounge 3-Seat Sofa","cyber_living",105,3,1,1],["cyber_loveseat","Cyber Lounge Loveseat","cyber_living",80,2,1,1],["cyber_armchair","Cyber Neon Armchair","cyber_living",50,1,1,1],["cyber_tv_stand","Cyber Media TV Stand","cyber_living",75,2,1,0],["cyber_holo_tv","Cyber Holographic Display TV","cyber_living",95,1,1,0],["cyber_speaker_tower","Cyber Sub-Tower Speaker","cyber_living",45,1,1,0],["cyber_speaker_slim","Cyber Slim Column Speaker","cyber_living",35,1,1,0],["cyber_coffee_table","Cyber Glass Coffee Table","cyber_living",55,2,1,0],["cyber_end_table","Cyber Glass End Table","cyber_living",35,1,1,0],["cyber_arc_lamp","Cyber Neon Arc Floor Lamp","cyber_living",50,1,1,0],["cyber_floor_lamp_a","Cyber Drum Floor Lamp","cyber_living",40,1,1,0],["cyber_floor_lamp_b","Cyber Tapered Floor Lamp","cyber_living",40,1,1,0],["cyber_desk_lamp","Cyber Articulated Desk Lamp","cyber_living",25,1,1,0],["cyber_table_lamp","Cyber Accent Table Lamp","cyber_living",25,1,1,0],["cyber_bookshelf","Cyber Armored Bookshelf","cyber_living",65,1,1,0],["cyber_display_cabinet","Cyber Holo-Display Cabinet","cyber_living",75,1,1,0],["cyber_fireplace","Cyber Neon Hearth Fireplace","cyber_living",120,2,1,0],["cyber_beanbag","Cyber Plush Beanbag","cyber_living",35,1,1,1],["cyber_pod_chair","Cyber Egg Pod Chair","cyber_living",65,1,1,1],["cyber_plant_tall","Cyber Planter Palm","cyber_living",35,1,1,0],["cyber_plant_monstera","Cyber Hydro Monstera","cyber_living",35,1,1,0],["cyber_storage_trunk","Cyber Armored Storage Trunk","cyber_living",45,1,1,0],["retro_sectional","Retro Cognac L-Sectional","retro_lounge",135,2,2,1],["retro_sofa","Retro Ochre 3-Seat Sofa","retro_lounge",105,3,1,1],["retro_loveseat","Retro Leather Loveseat","retro_lounge",80,2,1,1],["retro_wingback","Retro Tufted Wingback Chair","retro_lounge",55,1,1,1],["retro_credenza","Mid-Century Walnut Credenza","retro_lounge",75,2,1,0],["retro_crt_tv","Vintage Woodgrain CRT TV","retro_lounge",85,1,1,0],["retro_turntable","Vintage Vinyl Turntable Console","retro_lounge",65,1,1,0],["retro_wood_speaker","Retro Walnut Hi-Fi Speaker","retro_lounge",40,1,1,0],["retro_coffee_table","Retro Walnut Coffee Table","retro_lounge",55,2,1,0],["retro_end_table","Retro Drawer End Table","retro_lounge",35,1,1,0],["retro_floor_lamp_a","Retro Pleated Floor Lamp","retro_lounge",40,1,1,0],["retro_floor_lamp_b","Retro Cream Shade Floor Lamp","retro_lounge",40,1,1,0],["retro_arch_lamp","Retro Brass Arch Lamp","retro_lounge",50,1,1,0],["retro_banker_lamp","Classic Brass Banker Lamp","retro_lounge",25,1,1,0],["retro_table_lamp","Retro Warm Table Lamp","retro_lounge",25,1,1,0],["retro_bookshelf","Vintage Oak Library Bookshelf","retro_lounge",65,1,1,0],["retro_fireplace","Classic Brick Hearth Fireplace","retro_lounge",120,2,1,0],["retro_bar_cart","Mid-Century Rolling Bar Cart","retro_lounge",60,1,1,0],["retro_plant_monstera","Terracotta Lounge Monstera","retro_lounge",35,1,1,0],["retro_plant_tall","Terracotta Potted Palm","retro_lounge",35,1,1,0],["retro_grandfather_clock","Heirloom Grandfather Clock","retro_lounge",95,1,1,0],["hc_neon_wall_sign","HC Neon Wall Sign","hc_essentials",45,0,0,0],["hc_luggage_trolley","HC Bellhop Luggage Trolley","hc_essentials",55,1,1,0],["hc_vending_machine","HC Cyber Vending Machine","hc_essentials",85,1,1,0],["hc_welcome_mat","Real HyperCity Hotel Welcome Mat","hc_essentials",35,2,1,0],["hc_lounge_chair","HC Embroidered Lounge Chair","hc_essentials",60,1,1,1],["hc_kiosk_terminal","HC Check-In Kiosk Terminal","hc_essentials",75,1,1,0],["hc_neon_clock","Real HyperCity Neon Wall Clock","hc_essentials",50,0,0,0],["hc_mini_bar","HC Suite Mini-Bar Fridge","hc_essentials",70,1,1,0],["hc_executive_sofa","HC Executive Velvet Sofa","hc_executive",165,3,1,1],["hc_arcade_cabinet","Real HyperCity Branded Arcade","hc_executive",150,1,1,0],["hc_executive_desk","HC Executive Holo-Desk","hc_executive",145,2,1,0],["hc_security_safe","HC Gold Deposit Vault Safe","hc_executive",135,1,1,0],["hc_vip_coffee_table","HC Monogram VIP Coffee Table","hc_executive",115,2,1,0],["hc_sleeping_pod","HC Cyber Sleeping Pod","hc_executive",175,2,1,1],["hc_dj_booth","HC Neon Equalizer DJ Booth","hc_executive",195,2,1,0],["hc_luggage_wardrobe","HC Brass Valet Wardrobe","hc_executive",120,1,1,0],["hc_reception_desk","Real HyperCity Grand Reception Desk","hc_prestige",260,2,1,0],["hc_golden_throne","HC Crowned Golden Throne","hc_prestige",340,1,1,1],["hc_holo_projector","HC 3D Holo-Projector","hc_prestige",290,1,1,0],["hc_cyber_jukebox","HC Prestige Cyber Jukebox","hc_prestige",275,1,1,0],["hc_teleporter_elevator","HC Teleporter Lift Pod","hc_prestige",350,1,1,0],["hc_banquet_table","HC Royal Banquet Table","hc_prestige",240,2,1,0],["hc_bar_cabinet","HC Illuminated Bar Cabinet","hc_prestige",255,1,1,0],["hc_tiered_fountain","HC Grand Tiered Fountain","hc_prestige",390,2,2,0],["hc_dragon_throne","HC Cyber-Dragon Throne","hc_collectibles",750,1,1,1],["hc_golden_trophy","Real HyperCity Championship Trophy","hc_collectibles",550,1,1,0],["hc_mech_emperor_throne","HC Mech-Emperor Wing Throne","hc_collectibles",820,1,1,1],["hc_hotel_entrance_arch","Real HyperCity Grand Entrance Arch","hc_collectibles",680,2,1,0],["hc_grand_aquarium","HC Bioluminescent Aquarium","hc_collectibles",790,2,1,0],["hc_phoenix_statue","HC Flaming Phoenix Monument","hc_collectibles",880,1,1,0],["hc_treasure_vault_chest","HC Overflowing Vault Chest","hc_collectibles",720,1,1,0],["hc_celestial_piano","Real HyperCity Celestial Grand Piano","hc_collectibles",990,2,1,1],["plaza_spawn_pad_active","HC Holo Spawn Platform (Active)","central_plaza",160,2,2,0],["plaza_hc_fountain","Grand HC Crowned Cyber Fountain","central_plaza",380,2,2,0],["plaza_fountain","Classic 2-Tier Plaza Fountain","central_plaza",195,2,2,0],["plaza_spawn_pad_idle","HC Plaza Spawn Pad (Idle)","central_plaza",110,2,2,0],["plaza_info_desk","Plaza Concierge Info Counter","central_plaza",135,2,1,0],["plaza_info_canopy","Information \u2022 Help Desk Canopy","central_plaza",120,2,1,0],["plaza_info_kiosk","Digital Plaza Directory Kiosk","central_plaza",75,1,1,0],["plaza_holo_terminal","Angled Holo Directory Terminal","central_plaza",90,1,1,0],["plaza_newsstand","Real HyperCity Newsstand Booth","central_plaza",145,2,1,0],["plaza_magazine_rack","Plaza Magazine & Brochure Rack","central_plaza",45,1,1,0],["plaza_food_cart","Street Food Vendor Cart","central_plaza",125,2,1,0],["plaza_coffee_cart","Artisan Espresso Coffee Cart","central_plaza",130,2,1,0],["plaza_cafe_table_set","Umbrella Caf\u00e9 Table & Chairs Set","central_plaza",150,2,2,1],["plaza_bistro_table","Outdoor Bistro Condo Table","central_plaza",40,1,1,0],["plaza_patio_chair","Teal Outdoor Caf\u00e9 Chair","central_plaza",22,1,1,1],["plaza_hc_vending","HC Neon Drink Dispenser","central_plaza",85,1,1,0],["plaza_snack_vending","Dark Slate Plaza Snack Machine","central_plaza",70,1,1,0],["plaza_ticket_machine","Metro Transit Ticket Kiosk","central_plaza",65,1,1,0],["plaza_atm","HyperCoin (HC) Cyber ATM","central_plaza",95,1,1,0],["plaza_arch_hotel","Portal Arch: Hotel Rooms & Elevators","central_plaza",185,2,1,0],["plaza_arch_arcade","Portal Arch: Cyber Patio & Arcade","central_plaza",185,2,1,0],["plaza_arch_market","Portal Arch: Market & Shopping District","central_plaza",185,2,1,0],["plaza_arch_precinct","Portal Arch: City Precinct","central_plaza",185,2,1,0],["plaza_cyber_tree","Bioluminescent Plaza Cyber Tree","central_plaza",85,1,1,0],["plaza_shrub_planter","Topiary Shrub & Tree Planter","central_plaza",60,1,1,0],["plaza_flower_planter","Stone Flowerbed Planter","central_plaza",55,2,1,0],["plaza_potted_plant","Decorative Potted Cyber Palm","central_plaza",42,1,1,0],["plaza_streetlamp","Ornate Plaza Streetlamp","central_plaza",68,1,1,0],["plaza_banner_pole","Welcome Home Neon Banner Pole","central_plaza",64,1,1,0],["plaza_trash_bin","Plaza Recycling & Trash Bin","central_plaza",25,1,1,0],["plaza_stanchion","Brass Queue Stanchion & Rope","central_plaza",30,1,1,0],["police_bunk_bed","Precinct Steel Bunk Bed","hc_precinct",75,2,1,1],["police_cell_bars","Holding Cell Steel Bars","hc_precinct",65,2,1,0],["police_cell_door_open","Holding Cell Sliding Gate","hc_precinct",70,2,1,0],["police_cell_toilet_sink","Cell Toilet & Sink Combo","hc_precinct",55,1,1,1],["police_interrogation_table","Interrogation Table & Lamp","hc_precinct",85,2,1,0],["police_interrogation_chair","Bolted Interrogation Chair","hc_precinct",45,1,1,1],["police_oneway_mirror","One-Way Observation Mirror","hc_precinct",90,2,1,0],["police_mugshot_backdrop","Mugshot Height Chart Backdrop","hc_precinct",80,2,1,0],["police_booking_desk","Security Booking Counter","hc_precinct",95,2,1,0],["police_dispatch_console","HC Cops Dispatch Console","hc_precinct",135,2,1,0],["police_detective_desk","Detective Case Desk","hc_precinct",105,2,1,0],["police_reception_counter","Precinct Glass Reception Desk","hc_precinct",120,2,1,0],["police_filing_cabinet_closed","Steel Case Filing Bank","hc_precinct",60,2,1,0],["police_filing_cabinet_open","Open Case Filing Cabinet","hc_precinct",60,1,1,0],["police_lockers_closed","Officer Equipment Lockers","hc_precinct",85,2,1,0],["police_locker_open","Open Uniform Duty Locker","hc_precinct",85,2,1,0],["police_gun_cabinet","Armory Security Cabinet","hc_precinct",115,1,1,0],["police_riot_rack","HC Cops Riot Shield Rack","hc_precinct",110,2,1,0],["police_evidence_cage","Wire-Mesh Evidence Cage","hc_precinct",100,2,1,0],["police_evidence_table","Forensics Evidence Table","hc_precinct",80,2,1,0],["police_corkboard","Detective Evidence Corkboard","hc_precinct",75,2,1,0],["police_tactical_board","Tactical Briefing Chalkboard","hc_precinct",90,2,1,0],["police_mugshot_camera","Booking Tripod Camera","hc_precinct",65,1,1,0],["police_podium","HC Cops Briefing Podium","hc_precinct",95,1,1,0],["police_waiting_bench","Precinct Lobby Bench","hc_precinct",60,2,1,1],["police_barricade","HC Cops Crowd Barricade","hc_precinct",45,2,1,0],["police_stanchion","Hazard Tape Queue Stanchion","hc_precinct",40,2,1,0],["police_siren_beacon","Emergency Siren Beacon","hc_precinct",70,1,1,0],["police_hc_badge_crest","HC Cops Wall Crest Shield","hc_precinct",125,1,1,0],["police_evidence_markers","Crime Scene Evidence Markers","hc_precinct",35,2,2,0],["police_water_cooler","Precinct Water Cooler","hc_precinct",45,1,1,0],["police_trash_bin","Precinct Metal Trash Bin","hc_precinct",25,1,1,0],["wall_interrogation_window","Interrogation Window Wall (\\","staff_walls",0,3,1,0],["wall_lobby_door","Hotel Lobby Door Wall (\\","staff_walls",0,3,1,0],["wall_interior_corner","Tall Interior Corner Wall (L-Shape)","staff_walls",0,2,2,0],["wall_tall_a","Tall Solid Partition Wall A","staff_walls",0,3,1,0],["wall_tall_b","Tall Solid Partition Wall B (Alternate)","staff_walls",0,3,1,0],["wall_cell_concrete","Concrete Cell Wall with Barred Window","staff_walls",0,1,3,0],["wall_half_med_sw","Medium Half-Wall Divider (SW-Facing)","staff_walls",0,1,2,0],["wall_half_med_se","Medium Half-Wall Divider (SE-Facing)","staff_walls",0,2,1,0],["wall_half_short_sw","Short Half-Wall Divider (SW-Facing)","staff_walls",0,1,1,0],["wall_half_short_se","Short Half-Wall Divider (SE-Facing)","staff_walls",0,1,1,0],["cyber_pressure_plate","Cyber Pressure Plate","cyber",180,1,1,0],["laser_security_gate","Laser Security Barrier","cyber",320,1,1,0],["vip_turnstile_gate","One-Way VIP Turnstile","club",280,1,1,0]];
+/* v7.3 catalogue additions */
+CATALOG.push.apply(CATALOG,[["v73_couch","Neon District Couch","cyber",130,2,1,1],["v73_armchair","Chrome Armchair","cyber",85,1,1,1],["v73_chair_a","Grid Chair A","cyber",45,1,1,1],["v73_chair_c","Grid Chair C","cyber",45,1,1,1],["v73_stool","Bar Stool","cyber",35,1,1,1],["v73_table_low","Slate Coffee Table","cyber",70,2,1,0],["v73_table_long","Banquet Table","cyber",95,2,1,0],["v73_table_small","Side Table","cyber",40,1,1,0],["v73_cabinet_med","Display Cabinet","cyber",110,2,1,0],["v73_cabinet_sml","Storage Cabinet","cyber",75,1,1,0],["v73_cabinet_plain","Slate Cabinet","cyber",80,2,1,0],["v73_lamp_floor","Neon Floor Lamp","cyber",65,1,1,0],["v73_frame","Holo Photo Frame","cyber",40,1,1,0],["v73_cactus","Holo Cactus","cyber",50,1,1,0],["v73_bed_single","Capsule Bed","cyber",120,1,2,1],["v73_bed_double","Penthouse Bed","cyber",170,2,2,1],["v73_rug","Neon Stripe Rug","cyber",55,2,1,0],["v73_books","Data Book Set","cyber",30,1,1,0],["v73_market_stall","Neon Market Stall","market",240,2,2,0],["v73_imax_screen","IMAX Cinema Screen","cinema",450,4,1,0],["v73_boxing_ring","Hyper Fight Boxing Ring","gym",380,3,3,0],["v73_punching_bag","Neon Punching Bag","gym",95,1,1,0],["v73_helipad_lights","Helipad Floodlights","helipad",85,1,1,0],["v73_helipad_pad","Helipad Landing Pad","helipad",260,3,3,0],["v73_fuel_drum","Helipad Fuel Drums","helipad",70,1,1,0],["v73_helipad_barrier","Helipad Safety Barrier","helipad",90,2,1,0]]);
 var BY_ID={};CATALOG.forEach(function(c){BY_ID[c[0]]=c;});
 /* rotpack atlas frames (assets/sprites/rhc_furni_rotpack.webp, 768x2880) */
 var ROT={"rot_arcade":[[8,8,175,224],[200,8,175,224],[392,11,176,221],[584,13,176,219]],"rot_sofa":[[8,270,176,202],[200,270,176,202],[392,270,176,202],[584,270,176,202]],"rot_holo_plant":[[27,488,138,224],[218,488,139,224],[411,488,138,224],[603,488,138,224]],"rot_dice_table":[[8,806,176,146],[200,806,176,146],[392,805,176,147],[584,806,176,146]],"rot_dj_booth":[[8,1027,176,165],[200,1028,176,164],[392,1016,176,176],[584,1018,176,174]],"rot_bubble_chair":[[27,1208,137,224],[218,1208,140,224],[409,1208,141,224],[602,1208,139,224]],"rot_ramen_vending":[[36,1448,119,224],[229,1448,118,224],[419,1448,121,224],[611,1448,121,224]],"rot_tv_stack":[[27,1688,137,224],[219,1688,138,224],[414,1688,132,224],[598,1688,148,224]],"rot_crystal_lamp":[[36,1928,119,224],[230,1928,116,224],[421,1928,117,224],[612,1928,120,224]],"rot_gaming_desk":[[8,2230,176,162],[200,2227,176,165],[392,2214,176,178],[584,2212,176,180]],"rot_neon_heart":[[32,2408,127,224],[225,2408,126,224],[416,2408,127,224],[609,2408,126,224]],"rot_robot_butler":[[12,2648,167,224],[206,2648,164,224],[397,2648,166,224],[588,2648,168,224]]};
@@ -4148,6 +4251,8 @@ function toggleWish(id){var w=wishlist(),i=w.indexOf(id);
 /* furni atlas art (frames extracted from the bundle's own frame table):
    id -> [atlasSrc, chromaKey, [[x,y,w,h] x4 directions]] */
 var ART={"chair_club_red":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[52,23,153,178],[308,23,152,178],[564,44,154,154],[818,44,155,154]]],"disco_tile":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[6,251,245,142],[262,251,245,142],[518,251,245,142],[774,251,244,142]]],"plant_bonsai":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[48,440,192,172],[291,440,211,172],[534,441,205,171],[792,440,192,172]]],"vip_sofa":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[20,828,212,180],[281,828,212,180],[535,828,213,180],[792,828,212,180]]],"plaza_bench":["assets/sprites/rhc_furni_atlas.webp","",[[23,378,162,146],[233,380,158,144],[444,383,151,141],[649,380,157,144]]],"desk_oak":["assets/sprites/rhc_furni_atlas.webp","",[[16,542,176,158],[225,541,173,159],[432,541,176,159],[640,540,175,160]]],"plaza_tree":["assets/sprites/rhc_furni_atlas.webp","",[[45,711,117,165],[254,713,116,163],[462,713,116,163],[669,713,117,163]]],"bar_counter":["assets/sprites/rhc_furni_atlas.webp","",[[5,908,197,144],[218,906,188,146],[426,908,187,144],[639,905,178,147]]],"arcade_cabinet":["assets/sprites/rhc_furni_atlas.webp","",[[47,1063,113,165],[258,1064,107,164],[468,1065,103,163],[675,1064,105,164]]],"pixel_fireplace":["assets/sprites/rhc_furni_atlas.webp","",[[61,1252,86,152],[269,1257,85,147],[477,1252,86,152],[685,1257,85,147]]],"cyber_lava_lamp":["assets/sprites/rhc_furni_atlas.webp","",[[79,1443,50,137],[287,1448,50,132],[495,1449,50,131],[702,1451,51,129]]],"dj_booth":["assets/sprites/rhc_furni_atlas.webp","",[[32,1650,143,106],[240,1650,143,106],[448,1650,143,106],[656,1650,143,106]]],"vending_machine":["assets/sprites/rhc_furni_atlas_2.webp","",[[79,4,100,168],[335,4,100,168],[588,4,100,168],[843,4,100,168]]],"jukebox_neon":["assets/sprites/rhc_furni_atlas_2.webp","",[[77,170,100,170],[333,170,100,170],[588,170,100,170],[842,170,101,170]]],"sun_lounger":["assets/sprites/rhc_furni_atlas_2.webp","",[[35,354,187,148],[291,354,187,148],[546,354,187,148],[802,354,187,148]]],"plant_palm":["assets/sprites/rhc_furni_atlas_2.webp","",[[76,505,105,175],[332,505,105,175],[587,505,105,175],[843,505,105,175]]],"cocktail_table":["assets/aistudio/6f852033-0ce1-4423-b28e-6701b205f0b2_1634366e.webp","magenta",[[57,658,137,139],[320,648,136,149],[574,656,136,141],[833,648,136,149]]],"holo_globe":["assets/sprites/rhc_furni_atlas_2.webp","",[[55,840,149,181],[311,840,149,181],[567,840,149,181],[823,840,149,181]]],"golden_throne":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[88,8,80,156],[344,8,80,156],[596,10,88,152],[851,10,90,152]]],"neon_fish_tank":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[83,180,90,152],[341,178,86,154],[597,178,86,154],[851,179,90,153]]],"pool_table":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[52,355,152,147],[308,354,152,147],[561,350,158,151],[822,356,148,144]]],"grand_piano":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[75,522,106,151],[334,519,101,155],[583,525,114,140],[839,525,114,140]]],"gaming_setup":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[63,694,131,150],[320,693,129,150],[575,694,131,149],[830,688,133,156]]],"espresso_bar":["assets/sprites/rhc_furni_atlas_3.webp","gray_shadow",[[68,858,120,155],[321,860,126,154],[575,858,131,155],[836,860,121,154]]],"fountain_plaza":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[56,16,144,138],[312,16,144,137],[568,16,144,138],[824,16,144,138]]],"bubble_chair":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[79,188,99,136],[335,188,98,135],[591,188,98,135],[847,188,98,136]]],"holo_pet_bed":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[65,411,126,83],[321,410,126,84],[577,411,126,83],[833,411,126,83]]],"tiki_torch":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[111,518,34,145],[368,518,32,145],[624,518,33,146],[879,518,34,145]]],"trophy_cabinet":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[87,688,83,146],[343,688,83,146],[599,688,83,146],[855,688,83,146]]],"disco_mirror_pedestal":["assets/sprites/rhc_furni_atlas_4.webp","gray_shadow",[[100,866,57,136],[356,866,56,138],[610,866,60,137],[868,866,57,135]]],"sectional_sofa":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[10,10,241,139],[261,10,240,139],[520,40,233,121],[780,39,232,123]]],"coffee_table":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[40,191,175,131],[296,191,176,131],[552,190,176,132],[809,190,175,132]]],"arc_floor_lamp":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[59,345,137,145],[316,345,137,144],[572,344,118,164],[844,343,121,157]]],"smart_tv_console":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[55,516,147,177],[311,515,147,178],[567,516,147,182],[823,516,147,182]]],"persian_rug":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[14,704,229,115],[270,704,228,115],[527,704,228,116],[782,704,227,115]]],"plant_monstera":["assets/aistudio/67af76f8-b8b8-4cd5-9c67-4e0908c6e3d7_a3810d91.webp","magenta",[[59,828,140,192],[323,833,132,187],[573,829,134,191],[827,829,137,190]]],"cyber_dice_table":["assets/cyber_dice_furni.png","green",[[0,0,485,720]]]};
+/* v7.3 furni art (EduVerse CC0 pipeline + new spritesheets) */
+Object.assign(ART,{"v73_couch":["assets/sprites/rhc_furni_v73.webp","",[[13,90,181,142],[221,90,181,142],[429,96,181,136],[637,96,181,136]]],"v73_armchair":["assets/sprites/rhc_furni_v73.webp","",[[37,354,133,118],[245,354,133,118],[453,360,133,112],[661,360,133,112]]],"v73_chair_a":["assets/sprites/rhc_furni_v73.webp","",[[72,618,64,94],[280,618,64,94],[488,631,64,81],[696,631,64,81]]],"v73_chair_c":["assets/sprites/rhc_furni_v73.webp","",[[70,860,68,92],[278,860,68,92],[486,877,68,75],[694,877,68,75]]],"v73_stool":["assets/sprites/rhc_furni_v73.webp","",[[73,1138,61,54],[281,1138,61,54],[489,1138,61,54],[697,1138,61,54]]],"v73_table_low":["assets/sprites/rhc_furni_v73.webp","",[[29,1338,150,94],[237,1338,150,94],[445,1338,150,94],[653,1338,150,94]]],"v73_table_long":["assets/sprites/rhc_furni_v73.webp","",[[8,1528,192,144],[216,1528,192,144],[424,1528,192,144],[632,1528,192,144]]],"v73_table_small":["assets/sprites/rhc_furni_v73.webp","",[[63,1821,82,91],[271,1821,82,91],[479,1821,82,91],[687,1821,82,91]]],"v73_cabinet_med":["assets/sprites/rhc_furni_v73.webp","",[[43,2013,122,139],[251,2029,122,123],[459,2034,122,118],[667,2020,122,132]]],"v73_cabinet_sml":["assets/sprites/rhc_furni_v73.webp","",[[63,2281,82,111],[271,2286,82,106],[479,2294,82,98],[687,2286,82,106]]],"v73_cabinet_plain":["assets/sprites/rhc_furni_v73.webp","",[[43,2525,122,107],[251,2525,122,107],[459,2525,122,107],[667,2525,122,107]]],"v73_lamp_floor":["assets/sprites/rhc_furni_v73.webp","",[[67,2725,73,147],[275,2725,73,147],[483,2725,73,147],[691,2725,73,147]]],"v73_frame":["assets/sprites/rhc_furni_v73.webp","",[[82,3072,43,40],[290,3072,43,40],[498,3072,43,40],[707,3072,42,40]]],"v73_cactus":["assets/sprites/rhc_furni_v73.webp","",[[77,3293,53,59],[286,3296,52,56],[493,3301,53,51],[702,3298,52,54]]],"v73_bed_single":["assets/sprites/rhc_furni_v73.webp","",[[14,3452,180,140],[222,3452,180,140],[430,3477,180,115],[638,3477,180,115]]],"v73_bed_double":["assets/sprites/rhc_furni_v73.webp","",[[8,3696,192,136],[216,3696,192,136],[424,3716,192,116],[632,3716,192,116]]],"v73_rug":["assets/sprites/rhc_furni_v73.webp","",[[8,3972,192,100],[216,3972,192,100],[424,3972,192,100],[632,3972,192,100]]],"v73_books":["assets/sprites/rhc_furni_v73.webp","",[[80,4262,48,50],[288,4262,48,50],[496,4262,48,50],[704,4262,48,50]]],"v73_market_stall":["assets/sprites/rhc_furni_v73_new.webp","",[[52,75,280,283],[436,75,280,283],[820,75,280,283],[1204,75,280,283]]],"v73_imax_screen":["assets/sprites/rhc_furni_v73_new.webp","",[[30,382,323,344],[414,382,323,344],[798,383,323,343],[1182,383,323,343]]],"v73_boxing_ring":["assets/sprites/rhc_furni_v73_new.webp","",[[10,786,364,308],[394,786,364,308],[778,786,364,308],[1162,786,364,308]]],"v73_punching_bag":["assets/sprites/rhc_furni_v73_new.webp","",[[126,1256,131,206],[510,1256,131,206],[894,1259,131,203],[1278,1259,131,203]]],"v73_helipad_lights":["assets/sprites/rhc_furni_v73_new.webp","",[[126,1701,131,129],[510,1701,131,129],[894,1702,131,128],[1278,1702,131,128]]],"v73_helipad_pad":["assets/sprites/rhc_furni_v73_new.webp","",[[10,2009,364,189],[394,2009,364,189],[778,2009,364,189],[1162,2009,364,189]]],"v73_fuel_drum":["assets/sprites/rhc_furni_v73_new.webp","",[[126,2453,131,113],[510,2441,131,125],[894,2446,131,120],[1278,2448,131,118]]],"v73_helipad_barrier":["assets/sprites/rhc_furni_v73_new.webp","",[[94,2767,195,167],[478,2767,195,167],[862,2767,195,167],[1246,2767,195,167]]]});
 /* v7.2 furni thumbnails: real sprite art cropped from the bundle sheets
    (tools/make-furni-thumbs.py -> assets/sprites/rhc_furni_thumbs.webp) */
 var THUMB={"barstool":[39,4,54,92],"blender":[172,4,51,92],"counter_corner":[268,5,124,90],"counter_drawer":[416,4,91,92],"counter_straight":[548,4,91,92],"cutting_board":[667,16,118,67],"cyber_air_hockey":[800,4,115,92],"cyber_arc_lamp":[947,4,85,92],"cyber_armchair":[1081,4,81,92],"cyber_bar_corner":[1193,4,121,92],"cyber_bar_hatch":[1336,4,100,92],"cyber_bar_straight":[1458,4,120,92],"cyber_beanbag":[1604,4,91,92],"cyber_bookshelf":[1749,4,65,92],"cyber_coffee_table":[1853,4,122,92],"cyber_core_sofa":[1994,4,104,92],"cyber_desk_lamp":[27,104,78,92],"cyber_display_cabinet":[165,104,65,92],"cyber_end_table":[286,104,88,92],"cyber_fireplace":[420,104,83,92],"cyber_floor_lamp_a":[572,104,44,92],"cyber_floor_lamp_b":[704,104,44,92],"cyber_holo_tv":[821,104,74,92],"cyber_loveseat":[937,104,106,92],"cyber_plant_monstera":[1089,104,66,92],"cyber_plant_tall":[1222,104,64,92],"cyber_pod_chair":[1349,104,74,92],"cyber_sectional":[1456,117,124,65],"cyber_server_rack":[1619,104,62,92],"cyber_sofa":[1723,104,118,92],"cyber_spaceship_door":[1878,104,71,92],"cyber_speaker_slim":[2025,104,42,92],"cyber_speaker_tower":[41,204,50,92],"cyber_storage_trunk":[148,204,100,92],"cyber_stove":[290,204,80,92],"cyber_table_lamp":[429,204,65,92],"cyber_trash":[563,204,61,92],"cyber_tv_stand":[669,204,113,92],"dining_chair":[828,204,59,92],"dining_table":[935,204,110,92],"dish_rack":[1070,205,104,90],"dishwasher":[1217,204,74,92],"espresso_machine":[1353,204,65,92],"exhaust_hood":[1476,204,83,92],"fridge":[1622,204,55,92],"fried_egg_rug":[1720,215,124,69],"gta6_poster":[1891,204,46,92],"hanging_pots":[2003,204,86,92],"hc_arcade_cabinet":[36,304,59,92],"hc_banquet_table":[136,305,124,90],"hc_bar_cabinet":[300,304,59,92],"hc_beer_machine":[426,304,71,92],"hc_celestial_piano":[551,304,85,92],"hc_cyber_jukebox":[695,304,62,92],"hc_dj_booth":[804,304,107,92],"hc_dragon_throne":[948,304,84,92],"hc_executive_desk":[1070,304,103,92],"hc_executive_sofa":[1197,304,114,92],"hc_golden_throne":[1356,304,60,92],"hc_golden_trophy":[1488,304,59,92],"hc_grand_aquarium":[1606,304,88,92],"hc_holo_projector":[1746,304,71,92],"hc_hotel_entrance_arch":[1875,304,77,92],"hc_kiosk_terminal":[2017,304,58,92],"hc_lounge_chair":[24,404,83,92],"hc_luggage_trolley":[163,404,69,92],"hc_luggage_wardrobe":[296,404,68,92],"hc_mech_emperor_throne":[422,404,79,92],"hc_mini_bar":[558,404,72,92],"hc_neon_clock":[693,404,65,92],"hc_neon_wall_sign":[812,404,92,92],"hc_phoenix_statue":[955,404,70,92],"hc_reception_desk":[1068,404,107,92],"hc_security_safe":[1217,404,73,92],"hc_sleeping_pod":[1332,404,107,92],"hc_teleporter_elevator":[1483,404,70,92],"hc_tiered_fountain":[1609,404,82,92],"hc_treasure_vault_chest":[1738,404,87,92],"hc_vending_machine":[1885,404,58,92],"hc_vip_coffee_table":[1984,406,124,88],"hc_welcome_mat":[4,517,124,65],"hyper_core_scoreboard":[165,504,66,92],"hyper_core_trophy":[307,504,45,92],"hypercore_retro_tv":[423,504,77,92],"kettle":[562,511,64,77],"kitchen_island":[673,504,106,92],"kitchen_sink":[815,504,86,92],"knife_block":[957,505,65,89],"microwave":[1074,504,96,92],"mini_fridge":[1219,504,70,92],"modular_grass_patch":[1324,509,124,81],"old_wood_corner_post":[1485,504,65,92],"old_wood_divider":[1600,504,99,92],"pantry_cupboard":[1754,504,55,92],"pet_cat":[1879,504,70,92],"plaza_arch_arcade":[2015,504,62,92],"plaza_arch_hotel":[28,604,75,92],"plaza_arch_market":[165,604,66,92],"plaza_arch_precinct":[293,604,73,92],"plaza_atm":[436,604,52,92],"plaza_banner_pole":[572,604,43,92],"plaza_bench":[675,604,101,92],"plaza_bistro_table":[815,606,85,88],"plaza_cafe_table_set":[955,604,69,92],"plaza_coffee_cart":[1086,604,72,92],"plaza_cyber_tree":[1218,604,71,92],"plaza_flower_planter":[1324,604,123,92],"plaza_food_cart":[1482,604,71,92],"plaza_fountain":[1588,604,124,91],"plaza_hc_fountain":[1744,604,76,92],"plaza_hc_vending":[1885,604,57,92],"plaza_holo_terminal":[2007,604,77,92],"plaza_info_canopy":[4,708,124,84],"plaza_info_desk":[136,708,124,84],"plaza_info_kiosk":[304,704,51,92],"plaza_magazine_rack":[437,704,49,92],"plaza_newsstand":[549,704,90,92],"plaza_patio_chair":[693,704,65,92],"plaza_potted_plant":[828,704,60,92],"plaza_shrub_planter":[938,704,103,92],"plaza_snack_vending":[1094,704,56,92],"plaza_spawn_pad_active":[1192,711,124,78],"plaza_spawn_pad_idle":[1324,715,124,69],"plaza_stanchion":[1473,704,90,92],"plaza_streetlamp":[1623,704,53,92],"plaza_ticket_machine":[1757,704,50,92],"plaza_trash_bin":[1880,704,67,92],"police_barricade":[1998,704,96,92],"police_booking_desk":[18,804,95,92],"police_bunk_bed":[155,804,85,92],"police_cell_bars":[291,804,77,92],"police_cell_door_open":[423,804,77,92],"police_cell_toilet_sink":[550,804,87,92],"police_corkboard":[689,804,73,92],"police_detective_desk":[808,804,99,92],"police_dispatch_console":[938,804,103,92],"police_evidence_cage":[1086,804,71,92],"police_evidence_markers":[1193,809,122,81],"police_evidence_table":[1336,804,99,92],"police_filing_cabinet_closed":[1480,804,76,92],"police_filing_cabinet_open":[1614,804,72,92],"police_gun_cabinet":[1749,804,65,92],"police_hc_badge_crest":[1875,804,77,92],"police_interrogation_chair":[2014,804,63,92],"police_interrogation_table":[21,904,90,92],"police_locker_open":[163,904,69,92],"police_lockers_closed":[293,904,74,92],"police_mugshot_backdrop":[426,904,72,92],"police_mugshot_camera":[565,904,57,92],"police_oneway_mirror":[692,904,67,92],"police_podium":[829,904,58,92],"police_reception_counter":[947,904,85,92],"police_riot_rack":[1084,904,76,92],"police_siren_beacon":[1213,904,82,92],"police_stanchion":[1343,904,86,92],"police_tactical_board":[1481,904,74,92],"police_trash_bin":[1617,904,66,92],"police_waiting_bench":[1731,904,102,92],"police_water_cooler":[1890,904,47,92],"pool_day_memories_poster":[2018,904,55,92],"retro_arch_lamp":[28,1004,76,92],"retro_banker_lamp":[163,1004,70,92],"retro_bar_cart":[292,1004,76,92],"retro_bookshelf":[431,1004,61,92],"retro_coffee_table":[532,1004,123,92],"retro_credenza":[672,1004,107,92],"retro_crt_tv":[822,1004,72,92],"retro_end_table":[947,1004,85,92],"retro_fireplace":[1081,1004,82,92],"retro_floor_lamp_a":[1230,1004,47,92],"retro_floor_lamp_b":[1363,1004,45,92],"retro_grandfather_clock":[1499,1004,38,92],"retro_loveseat":[1597,1004,106,92],"retro_plant_monstera":[1746,1004,71,92],"retro_plant_tall":[1878,1004,72,92],"retro_sectional":[1984,1018,124,64],"retro_sofa":[7,1104,118,92],"retro_table_lamp":[166,1104,64,92],"retro_turntable":[294,1104,72,92],"retro_wingback":[424,1104,75,92],"retro_wood_speaker":[566,1104,56,92],"rubber_duck":[692,1104,68,92],"smart_media_wall_fireplace":[819,1104,78,92],"spice_shelf":[948,1104,83,92],"toaster":[1080,1104,83,91],"wall_cabinet":[1207,1104,93,92],"wall_cell_concrete":[1340,1104,92,92],"wall_half_med_se":[1472,1104,92,92],"wall_half_med_sw":[1604,1104,92,92],"wall_half_short_se":[1736,1104,92,92],"wall_half_short_sw":[1868,1104,92,92],"wall_interior_corner":[2000,1104,92,92],"wall_interrogation_window":[17,1204,97,92],"wall_lobby_door":[153,1204,89,92],"wall_tall_a":[280,1204,99,92],"wall_tall_b":[414,1204,95,92]};
@@ -4901,6 +5006,33 @@ html.rhc-hud-hidden #rhc-clean-toast{display:none!important}
   opacity:0;transition:opacity .35s ease,transform .35s ease;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #rhc-clean-toast.rhc-clean-on{opacity:1;transform:translate(-50%,0)}
 
+/* ================= proxied bundle popovers (v7.3 dead-UI fix) =================
+   City Tools / More Tools dropdowns live inside topbar children this layer
+   hides, and the Emotes panel lives inside the fixed-height bottom bar —
+   proxy clicks opened them invisibly. JS tags the opened popover; these
+   rules float it above the game. Ancestors of a tools popover are
+   un-hidden at 0x0 (visibility hidden, so no rail reappears) purely so
+   the fixed popover can render; scan() cleans the tags up on close. */
+html.rhc-inroom .rhc-clean-unhide{display:block!important;visibility:hidden!important;
+  position:fixed!important;left:0!important;top:0!important;width:0!important;height:0!important;
+  overflow:visible!important;pointer-events:none!important;background:transparent!important;
+  border:0!important;box-shadow:none!important}
+html.rhc-inroom .rhc-clean-tools-pop{display:flex!important;visibility:visible!important;
+  position:fixed!important;top:52px!important;right:8px!important;left:auto!important;
+  width:min(288px,calc(100vw - 16px))!important;max-height:calc(100dvh - 124px)!important;
+  overflow-y:auto!important;z-index:72!important;pointer-events:auto!important;
+  border-radius:var(--rhc-clean-radius)!important}
+html.rhc-inroom .rhc-clean-tools-pop *{visibility:visible!important}
+html.rhc-inroom .rhc-clean-emotes-pop{display:flex!important;position:fixed!important;
+  left:50%!important;transform:translateX(-50%);bottom:62px!important;top:auto!important;
+  width:max-content!important;max-width:calc(100vw - 16px)!important;z-index:72!important;
+  pointer-events:auto!important;border-radius:var(--rhc-clean-radius)!important;
+  max-height:calc(100dvh - 130px)!important;overflow-y:auto!important}
+@media (max-height:500px){
+  html.rhc-inroom .rhc-clean-tools-pop{top:48px!important;max-height:calc(100dvh - 116px)!important}
+  html.rhc-inroom .rhc-clean-emotes-pop{bottom:58px!important}
+}
+
 /* ================= existing panels: consistent caps ================= */
 .rhc-mega-panel,#rhc-soc-panel,#rhc-fx-panel,.rhc-uia-panel,[data-rhc-mega-window]{
   border-radius:var(--rhc-clean-radius)!important;border:1px solid var(--rhc-clean-border)!important;
@@ -4986,7 +5118,7 @@ html.rhc-hud-hidden #rhc-clean-toast{display:none!important}
       <button type="button" class="rhc-clean-item" data-proxy="quality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Quality &amp; FPS</button>
       <button type="button" class="rhc-clean-item" data-proxy="gamesettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>Game Settings</button>
       <button type="button" class="rhc-clean-item" data-proxy="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg><span id="rhc-clean-sound-label">Sound</span></button>
-      <button type="button" class="rhc-clean-item" data-proxy="thumbstick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>Thumbstick</button>
+      <button type="button" class="rhc-clean-item" data-proxy="thumbstick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span id="rhc-clean-thumbstick-label">Thumbstick</span></button>
       <button type="button" class="rhc-clean-item" data-proxy="fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>Fullscreen</button>
       <button type="button" class="rhc-clean-item" data-proxy="hidehud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Hide HUD</button>
     </div>
@@ -5032,7 +5164,7 @@ var PROXIES={
   zoomout:function(){return byTitle("Zoom Out");},
   zoomcenter:function(){return byTitle("Center Room View");}
 };
-var KEEP_OPEN={zoomin:1,zoomout:1,zoomcenter:1,sound:1,thumbstick:1,chatmode:1};
+var KEEP_OPEN={zoomin:1,zoomout:1,zoomcenter:1,sound:1,chatmode:1};
 var proxying=false;
 function moreEl(){return q("#rhc-clean-more");}
 function eventsEl(){return q("#rhc-clean-events");}
@@ -5060,6 +5192,8 @@ function refreshSheet(){
   if(cm&&cb){var mode=(cb.textContent||"say").trim();cm.textContent="Chat Mode: "+mode.charAt(0).toUpperCase()+mode.slice(1);}
   var sl=q("#rhc-clean-sound-label"), sb=PROXIES.sound();
   if(sl)sl.textContent=sb&&/Unmute/.test(sb.title)?"Sound: Off":"Sound: On";
+  var tl=q("#rhc-clean-thumbstick-label");
+  if(tl)tl.textContent=q('[title="Drag thumbstick to walk"]')?"Thumbstick: On":"Thumbstick: Off";
 }
 function openSheet(){closeOthers("more");refreshSheet();moreEl().classList.add("rhc-clean-open");
   var b=q("#rhc-more-btn");if(b)b.setAttribute("aria-expanded","true");}
@@ -5094,10 +5228,92 @@ function proxyClick(target){
   proxying=true;
   try{target.click();}finally{proxying=false;}
 }
+/* v7.3 dead-UI fix: City/More dropdowns + Emotes panel open inside
+   containers this layer hides/clips. Tag the opened popover so CSS can
+   float it; untag everything when it closes (React unmounts the node). */
+function tagToolsPop(key){
+  var btn=PROXIES[key]?PROXIES[key]():null; if(!btn||!btn.parentElement)return;
+  /* Dropdown location differs: City = sibling div in a relative wrapper;
+     More = last div in the topbar (our Menu button sits between). */
+  var marker=key==="citytools"?"Social & City Play":"Friends & Whispers";
+  var pop=null;
+  var scopes=[btn.parentElement,btn.parentElement.parentElement];
+  for(var i=0;i<scopes.length&&!pop;i++){
+    if(!scopes[i])continue;
+    qa(":scope > div",scopes[i]).forEach(function(d){
+      if(!pop&&(d.textContent||"").indexOf(marker)>-1)pop=d;
+    });
+  }
+  if(!pop){cleanupPops();return;}
+  pop.classList.add("rhc-clean-tools-pop");
+  pop.setAttribute("data-rhc-clean-pop",key);
+  /* Inline !important: the topbar hide rule carries ID specificity via
+     :not(#rhc-more-btn), so stylesheet rules alone cannot un-hide. */
+  var ps=pop.style;
+  ps.setProperty("display","flex","important");
+  ps.setProperty("visibility","visible","important");
+  ps.setProperty("position","fixed","important");
+  ps.setProperty("top",(innerHeight<=500?"48px":"52px"),"important");
+  ps.setProperty("right","8px","important");
+  ps.setProperty("left","auto","important");
+  ps.setProperty("width","min(288px,calc(100vw - 16px))","important");
+  ps.setProperty("max-height","calc(100dvh - 124px)","important");
+  ps.setProperty("overflow-y","auto","important");
+  ps.setProperty("z-index","72","important");
+  ps.setProperty("pointer-events","auto","important");
+  var el=pop.parentElement;
+  while(el&&el!==document.body){
+    el.classList.add("rhc-clean-unhide");
+    var es=el.style;
+    es.setProperty("display","block","important");
+    es.setProperty("visibility","hidden","important");
+    es.setProperty("position","fixed","important");
+    es.setProperty("left","0","important");es.setProperty("top","0","important");
+    es.setProperty("width","0","important");es.setProperty("height","0","important");
+    es.setProperty("overflow","visible","important");
+    es.setProperty("pointer-events","none","important");
+    if(el.getAttribute&&el.getAttribute("data-rhc")==="topbar")break;
+    el=el.parentElement;
+  }
+}
+function tagEmotesPop(){
+  var col=q('[data-rhc="chatcol"]'); if(!col)return;
+  var pop=null;
+  var wave=qa("button",col).find(function(b){return (b.textContent||"").trim()==="Wave";});
+  var el=wave;
+  while(el&&el!==col){
+    if(/flex-wrap/.test(el.className||"")){pop=el;break;}
+    el=el.parentElement;
+  }
+  if(!pop&&wave)pop=wave.parentElement;
+  if(pop){pop.classList.add("rhc-clean-emotes-pop");pop.setAttribute("data-rhc-clean-pop","emotes");}
+  else cleanupPops();
+}
+function cleanupPops(){
+  var props=["display","visibility","position","left","top","right","width","height",
+    "overflow","overflow-y","pointer-events","max-height","z-index"];
+  qa(".rhc-clean-unhide,.rhc-clean-tools-pop").forEach(function(el){
+    el.classList.remove("rhc-clean-unhide");
+    if(!el.classList.contains("rhc-clean-tools-pop")||!document.contains(el)){
+      props.forEach(function(pr){el.style.removeProperty(pr);});
+    }
+  });
+}
+function closeToolsPop(){
+  var pop=q(".rhc-clean-tools-pop"); if(!pop)return;
+  var key=pop.getAttribute("data-rhc-clean-pop");
+  var btn=key&&PROXIES[key]?PROXIES[key]():null;
+  if(btn)proxyClick(btn); /* bundle toggles its dropdown closed */
+  cleanupPops();
+}
 /* ---------- toast: one small message at a time, auto-fade ---------- */
 var toastQueue=[],toastBusy=false,lastToastAt=0,lastToastText="";
 function showToast(text){
   text=(text||"").trim().replace(/\s+/g," ");
+  /* NPC honesty: bundle ticker counts NPC citizens; never repeat a
+     citizen/player online count we cannot verify as real players. */
+  text=text.replace(/\s*·\s*\d+\s+(citizens|players|people)\s+online/i,"")
+           .replace(/\b\d+\s+(citizens|players|people)\s+online\b/i,"players online");
   if(!text||text===lastToastText&&Date.now()-lastToastAt<60000)return;
   toastQueue.push(text); pumpToast();
 }
@@ -5188,6 +5404,7 @@ function syncDot(){
 /* ---------- room-entry headline toast (once, not stacked) ---------- */
 var lastRoom="",wasInroom=false,lastTicker="";
 function scan(){
+  if(!q(".rhc-clean-tools-pop"))cleanupPops();
   var inroom=H.classList.contains("rhc-inroom");
   if(inroom){syncStatus();syncRoomMeta();labelRoomButtons();tidyChatHeader();tidyBottomBar();syncDot();
     var inp=q('[data-rhc="chatform"] input');
@@ -5239,6 +5456,8 @@ document.addEventListener("click",function(e){
     if(KEEP_OPEN[key]){proxyClick(target);setTimeout(refreshSheet,120);return;}
     closeSheet();closeOthers(null);
     proxyClick(target);
+    if(key==="citytools"||key==="moretools")setTimeout(function(){tagToolsPop(key);},60);
+    if(key==="emotes")setTimeout(tagEmotesPop,60);
     return;
   }
   if(t.closest("#rhc-more-btn")){
@@ -5254,13 +5473,14 @@ document.addEventListener("click",function(e){
   /* outside tap closes our sheets + room panel (game click still works) */
   if(isOpen(moreEl())&&!t.closest("#rhc-clean-more"))closeSheet();
   if(isOpen(eventsEl())&&!t.closest("#rhc-clean-events"))closeEvents();
+  if(q(".rhc-clean-tools-pop")&&!t.closest(".rhc-clean-tools-pop")&&!t.closest("#rhc-clean-more"))closeToolsPop();
   if(H.classList.contains("rhc-show-roominfo")&&!t.closest('[data-rhc="roominfo"]'))H.classList.remove("rhc-show-roominfo");
 },true);
 document.addEventListener("focusin",function(e){
   if(e.target.closest&&e.target.closest('[data-rhc="chatform"] input')){closeSheet();closeEvents();}
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){closeSheet();closeEvents();H.classList.remove("rhc-show-roominfo");}
+  if(e.key==="Escape"){closeSheet();closeEvents();closeToolsPop();H.classList.remove("rhc-show-roominfo");}
 },true);
 })();
 </script>
@@ -5609,8 +5829,8 @@ html.rhc-hud-hidden #rhc-update-toast{display:none!important}
 <script id="rhc-update-script">
 (function(){
   'use strict';
-  var BUILD = 'v7.2.1';
-  var BUILD_TS = '1798447738';
+  var BUILD = 'v7.3';
+  var BUILD_TS = '1798449514';
   var shownFor = null;
   var checking = false;
 
@@ -5888,6 +6108,223 @@ function kill(){
 kill();
 setInterval(kill,2000);
 window.RHC_CRISP={kill:kill,version:'v7.2.1'};
+})();
+</script>
+<!-- Real HyperCity animated furni layer (v7.3 track B, static/animated split).
+     Shell-baked pieces (fountain water, neon signs, pit ring, graffiti) are
+     colour-mask splits of the existing shell art: frame strips in
+     assets/sprites/anim/*.webp contain ONLY the masked animated pixels and
+     are drawn back over the live shell at the exact shell transform the
+     bundle uses (plaza CENTRAL_PLAZA_GRID_CONFIG; district rooms
+     buildShellConfig calibration), so they track pan/zoom via the same
+     fit-camera replication as mega-pets. Painted-basin note: the fountain
+     static base (inpainted stone basin, anim-furni-assets/
+     plaza_fountain_static_base.webp) is NOT swapped in; the original shell
+     stays beneath, so there are no holes. Verifier per piece (report.json):
+     0 static-base holes, 0 pixels changed outside mask.
+     Grid pieces (fireplace/TV/fish tank/disco/jukebox) are placed furni with
+     no fixed shell art to split, so they are honestly drawn effect overlays
+     (flames/scanlines/bubbles/tile pulse/glow) anchored to the default furni
+     tile; if an owner moves that furni the effect stays on the default tile.
+     Perf: one canvas, <=12fps, DPR cap 1.5 (1 on small screens), assets
+     lazy-loaded per room, pauses when tab hidden / no room / piece
+     offscreen. prefers-reduced-motion: frame 0 only, no drawn effects.
+     pointer-events:none, z-index 33 (above game canvas, below HUD 60+). -->
+<style id="rhc-anim-style">
+#rhc-anim-furni{position:fixed;inset:0;z-index:33;pointer-events:none}
+html.rhc-hud-hidden #rhc-anim-furni{display:none!important}
+</style>
+<script id="rhc-anim-script">
+(function(){
+"use strict";
+if(window.__rhcAnimFurni)return; window.__rhcAnimFurni=true;
+var reduced=false;
+try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+/* registry: shell pieces x/y/w = % of shell image; grid pieces x/y = tile,
+   w = world px. asset null = drawn effect overlay. */
+var REGISTRY=[{"id":"plaza_fountain","room":"central_plaza","anchor":"shell","x":44.45,"y":12.37,"w":10.55,"asset":"assets/sprites/anim/plaza_fountain.webp","fps":11,"effect":"water-flow","frames":12,"frameW":192,"frameH":162},{"id":"plaza_pit_ring","room":"central_plaza","anchor":"shell","x":39.74,"y":48.18,"w":22.76,"asset":"assets/sprites/anim/plaza_pit_ring.webp","fps":8,"effect":"neon-pulse","frames":8,"frameW":192,"frameH":105},{"id":"cafe_sign","room":"cafe","anchor":"shell","x":4.88,"y":35.06,"w":14.16,"asset":"assets/sprites/anim/cafe_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":145,"frameH":126},{"id":"cafe_arcade_sign","room":"cafe","anchor":"shell","x":67.87,"y":28.81,"w":15.62,"asset":"assets/sprites/anim/cafe_arcade_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":160,"frameH":140},{"id":"market_sign","room":"market_district","anchor":"shell","x":18.55,"y":20.12,"w":17.09,"asset":"assets/sprites/anim/market_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":175,"frameH":114},{"id":"market_open_sign","room":"market_district","anchor":"shell","x":83.98,"y":35.16,"w":13.57,"asset":"assets/sprites/anim/market_open_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":139,"frameH":120},{"id":"lobby_sign","room":"lobby","anchor":"shell","x":82.42,"y":39.45,"w":14.75,"asset":"assets/sprites/anim/lobby_sign.webp","fps":6,"effect":"neon-pulse","frames":8,"frameW":151,"frameH":86},{"id":"cinema_imax_sign","room":"cyber_cinema","anchor":"shell","x":86.13,"y":39.55,"w":11.04,"asset":"assets/sprites/anim/cinema_imax_sign.webp","fps":6,"effect":"neon-pulse","frames":8,"frameW":113,"frameH":85},{"id":"cinema_now_sign","room":"cyber_cinema","anchor":"shell","x":7.03,"y":36.33,"w":12.01,"asset":"assets/sprites/anim/cinema_now_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":123,"frameH":73},{"id":"gym_fight_sign","room":"cyber_gym","anchor":"shell","x":67.09,"y":26.27,"w":10.94,"asset":"assets/sprites/anim/gym_fight_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":112,"frameH":116},{"id":"gym_hyper_sign","room":"cyber_gym","anchor":"shell","x":21.97,"y":22.95,"w":17.97,"asset":"assets/sprites/anim/gym_hyper_sign.webp","fps":6,"effect":"neon-pulse","frames":8,"frameW":184,"frameH":118},{"id":"garage_sign","room":"cyber_garage","anchor":"shell","x":57.62,"y":13.18,"w":34.86,"asset":"assets/sprites/anim/garage_sign.webp","fps":8,"effect":"neon-flicker","frames":8,"frameW":192,"frameH":105},{"id":"skate_graffiti","room":"cyber_skate","anchor":"shell","x":20.51,"y":21.0,"w":26.86,"asset":"assets/sprites/anim/skate_graffiti.webp","fps":8,"effect":"neon-wave","frames":8,"frameW":192,"frameH":140},{"id":"hospital_medbay_sign","room":"cyber_hospital","anchor":"shell","x":56.05,"y":17.38,"w":17.48,"asset":"assets/sprites/anim/hospital_medbay_sign.webp","fps":6,"effect":"neon-pulse","frames":8,"frameW":179,"frameH":117},{"id":"hospital_biolab_sign","room":"cyber_hospital","anchor":"shell","x":78.32,"y":29.88,"w":11.13,"asset":"assets/sprites/anim/hospital_biolab_sign.webp","fps":6,"effect":"neon-pulse","frames":8,"frameW":114,"frameH":79},{"id":"cafe_jukebox","room":"cafe","anchor":"grid","x":9,"y":1,"w":64,"asset":null,"fps":8,"effect":"jukebox-glow","frames":0,"frameW":0,"frameH":0},{"id":"lobby_jukebox","room":"lobby","anchor":"grid","x":9,"y":3,"w":64,"asset":null,"fps":8,"effect":"jukebox-glow","frames":0,"frameW":0,"frameH":0},{"id":"lobby_fish_tank","room":"lobby","anchor":"grid","x":10,"y":5,"w":64,"asset":null,"fps":12,"effect":"fish-bubbles","frames":0,"frameW":0,"frameH":0},{"id":"disco_jukebox","room":"disco","anchor":"grid","x":1,"y":4,"w":64,"asset":null,"fps":8,"effect":"jukebox-glow","frames":0,"frameW":0,"frameH":0},{"id":"disco_tiles","room":"disco","anchor":"grid","x":4.5,"y":4.5,"w":64,"asset":null,"fps":8,"effect":"disco-tile-pulse","frames":0,"frameW":0,"frameH":0},{"id":"disco_mirror_ball","room":"disco","anchor":"grid","x":4.5,"y":4.5,"w":64,"asset":null,"fps":8,"effect":"mirror-sparkle","frames":0,"frameW":0,"frameH":0},{"id":"vip_fireplace","room":"guest_vip_bedroom","anchor":"grid","x":2,"y":1,"w":64,"asset":null,"fps":12,"effect":"fireplace-flames","frames":0,"frameW":0,"frameH":0},{"id":"suite_tv","room":"guest_suite","anchor":"grid","x":4,"y":1,"w":64,"asset":null,"fps":10,"effect":"tv-screen","frames":0,"frameW":0,"frameH":0},{"id":"cafe_arcade_screens","room":"cafe","anchor":"grid","x":7.5,"y":1,"w":64,"asset":null,"fps":10,"effect":"tv-screen","frames":0,"frameW":0,"frameH":0}];
+/* shell calibration copied from bundle buildShellConfig inputs */
+var SHELLS={
+ central_plaza:{iw:2720,ih:1530,ox:-Math.round(1360*64/74),oy:-Math.round(244.4*64/74),sx:64/74,sy:64/74},
+ cafe:{iw:1024,ih:1024,w:11,h:11,tx:512,ty:348,lx:20,rx:1004,by:878},
+ lobby:{iw:1024,ih:1024,w:12,h:12,tx:512,ty:348,lx:20,rx:1004,by:878},
+ market_district:{iw:1024,ih:1024,w:11,h:11,tx:512,ty:348,lx:20,rx:1004,by:878},
+ cyber_hospital:{iw:1024,ih:1024,w:14,h:14,tx:512,ty:343,lx:52,rx:972,by:873},
+ cyber_gym:{iw:1024,ih:1024,w:16,h:16,tx:512,ty:342,lx:34,rx:990,by:860},
+ cyber_cinema:{iw:1024,ih:1024,w:16,h:16,tx:512,ty:332,lx:28,rx:996,by:883},
+ cyber_skate:{iw:1024,ih:1024,w:12,h:12,tx:512,ty:310,lx:36,rx:988,by:856},
+ cyber_garage:{iw:1024,ih:1024,w:18,h:18,tx:512,ty:318,lx:30,rx:994,by:868}
+};
+Object.keys(SHELLS).forEach(function(k){var s=SHELLS[k];
+ if(s.sx==null){s.sx=(s.w+s.h)*32/(s.rx-s.lx);s.sy=(s.w+s.h)*16/(s.by-s.ty);
+  s.ox=-Math.round(s.tx*s.sx);s.oy=-Math.round(s.ty*s.sy);}});
+var ROOM_DIMS={central_plaza:[29,29],lobby:[12,12],cafe:[11,11],pool:[12,10],
+ disco:[10,10],guest_suite:[8,8],guest_vip_bedroom:[8,8],market_district:[11,11],
+ cyber_hospital:[14,14],cyber_gym:[16,16],cyber_cinema:[16,16],
+ cyber_skate:[12,12],cyber_garage:[18,18]};
+var NAMES=[["train_station","TRAIN STATION"],["skyline_helipad","SKYLINE HELIPAD"],
+ ["cyber_hospital","CYBER-HOSPITAL"],["cyber_hospital","CYBER HOSPITAL"],
+ ["cyber_gym","CYBER-GYM"],["cyber_gym","CYBER GYM"],["cyber_cinema","IMAX CINEMA"],
+ ["cyber_skate","SKATE PARK"],["cyber_garage","AUTO GARAGE"],
+ ["market_district","MARKET & SHOPPING"],["pool","ROOFTOP POOL"],
+ ["disco","NEON PENTHOUSE CLUB"],["guest_vip_bedroom","VIP PENTHOUSE LOFT"],
+ ["guest_suite","MY PENTHOUSE SUITE"],["lobby","GRAND HOTEL LOBBY"],
+ ["cafe","CYBER CAFE"],["central_plaza","CENTRAL PLAZA"]];
+function currentRoom(){
+ var card=document.querySelector('[data-rhc="roomcard"]'); if(!card)return null;
+ var t=(card.textContent||"").toUpperCase();
+ for(var i=0;i<NAMES.length;i++)if(t.indexOf(NAMES[i][1])>-1)return NAMES[i][0];
+ return null;
+}
+/* camera replication: same fit/pan/zoom model as mega-pets */
+var cam={x:0,y:0,scale:1,roomId:null};
+function fitCamera(roomId){
+ var cw=innerWidth,ch=innerHeight,dims=ROOM_DIMS[roomId]||[12,12],rw=dims[0],rh=dims[1];
+ var narrow=cw<640,hudTop=narrow?58:72,hudBot=narrow?132:96;
+ var usableW=Math.max(200,cw-(narrow?16:96)),usableH=Math.max(200,ch-hudTop-hudBot);
+ var cx=cw/2,cy=hudTop+usableH/2,scale,fx,fy;
+ if(roomId==='central_plaza'){fx=0;fy=29*16+19.44;
+  scale=Math.min(narrow?.85:1.05,Math.max(.45,Math.min(usableW/2120,usableH/1280)));}
+ else{var wallHead=96,slabFoot=42,roomIsoW=(rw+rh)*32+48,roomIsoH=(rw+rh)*16;
+  scale=Math.min(narrow?1.25:1.5,Math.max(.55,Math.min(usableW/roomIsoW,usableH/(roomIsoH+wallHead+slabFoot))));
+  fx=(rw-rh)*16;fy=roomIsoH/2+(slabFoot-wallHead)/2;}
+ cam={x:Math.round(cx-fx*scale),y:Math.round(cy-fy*scale),
+      scale:Number(scale.toFixed(3)),roomId:roomId};
+}
+function clampCam(){
+ var dims=ROOM_DIMS[cam.roomId]||[12,12],rw=dims[0],rh=dims[1],vw=innerWidth,vh=innerHeight;
+ var roomLeft=-rh*32,roomRight=rw*32,roomTop=-160,roomBottom=(rw+rh)*16+80;
+ var padX=Math.max(120,vw*.22),padY=Math.max(100,vh*.22);
+ var minX=padX-roomRight*cam.scale,maxX=vw-padX-roomLeft*cam.scale;
+ var minY=padY-roomBottom*cam.scale,maxY=vh-padY-roomTop*cam.scale;
+ cam.x=minX<=maxX?Math.max(minX,Math.min(maxX,cam.x)):(minX+maxX)/2;
+ cam.y=minY<=maxY?Math.max(minY,Math.min(maxY,cam.y)):(minY+maxY)/2;
+}
+var drag=null;
+addEventListener('pointerdown',function(e){
+ if(e.target.closest&&e.target.closest('#rhc-soc-root,#rhc-mega-root,button,input,textarea,select,a'))return;
+ drag={x:e.clientX,y:e.clientY,camX:cam.x,camY:cam.y};
+},true);
+addEventListener('pointermove',function(e){
+ if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.hypot(dx,dy)>5){cam.x=Math.round(drag.camX+dx);cam.y=Math.round(drag.camY+dy);clampCam();}
+},true);
+addEventListener('pointerup',function(){drag=null;},true);
+addEventListener('wheel',function(e){
+ if(e.target.closest&&e.target.closest('#rhc-soc-root,#rhc-mega-root'))return;
+ var step=e.ctrlKey?Math.min(.22,Math.max(.03,Math.abs(e.deltaY)*.012)):.14;
+ var next=Math.max(.5,Math.min(3,Number((cam.scale+(e.deltaY>0?-step:step)).toFixed(3))));
+ if(Math.abs(next-cam.scale)<1e-4)return;
+ var wx=(e.clientX-cam.x)/cam.scale,wy=(e.clientY-cam.y)/cam.scale;
+ cam.scale=next;cam.x=e.clientX-wx*next;cam.y=e.clientY-wy*next;clampCam();
+},{passive:true,capture:true});
+function project(gx,gy){return{x:cam.x+(gx-gy)*32*cam.scale,y:cam.y+(gx+gy)*16*cam.scale};}
+/* canvas */
+var canvas=document.createElement('canvas');canvas.id='rhc-anim-furni';
+canvas.setAttribute('aria-hidden','true');
+var ctx=canvas.getContext('2d');var W=0,H=0;
+function resize(){
+ var dpr=Math.min(window.devicePixelRatio||1,innerWidth<=900?1:1.5);
+ W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',function(){resize();if(cam.roomId)fitCamera(cam.roomId);});
+function mount(){if(document.body&&!canvas.parentNode){document.body.appendChild(canvas);resize();}}
+/* lazy strip images, only for rooms actually entered */
+var imgs={};
+function ensureImg(p){if(!p.asset||imgs[p.id])return;var im=new Image();
+ im.onload=function(){imgs[p.id]=im;};im.onerror=function(){imgs[p.id]=null;};
+ imgs[p.id]='loading';im.src=p.asset;}
+function prand(i,s){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x);}
+function glowDot(x,y,r,color,a){var g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color.replace('A',String(a)));g.addColorStop(1,color.replace('A','0'));
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}
+/* drawn effect overlays (grid pieces) */
+function drawEffect(p,t){
+ var c=project(p.x+.5,p.y+.5),s=cam.scale,u=64*s; /* one tile wide */
+ if(c.x<-u*2||c.x>W+u*2||c.y<-u*2||c.y>H+u*2)return; /* offscreen pause */
+ var ph=t/1000;
+ if(p.effect==='fireplace-flames'){
+  var bx=c.x,by=c.y-18*s;
+  glowDot(bx,by-14*s,46*s,'rgba(255,140,40,A)',.35+.1*Math.sin(ph*7));
+  for(var i=0;i<14;i++){var fx=bx+(prand(i,1)-.5)*44*s,
+   fh=(16+prand(i,2)*30)*(0.75+0.25*Math.sin(ph*9+i*1.7))*s,
+   fw=5*s+prand(i,3)*5*s;
+   ctx.fillStyle=i%3?'rgba(255,120,30,.75)':'rgba(255,205,80,.85)';
+   ctx.beginPath();ctx.moveTo(fx-fw,by);ctx.quadraticCurveTo(fx,by-fh*1.25,fx+fw,by);
+   ctx.closePath();ctx.fill();}
+ }else if(p.effect==='tv-screen'){
+  var w2=52*s,h2=34*s,x0=c.x-w2/2,y0=c.y-78*s;
+  var hue=190+60*Math.sin(ph*.7);
+  ctx.fillStyle='hsla('+hue+',90%,60%,'+(.20+.08*Math.sin(ph*3))+')';
+  ctx.fillRect(x0,y0,w2,h2);
+  ctx.fillStyle='rgba(255,255,255,.28)';
+  var sy=y0+((ph*26)%1)*h2;ctx.fillRect(x0,sy,w2,2*s);
+  glowDot(c.x,y0+h2/2,58*s,'rgba(90,200,255,A)',.16);
+ }else if(p.effect==='fish-bubbles'){
+  var tx=c.x,ty=c.y-16*s;
+  glowDot(tx,ty-30*s,44*s,'rgba(60,200,255,A)',.18);
+  ctx.strokeStyle='rgba(190,240,255,.8)';ctx.lineWidth=Math.max(1,1.4*s);
+  for(var b=0;b<16;b++){var bp=(ph*.14+prand(b,4))%1,
+   bx2=tx+(prand(b,5)-.5)*40*s+Math.sin(ph*2+b)*3*s,
+   by2=ty-bp*64*s,br=(1.6+prand(b,6)*3.2)*s;
+   ctx.beginPath();ctx.arc(bx2,by2,br,0,6.2832);ctx.stroke();}
+ }else if(p.effect==='disco-tile-pulse'){
+  for(var gy=0;gy<2;gy++)for(var gx=0;gx<2;gx++){
+   var cc=project(p.x-.5+gx,p.y-.5+gy),hue2=(ph*70+(gx+gy)*70)%360;
+   ctx.fillStyle='hsla('+hue2+',95%,62%,'+(.30+.18*Math.sin(ph*4.2+gx+gy))+')';
+   ctx.beginPath();ctx.moveTo(cc.x,cc.y-16*s);ctx.lineTo(cc.x+32*s,cc.y);
+   ctx.lineTo(cc.x,cc.y+16*s);ctx.lineTo(cc.x-32*s,cc.y);ctx.closePath();ctx.fill();}
+ }else if(p.effect==='mirror-sparkle'){
+  var mx=c.x,my=c.y-150*s;
+  glowDot(mx,my,60*s,'rgba(220,190,255,A)',.20+.08*Math.sin(ph*2.4));
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=Math.max(1,1.3*s);
+  for(var k=0;k<10;k++){var a=ph*.9+k*2.399,r=(14+prand(k,7)*44)*s,
+   sx2=mx+Math.cos(a)*r,sy2=my+Math.sin(a)*r*.55,l=(3+prand(k,8)*5)*s;
+   ctx.beginPath();ctx.moveTo(sx2-l,sy2);ctx.lineTo(sx2+l,sy2);
+   ctx.moveTo(sx2,sy2-l);ctx.lineTo(sx2,sy2+l);ctx.stroke();}
+ }else if(p.effect==='jukebox-glow'){
+  var jx=c.x,jy=c.y-46*s,hue3=(ph*55)%360;
+  glowDot(jx,jy,52*s,'rgba(255,90,220,A)',.22+.08*Math.sin(ph*3.4));
+  ctx.strokeStyle='hsla('+hue3+',95%,72%,.8)';ctx.lineWidth=Math.max(1,2.4*s);
+  ctx.beginPath();ctx.arc(jx,jy+16*s,24*s,Math.PI,0);ctx.stroke();
+  ctx.strokeStyle='hsla('+((hue3+120)%360)+',95%,72%,.65)';
+  ctx.beginPath();ctx.arc(jx,jy+16*s,17*s,Math.PI,0);ctx.stroke();
+ }
+}
+function drawShellPiece(p,t){
+ var sh=SHELLS[p.room],im=imgs[p.id];
+ if(!sh||!im||im==='loading')return;
+ var wx=sh.ox+(p.x/100*sh.iw)*sh.sx, wy=sh.oy+(p.y/100*sh.ih)*sh.sy;
+ var ww=(p.w/100*sh.iw)*sh.sx, wh=ww*(p.frameH/p.frameW)*(sh.sy/sh.sx);
+ var dx=cam.x+wx*cam.scale, dy=cam.y+wy*cam.scale,
+     dw=ww*cam.scale, dh=wh*cam.scale;
+ if(dx+dw<0||dx>W||dy+dh<0||dy>H)return; /* offscreen pause */
+ var f=reduced?0:Math.floor(t/1000*p.fps)%p.frames;
+ ctx.drawImage(im,f*p.frameW,0,p.frameW,p.frameH,dx,dy,dw,dh);
+}
+var room=null,lastFrame=0;
+var demo=null;try{demo=new URLSearchParams(location.search).get('rhc_anim_demo');}catch(e){}
+function poll(){
+ mount();
+ var r=demo||currentRoom();
+ if(r!==room){room=r;if(r&&ROOM_DIMS[r])fitCamera(r);
+  REGISTRY.forEach(function(p){if(p.room===r)ensureImg(p);});
+  if(!r)ctx.clearRect(0,0,W,H);}
+}
+function loop(t){
+ requestAnimationFrame(loop);
+ if(document.hidden||!room)return;
+ if(t-lastFrame<1000/12)return; /* <=12fps cap, negligible on mobile */
+ lastFrame=t;ctx.clearRect(0,0,W,H);
+ for(var i=0;i<REGISTRY.length;i++){var p=REGISTRY[i];if(p.room!==room)continue;
+  if(p.anchor==='shell')drawShellPiece(p,t);
+  else if(!reduced)drawEffect(p,t);}
+}
+mount();poll();setInterval(poll,900);requestAnimationFrame(loop);
+window.__rhcAnimFurniState=function(){return{room:room,reduced:reduced,
+ cam:cam,pieces:REGISTRY.filter(function(p){return p.room===room;})
+  .map(function(p){return p.id;})};};
 })();
 </script>
 <!-- Real HyperCity mega GFX rooms layer (Track C, items 19 + 15).

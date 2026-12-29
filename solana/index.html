@@ -9,6 +9,7 @@
 <meta property="og:title" content="SOLANA — Affiliation & SOL Points">
 <meta property="og:description" content="Communauté francophone & internationale autour de Solana. Partenaires, points, missions et récompenses. 18+.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M18 14h30l-6 8H12zM14 28h30l-6 8H8zM18 42h30l-6 8H12z' fill='%239945ff'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -251,13 +252,96 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);pa
  .search{margin-left:0;width:100%}
  .rg{flex-direction:column}
  .foot{grid-template-columns:1fr}
- .hero-cta .btn{flex:1}
+ .hero-cta{flex-direction:column}.hero-cta .btn{width:100%}
  section{padding-top:42px}
 }
+
+/* ===== WOW v2 ===== */
+body{font-family:Inter,system-ui,sans-serif}
+h1,h2,.logo,.hc-bal,.stat b,.sec-head h2,.modal h3,.agegate h2{font-family:Sora,Inter,system-ui,sans-serif}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0c15}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--teal),var(--vio));border-radius:99px;border:3px solid #0a0c15}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#confetti{position:fixed;inset:0;z-index:400;pointer-events:none}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+ background:radial-gradient(closest-side,rgba(153,69,255,.13),transparent);transform:translate(-50%,-50%);left:-999px;top:-999px}
+@media(pointer:coarse){.cursor-glow{display:none}}
+/* ticker */
+.ticker{position:relative;z-index:1;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(20,241,197,.08),rgba(153,69,255,.10),rgba(255,36,83,.08));overflow:hidden}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 34s linear infinite;padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--mut);padding:0 26px;display:flex;align-items:center;gap:26px}
+.ticker b{color:#fff}.ticker i{width:7px;height:7px;border-radius:50%;background:var(--grad);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* hero wow */
+.hero{position:relative}
+.hero:before{content:"SOLANA";position:absolute;top:-38px;left:-14px;font-family:Sora,sans-serif;font-weight:800;
+ font-size:clamp(90px,15vw,210px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(140,150,200,.13);pointer-events:none;z-index:-1}
+h1 .g{background-size:220% 100%;animation:gradmove 5s ease-in-out infinite alternate}
+@keyframes gradmove{from{background-position:0% 50%}to{background-position:100% 50%}}
+.hero-card{transform-style:preserve-3d;will-change:transform;transition:box-shadow .3s}
+.hero-card:after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.13) 45%,rgba(25,211,255,.10) 52%,transparent 68%);
+ background-size:260% 100%;background-position:120% 0;animation:holo 5.5s ease-in-out infinite}
+@keyframes holo{0%,55%{background-position:120% 0}90%,100%{background-position:-60% 0}}
+.float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;background:rgba(18,21,36,.92);
+ border:1px solid var(--line2);border-radius:16px;padding:11px 15px;font-weight:900;font-size:14px;box-shadow:var(--shadow);
+ animation:floaty 4.6s ease-in-out infinite}
+.float-chip small{display:block;color:var(--dim);font-size:11px;font-weight:700}
+.float-chip .coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#06121a;font-size:16px;flex:none}
+.fc1{top:-24px;right:26px}.fc2{bottom:52px;left:-34px;animation-delay:-1.6s}.fc3{bottom:-22px;right:44px;animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1.2deg)}}
+@media(max-width:1020px){.fc2{left:6px}.fc1{right:8px}}
+@media(max-width:640px){.float-chip{padding:8px 11px;font-size:12.5px}.fc3{display:none}.fc2{bottom:auto;top:-20px;left:4px}}
+.btn-grad,.btn-red{position:relative;overflow:hidden}
+.btn-grad:after,.btn-red:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+ transform:translateX(-130%);transition:transform .55s}
+.btn-grad:hover:after,.btn-red:hover:after{transform:translateX(130%)}
+.stat{position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+/* sections */
+.kicker{display:inline-block;background:rgba(25,211,255,.09);border:1px solid rgba(25,211,255,.35);border-radius:999px;padding:5px 13px;margin-bottom:12px}
+section{position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* partner spotlight */
+.pcard{--mx:50%;--my:50%}
+.pcard:before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(340px circle at var(--mx) var(--my),rgba(153,69,255,.22),transparent 65%)}
+.pcard:hover:before{opacity:1}
+.pcard:hover{transform:translateY(-5px) scale(1.008);box-shadow:0 24px 55px rgba(0,0,0,.5)}
+.p-logo{box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.p-rank{position:absolute;top:18px;left:18px;font-family:Sora,sans-serif;font-weight:800;color:rgba(255,255,255,.16);font-size:30px}
+.pcard .p-top{margin-top:22px}
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-bottom:20px}
+.pod{text-align:center;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:18px 10px 14px;position:relative;overflow:hidden}
+.pod:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.pod.p1{padding-top:30px;border-color:rgba(255,194,75,.55);background:linear-gradient(170deg,#2a2113,#14101e)}
+.pod .crown{font-size:24px;color:var(--gold);line-height:1}
+.pod .lb-av{margin:8px auto;width:52px;height:52px;font-size:20px}
+.pod b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .pts{font-family:Sora,sans-serif;font-weight:800;font-size:19px;color:var(--teal)}
+.pod .place{color:var(--dim);font-weight:900;font-size:12px;letter-spacing:.14em}
+/* wheel + rewards shine */
+.wheel-box{filter:drop-shadow(0 22px 44px rgba(153,69,255,.35))}
+.reward .art{position:relative;overflow:hidden}
+.reward .art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 48%,transparent 62%);
+ transform:translateX(-130%);transition:transform .6s}
+.reward:hover .art:after{transform:translateX(130%)}
+.reward{transition:.2s}.reward:hover{transform:translateY(-4px);border-color:var(--line2)}
+.step{transition:.2s}.step:hover{transform:translateY(-4px);border-color:rgba(25,211,255,.45)}
+.mission{border-radius:14px;padding-left:10px;padding-right:10px;transition:.15s}
+.mission:hover{background:rgba(255,255,255,.03)}
+.chan{transition:.15s}.chan:hover{border-color:rgba(88,101,242,.7);transform:translateX(4px)}
+.logo .sq{animation:sqpulse 3.2s ease-in-out infinite}
+@keyframes sqpulse{0%,100%{box-shadow:0 4px 14px rgba(255,36,83,.35)}50%{box-shadow:0 4px 24px rgba(255,36,83,.75)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
 </style>
 </head>
 <body>
-<div class="glow"></div>
+<div class="glow"></div><canvas id="fx"></canvas><canvas id="confetti"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
 <header class="top">
  <div class="wrap topin">
@@ -278,6 +362,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);pa
  </div>
 </header>
 
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><i></i><b>+500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i><b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>Bonus du jour <b>+100 pts</b></span><span><i></i>Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span><span><i></i><b>+500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i><b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>Bonus du jour <b>+100 pts</b></span><span><i></i>Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span></div></div>
 <main id="top" class="wrap">
  <!-- HERO -->
  <div class="hero">
@@ -295,7 +380,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);pa
     <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff2453" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg> 18+ · Jeu responsable</span>
    </div>
   </div>
-  <div class="hero-card">
+  <div style="position:relative">
+   <div class="float-chip fc1"><span class="coin" style="background:linear-gradient(150deg,#ffc24b,#f59e0b)">★</span><span>+1 000 pts<small>Mission Gamdom</small></span></div>
+   <div class="float-chip fc2"><span class="coin" style="background:var(--grad)">◎</span><span>Roue du jour<small>Jusqu'à 1 000 pts</small></span></div>
+   <div class="float-chip fc3"><span class="coin" style="background:linear-gradient(150deg,#ff4ecd,#9945ff);color:#fff">VIP</span><span>Rôle Discord VIP<small>1 500 pts en boutique</small></span></div>
+  <div class="hero-card" id="heroCard">
    <div class="hc-head"><small>MON SOLDE · SOL POINTS</small><span class="badge18">18+</span></div>
    <div class="hc-bal"><span id="heroBal">0</span> <small>pts</small></div>
    <div class="hc-sub" id="heroSub">Crée ton compte et reçois <b style="color:var(--teal)">500 pts</b> de bienvenue.</div>
@@ -309,6 +398,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);pa
     <div><b id="hcRefs">0</b><span>FILLEULS</span></div>
    </div>
    <button class="btn btn-red hc-card-btn" id="dailyBtn">Réclamer mon bonus du jour</button>
+  </div>
   </div>
  </div>
 
@@ -380,7 +470,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);pa
    </div>
   </div>
   <div class="duo">
-   <div class="panel"><h3>Top de la semaine</h3><p class="sub">Points gagnés cette semaine, missions et roue incluses.</p><div id="lbList"></div></div>
+   <div class="panel"><h3>Top de la semaine</h3><div class="podium" id="podium"></div><p class="sub">Points gagnés cette semaine, missions et roue incluses.</p><div id="lbList"></div></div>
    <div class="panel" id="parrainage">
     <h3>Parrainage</h3><p class="sub">Invite tes amis : <b style="color:var(--teal)">+250 pts</b> pour toi et <b style="color:var(--teal)">+250 pts</b> pour ton filleul à son inscription.</p>
     <div class="ref-link"><input id="refInput" readonly value="Connecte-toi pour obtenir ton lien"><button class="btn btn-grad btn-sm" id="refCopy" style="padding:12px 18px">Copier</button></div>
@@ -620,9 +710,9 @@ const ICONS={
 let filter="all",query="";
 function renderPartners(){
  const list=PARTNERS.filter(p=>(filter==="all"||p.cat===filter)&&(p.name+" "+p.catLabel).toLowerCase().includes(query));
- $("partnersGrid").innerHTML=list.length?list.map(p=>`
+ $("partnersGrid").innerHTML=list.length?list.map((p,pi)=>`
  <article class="pcard ${p.featured?"featured":""}">
-  ${p.featured?'<div class="ribbon">OFFICIEL</div>':""}
+  ${p.featured?'<div class="ribbon">OFFICIEL</div>':""}<div class="p-rank">#${pi+1}</div>
   <div class="p-top"><div class="p-logo" style="background:${p.color}">${p.logo}</div>
    <div><h3>${p.name}</h3><div class="cat">${p.catLabel}</div>
    <div class="stars">${p.rating==="—"?"☆☆☆☆☆":"★★★★★"} <span>${p.rating}</span></div></div></div>
@@ -667,7 +757,7 @@ document.addEventListener("click",e=>{
  if(m.id==="daily3"&&(u.dailyDays||[]).length<3){toast("Bonus du jour réclamé "+(u.dailyDays||[]).length+"/3 jours. Reviens demain !");return}
  if(m.id==="refer"&&!(u.refs>0)){toast("Pas encore de filleul. Partage ton lien de parrainage plus bas.");return}
  if(m.id==="wheel"&&!u.spun){toast("Tourne d'abord la roue SOLANA, juste à côté.");return}
- u.missions[m.id]=true;addPoints(u,m.pts,"Mission : "+m.title);toast("+"+fmt(m.pts)+" SOL Points — mission « "+m.title+" » complétée.");
+ u.missions[m.id]=true;window.solConfetti&&solConfetti(80);addPoints(u,m.pts,"Mission : "+m.title);toast("+"+fmt(m.pts)+" SOL Points — mission « "+m.title+" » complétée.");
 });
 function renderRewards(){
  const u=me();
@@ -681,7 +771,7 @@ document.addEventListener("click",e=>{
  const u=me();if(!u){openAuth("register");toast("Crée ton compte pour échanger des points.");return}
  const r=REWARDS.find(x=>x.id===b.dataset.reward);
  if(u.points<r.cost){toast("Il te manque "+fmt(r.cost-u.points)+" pts pour « "+r.name+" ». Fais des missions !");return}
- addPoints(u,-r.cost,"Récompense : "+r.name);
+ addPoints(u,-r.cost,"Récompense : "+r.name);window.solConfetti&&solConfetti(120);
  toast("« "+r.name+" » échangée ! Ouvre un ticket sur Discord avec ton pseudo "+u.name+" pour la recevoir.");
 });
 function lbData(){
@@ -719,7 +809,7 @@ $("spinBtn").addEventListener("click",()=>{
  rotation+=360*6+(360-(idx*45+22.5))-(rotation%360);
  $("wheel").style.transform=`rotate(${rotation}deg)`;
  setTimeout(()=>{spinning=false;$("spinBtn").disabled=false;u.lastSpin=today();u.spun=true;
-  addPoints(u,WHEEL[idx],"Roue SOLANA");toast("La roue s'arrête sur "+fmt(WHEEL[idx])+" SOL Points !");},4350);
+  addPoints(u,WHEEL[idx],"Roue SOLANA");window.solConfetti&&solConfetti(WHEEL[idx]>=300?170:90);toast("La roue s'arrête sur "+fmt(WHEEL[idx])+" SOL Points !");},4350);
 });
 
 /* ---------- bonus du jour ---------- */
@@ -727,7 +817,7 @@ $("dailyBtn").addEventListener("click",()=>{
  const u=me();if(!u){openAuth("register");return}
  if(u.lastDaily===today()){toast("Bonus du jour déjà réclamé. Reviens demain !");return}
  u.lastDaily=today();u.dailyDays=u.dailyDays||[];if(!u.dailyDays.includes(today()))u.dailyDays.push(today());
- addPoints(u,100,"Bonus du jour");toast("+100 SOL Points — bonus du jour réclamé ("+u.dailyDays.length+"/3 pour la mission).");
+ addPoints(u,100,"Bonus du jour");window.solConfetti&&solConfetti(80);toast("+100 SOL Points — bonus du jour réclamé ("+u.dailyDays.length+"/3 pour la mission).");
 });
 
 /* ---------- auth ---------- */
@@ -766,7 +856,7 @@ $("authForm").addEventListener("submit",e=>{
    sponsor.history.unshift({label:"Parrainage : "+name,amount:250,date:today()});}
   save();addPoints(u,500,"Bonus de bienvenue");
   $("authOverlay").classList.remove("open");
-  toast("Bienvenue "+name+" ! +500 SOL Points de bienvenue"+(sponsor?" (parrainage appliqué)":"")+".");
+  window.solConfetti&&solConfetti(150);toast("Bienvenue "+name+" ! +500 SOL Points de bienvenue"+(sponsor?" (parrainage appliqué)":"")+".");
  }else{
   const u=DB.users[email];
   if(!u||u.pass!==hash(pass))return authError("Courriel ou mot de passe incorrect.");
@@ -846,6 +936,67 @@ $("ageYes").onclick=()=>{sessionStorage.setItem("solana_age_ok","1");$("ageGate"
 $("ageNo").onclick=()=>{document.querySelector(".agegate .box").innerHTML='<span class="badge18" style="margin:0 auto 18px;width:64px;height:64px;font-size:20px;border-width:3px">18+</span><h2>Accès réservé aux 18+</h2><p>Reviens nous voir quand tu auras 18 ans. En attendant, prends soin de toi.</p>'};
 $("year").textContent=new Date().getFullYear();
 renderPartners();render();
+
+/* ===== WOW v2 : particules, tilt, confettis, révélations, podium ===== */
+(function(){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ /* particules aurora */
+ const cv=$("fx"),ctx=cv.getContext("2d");let W,H,parts=[];
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+ size();addEventListener("resize",size);
+ const cols=["20,241,197","25,211,255","153,69,255","255,78,205","255,36,83"];
+ for(let i=0;i<70;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,
+   s:.00012+Math.random()*.00045,drift:(Math.random()-.5)*.00025,c:cols[i%cols.length],a:.25+Math.random()*.6,ph:Math.random()*6.28});
+ (function loop(t){ctx.clearRect(0,0,W,H);
+   for(const q of parts){q.y-=q.s;q.x+=q.drift;if(q.y<-.02){q.y=1.02;q.x=Math.random()}
+     const tw=.55+.45*Math.sin(t/700+q.ph);
+     ctx.beginPath();ctx.arc(q.x*W,q.y*H,q.r,0,6.29);
+     ctx.fillStyle=`rgba(${q.c},${(q.a*tw).toFixed(3)})`;ctx.fill()}
+   if(!reduced)requestAnimationFrame(loop)})(0);
+ /* halo curseur */
+ const glow=$("cursorGlow");
+ addEventListener("pointermove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px"});
+ /* tilt 3D carte héros */
+ const card=$("heroCard");
+ if(card&&matchMedia("(pointer:fine)").matches&&!reduced){
+  card.parentElement.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(950px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`});
+  card.parentElement.addEventListener("pointerleave",()=>card.style.transform="");}
+ /* spotlight cartes partenaires */
+ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".pcard");if(!c)return;
+  const r=c.getBoundingClientRect();c.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+  c.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%")});
+ /* révélations au scroll */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.1});
+ document.querySelectorAll("section .sec-head, .stat, .step, .panel, .reward, .rg").forEach((el,i)=>{
+   el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
+ /* confettis */
+ const cc=$("confetti"),cx=cc.getContext("2d");let bits=[],raf=null;
+ window.solConfetti=function(n){if(reduced)return;cc.width=innerWidth;cc.height=innerHeight;
+  const cols2=["#14f1c5","#19d3ff","#9945ff","#ff4ecd","#ff2453","#ffc24b"];
+  for(let i=0;i<(n||110);i++)bits.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.55,y:innerHeight*.28,
+    vx:(Math.random()-.5)*11,vy:-4-Math.random()*8,s:5+Math.random()*7,r:Math.random()*6.28,
+    vr:(Math.random()-.5)*.32,c:cols2[i%cols2.length],life:1});
+  if(!raf)(function anim(){cx.clearRect(0,0,cc.width,cc.height);
+    bits=bits.filter(b=>b.life>0&&b.y<cc.height+30);
+    for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.32;b.vx*=.99;b.r+=b.vr;b.life-=.008;
+      cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.globalAlpha=Math.max(b.life,0);
+      cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.62);cx.restore()}
+    raf=bits.length?requestAnimationFrame(anim):(cx.clearRect(0,0,cc.width,cc.height),null)})()};
+ /* podium top 3 (rendu après chaque renderLB) */
+ const pod=$("podium");
+ function renderPodium(){if(!pod)return;const rows=lbData().slice(0,3);
+  const order=[rows[1],rows[0],rows[2]],places=[2,1,3],
+        avc=["#19d3ff","#ffc24b","#f0b083"];
+  pod.innerHTML=order.map((r,i)=>r?`<div class="pod ${places[i]===1?"p1":""}">
+    ${places[i]===1?'<div class="crown">★</div>':""}
+    <span class="lb-av" style="background:${avc[i]}">${r.name.slice(0,1).toUpperCase()}</span>
+    <b>${r.name}${r.me?" (toi)":""}</b><div class="pts">${fmt(r.pts)} pts</div>
+    <div class="place">TOP ${places[i]}</div></div>`:"").join("")}
+ const _renderLB=renderLB;renderLB=function(){_renderLB();renderPodium()};renderLB();
+})();
+
 </script>
 </body>
 </html>

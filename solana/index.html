@@ -337,7 +337,71 @@ section{position:relative}
 .logo .sq{animation:sqpulse 3.2s ease-in-out infinite}
 @keyframes sqpulse{0%,100%{box-shadow:0 4px 14px rgba(255,36,83,.35)}50%{box-shadow:0 4px 24px rgba(255,36,83,.75)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ===== v3 — match reference mobile + PC ===== */
+body{background:#070812}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:linear-gradient(rgba(120,130,190,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,130,190,.055) 1px,transparent 1px);
+ background-size:46px 46px;
+ -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+ mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+/* logo gradient, no red tiles */
+.logo .mark{background:transparent;border:0;width:34px;height:34px}
+.logo b{background:linear-gradient(92deg,#9945ff,#19d3ff 55%,#14f1c5);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em}
+.logo .sq{background:none;box-shadow:none;padding:0;margin:0;animation:none;color:transparent}
+/* headline like reference */
+h1 .g{background:linear-gradient(92deg,#14f195,#19d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .sq{background:linear-gradient(92deg,#ff4ecd,#ff2453);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0;border-radius:0}
+/* pill buttons */
+.btn{border-radius:999px}
+.hero-cta .btn{padding:17px 34px;font-size:16.5px;border-radius:16px}
+@media(max-width:640px){.hero-cta .btn{border-radius:999px}}
+.btn-grad{box-shadow:0 12px 34px rgba(20,241,197,.32),0 6px 22px rgba(153,69,255,.35)}
+.btn-ghost{background:rgba(21,25,39,.75)}
+/* crystals + sparkles */
+.crystal{position:absolute;z-index:0;pointer-events:none;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 14px 28px rgba(153,69,255,.45))}
+.cr1{right:-26px;top:120px;width:118px}
+.cr2{left:-34px;bottom:30px;width:104px;animation-delay:-2.4s}
+.cr3{right:6%;bottom:-34px;width:52px;animation-delay:-4s;opacity:.85}
+.spark{position:absolute;color:#14f1c5;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px rgba(20,241,197,.9)}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:1020px){.cr1{right:-58px;top:300px;width:96px;opacity:.9}.cr2{left:-52px;bottom:120px}.cr3{display:none}}
+/* balance card gradient border + glow */
+.hero-card{border:1.5px solid transparent;
+ background:linear-gradient(160deg,#171b2e,#0c0e18 60%) padding-box,linear-gradient(140deg,#14f1c5,#19d3ff 35%,#9945ff 70%,#ff4ecd) border-box;
+ box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 44px rgba(153,69,255,.22),0 0 24px rgba(20,241,197,.12)}
+.sol-coin{position:absolute;right:-24px;top:118px;width:56px;height:56px;border-radius:50%;z-index:4;
+ background:radial-gradient(circle at 32% 28%,#5eead4,#9945ff 72%);display:grid;place-items:center;
+ box-shadow:0 14px 30px rgba(153,69,255,.5),inset 0 2px 6px rgba(255,255,255,.55);animation:floaty 5s ease-in-out infinite}
+.hc-bal .coin-ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;vertical-align:-4px;margin-left:8px;
+ background:radial-gradient(circle at 32% 28%,#5eead4,#9945ff 72%);box-shadow:inset 0 1px 4px rgba(255,255,255,.6)}
+.bar i{background:linear-gradient(90deg,#14f1c5,#19d3ff,#9945ff)}
+/* stats + cards polish */
+.stat{background:linear-gradient(170deg,#141830,#0d0f1c);border-radius:20px}
+.pcard{border-radius:24px}
+.panel,.reward,.step{border-radius:22px}
+/* hamburger + mobile menu */
+.burger{display:none;width:44px;height:44px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);place-items:center}
+.mobile-menu{display:none;position:sticky;top:68px;z-index:49;background:rgba(10,12,21,.97);border-bottom:1px solid var(--line2);padding:14px 20px 20px}
+.mobile-menu.open{display:grid;gap:4px}
+.mobile-menu a{padding:13px 14px;border-radius:13px;font-weight:800;color:var(--txt);background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.mobile-menu .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+/* mobile centered hero like reference */
+@media(max-width:640px){
+ .burger{display:grid}
+ .topact .btn-grad{padding:11px 20px}
+ .hero{padding-top:34px;text-align:center}
+ .hero .eyebrow{margin-inline:auto}
+ .lead{margin-inline:auto}
+ .hero-cta{align-items:center}
+ .hero-cta .btn:first-child{width:min(420px,100%)}
+ .hero-cta .btn:last-child{width:min(300px,78%)}
+ .trust{justify-content:center}
+ h1{font-size:clamp(36px,10.4vw,46px)}
+ .sol-coin{right:-8px;width:46px;height:46px}
+}
 </style>
+
 </style>
 </head>
 <body>
@@ -357,15 +421,30 @@ section{position:relative}
    <span class="pts-pill" id="ptsPill"><span class="dot"></span><span id="ptsPillVal">0</span>&nbsp;pts</span>
    <button class="btn btn-ghost btn-sm" id="loginBtn">Connexion</button>
    <button class="btn btn-grad btn-sm" id="registerBtn">S'inscrire</button>
-   <button class="avatar" id="avatarBtn" aria-label="Mon profil">S</button>
+   <button class="avatar" id="avatarBtn" aria-label="Mon profil">S</button><button class="burger" id="burgerBtn" aria-label="Menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f4f6ff" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><i></i><b>+500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i><b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>Bonus du jour <b>+100 pts</b></span><span><i></i>Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span><span><i></i><b>+500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i><b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>Bonus du jour <b>+100 pts</b></span><span><i></i>Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span></div></div>
+<div class="mobile-menu" id="mobileMenu">
+ <a href="#partenaires">Partenaires</a><a href="#points">SOL Points</a><a href="#missions">Missions &amp; roue</a>
+ <a href="#classement">Classement</a><a href="#recompenses">Récompenses</a><a href="#communaute">Discord</a>
+ <div class="row"><button class="btn btn-ghost" data-auth="login">Connexion</button>
+ <button class="btn btn-grad" data-auth="register">S'inscrire · +500 pts</button></div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span><i></i>🎁 <b>500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i>🎡 <b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>⚡ Bonus du jour <b>+100 pts</b></span><span><i></i>👥 Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span><span><i></i>🎁 <b>500 SOL Points</b> à l'inscription</span><span><i></i>Code partenaire : <b>SOLANA</b></span><span><i></i>🎡 <b>Roue gratuite</b> chaque jour — jusqu'à 1 000 pts</span><span><i></i>⚡ Bonus du jour <b>+100 pts</b></span><span><i></i>👥 Parrainage : <b>+250 pts</b> par ami</span><span><i></i>Classement remis à zéro <b>chaque lundi</b></span><span><i></i>Rejoins <b>#gang-gang</b> sur Discord</span><span><i></i><b>18+</b> · Joue de manière responsable</span></div></div>
 <main id="top" class="wrap">
  <!-- HERO -->
- <div class="hero">
+ <div class="hero"><svg class="crystal cr1" viewBox="0 0 100 100" fill="none">
+<path d="M50 4 88 38 50 96 12 38Z" fill="url(#cg1)" fill-opacity=".32" stroke="url(#cg1)" stroke-width="2.5"/>
+<path d="M12 38h76M50 4 34 38l16 58M50 4l16 34-16 58" stroke="url(#cg1)" stroke-width="1.6" stroke-opacity=".8"/>
+<defs><linearGradient id="cg1" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#14f1c5"/><stop offset=".55" stop-color="#19d3ff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient></defs></svg><svg class="crystal cr2" viewBox="0 0 100 100" fill="none">
+<path d="M50 4 88 38 50 96 12 38Z" fill="url(#cg2)" fill-opacity=".32" stroke="url(#cg2)" stroke-width="2.5"/>
+<path d="M12 38h76M50 4 34 38l16 58M50 4l16 34-16 58" stroke="url(#cg2)" stroke-width="1.6" stroke-opacity=".8"/>
+<defs><linearGradient id="cg2" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#14f1c5"/><stop offset=".55" stop-color="#19d3ff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient></defs></svg><svg class="crystal cr3" viewBox="0 0 100 100" fill="none">
+<path d="M50 4 88 38 50 96 12 38Z" fill="url(#cg3)" fill-opacity=".32" stroke="url(#cg3)" stroke-width="2.5"/>
+<path d="M12 38h76M50 4 34 38l16 58M50 4l16 34-16 58" stroke="url(#cg3)" stroke-width="1.6" stroke-opacity=".8"/>
+<defs><linearGradient id="cg3" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#14f1c5"/><stop offset=".55" stop-color="#19d3ff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient></defs></svg><span class="spark" style="left:6%;top:210px;font-size:20px">✦</span><span class="spark" style="right:9%;top:430px;font-size:16px;color:#ff4ecd;animation-delay:-1.2s">✦</span><span class="spark" style="left:44%;top:120px;font-size:13px;animation-delay:-.6s">✦</span>
   <div>
    <span class="eyebrow"><span class="live"></span> Communauté francophone &amp; internationale · 5 en ligne sur Discord</span>
    <h1>Joue chez nos partenaires.<br>Gagne des <span class="g">SOL Points</span>.<br>Échange-les contre des <span class="sq">récompenses</span>.</h1>
@@ -381,12 +460,13 @@ section{position:relative}
    </div>
   </div>
   <div style="position:relative">
+   <div class="sol-coin"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M18 12h32l-7 9H11zM14 27h32l-7 9H7zM18 42h32l-7 9H11z" fill="#fff"/></svg></div>
    <div class="float-chip fc1"><span class="coin" style="background:linear-gradient(150deg,#ffc24b,#f59e0b)">★</span><span>+1 000 pts<small>Mission Gamdom</small></span></div>
    <div class="float-chip fc2"><span class="coin" style="background:var(--grad)">◎</span><span>Roue du jour<small>Jusqu'à 1 000 pts</small></span></div>
    <div class="float-chip fc3"><span class="coin" style="background:linear-gradient(150deg,#ff4ecd,#9945ff);color:#fff">VIP</span><span>Rôle Discord VIP<small>1 500 pts en boutique</small></span></div>
   <div class="hero-card" id="heroCard">
    <div class="hc-head"><small>MON SOLDE · SOL POINTS</small><span class="badge18">18+</span></div>
-   <div class="hc-bal"><span id="heroBal">0</span> <small>pts</small></div>
+   <div class="hc-bal"><span id="heroBal">0</span> <small>pts</small><span class="coin-ico"><svg width="16" height="16" viewBox="0 0 64 64"><path d="M18 12h32l-7 9H11zM14 27h32l-7 9H7zM18 42h32l-7 9H11z" fill="#fff"/></svg></span></div>
    <div class="hc-sub" id="heroSub">Crée ton compte et reçois <b style="color:var(--teal)">500 pts</b> de bienvenue.</div>
    <div class="level">
     <div class="row"><span id="lvlName">Niveau · Recrue</span><span id="lvlNext">500 pts → Gang</span></div>
@@ -936,6 +1016,8 @@ $("ageYes").onclick=()=>{sessionStorage.setItem("solana_age_ok","1");$("ageGate"
 $("ageNo").onclick=()=>{document.querySelector(".agegate .box").innerHTML='<span class="badge18" style="margin:0 auto 18px;width:64px;height:64px;font-size:20px;border-width:3px">18+</span><h2>Accès réservé aux 18+</h2><p>Reviens nous voir quand tu auras 18 ans. En attendant, prends soin de toi.</p>'};
 $("year").textContent=new Date().getFullYear();
 renderPartners();render();
+$("burgerBtn").onclick=()=>$("mobileMenu").classList.toggle("open");
+document.querySelectorAll("#mobileMenu a").forEach(a=>a.onclick=()=>$("mobileMenu").classList.remove("open"));
 
 /* ===== WOW v2 : particules, tilt, confettis, révélations, podium ===== */
 (function(){

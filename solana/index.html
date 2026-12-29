@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOLANA — Communauté, affiliation & SOL Points</title>
+<meta name="description" content="SOLANA — Communauté francophone & internationale autour de Solana. Partenaires affiliation, SOL Points, missions, classement et récompenses. 18+.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:title" content="SOLANA — Affiliation & SOL Points">
+<meta property="og:description" content="Communauté francophone & internationale autour de Solana. Partenaires, points, missions et récompenses. 18+.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M18 14h30l-6 8H12zM14 28h30l-6 8H8zM18 42h30l-6 8H12z' fill='%239945ff'/%3E%3C/svg%3E">
+<style>
+:root{
+ --bg:#07080d;--bg2:#0b0d16;--panel:#10131f;--panel2:#151927;--line:#232842;--line2:#2e3557;
+ --txt:#f4f6ff;--mut:#a7aec7;--dim:#737c99;--vio:#9945ff;--cyan:#19d3ff;--teal:#14f1c5;--red:#ff2453;--gold:#ffc24b;--pink:#ff4ecd;
+ --grad:linear-gradient(92deg,var(--teal),var(--cyan) 45%,var(--vio));
+ --r:18px;--shadow:0 18px 50px rgba(0,0,0,.45)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block}::selection{background:var(--vio);color:#fff}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(700px 420px at 12% -80px,rgba(20,241,197,.14),transparent 60%),
+ radial-gradient(820px 520px at 92% -60px,rgba(153,69,255,.20),transparent 62%),
+ radial-gradient(640px 480px at 55% 115%,rgba(255,36,83,.08),transparent 60%)}
+main,header.top,footer{position:relative;z-index:1}
+/* ---------- top bar ---------- */
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,8,13,.82);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em;font-size:19px;white-space:nowrap}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--bg2);border:1px solid var(--line2);display:grid;place-items:center}
+.logo b{font-weight:900}.logo .sq{background:linear-gradient(180deg,#ff3b63,#e0113f);border-radius:4px;padding:0 3px;margin:0 1px;box-shadow:0 4px 14px rgba(255,36,83,.35)}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{padding:8px 12px;border-radius:10px;color:var(--mut);font-weight:600;font-size:14.5px}
+nav.main a:hover{color:#fff;background:var(--panel2)}
+.topact{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pts-pill{display:none;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line2);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.pts-pill.on{display:flex}.pts-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--grad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid transparent;transition:.18s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-grad{background:var(--grad);color:#06121a;box-shadow:0 10px 28px rgba(25,211,255,.25)}
+.btn-grad:hover{filter:brightness(1.1)}
+.btn-ghost{background:var(--panel2);border-color:var(--line2);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--vio)}
+.btn-red{background:linear-gradient(180deg,#ff3b63,#e0113f);color:#fff;box-shadow:0 10px 28px rgba(255,36,83,.3)}
+.btn-sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#06121a;font-weight:900;display:none;place-items:center;font-size:15px}
+.avatar.on{display:grid}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--mut)}
+.eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(20,241,197,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-.02em;font-weight:900;margin:20px 0 16px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .sq{background:linear-gradient(180deg,#ff3b63,#e0113f);border-radius:8px;padding:0 .12em;color:#fff}
+.lead{color:var(--mut);font-size:18px;max-width:56ch}
+.hero-cta{display:flex;gap:12px;margin:28px 0 22px;flex-wrap:wrap}
+.hero-cta .btn{padding:15px 26px;font-size:16px;border-radius:15px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:13.5px;font-weight:600}
+.trust span{display:flex;align-items:center;gap:7px}
+.hero-card{background:linear-gradient(160deg,#171b2e,#0c0e18 60%);border:1px solid var(--line2);border-radius:26px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(153,69,255,.35),transparent);pointer-events:none}
+.hc-head{display:flex;justify-content:space-between;align-items:center;position:relative}
+.hc-head small{color:var(--dim);font-weight:700;letter-spacing:.12em;font-size:11px}
+.badge18{border:2px solid var(--red);color:#fff;font-weight:900;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:14px;background:rgba(255,36,83,.12)}
+.hc-bal{font-size:46px;font-weight:900;letter-spacing:-.02em;margin:10px 0 2px;position:relative}
+.hc-bal small{font-size:16px;color:var(--mut);font-weight:700}
+.hc-sub{color:var(--mut);font-size:14px;position:relative}
+.level{margin:20px 0 6px;position:relative}
+.level .row{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:#0a0c15;border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;position:relative}
+.hc-grid div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.hc-grid b{display:block;font-size:18px}.hc-grid span{font-size:11.5px;color:var(--dim);font-weight:700;letter-spacing:.06em}
+.hc-card-btn{width:100%;margin-top:16px;position:relative}
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stat b{font-size:28px;font-weight:900;display:block;letter-spacing:-.01em}
+.stat span{color:var(--mut);font-size:13.5px;font-weight:600}
+/* ---------- sections ---------- */
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;letter-spacing:-.02em}
+.sec-head p{color:var(--mut);max-width:62ch;margin-top:6px}
+.sec-head .sp{flex:1}
+.kicker{color:var(--cyan);font-weight:900;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+/* filters */
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.chip{padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font-weight:700;font-size:14px;color:var(--mut)}
+.chip.on{background:var(--grad);color:#06121a;border-color:transparent}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;min-width:210px}
+.search input{background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:14px;width:100%}
+/* partner cards */
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pcard{background:linear-gradient(165deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:.2s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--line2)}
+.pcard.featured{border-color:rgba(153,69,255,.55);background:linear-gradient(165deg,#1d1736,#100f1e 60%)}
+.pcard .ribbon{position:absolute;top:16px;right:-34px;transform:rotate(38deg);background:linear-gradient(90deg,var(--red),var(--pink));color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;padding:5px 42px}
+.p-top{display:flex;align-items:center;gap:14px}
+.p-logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;flex:none;border:1px solid rgba(255,255,255,.14)}
+.p-top h3{font-size:20px;font-weight:900}
+.p-top .cat{color:var(--dim);font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.stars span{color:var(--dim);letter-spacing:0;font-weight:700}
+.p-bonus{background:rgba(20,241,197,.07);border:1px dashed rgba(20,241,197,.4);border-radius:14px;padding:13px 15px}
+.p-bonus b{color:var(--teal);font-size:17px;display:block}
+.p-bonus span{color:var(--mut);font-size:13px}
+.p-feats{list-style:none;display:grid;gap:7px;color:var(--mut);font-size:14px}
+.p-feats li{display:flex;gap:9px;align-items:flex-start}
+.p-feats svg{flex:none;margin-top:3px}
+.p-foot{margin-top:auto;display:grid;gap:10px}
+.code-row{display:flex;gap:8px}
+.code{flex:1;white-space:nowrap;background:#0a0c15;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.04em;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;color:var(--cyan)}
+.p-foot .btn{width:100%;padding:14px}
+.p-note{text-align:center;color:var(--dim);font-size:12px}
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .n{width:42px;height:42px;border-radius:13px;background:var(--grad);color:#06121a;font-weight:900;display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}.step p{color:var(--mut);font-size:14.5px}
+/* two-col blocks */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{font-size:20px;font-weight:900;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+/* missions */
+.mission{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.mission:last-child{border-bottom:0}
+.m-ico{width:46px;height:46px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+.mission .tx{flex:1;min-width:0}.mission b{display:block;font-size:15px}.mission span{color:var(--dim);font-size:13px}
+.m-pts{font-weight:900;color:var(--teal);white-space:nowrap}
+/* wheel */
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wheel-box{position:relative;width:min(280px,78vw);aspect-ratio:1}
+.wheel{width:100%;height:100%;border-radius:50%;border:10px solid #1a1f33;box-shadow:var(--shadow),inset 0 0 0 2px var(--line2);transition:transform 4.2s cubic-bezier(.12,.8,.08,1);position:relative;
+ background:conic-gradient(#9945ff 0 45deg,#141830 45deg 90deg,#19d3ff 90deg 135deg,#141830 135deg 180deg,#ff2453 180deg 225deg,#141830 225deg 270deg,#14f1c5 270deg 315deg,#141830 315deg 360deg)}
+.wheel span{position:absolute;left:50%;top:50%;font-weight:900;font-size:15px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);transform-origin:0 0}
+.wheel-hub{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.08em;z-index:2}
+.wheel-pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:22px solid var(--gold);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+/* leaderboard */
+.lb-row{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:14px}
+.lb-row:nth-child(odd){background:rgba(255,255,255,.025)}
+.lb-row.me{background:rgba(153,69,255,.14);border:1px solid rgba(153,69,255,.45)}
+.rank{width:34px;height:34px;border-radius:11px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:900;flex:none}
+.rank.r1{background:linear-gradient(180deg,#ffd76e,#f5a623);color:#3a2400;border:0}
+.rank.r2{background:linear-gradient(180deg,#e8edf7,#aeb9cf);color:#22293c;border:0}
+.rank.r3{background:linear-gradient(180deg,#f0b083,#c47a3d);color:#331c05;border:0}
+.lb-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#06121a;flex:none}
+.lb-row .who{flex:1;min-width:0}.lb-row .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row .who span{color:var(--dim);font-size:12.5px;font-weight:600}
+.lb-pts{font-weight:900}.lb-pts small{color:var(--dim);font-weight:700}
+.countdown{display:flex;gap:8px}
+.countdown div{background:#0a0c15;border:1px solid var(--line2);border-radius:12px;padding:8px 0;width:58px;text-align:center}
+.countdown b{display:block;font-size:20px}.countdown span{font-size:10px;color:var(--dim);font-weight:800;letter-spacing:.1em}
+/* rewards */
+.rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reward{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.reward .art{height:96px;border-radius:15px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}
+.reward h3{font-size:16.5px}.reward p{color:var(--mut);font-size:13.5px;flex:1}
+.reward .cost{font-weight:900;color:var(--gold)}
+.reward .btn{width:100%}
+/* referral + discord */
+.ref-link{display:flex;gap:8px;margin:14px 0}
+.ref-link input{flex:1;background:#0a0c15;border:1px solid var(--line2);border-radius:12px;color:var(--cyan);padding:12px 14px;font:inherit;font-size:14px;min-width:0}
+.ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.ref-stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 6px}
+.ref-stats b{display:block;font-size:20px}.ref-stats span{font-size:11.5px;color:var(--dim);font-weight:700}
+.chan{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:9px}
+.chan .hash{color:var(--dim);font-weight:900;font-size:18px}
+.chan b{flex:1}.chan span{color:var(--mut);font-size:13px}
+/* faq */
+.faq{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:18px 20px;font-weight:800;font-size:15.5px}
+.faq .a{display:none;padding:0 20px 18px;color:var(--mut);font-size:14.5px}
+.faq.open .a{display:block}.faq .chev{transition:.2s;color:var(--dim);flex:none}.faq.open .chev{transform:rotate(180deg)}
+/* responsible */
+.rg{background:linear-gradient(160deg,rgba(255,36,83,.10),var(--panel) 55%);border:1px solid rgba(255,36,83,.4);border-radius:22px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.rg h3{font-size:20px;margin-bottom:8px}.rg p{color:var(--mut);font-size:14.5px;max-width:75ch}
+.rg ul{color:var(--mut);font-size:14px;margin:12px 0 0 18px;display:grid;gap:5px}
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 110px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot h4{font-size:13px;letter-spacing:.12em;color:var(--dim);margin-bottom:14px}
+.foot a{display:block;color:var(--mut);padding:4px 0;font-size:14.5px}.foot a:hover{color:#fff}
+.foot p{color:var(--dim);font-size:13.5px;margin-top:12px;max-width:42ch}
+.legal{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;display:grid;gap:8px}
+/* mobile bottom nav */
+.bottomnav{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:rgba(16,19,31,.92);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:20px;padding:8px;box-shadow:var(--shadow)}
+.bottomnav a,.bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;color:var(--mut);font-size:11px;font-weight:800}
+.bottomnav a.on{color:#fff;background:var(--panel2)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(3,4,8,.78);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:18px}
+.overlay.open{display:grid}
+.modal{width:min(440px,100%);background:linear-gradient(170deg,#171b2e,#0d0f1a);border:1px solid var(--line2);border-radius:24px;padding:30px;box-shadow:var(--shadow);max-height:92dvh;overflow:auto;position:relative}
+.modal .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:11px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--mut)}
+.modal h3{font-size:24px;font-weight:900}
+.modal .sub{color:var(--mut);font-size:14px;margin:6px 0 20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#0a0c15;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:20px}
+.tabs button{padding:11px;border-radius:10px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:var(--grad);color:#06121a}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:7px}
+.field input{width:100%;background:#0a0c15;border:1px solid var(--line2);border-radius:13px;padding:14px 15px;color:var(--txt);font:inherit;outline:0}
+.field input:focus{border-color:var(--vio)}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--mut);font-size:13px;margin:6px 0 18px}
+.check input{width:18px;height:18px;margin-top:1px;accent-color:var(--vio);flex:none}
+.modal .btn{width:100%;padding:15px;font-size:16px}
+.form-err{display:none;background:rgba(255,36,83,.12);border:1px solid rgba(255,36,83,.5);color:#ffb3c2;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.form-err.on{display:block}
+.welcome-pts{background:rgba(20,241,197,.08);border:1px dashed rgba(20,241,197,.45);border-radius:13px;padding:12px 15px;text-align:center;font-weight:800;color:var(--teal);margin-bottom:16px;font-size:14px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;font-weight:800;margin:18px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.discord-btn{width:100%;padding:14px;border-radius:13px;background:#5865f2;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+/* profile drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:#0d0f1a;border-left:1px solid var(--line2);z-index:110;transform:translateX(105%);transition:.3s cubic-bezier(.2,.8,.2,1);padding:26px;overflow:auto;box-shadow:var(--shadow)}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(3,4,8,.6);z-index:105;display:none}.scrim.open{display:block}
+.hist{display:grid;gap:0;margin-top:8px}
+.hist div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist span{color:var(--mut)}.hist b.pos{color:var(--teal)}.hist b.neg{color:var(--red)}
+/* toast + age gate */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#171b2e;border:1px solid var(--line2);color:#fff;font-weight:700;font-size:14.5px;padding:14px 20px;border-radius:15px;box-shadow:var(--shadow);z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,480px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.agegate{position:fixed;inset:0;z-index:300;background:rgba(3,4,8,.92);backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}
+.agegate.open{display:grid}
+.agegate .box{width:min(460px,100%);text-align:center;background:linear-gradient(170deg,#171b2e,#0d0f1a);border:1px solid var(--line2);border-radius:26px;padding:38px 30px}
+.agegate .badge18{margin:0 auto 18px;width:64px;height:64px;font-size:20px;border-width:3px}
+.agegate h2{font-size:26px;font-weight:900;margin-bottom:10px}
+.agegate p{color:var(--mut);font-size:14.5px;margin-bottom:24px}
+.agegate .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agegate .btn{padding:15px}
+@media(max-width:1020px){
+ .hero{grid-template-columns:1fr;padding-top:40px}
+ .partners{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+ .rewards{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}
+ nav.main{display:none}.foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 32px)}
+ .partners,.steps,.rewards{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .bottomnav{display:flex}
+ .topact .btn-ghost{display:none}
+ .search{margin-left:0;width:100%}
+ .rg{flex-direction:column}
+ .foot{grid-template-columns:1fr}
+ .hero-cta .btn{flex:1}
+ section{padding-top:42px}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="top">
+ <div class="wrap topin">
+  <a class="logo" href="#top" aria-label="SOLANA accueil">
+   <span class="mark"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M18 12h32l-7 9H11zM14 27h32l-7 9H7zM18 42h32l-7 9H11z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#14f1c5"/><stop offset=".5" stop-color="#19d3ff"/><stop offset="1" stop-color="#9945ff"/></linearGradient></defs></svg></span>
+   <b>S<span class="sq">O</span>L<span class="sq">A</span>N<span class="sq">A</span></b>
+  </a>
+  <nav class="main">
+   <a href="#partenaires">Partenaires</a><a href="#points">SOL Points</a><a href="#missions">Missions</a>
+   <a href="#classement">Classement</a><a href="#recompenses">Récompenses</a><a href="#communaute">Discord</a>
+  </nav>
+  <div class="topact">
+   <span class="pts-pill" id="ptsPill"><span class="dot"></span><span id="ptsPillVal">0</span>&nbsp;pts</span>
+   <button class="btn btn-ghost btn-sm" id="loginBtn">Connexion</button>
+   <button class="btn btn-grad btn-sm" id="registerBtn">S'inscrire</button>
+   <button class="avatar" id="avatarBtn" aria-label="Mon profil">S</button>
+  </div>
+ </div>
+</header>
+
+<main id="top" class="wrap">
+ <!-- HERO -->
+ <div class="hero">
+  <div>
+   <span class="eyebrow"><span class="live"></span> Communauté francophone &amp; internationale · 5 en ligne sur Discord</span>
+   <h1>Joue chez nos partenaires.<br>Gagne des <span class="g">SOL Points</span>.<br>Échange-les contre des <span class="sq">récompenses</span>.</h1>
+   <p class="lead">S<span style="font-weight:900">OLANA</span>, c'est la communauté autour de Solana : offres d'affiliation vérifiées par la team, points à chaque action, missions, classement hebdomadaire et récompenses — le tout relié à notre Discord <b>#gang-gang</b>.</p>
+   <div class="hero-cta">
+    <button class="btn btn-grad" data-auth="register">Créer mon compte · +500 pts</button>
+    <a class="btn btn-ghost" href="#partenaires">Voir les partenaires</a>
+   </div>
+   <div class="trust">
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14f1c5" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Liens d'affiliation officiels</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14f1c5" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Points gratuits, aucun dépôt requis</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff2453" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg> 18+ · Jeu responsable</span>
+   </div>
+  </div>
+  <div class="hero-card">
+   <div class="hc-head"><small>MON SOLDE · SOL POINTS</small><span class="badge18">18+</span></div>
+   <div class="hc-bal"><span id="heroBal">0</span> <small>pts</small></div>
+   <div class="hc-sub" id="heroSub">Crée ton compte et reçois <b style="color:var(--teal)">500 pts</b> de bienvenue.</div>
+   <div class="level">
+    <div class="row"><span id="lvlName">Niveau · Recrue</span><span id="lvlNext">500 pts → Gang</span></div>
+    <div class="bar"><i id="lvlBar"></i></div>
+   </div>
+   <div class="hc-grid">
+    <div><b id="hcMissions">0/6</b><span>MISSIONS</span></div>
+    <div><b id="hcRank">—</b><span>CLASSEMENT</span></div>
+    <div><b id="hcRefs">0</b><span>FILLEULS</span></div>
+   </div>
+   <button class="btn btn-red hc-card-btn" id="dailyBtn">Réclamer mon bonus du jour</button>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><b data-count="8">0</b><span>Membres Discord (ça grandit)</span></div>
+  <div class="stat"><b data-count="6">0</b><span>Offres partenaires</span></div>
+  <div class="stat"><b><span data-count="12500">0</span></b><span>SOL Points distribués / semaine</span></div>
+  <div class="stat"><b>24/7</b><span>Communauté #gang-gang</span></div>
+ </div>
+
+ <!-- PARTNERS -->
+ <section id="partenaires">
+  <div class="sec-head">
+   <div><div class="kicker">Affiliation</div><h2>Nos partenaires</h2>
+   <p>Inscris-toi via nos liens officiels, utilise le code <b style="color:var(--cyan)">SOLANA</b> et gagne des SOL Points en plus des bonus du partenaire. Les offres exactes sont confirmées sur le site du partenaire avant tout dépôt.</p></div>
+  </div>
+  <div class="filters" id="filters">
+   <button class="chip on" data-f="all">Tous</button>
+   <button class="chip" data-f="casino">Casino</button>
+   <button class="chip" data-f="sport">Paris sportifs</button>
+   <button class="chip" data-f="crypto">Crypto</button>
+   <button class="chip" data-f="poker">Poker</button>
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737c99" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pSearch" type="search" placeholder="Rechercher un partenaire…"></label>
+  </div>
+  <div class="partners" id="partnersGrid"></div>
+  <p style="color:var(--dim);font-size:13px;margin-top:16px">Transparence : SOLANA peut recevoir une commission d'affiliation quand tu t'inscris via ces liens, sans coût supplémentaire pour toi. Vérifie toujours que le jeu en ligne est légal dans ta région et que tu as 18 ans ou plus.</p>
+ </section>
+
+ <!-- HOW POINTS WORK -->
+ <section id="points">
+  <div class="sec-head"><div><div class="kicker">SOL Points</div><h2>Comment ça marche</h2>
+  <p>Les SOL Points sont la monnaie de la communauté. Ils ne s'achètent pas et ne se retirent pas en argent : ils s'échangent contre des récompenses dans la boutique.</p></div></div>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3>Crée ton compte</h3><p>Inscription gratuite en 30 secondes. Tu démarres avec <b>500 pts</b> de bienvenue.</p></div>
+   <div class="step"><div class="n">2</div><h3>Choisis un partenaire</h3><p>Inscris-toi via notre lien officiel avec le code <b>SOLANA</b> pour débloquer l'offre.</p></div>
+   <div class="step"><div class="n">3</div><h3>Complète des missions</h3><p>Bonus du jour, roue, Discord, parrainage… chaque action rapporte des points.</p></div>
+   <div class="step"><div class="n">4</div><h3>Échange tes points</h3><p>Free spins, rôles Discord VIP, tickets de tombola et plus dans la boutique.</p></div>
+  </div>
+ </section>
+
+ <!-- MISSIONS + WHEEL -->
+ <section id="missions">
+  <div class="sec-head"><div><div class="kicker">Gagner des points</div><h2>Missions &amp; roue du jour</h2></div></div>
+  <div class="duo">
+   <div class="panel">
+    <h3>Missions</h3><p class="sub">Complète-les, réclame tes points. Une fois par compte sauf mention contraire.</p>
+    <div id="missionsList"></div>
+   </div>
+   <div class="panel">
+    <h3>Roue SOLANA</h3><p class="sub">Un tour gratuit par jour. Jusqu'à <b style="color:var(--gold)">1 000 pts</b>.</p>
+    <div class="wheel-wrap">
+     <div class="wheel-box"><div class="wheel-pin"></div><div class="wheel" id="wheel"></div><div class="wheel-hub">SOLANA</div></div>
+     <button class="btn btn-grad" id="spinBtn" style="padding:14px 34px">Tourner la roue</button>
+     <span style="color:var(--dim);font-size:13px" id="spinNote">Connecte-toi pour jouer.</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- LEADERBOARD + REFERRAL -->
+ <section id="classement">
+  <div class="sec-head">
+   <div><div class="kicker">Course hebdomadaire</div><h2>Classement SOL Points</h2>
+   <p>Le top 3 de la semaine gagne des points bonus et le rôle Discord <b>Champion SOLANA</b>. Remise à zéro chaque lundi.</p></div>
+   <div class="sp"></div>
+   <div class="countdown" id="countdown">
+    <div><b id="cdD">0</b><span>JOURS</span></div><div><b id="cdH">0</b><span>HEURES</span></div>
+    <div><b id="cdM">0</b><span>MIN</span></div><div><b id="cdS">0</b><span>SEC</span></div>
+   </div>
+  </div>
+  <div class="duo">
+   <div class="panel"><h3>Top de la semaine</h3><p class="sub">Points gagnés cette semaine, missions et roue incluses.</p><div id="lbList"></div></div>
+   <div class="panel" id="parrainage">
+    <h3>Parrainage</h3><p class="sub">Invite tes amis : <b style="color:var(--teal)">+250 pts</b> pour toi et <b style="color:var(--teal)">+250 pts</b> pour ton filleul à son inscription.</p>
+    <div class="ref-link"><input id="refInput" readonly value="Connecte-toi pour obtenir ton lien"><button class="btn btn-grad btn-sm" id="refCopy" style="padding:12px 18px">Copier</button></div>
+    <div class="ref-stats">
+     <div><b id="refCount">0</b><span>FILLEULS</span></div>
+     <div><b id="refEarned">0</b><span>PTS GAGNÉS</span></div>
+     <div><b>250</b><span>PTS / AMI</span></div>
+    </div>
+    <p style="color:var(--mut);font-size:13.5px;margin-top:16px">Partage ton lien dans <b>#gang-gang</b> ou à tes amis. Un seul compte par personne — les comptes multiples sont retirés du classement.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- REWARDS -->
+ <section id="recompenses">
+  <div class="sec-head"><div><div class="kicker">Boutique</div><h2>Récompenses</h2>
+  <p>Échange tes SOL Points. Les récompenses sont livrées par la team sur Discord (ouvre un ticket avec ton pseudo).</p></div></div>
+  <div class="rewards" id="rewardsGrid"></div>
+ </section>
+
+ <!-- COMMUNITY -->
+ <section id="communaute">
+  <div class="sec-head"><div><div class="kicker">Discord</div><h2>La communauté SOLANA</h2>
+  <p>Communauté francophone &amp; internationale autour de Solana. C'est là que tout se passe : offres, résultats, entraide et vocal <b>GANG</b>.</p></div></div>
+  <div class="duo">
+   <div class="panel">
+    <h3>Nos salons</h3><p class="sub">Rejoins le serveur et présente-toi dans #gang-gang.</p>
+    <div class="chan"><span class="hash">#</span><b>solana-hub</b><span>Actus &amp; discussions Solana</span></div>
+    <div class="chan"><span class="hash">#</span><b>gang-gang</b><span>Le salon principal de la commu</span></div>
+    <div class="chan"><span class="hash">#</span><b>affiliation-gamdom</b><span>Offres &amp; codes partenaires</span></div>
+    <div class="chan"><span class="hash">#</span><b>liens-utiles</b><span>Tous les liens officiels</span></div>
+    <div class="chan"><span class="hash">♪</span><b>GANG</b><span>Salon vocal</span></div>
+    <button class="discord-btn" id="discordJoin" style="margin-top:8px">
+     <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.3 2.2 15.6 15.6 0 0 0-14 0A18 18 0 0 1 9.8 3.4L9.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 .2 18.1a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.6 0l.5.4a12.9 12.9 0 0 1-2 1l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-2.5-13.7ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+     Rejoindre le Discord SOLANA
+    </button>
+   </div>
+   <div class="panel">
+    <h3>Questions fréquentes</h3><p class="sub">Tout ce qu'il faut savoir avant de commencer.</p>
+    <div id="faqList"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- RESPONSIBLE -->
+ <section>
+  <div class="rg">
+   <span class="badge18" style="width:58px;height:58px;font-size:18px;flex:none">18+</span>
+   <div>
+    <h3>Jeu responsable</h3>
+    <p>SOLANA est un site d'affiliation et de communauté, pas un casino : nous ne prenons aucun pari et ne gardons aucun dépôt. Le jeu d'argent comporte des risques — perte d'argent, dépendance. Ne joue jamais plus que ce que tu peux te permettre de perdre, et jamais pour te refaire.</p>
+    <ul>
+     <li>Réservé aux 18 ans et plus. Vérifie la légalité du jeu en ligne dans ta province / ton pays.</li>
+     <li>Fixe-toi un budget et une limite de temps avant de jouer chez un partenaire.</li>
+     <li>Besoin d'aide au Québec : Jeu : aide et référence — <b>1 800 461-0140</b> (gratuit, confidentiel, 24/7).</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <a class="logo" href="#top"><span class="mark"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M18 12h32l-7 9H11zM14 27h32l-7 9H7zM18 42h32l-7 9H11z" fill="#9945ff"/></svg></span><b>S<span class="sq">O</span>L<span class="sq">A</span>N<span class="sq">A</span></b></a>
+    <p>Communauté francophone &amp; internationale autour de Solana. Affiliation, SOL Points et récompenses.</p>
+   </div>
+   <div><h4>SITE</h4><a href="#partenaires">Partenaires</a><a href="#points">SOL Points</a><a href="#missions">Missions</a><a href="#recompenses">Récompenses</a></div>
+   <div><h4>COMMUNAUTÉ</h4><a href="#communaute">Discord</a><a href="#classement">Classement</a><a href="#parrainage">Parrainage</a><a href="#communaute">#liens-utiles</a></div>
+   <div><h4>INFOS</h4><a href="#" data-legal="terms">Conditions d'utilisation</a><a href="#" data-legal="privacy">Confidentialité</a><a href="#" data-legal="affiliate">Transparence affiliation</a><a href="#" data-legal="rg">Jeu responsable</a></div>
+  </div>
+  <div class="legal">
+   <span>© <span id="year"></span> SOLANA — Site d'affiliation indépendant. Non affilié à Solana Labs ni à la Solana Foundation. Les marques des partenaires appartiennent à leurs propriétaires.</span>
+   <span>Les bonus affichés sont des exemples d'offres partenaires à confirmer sur le site du partenaire ; conditions, mise et restrictions s'appliquent. Les SOL Points n'ont aucune valeur monétaire et ne peuvent pas être retirés en argent.</span>
+   <span><b>18+</b> · Jouez de manière responsable. Si le jeu n'est plus un plaisir, arrêtez et demandez de l'aide : 1 800 461-0140.</span>
+  </div>
+ </div>
+</footer>
+
+<nav class="bottomnav" aria-label="Navigation mobile">
+ <a href="#partenaires" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Offres</a>
+ <a href="#missions"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Missions</a>
+ <a href="#classement"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Top</a>
+ <a href="#recompenses"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8Zm0 0s4 0 4-2.5S12 3 12 8Z"/></svg>Cadeaux</a>
+ <button id="bottomAccount"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Compte</button>
+</nav>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="x" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h3 id="authTitle">Bienvenue sur SOLANA</h3>
+  <p class="sub" id="authSub">Ton compte SOL Points, tes missions et tes récompenses au même endroit.</p>
+  <div class="tabs"><button id="tabLogin">Connexion</button><button id="tabRegister" class="on">Inscription</button></div>
+  <div class="welcome-pts" id="welcomePts">+500 SOL Points offerts à l'inscription</div>
+  <div class="form-err" id="authErr"></div>
+  <form id="authForm" novalidate>
+   <div class="field" id="nameField"><label for="fName">Pseudo</label><input id="fName" autocomplete="username" placeholder="Ex. GangGangQc" maxlength="24"></div>
+   <div class="field"><label for="fEmail">Courriel</label><input id="fEmail" type="email" autocomplete="email" placeholder="toi@exemple.com"></div>
+   <div class="field"><label for="fPass">Mot de passe</label><input id="fPass" type="password" autocomplete="current-password" placeholder="8 caractères minimum"></div>
+   <div class="field" id="refField"><label for="fRef">Code de parrainage (optionnel)</label><input id="fRef" placeholder="SOLANA-XXXX"></div>
+   <label class="check" id="ageCheckWrap"><input type="checkbox" id="fAge"><span>Je confirme avoir <b>18 ans ou plus</b> et j'accepte les conditions d'utilisation et la politique de confidentialité.</span></label>
+   <button class="btn btn-grad" type="submit" id="authSubmit">Créer mon compte</button>
+  </form>
+  <div class="divider">OU</div>
+  <button class="discord-btn" id="discordAuth">
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.3 2.2 15.6 15.6 0 0 0-14 0A18 18 0 0 1 9.8 3.4L9.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 .2 18.1a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.6 0l.5.4a12.9 12.9 0 0 1-2 1l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-2.5-13.7ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+   Continuer avec Discord
+  </button>
+  <p style="color:var(--dim);font-size:12px;text-align:center;margin-top:16px">Front-end de démonstration : le compte est gardé dans ce navigateur en attendant le branchement du serveur. N'utilise pas un mot de passe important.</p>
+ </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div class="overlay" id="legalOverlay" role="dialog" aria-modal="true">
+ <div class="modal" style="width:min(560px,100%)">
+  <button class="x" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h3 id="legalTitle"></h3><div id="legalBody" style="color:var(--mut);font-size:14.5px;display:grid;gap:12px;margin-top:14px"></div>
+ </div>
+</div>
+
+<!-- PROFILE DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mon profil">
+ <div style="display:flex;align-items:center;gap:14px">
+  <span class="avatar on" id="drawerAvatar" style="width:54px;height:54px;font-size:21px">S</span>
+  <div style="flex:1;min-width:0"><b id="drawerName" style="font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</b>
+  <span id="drawerLevel" style="color:var(--mut);font-size:13px">Niveau Recrue</span></div>
+  <button class="x" id="drawerClose" style="width:36px;height:36px;border-radius:11px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--mut)" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="hero-card" style="margin-top:22px;padding:20px">
+  <small style="color:var(--dim);font-weight:700;letter-spacing:.12em;font-size:11px">SOLDE SOL POINTS</small>
+  <div class="hc-bal" style="font-size:38px"><span id="drawerBal">0</span> <small>pts</small></div>
+  <div class="level"><div class="row"><span id="drawerLvlName">Recrue</span><span id="drawerLvlNext"></span></div>
+  <div class="bar"><i id="drawerBar"></i></div></div>
+ </div>
+ <h3 style="margin:26px 0 4px;font-size:17px">Historique des points</h3>
+ <div class="hist" id="histList"></div>
+ <button class="btn btn-ghost" id="logoutBtn" style="width:100%;margin-top:26px">Se déconnecter</button>
+</aside>
+
+<!-- AGE GATE -->
+<div class="agegate" id="ageGate" role="dialog" aria-modal="true">
+ <div class="box">
+  <span class="badge18">18+</span>
+  <h2>Tu as 18 ans ou plus ?</h2>
+  <p>SOLANA présente des offres d'affiliation liées aux jeux d'argent. L'accès est réservé aux personnes majeures, là où c'est légal. Joue de manière responsable.</p>
+  <div class="row">
+   <button class="btn btn-grad" id="ageYes">Oui, j'ai 18+</button>
+   <button class="btn btn-ghost" id="ageNo">Non</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   SOLANA — front-end seulement (aucun serveur pour l'instant)
+   >>> À BRANCHER PAR YANNICK <<<
+   1) Remplace chaque "url" par ton vrai lien d'affiliation.
+   2) DISCORD_INVITE = ton lien d'invitation Discord permanent.
+   3) Ajuste bonus / codes / points ci-dessous, tout le site suit.
+   ============================================================ */
+const DISCORD_INVITE = ""; // ex. "https://discord.gg/xxxxxxx"
+const PARTNERS = [
+ {id:"gamdom", name:"Gamdom", cat:"casino", catLabel:"Casino · Crypto", featured:true, logo:"G", color:"linear-gradient(150deg,#9945ff,#5b21b6)",
+  bonus:"Bonus de bienvenue SOLANA", bonusSub:"Offre exacte à confirmer sur Gamdom via #affiliation-gamdom",
+  feats:["Notre partenaire officiel du Discord","Dépôts crypto rapides","Slots, live casino et originaux"], code:"SOLANA", url:"", pts:1000, rating:"4.8"},
+ {id:"gamdom-sport", name:"Gamdom Sports", cat:"sport", catLabel:"Paris sportifs", logo:"GS", color:"linear-gradient(150deg,#19d3ff,#0369a1)",
+  bonus:"Paris sportifs via le même compte", bonusSub:"Cotes et promos à confirmer sur le site du partenaire",
+  feats:["Sports majeurs et e-sport","Même code promo SOLANA","Retraits crypto"], code:"SOLANA", url:"", pts:750, rating:"4.6"},
+ {id:"partner-crypto", name:"Partenaire Crypto", cat:"crypto", catLabel:"Casino crypto", logo:"◎", color:"linear-gradient(150deg,#14f1c5,#0f766e)",
+  bonus:"Emplacement partenaire — bientôt", bonusSub:"La team négocie l'offre. Annonce dans #annonces.",
+  feats:["Dépôt en SOL accepté","Bonus sans wager visé","Support FR recherché"], code:"SOLANA", url:"", pts:750, rating:"—"},
+ {id:"partner-casino", name:"Partenaire Casino", cat:"casino", catLabel:"Casino en ligne", logo:"♠", color:"linear-gradient(150deg,#ff2453,#9f1239)",
+  bonus:"Emplacement partenaire — bientôt", bonusSub:"Free spins de bienvenue visés pour la commu.",
+  feats:["Slots des gros studios","Tournois communautaires","Cashback hebdo visé"], code:"SOLANA", url:"", pts:500, rating:"—"},
+ {id:"partner-poker", name:"Partenaire Poker", cat:"poker", catLabel:"Poker", logo:"A", color:"linear-gradient(150deg,#ffc24b,#b45309)",
+  bonus:"Emplacement partenaire — bientôt", bonusSub:"Freeroll privé SOLANA visé chaque semaine.",
+  feats:["Freerolls communautaires","Cash game et tournois","Classement poker Discord"], code:"SOLANA", url:"", pts:500, rating:"—"},
+ {id:"partner-sport", name:"Partenaire Sport", cat:"sport", catLabel:"Paris sportifs", logo:"S", color:"linear-gradient(150deg,#ff4ecd,#86198f)",
+  bonus:"Emplacement partenaire — bientôt", bonusSub:"Boost de cotes spécial gang-gang visé.",
+  feats:["Paris combinés boostés","Live betting","Promos matchs du samedi"], code:"SOLANA", url:"", pts:500, rating:"—"},
+];
+const MISSIONS = [
+ {id:"welcome", icon:"gift", title:"Créer ton compte SOLANA", sub:"Bonus de bienvenue automatique", pts:500, auto:true},
+ {id:"discord", icon:"chat", title:"Rejoindre le Discord", sub:"Présente-toi dans #gang-gang", pts:300},
+ {id:"partner", icon:"card", title:"S'inscrire chez un partenaire", sub:"Via un lien officiel avec le code SOLANA", pts:1000},
+ {id:"daily3", icon:"cal", title:"Bonus du jour × 3 jours", sub:"Réclame ton bonus 3 jours différents", pts:450},
+ {id:"refer", icon:"users", title:"Parrainer un ami", sub:"Ton filleul crée son compte avec ton lien", pts:250},
+ {id:"wheel", icon:"target", title:"Tourner la roue SOLANA", sub:"Premier tour de roue", pts:150},
+];
+const REWARDS = [
+ {id:"spins", name:"20 Free Spins", desc:"Chez le partenaire du moment, livrés via Discord.", cost:2000, art:"linear-gradient(150deg,#9945ff,#312e81)", sym:"♠"},
+ {id:"vip", name:"Rôle Discord VIP", desc:"Rôle VIP + salon privé pendant 30 jours.", cost:1500, art:"linear-gradient(150deg,#ffc24b,#92400e)", sym:"★"},
+ {id:"ticket", name:"Ticket tombola", desc:"1 participation au tirage hebdomadaire de la commu.", cost:500, art:"linear-gradient(150deg,#ff2453,#881337)", sym:"◈"},
+ {id:"boost", name:"Boost de points ×2", desc:"Tes points de missions doublés pendant 7 jours.", cost:3000, art:"linear-gradient(150deg,#14f1c5,#134e4a)", sym:"×2"},
+];
+const FAQ = [
+ ["C'est quoi les SOL Points ?","La monnaie de la communauté SOLANA. Tu en gagnes avec les missions, la roue, le bonus du jour et le parrainage, puis tu les échanges contre des récompenses (free spins, rôle VIP, tickets…). Ils n'ont pas de valeur en argent et ne se retirent pas."],
+ ["SOLANA est-il un casino ?","Non. SOLANA est une communauté et un site d'affiliation : on présente des partenaires et on peut recevoir une commission si tu t'inscris via nos liens. On ne prend aucun pari et on ne garde aucun dépôt."],
+ ["Comment je reçois mes récompenses ?","Échange tes points dans la boutique, puis ouvre un ticket sur le Discord avec ton pseudo SOLANA. La team livre la récompense et te confirme dans le ticket."],
+ ["Pourquoi le code SOLANA ?","Le code rattache ton inscription à la communauté : il débloque l'offre négociée pour nous et nous permet de te créditer tes points de mission partenaire."],
+ ["C'est légal ?","Le jeu en ligne est réglementé et varie selon la province et le pays. C'est à toi de vérifier que c'est légal chez toi, et tu dois avoir 18 ans ou plus. Au Québec, aide gratuite 24/7 : 1 800 461-0140."],
+];
+const LEVELS = [[0,"Recrue"],[500,"Gang"],[2000,"Solana OG"],[5000,"Whale"],[12000,"Légende SOLANA"]];
+const SEED_LB = [["GangGangQc",4850],["SolanaSam",3920],["LunaSOL",3410],["MarcoPolo",2875],["CryptoKev",2340],["NinaLaChance",1980],["TiLoup",1540]];
+const WHEEL = [50,150,25,300,75,1000,100,200]; // segments, sens horaire depuis le haut
+
+/* ---------- état local (démo front) ---------- */
+const LS="solana_front_v1";
+let DB; try{DB=JSON.parse(localStorage.getItem(LS))||{}}catch(e){DB={}}
+DB.users=DB.users||{}; DB.session=DB.session||null;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}};
+const me=()=>DB.session?DB.users[DB.session]:null;
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)};
+const fmt=n=>n.toLocaleString("fr-CA");
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let toastT;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3400)}
+function addPoints(u,amount,label){u.points+=amount;u.week=(u.week||0)+Math.max(amount,0);u.history.unshift({label,amount,date:today()});u.history=u.history.slice(0,30);save();render()}
+function levelOf(pts){let cur=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(pts>=LEVELS[i][0]){cur=LEVELS[i];next=LEVELS[i+1]||null}}return{cur,next}}
+const ICONS={
+ gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc24b" stroke-width="2"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8Zm0 0s4 0 4-2.5S12 3 12 8Z"/></svg>',
+ chat:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#19d3ff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>',
+ card:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4ecd" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>',
+ cal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14f1c5" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ users:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9945ff" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2 4 4.7"/></svg>',
+ target:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2453" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#ff2453"/></svg>',
+ check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14f1c5" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>'};
+
+/* ---------- partenaires ---------- */
+let filter="all",query="";
+function renderPartners(){
+ const list=PARTNERS.filter(p=>(filter==="all"||p.cat===filter)&&(p.name+" "+p.catLabel).toLowerCase().includes(query));
+ $("partnersGrid").innerHTML=list.length?list.map(p=>`
+ <article class="pcard ${p.featured?"featured":""}">
+  ${p.featured?'<div class="ribbon">OFFICIEL</div>':""}
+  <div class="p-top"><div class="p-logo" style="background:${p.color}">${p.logo}</div>
+   <div><h3>${p.name}</h3><div class="cat">${p.catLabel}</div>
+   <div class="stars">${p.rating==="—"?"☆☆☆☆☆":"★★★★★"} <span>${p.rating}</span></div></div></div>
+  <div class="p-bonus"><b>${p.bonus}</b><span>${p.bonusSub}</span></div>
+  <ul class="p-feats">${p.feats.map(f=>`<li>${ICONS.check}<span>${f}</span></li>`).join("")}</ul>
+  <div class="p-foot">
+   <div class="code-row"><span class="code">CODE : ${p.code}</span>
+   <button class="btn btn-ghost btn-sm" data-copy="${p.code}">Copier</button></div>
+   <button class="btn ${p.featured?"btn-red":"btn-grad"}" data-partner="${p.id}">${p.url?"S'inscrire chez "+p.name:"Bientôt disponible"} · +${fmt(p.pts)} pts</button>
+   <div class="p-note">18+ · Conditions du partenaire · Joue responsable</div>
+  </div>
+ </article>`).join(""):'<p style="color:var(--mut)">Aucun partenaire ne correspond à ta recherche.</p>';
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;
+ document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("on",c===b));filter=b.dataset.f;renderPartners()});
+$("pSearch").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderPartners()});
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-copy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);toast("Code "+c.dataset.copy+" copié. Utilise-le à l'inscription chez le partenaire.");return}
+ const pb=e.target.closest("[data-partner]");if(pb){const p=PARTNERS.find(x=>x.id===pb.dataset.partner);
+  if(p.url){window.open(p.url,"_blank","noopener");const u=me();if(u&&!u.missions.partner){/* crédité après confirmation Discord */}}
+  else toast(p.name+" : lien d'affiliation pas encore branché. L'annonce se fera dans #affiliation-gamdom sur Discord.");
+  return}
+});
+
+/* ---------- missions / récompenses / classement / faq ---------- */
+function renderMissions(){
+ const u=me();
+ $("missionsList").innerHTML=MISSIONS.map(m=>{
+  const done=u&&u.missions[m.id];
+  return `<div class="mission"><div class="m-ico">${ICONS[m.icon]}</div>
+   <div class="tx"><b>${m.title}</b><span>${m.sub}</span></div>
+   <span class="m-pts">+${fmt(m.pts)} pts</span>
+   ${done?'<span class="btn btn-ghost btn-sm" style="opacity:.65">Fait ✓</span>'
+         :m.auto?'<button class="btn btn-grad btn-sm" data-auth="register">Commencer</button>'
+         :`<button class="btn btn-grad btn-sm" data-mission="${m.id}">Réclamer</button>`}
+  </div>`}).join("");
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-mission]");if(!b)return;
+ const u=me();if(!u){openAuth("register");toast("Crée ton compte pour réclamer tes points.");return}
+ const m=MISSIONS.find(x=>x.id===b.dataset.mission);
+ if(m.id==="daily3"&&(u.dailyDays||[]).length<3){toast("Bonus du jour réclamé "+(u.dailyDays||[]).length+"/3 jours. Reviens demain !");return}
+ if(m.id==="refer"&&!(u.refs>0)){toast("Pas encore de filleul. Partage ton lien de parrainage plus bas.");return}
+ if(m.id==="wheel"&&!u.spun){toast("Tourne d'abord la roue SOLANA, juste à côté.");return}
+ u.missions[m.id]=true;addPoints(u,m.pts,"Mission : "+m.title);toast("+"+fmt(m.pts)+" SOL Points — mission « "+m.title+" » complétée.");
+});
+function renderRewards(){
+ const u=me();
+ $("rewardsGrid").innerHTML=REWARDS.map(r=>`
+ <article class="reward"><div class="art" style="background:${r.art}"><span style="font-size:40px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.45)">${r.sym}</span></div>
+  <h3>${r.name}</h3><p>${r.desc}</p><div class="cost">${fmt(r.cost)} SOL Points</div>
+  <button class="btn ${u&&u.points>=r.cost?"btn-grad":"btn-ghost"}" data-reward="${r.id}">Échanger</button></article>`).join("");
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-reward]");if(!b)return;
+ const u=me();if(!u){openAuth("register");toast("Crée ton compte pour échanger des points.");return}
+ const r=REWARDS.find(x=>x.id===b.dataset.reward);
+ if(u.points<r.cost){toast("Il te manque "+fmt(r.cost-u.points)+" pts pour « "+r.name+" ». Fais des missions !");return}
+ addPoints(u,-r.cost,"Récompense : "+r.name);
+ toast("« "+r.name+" » échangée ! Ouvre un ticket sur Discord avec ton pseudo "+u.name+" pour la recevoir.");
+});
+function lbData(){
+ const rows=SEED_LB.map(([name,pts])=>({name,pts,me:false}));
+ const u=me();if(u)rows.push({name:u.name,pts:u.week||0,me:true});
+ return rows.sort((a,b)=>b.pts-a.pts);
+}
+function renderLB(){
+ const rows=lbData(),colors=["#ffc24b","#19d3ff","#ff4ecd","#14f1c5","#9945ff","#ff2453","#7dd3fc","#fda4af"];
+ $("lbList").innerHTML=rows.map((r,i)=>`
+ <div class="lb-row ${r.me?"me":""}"><span class="rank ${i<3?"r"+(i+1):""}">${i+1}</span>
+  <span class="lb-av" style="background:${colors[i%colors.length]}">${r.name.slice(0,1).toUpperCase()}</span>
+  <div class="who"><b>${r.name}${r.me?" (toi)":""}</b><span>${levelOf(r.pts).cur[1]}</span></div>
+  <span class="lb-pts">${fmt(r.pts)} <small>pts</small></span></div>`).join("");
+ const u=me();if(u){const i=rows.findIndex(r=>r.me);$("hcRank").textContent="#"+(i+1)}else $("hcRank").textContent="—";
+}
+$("faqList").innerHTML=FAQ.map(([q,a])=>`<div class="faq"><button>${q}<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></button><div class="a">${a}</div></div>`).join("");
+$("faqList").addEventListener("click",e=>{const b=e.target.closest(".faq button");if(b)b.parentElement.classList.toggle("open")});
+
+/* ---------- roue ---------- */
+(function buildWheel(){
+ const w=$("wheel");
+ WHEEL.forEach((v,i)=>{const s=document.createElement("span");s.textContent=v;
+  const a=(i*45+22.5)*Math.PI/180,R=104;
+  s.style.transform=`translate(${Math.sin(a)*R}px,${-Math.cos(a)*R}px) translate(-50%,-50%) rotate(${i*45+22.5}deg)`;
+  w.appendChild(s)});
+})();
+let spinning=false,rotation=0;
+$("spinBtn").addEventListener("click",()=>{
+ const u=me();if(!u){openAuth("register");toast("Crée ton compte pour tourner la roue.");return}
+ if(spinning)return;
+ if(u.lastSpin===today()){toast("Roue déjà tournée aujourd'hui. Reviens demain !");return}
+ spinning=true;$("spinBtn").disabled=true;
+ const idx=Math.floor(Math.random()*WHEEL.length);
+ rotation+=360*6+(360-(idx*45+22.5))-(rotation%360);
+ $("wheel").style.transform=`rotate(${rotation}deg)`;
+ setTimeout(()=>{spinning=false;$("spinBtn").disabled=false;u.lastSpin=today();u.spun=true;
+  addPoints(u,WHEEL[idx],"Roue SOLANA");toast("La roue s'arrête sur "+fmt(WHEEL[idx])+" SOL Points !");},4350);
+});
+
+/* ---------- bonus du jour ---------- */
+$("dailyBtn").addEventListener("click",()=>{
+ const u=me();if(!u){openAuth("register");return}
+ if(u.lastDaily===today()){toast("Bonus du jour déjà réclamé. Reviens demain !");return}
+ u.lastDaily=today();u.dailyDays=u.dailyDays||[];if(!u.dailyDays.includes(today()))u.dailyDays.push(today());
+ addPoints(u,100,"Bonus du jour");toast("+100 SOL Points — bonus du jour réclamé ("+u.dailyDays.length+"/3 pour la mission).");
+});
+
+/* ---------- auth ---------- */
+let authMode="register";
+function openAuth(mode){setAuthMode(mode);$("authOverlay").classList.add("open");setTimeout(()=>$(mode==="register"?"fName":"fEmail").focus(),60)}
+function setAuthMode(mode){authMode=mode;const reg=mode==="register";
+ $("tabLogin").classList.toggle("on",!reg);$("tabRegister").classList.toggle("on",reg);
+ $("nameField").style.display=reg?"":"none";$("refField").style.display=reg?"":"none";
+ $("ageCheckWrap").style.display=reg?"flex":"none";$("welcomePts").style.display=reg?"":"none";
+ $("authTitle").textContent=reg?"Rejoins SOLANA":"Bon retour dans le gang";
+ $("authSub").textContent=reg?"Crée ton compte SOL Points en 30 secondes.":"Connecte-toi pour retrouver tes points et tes missions.";
+ $("authSubmit").textContent=reg?"Créer mon compte · +500 pts":"Se connecter";
+ $("fPass").autocomplete=reg?"new-password":"current-password";$("authErr").classList.remove("on");}
+$("tabLogin").onclick=()=>setAuthMode("login");$("tabRegister").onclick=()=>setAuthMode("register");
+$("loginBtn").onclick=()=>openAuth("login");$("registerBtn").onclick=()=>openAuth("register");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-auth]");if(b)openAuth(b.dataset.auth)});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".overlay").classList.remove("open"));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
+function authError(msg){const e=$("authErr");e.textContent=msg;e.classList.add("on")}
+$("authForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("fEmail").value.trim().toLowerCase(),pass=$("fPass").value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authError("Entre un courriel valide.");
+ if(pass.length<8)return authError("Mot de passe : 8 caractères minimum.");
+ if(authMode==="register"){
+  const name=$("fName").value.trim();
+  if(name.length<3)return authError("Pseudo : 3 caractères minimum.");
+  if(!$("fAge").checked)return authError("Tu dois confirmer que tu as 18 ans ou plus.");
+  if(DB.users[email])return authError("Un compte existe déjà avec ce courriel. Connecte-toi.");
+  const ref=$("fRef").value.trim().toUpperCase();
+  const u={name,email,pass:hash(pass),points:0,week:0,missions:{welcome:true},history:[],refs:0,refEarned:0,
+           code:"SOLANA-"+name.replace(/[^a-z0-9]/gi,"").slice(0,6).toUpperCase(),dailyDays:[],created:today()};
+  DB.users[email]=u;DB.session=email;
+  const sponsor=Object.values(DB.users).find(x=>x.code===ref&&x.email!==email);
+  if(sponsor){sponsor.refs++;sponsor.refEarned+=250;sponsor.points+=250;sponsor.week=(sponsor.week||0)+250;
+   sponsor.history.unshift({label:"Parrainage : "+name,amount:250,date:today()});}
+  save();addPoints(u,500,"Bonus de bienvenue");
+  $("authOverlay").classList.remove("open");
+  toast("Bienvenue "+name+" ! +500 SOL Points de bienvenue"+(sponsor?" (parrainage appliqué)":"")+".");
+ }else{
+  const u=DB.users[email];
+  if(!u||u.pass!==hash(pass))return authError("Courriel ou mot de passe incorrect.");
+  DB.session=email;save();render();$("authOverlay").classList.remove("open");
+  toast("Bon retour, "+u.name+" ! Solde : "+fmt(u.points)+" pts.");
+ }
+});
+function discordAction(){
+ if(DISCORD_INVITE)window.open(DISCORD_INVITE,"_blank","noopener");
+ else toast("Lien d'invitation Discord pas encore branché — cherche SOLANA sur Discord ou demande le lien à la team.");
+}
+$("discordJoin").onclick=discordAction;$("discordAuth").onclick=discordAction;
+
+/* ---------- profil ---------- */
+function openDrawer(){if(!me()){openAuth("login");return}$("drawer").classList.add("open");$("scrim").classList.add("open")}
+function closeDrawer(){$("drawer").classList.remove("open");$("scrim").classList.remove("open")}
+$("avatarBtn").onclick=openDrawer;$("bottomAccount").onclick=openDrawer;
+$("drawerClose").onclick=closeDrawer;$("scrim").onclick=closeDrawer;
+$("logoutBtn").onclick=()=>{DB.session=null;save();closeDrawer();render();toast("Déconnecté. À bientôt dans le gang.")};
+$("refCopy").onclick=()=>{const u=me();if(!u){openAuth("register");return}
+ navigator.clipboard&&navigator.clipboard.writeText($("refInput").value);toast("Lien de parrainage copié !")};
+
+/* ---------- légal ---------- */
+const LEGAL={
+ terms:["Conditions d'utilisation",["SOLANA est un site communautaire d'affiliation. L'accès est réservé aux personnes de 18 ans et plus, là où le jeu en ligne est légal.","Les SOL Points sont un programme de fidélité communautaire sans valeur monétaire : ils ne peuvent ni être achetés, ni vendus, ni retirés en argent. La team peut ajuster missions, barèmes et récompenses.","Un seul compte par personne. Les comptes multiples, la fraude de parrainage et l'abus de missions entraînent le retrait des points et du classement.","Version front-end de démonstration : les comptes sont conservés localement dans le navigateur jusqu'au branchement du serveur officiel."]],
+ privacy:["Confidentialité",["En démo front-end, ton pseudo, ton courriel et tes points restent dans le stockage local de ton navigateur. Rien n'est envoyé à un serveur.","Quand le serveur officiel sera branché, cette page décrira exactement quelles données sont collectées, pourquoi, et comment les supprimer.","Ne réutilise jamais un mot de passe important sur un site en démonstration."]],
+ affiliate:["Transparence affiliation",["SOLANA peut recevoir une commission quand tu t'inscris ou joues chez un partenaire via nos liens ou notre code. Ça ne te coûte rien de plus.","Les offres affichées sont des exemples à confirmer sur le site du partenaire : bonus, exigences de mise, jeux admissibles et restrictions géographiques s'appliquent.","On ne recommande que des partenaires que la team a vérifiés, et on retire ceux qui traitent mal la communauté. Signale tout problème dans #affiliation-gamdom."]],
+ rg:["Jeu responsable",["18+ seulement. Le jeu d'argent peut créer une dépendance et faire perdre de l'argent.","Fixe un budget, fixe une limite de temps, ne cours jamais après tes pertes et ne joue jamais à crédit.","Aide gratuite et confidentielle au Québec, 24/7 : Jeu : aide et référence, 1 800 461-0140. Ailleurs, contacte la ligne d'aide de ta région."]]};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-legal]");if(!a)return;e.preventDefault();
+ const[t,paras]=LEGAL[a.dataset.legal];$("legalTitle").textContent=t;
+ $("legalBody").innerHTML=paras.map(p=>`<p>${p}</p>`).join("");$("legalOverlay").classList.add("open")});
+
+/* ---------- rendu global ---------- */
+function render(){
+ const u=me();
+ $("loginBtn").style.display=u?"none":"";$("registerBtn").style.display=u?"none":"";
+ $("avatarBtn").classList.toggle("on",!!u);$("ptsPill").classList.toggle("on",!!u);
+ if(u){$("avatarBtn").textContent=u.name.slice(0,1).toUpperCase();$("ptsPillVal").textContent=fmt(u.points)}
+ const pts=u?u.points:0,{cur,next}=levelOf(pts);
+ $("heroBal").textContent=fmt(pts);
+ $("heroSub").innerHTML=u?("Salut <b>"+u.name+"</b> — niveau <b style='color:var(--cyan)'>"+cur[1]+"</b>. Continue tes missions !")
+   :"Crée ton compte et reçois <b style='color:var(--teal)'>500 pts</b> de bienvenue.";
+ $("lvlName").textContent="Niveau · "+cur[1];
+ $("lvlNext").textContent=next?fmt(next[0]-pts)+" pts → "+next[1]:"Niveau max";
+ $("lvlBar").style.width=(next?Math.min(100,(pts-cur[0])/(next[0]-cur[0])*100):100)+"%";
+ $("hcMissions").textContent=(u?Object.keys(u.missions).length:0)+"/"+MISSIONS.length;
+ $("hcRefs").textContent=u?u.refs:0;
+ $("dailyBtn").textContent=u?(u.lastDaily===today()?"Bonus du jour réclamé ✓":"Réclamer mon bonus du jour · +100 pts"):"Créer mon compte · +500 pts";
+ $("spinNote").textContent=u?(u.lastSpin===today()?"Déjà tournée aujourd'hui — reviens demain.":"1 tour gratuit disponible aujourd'hui."):"Connecte-toi pour jouer.";
+ $("refInput").value=u?("https://coreclips.xyz/solana/?ref="+u.code):"Connecte-toi pour obtenir ton lien";
+ $("refCount").textContent=u?u.refs:0;$("refEarned").textContent=u?fmt(u.refEarned):0;
+ if(u){$("drawerAvatar").textContent=u.name.slice(0,1).toUpperCase();$("drawerName").textContent=u.name;
+  $("drawerLevel").textContent="Niveau "+cur[1]+" · membre depuis "+u.created;
+  $("drawerBal").textContent=fmt(u.points);$("drawerLvlName").textContent=cur[1];
+  $("drawerLvlNext").textContent=next?fmt(next[0]-pts)+" pts → "+next[1]:"Niveau max";
+  $("drawerBar").style.width=$("lvlBar").style.width;
+  $("histList").innerHTML=u.history.length?u.history.map(h=>
+   `<div><span>${h.label}<br><small style="color:var(--dim)">${h.date}</small></span><b class="${h.amount>=0?"pos":"neg"}">${h.amount>=0?"+":""}${fmt(h.amount)} pts</b></div>`).join("")
+   :'<p style="color:var(--mut);font-size:14px">Aucun mouvement pour l\'instant.</p>';}
+ renderMissions();renderRewards();renderLB();
+}
+/* parrainage depuis l'URL ?ref= */
+(function(){const ref=new URLSearchParams(location.search).get("ref");
+ if(ref){$("fRef").value=ref.toUpperCase();if(!me())setTimeout(()=>{openAuth("register");toast("Code de parrainage "+ref.toUpperCase()+" appliqué : +500 pts de bienvenue.")},600)}})();
+/* compte à rebours → lundi prochain */
+function tick(){const now=new Date(),end=new Date(now);end.setDate(now.getDate()+((8-now.getDay())%7||7));end.setHours(0,0,0,0);
+ let s=Math.max(0,Math.floor((end-now)/1000));
+ $("cdD").textContent=Math.floor(s/86400);$("cdH").textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+ $("cdM").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");$("cdS").textContent=String(s%60).padStart(2,"0");}
+setInterval(tick,1000);tick();
+/* compteurs animés */
+document.querySelectorAll("[data-count]").forEach(el=>{const target=+el.dataset.count;let v=0;
+ const step=()=>{v+=Math.max(1,Math.round(target/40));if(v>=target)v=target;el.textContent=fmt(v);if(v<target)requestAnimationFrame(step)};step()});
+/* age gate */
+if(!sessionStorage.getItem("solana_age_ok"))$("ageGate").classList.add("open");
+$("ageYes").onclick=()=>{sessionStorage.setItem("solana_age_ok","1");$("ageGate").classList.remove("open")};
+$("ageNo").onclick=()=>{document.querySelector(".agegate .box").innerHTML='<span class="badge18" style="margin:0 auto 18px;width:64px;height:64px;font-size:20px;border-width:3px">18+</span><h2>Accès réservé aux 18+</h2><p>Reviens nous voir quand tu auras 18 ans. En attendant, prends soin de toi.</p>'};
+$("year").textContent=new Date().getFullYear();
+renderPartners();render();
+</script>
+</body>
+</html>

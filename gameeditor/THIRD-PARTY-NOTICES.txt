@@ -1,0 +1,72 @@
+Hyper-Core Game Editor — Third-Party Notices
+=============================================
+
+Platform / studio patterns / templates
+---------------------------------------
+Games catalog, mechanics packs and game kits originate from the open-source
+OpenGame / OpenDesign / OpenMotion ecosystem by nexu-io, licensed under the
+Apache License 2.0. Full text: LICENSE-Apache-2.0.txt in this folder.
+Attribution: Copyright the nexu-io contributors. Files changed by Hyper-Core
+(display titles/slugs of 26 trademark-named games renamed; 11 games received
+module-script-tag fixes; studio UI is an original Hyper-Core implementation).
+No OpenDesign/OpenGame trademarks or logos are used; Hyper-Core branding only.
+
+Individual games (475)
+-----------------------
+License sweep 2026-12-29 (see project LICENSE-SWEEP.md):
+- 39 games: Apache-2.0 (no contrary license found in folder).
+- 436 games: MIT (410 clean + the 26 renamed below), per provenance.json
+  shipped inside each game folder (435 folders carry provenance.json;
+  4,021 file entries, all MIT; harbor-skirmish bundles three.js MIT inline).
+- 26 games were flagged for third-party brand/trademark names in title/slug.
+  All 26 were renamed to generic display titles and slugs before shipping
+  (e.g. Garden vs Zombies, Classic Block Drop Pro, Marble Blast Deluxe).
+  Gameplay/code unchanged; no brand assets were added.
+No noncommercial, no-derivatives, GPL or proprietary license text was found
+in any game folder.
+
+MIT License (games marked MIT in the catalog)
+---------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Per-game copyright/provenance details: provenance.json inside each game folder.
+
+Three.js (MIT)
+--------------
+Copyright © 2010-2024 three.js authors. Bundled in 71 games
+(vendor/three.module.min.js + vendor/LICENSE-three.txt) and at site root
+(three.module.min.js). MIT terms above apply.
+
+Game kits
+---------
+- characters kit: KayKit characters, CC0 (templates/game-kits/characters/LICENSE-KayKit.txt).
+- vendor kit: Three.js MIT + GameFactory-3A (license/notice files in templates/game-kits/vendor/).
+- props kit: Apache-2.0 white-box props (42 props).
+- mechanics packs: Apache-2.0, each with RIGHTS.md.
+
+Design systems (152)
+--------------------
+Design-token systems from nexu-io/open-design design-systems/ (Apache-2.0).
+92 are brand-inspired token references: the token values are Apache-2.0,
+the brand names/trademarks belong to their owners, no logos are included,
+and inclusion implies no endorsement. Proprietary font names fall back to
+system fonts on device.
+
+Skills (672)
+------------
+Yannick's own custom skills. Decepticon entry describes BitterSecurity
+Decepticon (Apache-2.0); OpenMotion entry describes nexu-io OpenMotion
+(Apache-2.0). No upstream skill code is bundled.

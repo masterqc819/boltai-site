@@ -1,0 +1,70 @@
+name: gameeditor-import-20261229
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/gameeditor-import-20261229.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gameeditor-import-20261229
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download pack parts, verify SHA-256, replace gameeditor/ only
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gameeditor-import/parts
+          cd /tmp/gameeditor-import/parts
+          curl -fL --retry 3 -o part-00 "https://muse.ai/files/1498128833390443/29176747082002460/dibs5yag2go16cgfdm0x9ig5/part-00"
+          curl -fL --retry 3 -o part-01 "https://muse.ai/files/1498128833390443/1518574013561957/n6hrugyifv4w9hok39pvqxyr/part-01"
+          curl -fL --retry 3 -o part-02 "https://muse.ai/files/1498128833390443/1875519876815028/x7lpu1s3yvkwg4cmo1c13ud8/part-02"
+          curl -fL --retry 3 -o part-03 "https://muse.ai/files/1498128833390443/1197297069760795/o06cop4r4qdyno3nm6e0wg6o/part-03"
+          curl -fL --retry 3 -o part-04 "https://muse.ai/files/1498128833390443/2114528539386285/62ds8ht20kyzctoz0i5ybk90/part-04"
+          curl -fL --retry 3 -o part-05 "https://muse.ai/files/1498128833390443/2203890526872041/izw9oo0wqjnaqvu4d0n2r3dq/part-05"
+          curl -fL --retry 3 -o part-06 "https://muse.ai/files/1498128833390443/1212365711497111/1002y7qwopsvpvivlyq1oqwf/part-06"
+          curl -fL --retry 3 -o part-07 "https://muse.ai/files/1498128833390443/2225089515101187/1gqa9ul3ylm9usfdbejy5fax/part-07"
+          cat part-00 part-01 part-02 part-03 part-04 part-05 part-06 part-07 > /tmp/gameeditor-import/pack.zip
+          echo "30222842a67635c909df46e7317ac4af0be577cbcf00e71a9feab5a416fe29bd  /tmp/gameeditor-import/pack.zip" | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          rm -rf gameeditor
+          python3 - << 'PY'
+          import zipfile, pathlib
+          z = zipfile.ZipFile("/tmp/gameeditor-import/pack.zip")
+          for n in z.namelist():
+              p = pathlib.PurePosixPath(n)
+              if p.is_absolute() or ".." in p.parts:
+                  raise SystemExit("unsafe path in pack: " + n)
+              if n != "gameeditor/" and not n.startswith("gameeditor/"):
+                  raise SystemExit("pack path outside gameeditor/: " + n)
+          z.extractall(".")
+          print("extracted", len(z.namelist()), "entries")
+          PY
+          test -f gameeditor/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- gameeditor
+          BAD="$(git diff --cached --name-only | grep -v '^gameeditor/' || true)"
+          if [ -n "$BAD" ]; then
+            echo "Refusing: changes outside gameeditor/:"
+            echo "$BAD"
+            exit 1
+          fi
+          UNSTAGED="$(git status --porcelain | grep -v '^.. gameeditor/' || true)"
+          if [ -n "$UNSTAGED" ]; then
+            echo "Refusing: working tree changes outside gameeditor/:"
+            echo "$UNSTAGED"
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "Add Hyper-Core Game Editor at /gameeditor (475 games, 672 skills, 152 design systems)"
+          git push origin HEAD:main

@@ -35143,10 +35143,10 @@ var BADGE_ICON_COLOR = {
 function drawAvatarNametag(ctx, player, totalYOffset, isCurrentPlayer, opts = {}) {
 	const y = Math.round(-68 + totalYOffset);
 	ctx.save();
-	ctx.font = "700 10.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
+	ctx.font = "700 12.5px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	ctx.textAlign = "center";
 	ctx.textBaseline = "alphabetic";
-	const nameText = `${player.syndicateTag ? `[${player.syndicateTag}] ` : ""}${player.username}`;
+	const nameText = `${player.syndicateTag ? `[${player.syndicateTag}] ` : ""}${player.username}${player.isNpc ? " \u00b7 NPC" : ""}`;
 	const metrics = ctx.measureText(nameText);
 	const badgeMeta = player.badge ? BADGE_ICON_COLOR[player.badge] : void 0;
 	const hasSyndicateEmblem = Boolean(player.syndicateTag);
@@ -35238,7 +35238,10 @@ function drawAvatarNametag(ctx, player, totalYOffset, isCurrentPlayer, opts = {}
 function drawScreenSpaceNametag(ctx, player, screenX, screenY, isCurrentPlayer, camScale = 1, opts = {}) {
 	ctx.save();
 	const headClearance = Math.round(62 * camScale);
-	ctx.translate(Math.round(screenX), Math.round(screenY - headClearance + 68));
+	const _now = performance.now(); if (!window.__v76tags || _now - window.__v76tags.t > 60) window.__v76tags = { t: _now, list: [] };
+	let _dy = 0; for (const _p of window.__v76tags.list) { if (Math.abs(_p[0] - screenX) < 96 && Math.abs(_p[1] - (screenY + _dy)) < 19) _dy -= 19; }
+	window.__v76tags.list.push([screenX, screenY + _dy]);
+	ctx.translate(Math.round(screenX), Math.round(screenY + _dy - headClearance + 68));
 	drawAvatarNametag(ctx, player, 0, isCurrentPlayer, opts);
 	ctx.restore();
 }
@@ -35427,33 +35430,43 @@ function drawChatBubble(ctx, text, screenX, screenY, senderName, type, ageMs, st
 	const nameWidth = Math.ceil(ctx.measureText(senderPrefix).width);
 	ctx.font = isShout ? "700 11.5px \"Plus Jakarta Sans\", system-ui, sans-serif" : isWhisper ? "italic 11px \"Plus Jakarta Sans\", system-ui, sans-serif" : "500 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
 	const textWidth = Math.ceil(ctx.measureText(text).width);
-	const bubbleWidth = Math.min(Math.max(nameWidth + textWidth + 24 + 22, 96), 372);
-	const bubbleHeight = 26;
+	const _maxW = Math.min(248, Math.max(150, (window.innerWidth || 412) - 16));
+	const _avail = _maxW - nameWidth - 40;
+	let _lines = [text];
+	if (textWidth > _avail) { const _words = String(text).split(/\s+/); let _l1 = ""; let _i = 0;
+		while (_i < _words.length && ctx.measureText(_l1 + (_l1 ? " " : "") + _words[_i]).width <= _avail) { _l1 += (_l1 ? " " : "") + _words[_i]; _i++; }
+		let _l2 = _words.slice(_i).join(" ");
+		while (_l2 && ctx.measureText(_l2 + "\u2026").width > _avail) _l2 = _l2.slice(0, -1);
+		if (_words.slice(_i).join(" ") !== _l2) _l2 += "\u2026";
+		_lines = [_l1 || text, _l2].filter(Boolean); }
+	const _lineW = Math.max(..._lines.map((l) => Math.ceil(ctx.measureText(l).width)));
+	const bubbleWidth = Math.min(Math.max(nameWidth + _lineW + 46, 96), _maxW);
+	const bubbleHeight = _lines.length > 1 ? 40 : 26;
 	const ageDrift = Math.round(Math.min(ageMs * .002, 8));
 	const floatY = -88 - stackIndex * 29 - ageDrift;
-	const bx = Math.round(screenX - bubbleWidth / 2);
+	const bx = Math.round(Math.max(6, Math.min((window.innerWidth || 412) - bubbleWidth - 6, screenX - bubbleWidth / 2)));
 	const by = Math.round(screenY + floatY);
 	const sx = Math.round(screenX);
 	pxRect(ctx, bx + 3, by + 2, bubbleWidth - 2, bubbleHeight, "rgba(7, 8, 18, 0.65)");
-	pxRect(ctx, bx + 2, by + 3, bubbleWidth, 24, "rgba(7, 8, 18, 0.65)");
+	pxRect(ctx, bx + 2, by + 3, bubbleWidth, bubbleHeight - 2, "rgba(7, 8, 18, 0.65)");
 	pxRect(ctx, bx + 2, by, bubbleWidth - 4, 1, PIXEL_OUTLINE);
 	pxRect(ctx, bx + 2, by + bubbleHeight - 1, bubbleWidth - 4, 1, PIXEL_OUTLINE);
 	pxRect(ctx, bx + 1, by + 1, 1, 1, PIXEL_OUTLINE);
 	pxRect(ctx, bx + bubbleWidth - 2, by + 1, 1, 1, PIXEL_OUTLINE);
 	pxRect(ctx, bx + 1, by + bubbleHeight - 2, 1, 1, PIXEL_OUTLINE);
 	pxRect(ctx, bx + bubbleWidth - 2, by + bubbleHeight - 2, 1, 1, PIXEL_OUTLINE);
-	pxRect(ctx, bx, by + 2, 1, 22, PIXEL_OUTLINE);
-	pxRect(ctx, bx + bubbleWidth - 1, by + 2, 1, 22, PIXEL_OUTLINE);
-	pxRect(ctx, bx + 2, by + 1, bubbleWidth - 4, 24, palette.bodyFill);
-	pxRect(ctx, bx + 1, by + 2, bubbleWidth - 2, 22, palette.bodyFill);
+	pxRect(ctx, bx, by + 2, 1, bubbleHeight - 4, PIXEL_OUTLINE);
+	pxRect(ctx, bx + bubbleWidth - 1, by + 2, 1, bubbleHeight - 4, PIXEL_OUTLINE);
+	pxRect(ctx, bx + 2, by + 1, bubbleWidth - 4, bubbleHeight - 2, palette.bodyFill);
+	pxRect(ctx, bx + 1, by + 2, bubbleWidth - 2, bubbleHeight - 4, palette.bodyFill);
 	const topHi = bubbleStyle === "classic" && !isMentionHighlight ? "#f8fafc" : borderCol;
 	pxRect(ctx, bx + 2, by + 1, bubbleWidth - 4, 1, topHi);
 	pxRect(ctx, bx + 2, by + bubbleHeight - 2, bubbleWidth - 4, 1, shadeHex$1(borderCol, -20));
 	pxRect(ctx, bx + 1, by + 2, 1, 22, borderCol);
 	pxRect(ctx, bx + bubbleWidth - 2, by + 2, 1, 22, borderCol);
-	pxRect(ctx, bx + 2, by + 3, 2, 20, accentCol);
-	pxRect(ctx, bx + 25, by + 2, 1, 22, PIXEL_OUTLINE);
-	pxRect(ctx, bx + 26, by + 2, 1, 22, borderCol);
+	pxRect(ctx, bx + 2, by + 3, 2, bubbleHeight - 6, accentCol);
+	pxRect(ctx, bx + 25, by + 2, 1, bubbleHeight - 4, PIXEL_OUTLINE);
+	pxRect(ctx, bx + 26, by + 2, 1, bubbleHeight - 4, borderCol);
 	if (bubbleStyle !== "classic" || isMentionHighlight) {
 		pxRect(ctx, bx + 3, by + 1, 4, 1, isMentionHighlight ? "#facc15" : palette.cornerNotch);
 		pxRect(ctx, bx + bubbleWidth - 7, by + 1, 4, 1, isMentionHighlight ? "#facc15" : palette.cornerNotch);
@@ -35486,14 +35499,12 @@ function drawChatBubble(ctx, text, screenX, screenY, senderName, type, ageMs, st
 		ctx.fillText(senderPrefix, textStartX + 1, textY + 1);
 	}
 	ctx.fillStyle = isMentionHighlight ? "#fde047" : palette.nameColor;
-	ctx.fillText(senderPrefix, textStartX, textY);
+	const _nameY = _lines.length > 1 ? by + 13 : textY;
+	ctx.fillText(senderPrefix, textStartX, _nameY);
 	ctx.font = isShout ? "700 11.5px \"Plus Jakarta Sans\", system-ui, sans-serif" : isWhisper ? "italic 11px \"Plus Jakarta Sans\", system-ui, sans-serif" : "500 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
-	if (bubbleStyle !== "classic") {
-		ctx.fillStyle = textShadowCol;
-		ctx.fillText(text, textStartX + nameWidth + 1, textY + 1, bubbleWidth - nameWidth - 36);
-	}
-	ctx.fillStyle = palette.textColor;
-	ctx.fillText(text, textStartX + nameWidth, textY, bubbleWidth - nameWidth - 36);
+	_lines.forEach((_ln, _li) => { const _ly = _lines.length > 1 ? by + 13 + _li * 14 : textY;
+		if (bubbleStyle !== "classic") { ctx.fillStyle = textShadowCol; ctx.fillText(_ln, textStartX + nameWidth + 1, _ly + 1); }
+		ctx.fillStyle = palette.textColor; ctx.fillText(_ln, textStartX + nameWidth, _ly); });
 	ctx.restore();
 }
 // src/game/paperDollSprites.ts

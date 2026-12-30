@@ -1,0 +1,27 @@
+name: Game Editor glass update 20261230
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gameeditor-glass-20261230.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -fsSL -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1083892364722331/syj6ldvj0md4yqpiygpe6bdj/gameeditor-glass-update.zip"
+          echo "c8ddf4123ac30934abd93f5e7db722a198c584c9cd1745780e4db59a4ae3cb18  /tmp/pack.zip" | sha256sum -c -
+          unzip -o /tmp/pack.zip -d .
+          git status --porcelain
+      - name: Commit only gameeditor files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gameeditor/index.html gameeditor/studio.css gameeditor/studio.js
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Game Editor: glass mobile UI, apps/games/websites/ads headline, EN/FR toggle"
+          git push

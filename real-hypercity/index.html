@@ -5835,8 +5835,8 @@ html.rhc-hud-hidden #rhc-update-toast{display:none!important}
 <script id="rhc-update-script">
 (function(){
   'use strict';
-  var BUILD = 'v7.4.1';
-  var BUILD_TS = '1798471801';
+  var BUILD = 'v7.5';
+  var BUILD_TS = '1798659335';
   var shownFor = null;
   var checking = false;
 
@@ -6448,7 +6448,7 @@ window.RHC74={
 })();
 </script>
 <!-- Real HyperCity v7.4 MEGA track 2 CLIENT A (2026-12-28).
-     Self-contained layer: (2) avatar wardrobe paper-doll + clothing shop,
+     Self-contained layer: (2) avatar wardrobe hero character preview (8-dir rotate) + clothing shop,
      (3) pet care loop (decay/feed/play/rest/evolution), (5) generative
      WebAudio lo-fi chiptune + per-room ambience (zero audio files, default
      OFF, gesture-started), (9) photo mode (frames/filters/capture/share
@@ -6464,10 +6464,15 @@ window.RHC74={
      avatar's native customization (top/bottom/shoes/skin/hair/headwear/
      faceAccessory + tints), injected into outgoing join/update_player/
      presence_ping so everyone sees it and the account profile persists
-     it; full outfit rides as customization.rhcOutfit. Snapback, glasses,
-     scarf, chain, pleat skirt, glow soles (+ headphones when a hat owns
+     it; full outfit rides as customization.rhcOutfit (v2 adds hairStyle;
+     server whitelists it). Hair style+color are wardrobe picks mapped to
+     the native 8-direction hair (spiky/bob/afro/bun/pompadour/dreads/
+     mohawk). Snapback, glasses, scarf, chain, pleat skirt, glow soles,
+     jersey number, legging glow stripes (+ headphones when a hat owns
      the headwear slot) draw on a DOM overlay following the avatar via
-     the pets layer sim. Guests keep the outfit in rhc_v74_wardrobe
+     the pets layer sim, with facing derived from movement delta in
+     bundle calcDirection terms (0=S,1=SE,2=E,3=NE,4=N,5=NW,6=W,7=SW)
+     so front/side/back pieces show on the correct of the 8 directions. Guests keep the outfit in rhc_v74_wardrobe
      (worn:1) and re-apply on every join.
      Optional server hooks, all guarded, coordinator may define:
        window.RHC74 = {
@@ -6525,11 +6530,24 @@ html.rhc-hud-hidden .v74-panel,html.rhc-hud-hidden #v74-dockbtn{display:none!imp
 .rhc-wo svg{display:block;width:100%;height:100%;overflow:visible}
 html.rhc-hud-hidden #rhc-wardrobe-layer{display:none!important}
 /* wardrobe */
-.v74-dollwrap{display:flex;gap:12px;align-items:stretch}
-.v74-doll{flex:none;width:132px;border-radius:12px;border:1px solid var(--v74-border);
+.v74-dollwrap{display:flex;gap:12px;align-items:flex-start}
+.v74-dollcol{flex:none;width:168px;display:flex;flex-direction:column;gap:6px}
+.v74-doll{width:168px;border-radius:12px;border:1px solid var(--v74-border);
   background:radial-gradient(120% 90% at 50% 0%,rgba(56,246,255,.12),rgba(13,17,23,.4) 60%),var(--v74-panel2);
   display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.v74-doll svg{width:118px;height:auto;display:block}
+.v74-doll svg,.v74-doll canvas{width:156px;height:auto;display:block}
+.v74-doll canvas.v74-flip{animation:v74flip .34s ease}
+.v74-doll svg.v74-flip{animation:v74flip .34s ease}
+@keyframes v74flip{0%{transform:scaleX(.18);opacity:.35}55%{transform:scaleX(1.04);opacity:1}100%{transform:scaleX(1)}}
+.v74-rotate{display:flex;align-items:center;gap:6px}
+.v74-rotbtn{flex:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--v74-border2);
+  background:rgba(255,255,255,.05);color:var(--v74-cyan);font-size:19px;line-height:1;cursor:pointer}
+.v74-rotbtn:active{background:var(--v74-active)}
+.v74-rotmid{flex:1;min-width:0;text-align:center}
+.v74-rotlab{font:700 11.5px var(--v74-font);color:var(--v74-text);white-space:nowrap}
+.v74-rotdots{display:flex;justify-content:center;gap:4px;margin-top:5px}
+.v74-rotdots i{width:6px;height:6px;border-radius:50%;background:rgba(148,163,184,.4)}
+.v74-rotdots i.v74-on{background:var(--v74-cyan)}
 .v74-dollside{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .v74-coins{display:flex;align-items:center;gap:7px;font:700 14px var(--v74-font);color:#fcd34d}
 .v74-coins svg{width:16px;height:16px;color:var(--v74-amb)}
@@ -6537,15 +6555,19 @@ html.rhc-hud-hidden #rhc-wardrobe-layer{display:none!important}
 .v74-cats{display:flex;flex-direction:column;gap:4px}
 .v74-cat{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px;border-radius:10px;
   border:1px solid var(--v74-border);background:rgba(255,255,255,.03);color:var(--v74-text);
-  font:600 12.5px var(--v74-font);cursor:pointer;text-align:left;width:100%}
+  font:600 12.5px var(--v74-font);cursor:pointer;text-align:left;width:100%;white-space:nowrap}
 .v74-cat small{margin-left:auto;color:var(--v74-muted);font-weight:600;font-size:11px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
 .v74-cat.v74-on{background:var(--v74-active);border-color:rgba(56,246,255,.45)}
 .v74-cat .v74-dot{width:14px;height:14px;border-radius:5px;flex:none;border:1px solid rgba(255,255,255,.35)}
-.v74-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
-.v74-item{min-height:56px;padding:8px 9px;border-radius:11px;border:1px solid var(--v74-border);
+.v74-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
+.v74-item{min-height:62px;padding:7px 9px;border-radius:11px;border:1px solid var(--v74-border);
   background:rgba(255,255,255,.03);color:var(--v74-text);cursor:pointer;text-align:left;
-  font:600 12.5px var(--v74-font);display:flex;flex-direction:column;gap:3px;justify-content:center}
+  font:600 12.5px var(--v74-font);display:flex;flex-direction:row;gap:8px;align-items:center}
+.v74-thumb{flex:none;width:52px;height:44px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.16)}
+.v74-thumb svg{width:48px;height:38px;display:block}
+.v74-itemtx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .v74-item small{color:var(--v74-muted);font-weight:600;font-size:11px}
 .v74-item small.v74-price{color:#fcd34d}
 .v74-item.v74-on{background:var(--v74-active);border-color:rgba(56,246,255,.55)}
@@ -6651,17 +6673,23 @@ html.rhc-hud-hidden #rhc-wardrobe-layer{display:none!important}
 @media (max-width:560px){
   .v74-panel{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:8px;right:8px;
     width:auto;max-height:calc(100dvh - 120px)}
-  .v74-doll{width:112px}.v74-doll svg{width:100px}
+  .v74-dollcol{width:146px}.v74-doll{width:146px}.v74-doll svg,.v74-doll canvas{width:136px}
   #v74-dockbtn{bottom:118px}
   #v74-photo-cap{bottom:150px}
 }
 @media (max-height:460px){
   .v74-panel{top:8px;max-height:calc(100dvh - 16px)}
-  .v74-doll svg{width:96px}
+  .v74-dollcol{width:126px}.v74-doll{width:126px}.v74-doll svg,.v74-doll canvas{width:116px}
+  @media (min-width:700px){
+    .v74-panel{width:min(462px,calc(100vw - 16px))}
+    .v74-dollcol{width:200px}.v74-doll{width:200px}.v74-doll svg,.v74-doll canvas{width:188px}
+  }
+  .v74-rotbtn{width:38px;height:38px}
   .v74-petart{width:96px;height:96px}
 }
 @media (prefers-reduced-motion:reduce){
   .v74-bar i{transition:none}#v74-toast{transition:none}
+  .v74-doll svg.v74-flip,.v74-doll canvas.v74-flip{animation:none}
   #v74-photo-flash.v74-flash{animation:none}
 }
 </style>
@@ -6741,16 +6769,21 @@ var CATALOG=[
  {id:'acc-shades',cat:'acc',name:'Shades',price:190,shape:'shades'},
  {id:'acc-phones',cat:'acc',name:'Headphones',price:380,shape:'phones'},
  {id:'acc-scarf',cat:'acc',name:'Scarf',price:160,shape:'scarf'},
- {id:'acc-chain',cat:'acc',name:'Gold Chain',price:700,shape:'chain'}
+ {id:'acc-chain',cat:'acc',name:'Gold Chain',price:700,shape:'chain'},
+ {id:'acc-bag',cat:'acc',name:'Crossbody Bag',price:320,shape:'bag'}
 ];
 var ITEM={};CATALOG.forEach(function(i){ITEM[i.id]=i});
 var RAMPS=['#38f6ff','#2563eb','#7c3aed','#e879f9','#f43f5e','#f59e0b',
   '#f8fafc','#1e293b','#0f766e','#b45309'];
 var SKINS=['#f6cfae','#e8b48c','#c98a5e','#9c6644','#6f4a2f'];
 var HAIRS=['#1f2937','#4a2c17','#b45309','#e5e7eb','#38f6ff','#e879f9'];
+/* native bundle hairStyle values (8-direction sprite hair) */
+var HAIR_STYLES=[['spiky','Spiky'],['bob','Bob'],['afro','Afro'],['bun','Bun'],
+  ['pompadour','Pompadour'],['dreads','Dreads'],['mohawk','Mohawk']];
+function validHairStyle(s){return HAIR_STYLES.some(function(x){return x[0]===s})?s:'spiky'}
 var DEF_OUTFIT={hat:'hat-none',top:'top-tee',bottom:'bot-jeans',shoes:'sho-sneak',
   acc:'acc-none',colors:{hat:'#38f6ff',top:'#2563eb',bottom:'#1e293b',
-  shoes:'#f8fafc',acc:'#f59e0b'},skin:SKINS[1],hair:HAIRS[0]};
+  shoes:'#f8fafc',acc:'#f59e0b'},skin:SKINS[1],hair:HAIRS[0],hairStyle:'spiky'};
 function loadWardrobe(){
   var w=lsGet('rhc_v74_wardrobe',null)||{};
   var owned={};CATALOG.forEach(function(i){if(i.price===0)owned[i.id]=1});
@@ -6761,7 +6794,8 @@ function loadWardrobe(){
     if(w.outfit.colors)CATS.forEach(function(c){
       if(w.outfit.colors[c[0]])outfit.colors[c[0]]=w.outfit.colors[c[0]]});
     if(w.outfit.skin)outfit.skin=w.outfit.skin;
-    if(w.outfit.hair)outfit.hair=w.outfit.hair}
+    if(w.outfit.hair)outfit.hair=w.outfit.hair;
+    outfit.hairStyle=validHairStyle(w.outfit.hairStyle)}
   var slots=[null,null,null,null];
   if(Array.isArray(w.slots))w.slots.slice(0,4).forEach(function(s,i){
     if(s&&s.outfit)slots[i]={name:String(s.name||('Outfit '+(i+1))).slice(0,24),
@@ -6777,152 +6811,784 @@ function shade(hex,f){ /* f<1 darker, f>1 lighter */
   return '#'+[c(r),c(g),c(b)].map(function(v){
     return ('0'+v.toString(16)).slice(-2)}).join('');
 }
-/* paper-doll SVG: front figure, viewBox 0 0 200 264, layered clothing */
-function dollSVG(o){
-  var skin=o.skin,hair=o.hair;
-  function col(cat){return o.colors[cat]}
-  function shape(cat){var it=ITEM[o[cat]];return it?it.shape:'none'}
+/* hero character preview (v7.5): detailed shaded figure, viewBox
+   0 0 220 300, 8 directions (0=S..7=SW, bundle calcDirection terms).
+   Front / three-quarter / side-profile / back are drawn honestly:
+   face hidden at back, profile nose/eye at side, hair + clothing
+   back details. Crisp vector shading only — no blur/glow. */
+var previewDir=0;
+var DIR_LABELS=['Front · S','Front-right · SE','Side · E','Back-right · NE',
+  'Back · N','Back-left · NW','Side · W','Front-left · SW'];
+var _dollSeq=0;
+function dollSVG(o,dir){
+  dir=((Math.round(dir==null?previewDir:dir)%8)+8)%8;
+  var v=dirVariant(dir),sgn=dirSideSign(dir)||1;
+  var diag=(dir===1||dir===7)?sgn:0;         /* three-quarter front */
+  var bdiag=(dir===3||dir===5)?sgn:0;        /* three-quarter back */
+  var uid='hg'+(++_dollSeq);
+  var skin=o.skin,skinD=shade(skin,.78),skinDD=shade(skin,.62),skinL=shade(skin,1.18);
+  function col(c){return o.colors[c]}
+  function shape(c){var it=ITEM[o[c]];return it?it.shape:'none'}
+  var tc=col('top'),td=shade(tc,.66),tdd=shade(tc,.5),tl=shade(tc,1.4);
+  var bc=col('bottom'),bd=shade(bc,.66),bdd=shade(bc,.5),bl=shade(bc,1.35);
+  var hc=col('hat'),hd=shade(hc,.66),hl=shade(hc,1.4);
+  var ac=col('acc'),ad=shade(ac,.66),al=shade(ac,1.45);
+  var sc=col('shoes'),sd=shade(sc,.66),sl=shade(sc,1.35);
+  var hairCol=o.hat==='hat-mohawk'?hc:o.hair;
+  var hairD=shade(hairCol,.6),hairL=shade(hairCol,1.55);
+  var hs=o.hat==='hat-mohawk'?'mohawk':validHairStyle(o.hairStyle);
+  var OUT=' stroke="rgba(10,15,26,.38)" stroke-width="1.3" stroke-linejoin="round"';
+  function grad(id,c){return '<linearGradient id="'+uid+id+'" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0" stop-color="'+shade(c,.72)+'"/><stop offset=".32" stop-color="'+
+    shade(c,1.16)+'"/><stop offset=".62" stop-color="'+c+'"/><stop offset="1" stop-color="'+
+    shade(c,.6)+'"/></linearGradient>'}
+  var defs='<defs>'+grad('skin',skin)+grad('top',tc)+grad('bot',bc)+
+    grad('hair',hairCol)+grad('hat',hc)+grad('acc',ac)+grad('shoe',sc)+'</defs>';
+  function P(d,fill,extra){return '<path d="'+d+'" fill="'+fill+'"'+OUT+(extra||'')+'/>'}
+  function PS(d,stroke,w,extra){return '<path d="'+d+'" fill="none" stroke="'+stroke+
+    '" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(extra||'')+'/>'}
+  function E(cx,cy,rx,ry,fill,extra){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+
+    '" ry="'+ry+'" fill="'+fill+'"'+(extra||'')+'/>'}
+  function R(x,y,w,h,rx,fill,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+
+    '" height="'+h+'" rx="'+rx+'" fill="'+fill+'"'+(extra||'')+'/>'}
   var s='';
-  s+='<ellipse cx="100" cy="252" rx="46" ry="8" fill="rgba(0,0,0,.4)"/>';
-  /* legs (skin under bottoms/shoes) */
-  s+='<path d="M84 150h13v86H84zM103 150h13v86h-13z" fill="'+skin+'"/>';
-  /* bottoms */
-  var bc=col('bottom'),bd=shade(bc,.72);
-  switch(shape('bottom')){
+  /* contact shadow + floor rim (crisp, no blur) */
+  s+=E(110,288,58,9,'rgba(0,0,0,.42)')+E(110,286,44,6.5,'rgba(0,0,0,.35)');
+  s+=PS('M58 288a58 9 0 0 0 104 0','rgba(56,246,255,.35)',2);
+
+  /* ---------- hair mass behind body (long styles) ---------- */
+  function hairBack(){
+    var g='url(#'+uid+'hair)',h='';
+    if(v==='side'){
+      if(hs==='bob')h+=P('M84 30C78 60 80 96 88 108l26 0C104 84 102 44 108 22z',g);
+      if(hs==='dreads'){for(var i=0;i<4;i++)h+=R(80+i*9,34,8,74-i*5,4,i%2?hairD:g,OUT)}
+      if(hs==='afro')h+=E(104,36,38,36,g,OUT);
+      return h;
+    }
+    var dx=(diag||bdiag)*3;
+    if(hs==='bob')h+=P('M'+(72+dx)+' 108C66 66 70 16 110 12C150 16 154 66 148 108'+
+      'l-16 4C136 78 138 40 132 30L88 30C82 40 84 78 88 112z',g);
+    if(hs==='dreads'){[76,88,124,136].forEach(function(x,i){
+      h+=R(x+dx-6,36,12,80-(i%2)*10,6,i%2?hairD:g,OUT);
+      h+=PS('M'+(x+dx-2)+' 44v62',hairL,1.6,' opacity=".5"')})}
+    if(hs==='afro')h+=E(110+dx,38,44,40,g,OUT)+E(76+dx,54,20,22,g,OUT)+E(144+dx,54,20,22,g,OUT);
+    if(v==='back'&&(hs==='spiky'||hs==='pompadour'||hs==='bun'))
+      h+=P('M80 62C78 30 92 14 110 14C128 14 142 30 140 62l-8 26H88z',g);
+    return h;
+  }
+  s+=hairBack();
+
+  /* ---------- legs (skin) ---------- */
+  function legFront(x,far){ /* x = hip centre */
+    var f=far?skinD:'url(#'+uid+'skin)';
+    return P('M'+(x-11)+' 162C'+(x-12)+' 196 '+(x-10)+' 224 '+(x-8)+' 262l15 0'+
+      'C'+(x+9)+' 224 '+(x+11)+' 196 '+(x+11)+' 162z',f)+
+      E(x-1,212,7,10,far?'rgba(0,0,0,.10)':'rgba(255,255,255,.14)')+
+      PS('M'+(x+8)+' 176C'+(x+9)+' 206 '+(x+8)+' 234 '+(x+6)+' 258',skinDD,1.6,' opacity=".45"');
+  }
+  if(v==='side'){
+    s+=P('M88 164C86 198 84 228 84 262l15 0C100 228 102 196 104 166z',skinD); /* far leg */
+    s+=P('M104 164C106 196 110 226 110 262l16 0C124 226 122 194 122 164z','url(#'+uid+'skin)');
+    s+=E(116,212,6,10,'rgba(255,255,255,.14)');
+  }else{
+    s+=legFront(94,false)+legFront(126,false);
+    if(v==='back')s+=PS('M88 226q6 5 12 0M120 226q6 5 12 0',skinDD,1.8,' opacity=".5"');
+  }
+
+  /* ---------- bottoms ---------- */
+  function bottoms(){
+    var g='url(#'+uid+'bot)',sh=shape('bottom'),h='';
+    function waist(x1,x2,y){return P('M'+x1+' '+y+'h'+(x2-x1)+'l1 13H'+(x1-1)+'z',bd)+
+      PS('M'+x1+' '+(y+13)+'h'+(x2-x1),bdd,1.6,' opacity=".7"')}
+    function stitch(d){return PS(d,bl,1.5,' stroke-dasharray="4 3" opacity=".65"')}
+    if(sh==='skirt'){
+      if(v==='side'){
+        h+=P('M90 164h40l20 58C128 230 96 230 74 220z',g);
+        h+=PS('M104 176l-8 42M118 176l4 44M130 178l12 40',bd,2.4);
+        h+=waist(90,130,162);
+      }else{
+        h+=P('M76 164h68l16 62C134 234 86 234 60 226z',g);
+        [84,97,110,123,136].forEach(function(x){
+          h+=PS('M'+x+' 178l'+((x-110)*.45)+' 44',bd,2.6);
+          h+=PS('M'+(x+4)+' 178l'+((x-110)*.45)+' 44',bl,1.3,' opacity=".55"')});
+        h+=PS('M62 222C88 230 132 230 158 222',bdd,2.4);
+        h+=waist(76,144,162);
+        if(v==='back')h+=PS('M110 176v10',bdd,2.4);
+      }
+      return h;
+    }
+    var hemY=sh==='shorts'?206:258;
+    if(v==='side'){
+      h+=P('M86 164h20l-2 '+(hemY-164)+'H84z',bd);                       /* far leg */
+      h+=P('M102 164h24C124 196 124 228 124 '+hemY+'h-18C104 226 102 194 102 164z',g);
+      h+=waist(88,128,162);
+      if(sh==='jeans'||sh==='cargo'){
+        h+=stitch('M120 180C120 206 120 232 120 '+(hemY-6));
+        h+=P('M104 176q14 2 16 14l-14 2z',bd);                          /* side pocket */
+      }
+      if(sh==='cargo')h+=R(102,206,20,24,3,bd,OUT)+R(102,206,20,8,3,bdd)+
+        E(112,210,2.4,2.4,bl);
+      if(sh==='leggings')h+=PS('M122 176C123 204 123 232 123 254','#38f6ff',3.4)+
+        PS('M94 176C93 204 92 232 92 254','#38f6ff',2.6,' opacity=".7"');
+      if(sh==='shorts')h+=R(82,196,24,11,3,bd)+R(104,196,22,11,3,bd);
+      return h;
+    }
+    /* front / back two legs */
+    h+=P('M74 164h72l5 '+(hemY-164)+'h-30l-11-62-11 62H69z',g);
+    h+=P('M110 176l11 62h30l-5-74z','rgba(0,0,0,.13)');                /* side shade */
+    h+=PS('M110 188l-9 52M110 188l9 52',bd,2.2,' opacity=".8"');        /* inseam */
+    if(sh==='jeans'||sh==='cargo'){
+      if(v==='front'){
+        h+=P('M78 178q16-2 18 14l-16 4z',bd)+P('M142 178q-16-2-18 14l16 4z',bd);
+        h+=stitch('M79 179q15-1 16 12M141 179q-15-1-16 12');
+        h+=PS('M110 178v24',bdd,2.4)+E(110,171,3,3,bl,OUT);            /* fly+button */
+        h+=PS('M86 196q10 6 20 2M134 196q-10 6-20 2',bl,1.6,' opacity=".4"'); /* whisker fade */
+        h+=E(94,214,10,26,'rgba(255,255,255,.10)')+E(126,214,10,26,'rgba(255,255,255,.08)');
+      }else{
+        h+=P('M80 182h24l-3 26H83z',bd)+P('M116 182h24l3 26h-24z',bd); /* back pockets */
+        h+=stitch('M82 185h20M118 185h20M84 204h16M120 204h16');
+        h+=PS('M76 180q34 10 68 0',bdd,2.4);                            /* yoke */
+      }
+      h+=stitch('M76 190l-3 '+(hemY-198)+'M144 190l3 '+(hemY-198));
+    }
+    if(sh==='cargo'){
+      h+=R(70,206,24,28,4,bd,OUT)+R(126,206,24,28,4,bd,OUT);
+      h+=R(70,206,24,10,4,bdd)+R(126,206,24,10,4,bdd);
+      h+=E(82,211,2.6,2.6,bl)+E(138,211,2.6,2.6,bl);
+      h+=stitch('M74 220h16M130 220h16');
+    }
+    if(sh==='leggings'){
+      h+=PS('M78 180l-4 74M142 180l4 74','#38f6ff',3.6);
+      h+=PS('M84 180l-3 74M136 180l3 74','rgba(56,246,255,.45)',1.8);
+      h+=R(72,246,28,12,4,bd)+R(120,246,28,12,4,bd);                   /* ankle cuffs */
+    }
+    if(sh==='shorts'){
+      h+=R(68,194,32,13,4,bd)+R(120,194,32,13,4,bd);
+      h+=stitch('M72 200h24M124 200h24');
+      if(v==='front'){h+=P('M78 178q16-2 18 14l-16 4z',bd)+
+        P('M142 178q-16-2-18 14l16 4z',bd)+E(110,171,3,3,bl,OUT)}
+      else h+=P('M82 180h22l-2 14H84z',bd)+P('M116 180h22l2 14h-22z',bd);
+    }
+    if(sh==='jeans'||sh==='cargo')h+=R(68,246,32,12,3,bd)+R(120,246,32,12,3,bd);
+    h+=waist(74,146,162);
+    [82,98,122,138].forEach(function(x){h+=R(x,163,5,13,2,bdd)});      /* belt loops */
+    return h;
+  }
+  s+=bottoms();
+
+  /* ---------- shoes ---------- */
+  function shoeFront(x){ /* x = ankle centre */
+    var g='url(#'+uid+'shoe)',sh=shape('shoes'),h='';
+    if(sh==='boots'){
+      h+=P('M'+(x-13)+' 228h26l2 34h-30z',g)+R(x-14,228,28,9,3,sd)+
+        PS('M'+(x-8)+' 240h16M'+(x-8)+' 248h16',sd,2.2);
+    }else if(sh==='hitops'){
+      h+=P('M'+(x-12)+' 236h24l1 24h-26z',g)+R(x-13,236,26,8,3,sd)+
+        PS('M'+(x-7)+' 248l14 5M'+(x+7)+' 248l-14 5',sl,2.2);
+    }
+    h+=P('M'+(x-13)+' 258C'+(x-14)+' 270 '+(x-16)+' 278 '+(x-18)+' 282h38'+
+      'C'+(x+18)+' 274 '+(x+14)+' 264 '+(x+12)+' 258z',g);              /* upper+toe */
+    h+=P('M'+(x-19)+' 280h40l1 7H'+(x-20)+'z','#f1f5f9',OUT);          /* sole */
+    h+=PS('M'+(x-19)+' 283.5h40',sd,2);
+    h+=PS('M'+(x-8)+' 262l16 4M'+(x+8)+' 262l-16 4M'+(x-8)+' 269l16 4',sl,2.4); /* laces */
+    h+=E(x,259,9,4,sd);
+    if(sh==='glow')h+=PS('M'+(x-19)+' 286h40','#38f6ff',3.6)+
+      E(x+2,284,16,3,'rgba(56,246,255,.35)');
+    return h;
+  }
+  function shoeSide(x,far){
+    var g=far?sd:'url(#'+uid+'shoe)',sh=shape('shoes'),h='';
+    if(sh==='boots')h+=P('M'+(x-10)+' 226h24l1 36h-26z',g)+R(x-11,226,26,9,3,far?sd:sd);
+    else if(sh==='hitops')h+=P('M'+(x-10)+' 236h23l1 24h-25z',g)+R(x-11,236,25,8,3,sd);
+    h+=P('M'+(x-11)+' 258h22C'+(x+24)+' 264 '+(x+32)+' 272 '+(x+34)+' 281'+
+      'H'+(x-12)+'z',g);
+    h+=P('M'+(x-13)+' 279h48l1 8H'+(x-14)+'z','#f1f5f9',OUT);
+    h+=PS('M'+(x+2)+' 261l12 6M'+(x+8)+' 259l10 7',sl,2.4);
+    h+=PS('M'+(x+26)+' 268q6 5 7 12',sd,2);
+    if(sh==='glow')h+=PS('M'+(x-13)+' 286h48','#38f6ff',3.6);
+    return h;
+  }
+  if(v==='side')s+=shoeSide(90,true)+shoeSide(114,false);
+  else s+=shoeFront(94)+shoeFront(126);
+
+  /* ---------- arms ---------- */
+  var sleeveLen={tee:126,jersey:122,hoodie:184,jacket:184,suit:184}[shape('top')]||140;
+  function hand(x,y,flip){
+    var h=P('M'+(x-7)+' '+y+'h14l2 14q-1 8-8 8t-8-8z','url(#'+uid+'skin)');
+    [-4,0,4].forEach(function(d){h+=PS('M'+(x+d)+' '+(y+12)+'v7',skinDD,1.5,' opacity=".65"')});
+    h+=PS('M'+(x+(flip?-8:8))+' '+(y+4)+'q'+(flip?-4:4)+' 6 0 11',skinD,2.4); /* thumb */
+    return h;
+  }
+  function armFront(side){ /* side -1 left, +1 right */
+    var shx=110+side*34,elx=110+side*47,wx=110+side*50;
+    var h=P('M'+(shx-side*8)+' 96C'+(elx-side*4)+' 118 '+elx+' 146 '+wx+' 182'+
+      'l'+(-side*15)+' 3C'+(110+side*33)+' 148 '+(110+side*30)+' 120 '+(110+side*26)+' 100z',
+      'url(#'+uid+'skin)');
+    h+=PS('M'+elx+' 140q'+side*3+' 22 '+(side*2)+' 42',skinDD,1.7,' opacity=".4"');
+    /* sleeve over upper arm */
+    var sy=sleeveLen,ex=110+side*(sy>150?49:44);
+    h+=P('M'+(110+side*24)+' 94C'+(110+side*42)+' 104 '+(110+side*48)+' '+(sy-16)+' '+ex+' '+sy+
+      'l'+(-side*19)+' 4C'+(110+side*28)+' '+(sy-24)+' '+(110+side*26)+' 112 '+(110+side*22)+' 100z',
+      'url(#'+uid+'top)');
+    h+=PS('M'+ex+' '+sy+'l'+(-side*19)+' 4',td,3);
+    if(sy>150)h+=PS('M'+(110+side*40)+' 132q'+side*6+' 24 '+(side*7)+' 48',td,2,' opacity=".7"');
+    h+=hand(wx-side*7,184,side<0);
+    return h;
+  }
+  if(v==='side'){
+    s+=P('M100 100C94 132 92 158 94 184l14 2C106 156 108 128 112 104z',skinD); /* far arm */
+    s+=hand(100,186,false);
+  }else{
+    s+=armFront(-1)+armFront(1);
+  }
+
+  /* ---------- torso / tops ---------- */
+  function torso(){
+    var g='url(#'+uid+'top)',sh=shape('top'),h='';
+    if(v==='side'){
+      h+=P('M94 96C108 88 124 90 130 102C134 126 132 150 128 172H92C88 146 88 118 94 96z',g);
+      h+=P('M94 96C88 118 88 146 92 172h10C98 146 98 118 102 94z','rgba(0,0,0,.16)');
+      h+=PS('M128 112q4 28 0 56',td,2,' opacity=".8"');
+      if(sh==='hoodie')h+=P('M92 92q-12 10-8 30l14 4q-2-20 4-30z',td)+
+        P('M112 146h18l-2 22h-16z',td);
+      if(sh==='jacket')h+=PS('M126 100l-4 70',tdd,3)+PS('M104 118h18',tl,2.6);
+      if(sh==='suit')h+=P('M112 94l16 8-6 30-12-24z',td)+E(118,150,2.6,2.6,tl);
+      if(sh==='jersey')h+=PS('M92 152h38', '#f8fafc',7)+PS('M96 104q16-8 30 2',td,3);
+      if(sh==='tee')h+=PS('M104 94q12 8 24 2',td,3.4);
+      h+=R(90,166,40,9,3,td);
+      return h;
+    }
+    h+=P('M74 98C88 89 132 89 146 98L150 168C128 176 92 176 70 168z',g);
+    h+=P('M74 98C70 122 69 146 70 168l14 3C82 142 84 116 88 93z','rgba(255,255,255,.13)');
+    h+=P('M146 98L150 168l-14 3C138 142 136 116 132 93z','rgba(0,0,0,.17)');
+    h+=PS('M84 128q4 20 2 38M136 128q-4 20-2 38',td,1.8,' opacity=".55"'); /* folds */
+    if(sh==='tee'){
+      if(v==='front'){
+        h+=P('M94 92q16 13 32 0l-4 10q-12 8-24 0z',td);               /* collar */
+        h+=R(122,122,16,15,2,td,OUT)+PS('M122 127h16',tdd,1.8);       /* chest pocket */
+        h+=PS('M76 150q34 8 68 0',tl,2,' opacity=".5"');
+      }else h+=P('M94 92q16 8 32 0l-2 8q-14 6-28 0z',td)+
+        PS('M110 104v58',td,1.8,' opacity=".6"');
+    }
+    if(sh==='hoodie'){
+      if(v==='front'){
+        h+=P('M88 96q22-14 44 0l-8 16q-14-8-28 0z',td);               /* hood rim */
+        h+=PS('M102 108v20M118 108v20',tl,3.4)+E(102,131,3,3,tl)+E(118,131,3,3,tl);
+        h+=P('M86 142h48l-6 26H92z',td)+PS('M86 142l12 12M134 142l-12 12',tdd,2.4);
+      }else{
+        h+=P('M86 94q24-12 48 0l-4 34q-20 10-40 0z',td);              /* hood down */
+        h+=PS('M92 104q18 10 36 0M96 118q14 8 28 0',tdd,2.2,' opacity=".7"');
+      }
+    }
+    if(sh==='jersey'){
+      h+=PS('M74 104q36-12 72 0',td,5);
+      h+=P('M71 148h78l1 16H70z','#f8fafc',OUT);
+      h+=PS('M72 156h76',tc,3);
+      if(v==='front'){
+        h+='<text x="110" y="142" text-anchor="middle" font-family="Inter,sans-serif" '+
+          'font-size="42" font-weight="800" fill="#f8fafc" stroke="'+td+'" stroke-width="1.2">74</text>';
+        h+=P('M96 92l14 14 14-14-6-4H102z',td);
+      }else{
+        h+='<text x="110" y="112" text-anchor="middle" font-family="Inter,sans-serif" '+
+          'font-size="13" font-weight="800" letter-spacing="3" fill="#f8fafc">HYPER</text>';
+        h+='<text x="110" y="146" text-anchor="middle" font-family="Inter,sans-serif" '+
+          'font-size="38" font-weight="800" fill="#f8fafc" stroke="'+td+'" stroke-width="1.2">74</text>';
+      }
+    }
+    if(sh==='jacket'){
+      if(v==='front'){
+        h+=P('M94 92h32l-16 76z','#141a26',OUT);                      /* inner tee */
+        h+=P('M88 90l22 26-12 52h-26z',g)+P('M132 90l-22 26 12 52h26z',g);
+        h+=PS('M98 116l-8 50M122 116l8 50',tl,2.6,' stroke-dasharray="5 3"'); /* zips */
+        h+=P('M86 88l24 14-8 16-20-18z',td)+P('M134 88l-24 14 8 16 20-18z',td); /* lapels */
+        h+=PS('M78 132h18M124 132h18',tl,3);
+        h+=R(70,160,80,10,3,tdd)+R(102,161,16,8,2,tl);                /* belt+buckle */
+      }else{
+        h+=PS('M110 98v62',tdd,2.6)+PS('M82 112q28 10 56 0',td,2.4);
+        h+=R(70,160,80,10,3,tdd);
+        h+='<text x="110" y="140" text-anchor="middle" font-family="Inter,sans-serif" '+
+          'font-size="15" font-weight="800" letter-spacing="4" fill="'+tl+'">MOTO</text>';
+      }
+    }
+    if(sh==='suit'){
+      if(v==='front'){
+        h+=P('M92 90h36l-18 46z','#f8fafc',OUT);                      /* shirt */
+        h+=P('M110 100l-6 9 6 34 6-34z','#7c3aed',OUT)+E(110,98,5,5,'#5b21b6');
+        h+=P('M86 88l24 48-10 32H72z',g)+P('M134 88l-24 48 10 32h28z',g);
+        h+=PS('M94 96l16 40M126 96l-16 40',tdd,2.6);
+        h+=P('M126 122h14l-3 9h-9z','#f8fafc');                       /* pocket square */
+        h+=E(104,150,3,3,tl)+E(104,162,3,3,tl);
+      }else{
+        h+=PS('M110 96v56',tdd,2.4)+PS('M110 152v16',tdd,3);          /* vent */
+        h+=PS('M84 110q26 9 52 0',td,2.2,' opacity=".8"');
+      }
+    }
+    h+=PS('M72 167q38 8 76 0',tdd,2.6);                               /* hem */
+    return h;
+  }
+  /* neck under torso collar, head later */
+  if(v==='side')s+=P('M100 74h20l2 24H98z','url(#'+uid+'skin)')+E(110,80,11,6,'rgba(0,0,0,.18)');
+  else s+=P('M99 74h22l2 26H97z','url(#'+uid+'skin)')+E(110,80,12,7,'rgba(0,0,0,.20)');
+  s+=torso();
+  if(v==='side'){ /* near arm over torso */
+    s+=P('M104 98C100 128 100 156 104 184l16 1C118 154 118 126 122 102z','url(#'+uid+'skin)');
+    var sy2=sleeveLen;
+    s+=P('M100 94C110 88 122 92 124 104l-3 '+(sy2-104)+'h-20l-2-38z','url(#'+uid+'top)');
+    s+=PS('M101 '+sy2+'h20',td,3);
+    s+=hand(112,186,false);
+  }
+
+  /* ---------- accessory over torso: scarf tail, chain, bag strap ---------- */
+  var ash=shape('acc');
+  if(ash==='chain'&&v==='front'){
+    var links='M84 96a30 34 0 0 0 52 0';
+    s+=PS(links,ad,6)+PS(links,ac,4.4,' stroke-dasharray="5 3.4"')+
+       PS(links,al,1.6,' stroke-dasharray="5 3.4" opacity=".8"');
+    s+=E(110,132,4,5,ad,OUT);                                        /* bail */
+    s+=P('M110 134l10 10-10 14-10-14z','url(#'+uid+'acc)');          /* pendant */
+    s+=P('M110 139l6 6-6 9-6-9z','#38f6ff',OUT)+E(107,144,2,2,'#ffffff');
+  }
+  if(ash==='chain'&&v==='side'){
+    s+=PS('M102 96q22 16 24 34',ad,5.4)+PS('M102 96q22 16 24 34',ac,3.8,' stroke-dasharray="5 3.4"');
+    s+=P('M126 128l8 8-8 12-8-12z','url(#'+uid+'acc)')+P('M126 132l4.6 4.6-4.6 7-4.6-7z','#38f6ff',OUT);
+  }
+  if(ash==='chain'&&v==='back')s+=PS('M92 94q18 10 36 0',ac,3.6,' stroke-dasharray="5 3.4"')+
+    R(105,98,10,6,2,ad,OUT);                                         /* clasp */
+  if(ash==='bag'){
+    var bg='url(#'+uid+'acc)';
+    function bagBody(x,y,w2){
+      var h=R(x,y,w2,34,8,bg,OUT);
+      h+=P('M'+x+' '+(y+4)+'h'+w2+'l-3 15H'+(x+3)+'z',ad);            /* flap */
+      h+=PS('M'+(x+4)+' '+(y+21)+'h'+(w2-8),al,2,' stroke-dasharray="4 3" opacity=".8"');
+      h+=R(x+w2/2-7,y+13,14,10,3,al,OUT)+R(x+w2/2-3.4,y+16,6.8,4.4,1.6,ad); /* buckle */
+      h+=E(x+w2/2,y+29,3,3,'#38f6ff');
+      h+=PS('M'+(x+5)+' '+(y+8)+'v22',ad,2,' opacity=".7"');
+      return h;
+    }
+    if(v==='front'){
+      s+=PS('M82 98L146 164',ad,11)+PS('M82 98L146 164',ac,8)+
+         PS('M82 98L146 164',al,2,' stroke-dasharray="6 5" opacity=".75"');
+      s+=R(108,126,15,11,3,al,OUT);                                  /* strap slider */
+      s+=bagBody(128,158,46);
+    }else if(v==='back'){
+      s+=PS('M138 98L74 164',ad,11)+PS('M138 98L74 164',ac,8)+
+         PS('M138 98L74 164',al,2,' stroke-dasharray="6 5" opacity=".75"');
+      s+=bagBody(46,158,46);
+    }else{
+      s+=PS('M126 100L92 162',ad,10)+PS('M126 100L92 162',ac,7.4);
+      s+=bagBody(58,156,44);
+    }
+  }
+
+  /* ---------- head + face ---------- */
+  function headFace(){
+    var h='',g='url(#'+uid+'skin)';
+    if(v==='side'){
+      /* profile facing +x (mirrored later for W) */
+      h+=E(100,54,7,10,skinD,OUT);                                   /* ear */
+      h+=P('M86 44C86 24 98 13 112 13C127 13 136 24 135 40l7 12q2 5-5 6l-3 6q3 4-2 6'+
+        'q1 8-7 11c-8 4-20 2-27-4C90 72 86 58 86 44z',g);
+      h+=E(100,54,3.4,5.4,skinDD,' opacity=".55"');
+      h+=PS('M114 40q7-3 12 0','#2a1c12',3);                          /* brow */
+      h+=E(121,49,4.6,5.6,'#ffffff',OUT)+E(122.6,49.6,2.7,3.4,'#3b2a1e')+
+         E(123.4,49.8,1.4,1.8,'#0b0f16')+E(124.4,47.6,1,1,'#ffffff');
+      h+=PS('M116 44q6-3 11 1','#14100c',2.2);
+      h+=PS('M133 66q-4 2-7 0','#8a4a44',2.6);                       /* lips */
+      h+=E(118,63,6,3.6,'rgba(241,148,138,.30)');
+      h+=PS('M104 84q10 6 20 2',skinDD,1.8,' opacity=".45"');         /* jaw shade */
+      return h;
+    }
+    var fx=diag*6;
+    if(diag<=0)h+=E(81,54,6.5,10,skinD,OUT)+E(81,54,3,5.4,skinDD,' opacity=".5"');
+    if(diag>=0)h+=E(139,54,6.5,10,skinD,OUT)+E(139,54,3,5.4,skinDD,' opacity=".5"');
+    h+=P('M82 40C82 22 94 12 110 12C126 12 138 22 138 40C138 58 132 74 122 82'+
+      'C116 87 104 87 98 82C88 74 82 58 82 40z',g);
+    h+=E(96,30,13,9,'rgba(255,255,255,.16)');                         /* forehead light */
+    h+=P('M130 26C137 38 136 62 126 76C132 58 132 40 130 26z','rgba(0,0,0,.10)');
+    if(v==='back'){
+      h+=E(110,86,13,6,'rgba(0,0,0,.14)');                           /* nape shade */
+      return h;
+    }
+    /* brows */
+    h+=PS('M'+(88+fx)+' 41q9-5 17-1','#2a1c12',3.4);
+    h+=PS('M'+(115+fx)+' 40q9-4 17 1','#2a1c12',3.4);
+    /* eyes */
+    [[96,diag>0?5.2:6.4],[124,diag<0?5.2:6.4]].forEach(function(e2){
+      var ex=e2[0]+fx;
+      h+=E(ex,51,e2[1],7,'#ffffff',OUT);
+      h+=E(ex+diag*1.6,51.6,3.3,4.2,'#4a3220')+E(ex+diag*1.6,51.8,1.7,2.3,'#0b0f16')+
+         E(ex+diag*1.6+1.3,49.4,1.1,1.1,'#ffffff');
+      h+=PS('M'+(ex-e2[1])+' 47q'+e2[1]+' -5 '+(e2[1]*2)+' 0','#14100c',2.4);
+    });
+    /* nose + mouth + blush */
+    h+=PS('M'+(111+fx)+' 53q3 8 1 12q-3 3-7 1',skinDD,2.2,' opacity=".75"');
+    h+=E(89+fx,65,7.5,4.2,'rgba(241,148,138,.30)')+E(131+fx,65,7.5,4.2,'rgba(241,148,138,.30)');
+    h+=P('M'+(99+fx)+' 74q11-4 22 0q-4 8-11 8q-7 0-11-8z','#a8504f',OUT);
+    h+=PS('M'+(101+fx)+' 74.5q9 3 18 0','#7c3535',1.8);
+    h+=PS('M'+(104+fx)+' 84q6 3 12 0',skinDD,1.6,' opacity=".4"');
+    return h;
+  }
+  s+=headFace();
+
+  /* ---------- hair front ---------- */
+  function strands(paths,w,col,op){
+    return paths.map(function(d){return PS(d,col||hairL,w||1.8,
+      ' opacity="'+(op==null?.55:op)+'"')}).join('');
+  }
+  function hairFront(){
+    var g='url(#'+uid+'hair)',h='',dx=(diag||bdiag)*3;
+    if(v==='side'){
+      switch(hs){
+        case 'bob':h+=P('M84 46C82 22 96 10 112 11C128 12 137 24 136 40l-10-4C124 24 112 20 102 26'+
+          'C92 32 88 44 90 58l-7 2z',g)+strands(['M94 24q14-8 30 2','M90 38q4-14 16-20']);break;
+        case 'afro':h+=P('M70 44C66 14 88 2 110 3C132 4 146 18 142 40C130 26 116 21 102 24'+
+          'C88 27 78 34 70 44z',g)+E(76,42,15,18,g,OUT)+
+          strands(['M84 20q10-8 22-6','M112 14q14 2 20 12','M72 36q6-6 13-6'],2.2);break;
+        case 'bun':h+=E(92,12,14,13,g,OUT)+strands(['M82 10q10-6 20 0'],2)+
+          P('M84 44C84 24 96 12 112 12C126 12 135 22 135 38l-12-8C114 20 98 22 92 34l-6 12z',g);break;
+        case 'pompadour':h+=P('M82 44C80 18 98 6 118 9C134 12 140 24 136 40l-12-10C112 18 94 24 90 40z',g)+
+          P('M88 22C100 8 126 8 136 22C120 14 102 15 88 22z',hairL)+
+          strands(['M92 30q16-12 36-6','M90 38q18-12 38-4']);break;
+        case 'dreads':h+=P('M84 42C84 22 96 11 112 11C127 11 136 22 135 38l-11-7C114 19 98 22 92 34l-5 12z',g)+
+          R(127,36,8,48,4,g,OUT)+strands(['M131 44v32'],1.6);break;
+        case 'mohawk':h+=P('M96 40l2-36 8 18 6-26 7 24 8-16 4 36q-18-10-35 0z',g)+
+          strands(['M104 34l2-24M114 32l4-26M124 34l3-20'],2);break;
+        default:h+=P('M83 44l3-24 9 11 6-20 8 15 9-18 7 16 10-10 2 28q-27-13-54 2z',g)+
+          strands(['M94 34l4-16M108 32l5-17M122 34l5-14']);break;
+      }
+      return h;
+    }
+    if(v==='back'){
+      /* full back-of-head hair */
+      if(hs==='afro')h+=E(110+dx,40,45,42,g,OUT)+strands(
+        ['M84 24q12-10 26-8','M112 16q16 0 26 12','M78 48q8-8 18-8','M126 52q10 2 14 12'],2.4);
+      else if(hs==='mohawk')h+=P('M96 74l2-58 7 20 6-30 6 30 7-20 2 58q-15-9-30 0z',g)+
+        strands(['M104 66l2-40M112 64l3-44M120 66l2-38'],2);
+      else if(hs==='bun')h+=E(110+dx,12,15,14,g,OUT)+
+        P('M80 70C78 34 92 14 110 14C128 14 142 34 140 70l-9 22H89z',g)+
+        strands(['M92 30q18-10 36 0','M90 52q20 8 40 0','M100 16q10-6 20 0'],2);
+      else h+=P('M78 '+(hs==='bob'||hs==='dreads'?104:78)+'C72 36 88 12 110 12'+
+        'C132 12 148 36 142 '+(hs==='bob'||hs==='dreads'?104:78)+
+        'q-32 12-64 0z',g)+
+        strands(['M88 28q22-12 44 0','M84 52q26 10 52 0','M92 74q18 7 36 0',
+          'M96 20q-8 26-6 52','M124 20q8 26 6 52'],2);
+      return h;
+    }
+    switch(hs){
+      case 'bob':
+        h+=P('M74 104C68 58 76 14 110 12C144 14 152 58 146 104l-17 5C133 76 134 42 128 30'+
+          'q-18-9-36 0C86 42 87 76 91 109z',g);
+        h+=P('M84 34q26-16 52 0l-4 10q-22-11-44 0z',g);              /* fringe */
+        h+=strands(['M82 40q-3 34 2 62','M138 40q3 34-2 62','M94 24q16-7 32 0'],2);
+        break;
+      case 'afro':
+        h+=P('M66 46C60 14 84 1 110 1C136 1 160 14 154 46C142 30 127 23 110 23'+
+          'C93 23 78 30 66 46z',g);
+        h+=E(70,42,15,18,g,OUT)+E(150,42,15,18,g,OUT);
+        h+=strands(['M82 16q12-9 26-7','M114 10q16 1 25 13','M70 34q7-7 15-7',
+          'M136 36q9 1 13 10','M94 20q14-6 28-2'],2.4);
+        break;
+      case 'bun':
+        h+=E(110,11,15,14,g,OUT)+strands(['M99 8q11-7 22 0','M97 16q13 6 26 0'],2);
+        h+=P('M80 46C80 24 92 12 110 12C128 12 140 24 140 46l-9-14q-21-12-42 0z',g);
+        h+=strands(['M90 28q20-11 40 0','M86 40q6-14 18-20'],1.8);
+        break;
+      case 'pompadour':
+        h+=P('M79 46C76 18 92 6 112 7C133 8 143 22 141 44l-11-12q-20-13-40-2z',g);
+        h+=P('M84 24C96 8 126 7 139 22C120 13 100 14 84 24z',hairL);
+        h+=strands(['M88 34q22-15 46-7','M86 42q24-14 50-5','M96 20q18-8 34-2'],2);
+        break;
+      case 'dreads':
+        h+=P('M79 44C79 22 92 11 110 11C128 11 141 22 141 44l-10-13q-21-12-42 0z',g);
+        [76,86,134,144].forEach(function(x,i){
+          h+=R(x-6,34,12,66-(i%2)*9,6,i%2?hairD:g,OUT);
+          h+=PS('M'+(x-2)+' 42v50',hairL,1.6,' opacity=".5"');
+          h+=E(x,102-(i%2)*9,4,4,ac)});                              /* beads */
+        h+=strands(['M90 26q20-11 40 0'],2);
+        break;
+      case 'mohawk':
+        h+=P('M94 42l3-38 7 20 6-28 6 28 7-20 3 38q-16-10-32 0z',g);
+        h+=strands(['M102 36l2-26M110 34l3-30M118 36l2-24'],2);
+        h+=P('M80 40q30-14 60 0l-3 6q-27-11-54 0z',hairD);           /* shaved sides */
+        break;
+      default: /* spiky */
+        h+=P('M79 46l4-26 10 13 7-22 8 17 9-20 7 18 11-12 4 32q-30-15-60 0z',g);
+        h+=strands(['M90 36l5-18','M104 33l6-19','M118 34l6-16','M96 42q14-7 28 0'],2);
+    }
+    return h;
+  }
+  s+=hairFront();
+
+  /* ---------- face accessories ---------- */
+  if(ash==='glasses'&&v==='front'){
+    var fx2=diag*6;
+    s+='<g fill="rgba(190,242,255,.20)" stroke="'+ac+'" stroke-width="3.4">'+
+      '<rect x="'+(83+fx2)+'" y="42" width="25" height="19" rx="7"/>'+
+      '<rect x="'+(112+fx2)+'" y="42" width="25" height="19" rx="7"/>'+
+      '<path d="M'+(108+fx2)+' 48h4M'+(83+fx2)+' 46l-7-4M'+(137+fx2)+' 46l7-4" fill="none"/></g>';
+    s+=PS('M'+(88+fx2)+' 57l9-12M'+(117+fx2)+' 57l9-12','rgba(255,255,255,.75)',2.6);
+  }
+  if(ash==='glasses'&&v==='side'){
+    s+='<g fill="rgba(190,242,255,.20)" stroke="'+ac+'" stroke-width="3.4">'+
+      '<rect x="110" y="42" width="24" height="19" rx="7"/>'+
+      '<path d="M110 47H92" fill="none"/></g>'+PS('M116 57l9-12','rgba(255,255,255,.75)',2.6);
+  }
+  if(ash==='glasses'&&v==='back')s+=PS('M82 46h56',ac,3.4);
+  if(ash==='shades'&&v==='front'){
+    var fx3=diag*6;
+    s+=P('M'+(80+fx3)+' 42h60l-5 20q-2 8-11 8h-7q-6 0-7-6q-1 6-7 6h-7q-9 0-11-8z',
+      '#0b0f16');
+    s+=PS('M'+(80+fx3)+' 42h60',ac,4.4);
+    s+=PS('M'+(88+fx3)+' 62l12-16M'+(118+fx3)+' 62l12-16','rgba(56,246,255,.65)',3);
+  }
+  if(ash==='shades'&&v==='side'){
+    s+=P('M106 42h32l-4 19q-2 8-10 8h-8q-8 0-9-9z','#0b0f16')+
+       PS('M106 42h32',ac,4.4)+PS('M114 62l12-16','rgba(56,246,255,.65)',3)+
+       PS('M106 47H90',ac,3.4);
+  }
+  if(ash==='shades'&&v==='back')s+=PS('M82 46h56','#0b0f16',5);
+
+  /* ---------- hats ---------- */
+  function hat(){
+    var g='url(#'+uid+'hat)',sh=shape('hat'),h='';
+    if(sh==='cap'){
+      if(v==='side'){
+        h+=P('M82 38C84 18 98 9 112 10C127 11 136 22 136 38z',g);
+        h+=P('M126 34h34q8 1 6 8q-2 6-12 6h-28z',hd);                /* brim fwd */
+        h+=PS('M96 14q-4 12-3 24M116 12q6 12 7 26',hd,2.2,' opacity=".8"');
+        h+=E(109,10,4.4,4.4,hd,OUT);
+      }else{
+        h+=P('M78 36C80 16 93 6 110 6C127 6 140 16 142 36z',g);
+        h+=PS('M92 11q-5 12-5 25M110 7v29M128 11q5 12 5 25',hd,2.2,' opacity=".8"');
+        h+=E(110,6,4.6,4.6,hd,OUT);
+        if(v==='front')h+=P('M72 35h76q4 9-8 11H80q-12-2-8-11z',hd)+
+          PS('M80 40.5h60',hl,2,' opacity=".7"')+
+          '<text x="110" y="30" text-anchor="middle" font-family="Inter,sans-serif" '+
+          'font-size="15" font-weight="800" fill="#f8fafc">H</text>';
+        else h+=R(84,34,52,11,5,hd,OUT)+PS('M92 39.5h36',hl,2.4,' stroke-dasharray="5 4"');
+      }
+    }
+    if(sh==='beanie'){
+      if(v==='side'){
+        h+=P('M80 36C82 14 96 5 112 6C128 7 138 18 138 36z',g);
+        h+=R(78,32,62,14,7,hd,OUT);
+        [88,100,112,124].forEach(function(x){h+=PS('M'+x+' 34v10',hl,2,' opacity=".65"')});
+        h+=E(108,5,8,8,hl,OUT);
+      }else{
+        h+=P('M76 37C78 14 92 4 110 4C128 4 142 14 144 37z',g);
+        h+=strands2(['M90 11q-6 12-6 24','M110 7v28','M130 11q6 12 6 24']);
+        h+=R(74,33,72,14,7,hd,OUT);
+        [84,96,108,120,132].forEach(function(x){h+=PS('M'+x+' 35v10',hl,2.2,' opacity=".65"')});
+        h+=E(110,4,8.5,8.5,hl,OUT)+PS('M104 0q6-3 12 1',hd,1.8);
+      }
+    }
+    if(sh==='halo'){
+      var hy=v==='side'?2:0;
+      h+=E(110,8+hy,30,8.5,'none',' stroke="'+hc+'" stroke-width="5.4"');
+      h+=E(110,8+hy,30,8.5,'none',' stroke="'+hl+'" stroke-width="1.8" opacity=".85"');
+      h+=E(84,11+hy,2.6,2.6,'#ffffff')+E(136,11+hy,2.6,2.6,'#ffffff');
+    }
+    if(sh==='crown'){
+      if(v==='side'){
+        h+=P('M84 33l3-22 13 10 10-18 11 18 12-10 3 22z',g);
+        h+=R(82,29,56,11,4,hd,OUT)+E(110,22,4.6,4.6,'#e879f9',OUT)+E(94,34.5,3,3,'#38f6ff');
+      }else{
+        h+=P('M78 34l4-26 15 13 13-22 13 22 15-13 4 26z',g);
+        h+=R(76,30,68,13,5,hd,OUT);
+        h+=E(110,25,5.4,5.4,'#e879f9',OUT)+E(92,36.5,3.6,3.6,'#38f6ff',OUT)+
+           E(128,36.5,3.6,3.6,'#f43f5e',OUT)+E(110,36.5,3.6,3.6,'#f8fafc',OUT);
+        h+=E(82,11,3.4,3.4,hl,OUT)+E(110,1,3.8,3.8,hl,OUT)+E(138,11,3.4,3.4,hl,OUT);
+      }
+    }
+    return h;
+    function strands2(paths){return paths.map(function(d){
+      return PS(d,hd,2,' opacity=".7"')}).join('')}
+  }
+  s+=hat();
+
+  /* ---------- headphones (over hair/hat) ---------- */
+  if(ash==='phones'){
+    var g2='url(#'+uid+'acc)';
+    if(v==='side'){
+      s+=PS('M84 52C82 22 98 8 116 10C130 12 138 24 138 42',ad,8);
+      s+=R(88,42,24,34,10,g2,OUT)+R(94,48,12,22,6,ad)+E(100,59,4,4,'#38f6ff');
+      s+=PS('M100 76q2 14-8 20',ad,3);
+    }else{
+      s+=PS('M76 56C74 22 90 6 110 6C130 6 146 22 144 56',ad,8.4);
+      s+=PS('M76 56C74 22 90 6 110 6C130 6 146 22 144 56',al,2.4,' opacity=".7"');
+      s+=R(62,44,25,38,11,g2,OUT)+R(133,44,25,38,11,g2,OUT);
+      s+=R(69,51,11,24,5.5,ad)+R(140,51,11,24,5.5,ad);
+      s+=E(74.5,63,4.2,4.2,'#38f6ff')+E(145.5,63,4.2,4.2,'#38f6ff');
+      s+=PS('M145 82q4 16-6 24',ad,3);
+    }
+  }
+
+  /* ---------- scarf wrap + tail ---------- */
+  if(ash==='scarf'){
+    var g3='url(#'+uid+'acc)';
+    if(v==='side'){
+      s+=P('M92 82h38l4 16H88z',g3)+PS('M92 90h40',ad,2.4,' opacity=".8"');
+      s+=P('M92 96h18l-4 44H88z',ad)+PS('M90 132h14M90 138h14',al,2.2);
+    }else{
+      s+=P('M80 82h60l5 17H75z',g3);
+      s+=PS('M78 90h64',ad,2.6,' opacity=".85"')+
+         PS('M84 84l4 13M100 84l3 13M118 84l-2 13M134 84l-4 13',ad,2,' opacity=".6"');
+      if(v==='front'){
+        s+=P('M122 97h20l4 48h-22z',ad);
+        s+=PS('M126 104l3 34M136 104l3 34',ac,2.2,' opacity=".8"');
+        s+=PS('M125 146v8M132 146v8M139 146v8',ad,2.6);
+        s+=E(124,99,6,6,al,OUT);                                     /* knot */
+      }else{
+        s+=P('M96 97h28l3 52H93z',ad)+PS('M104 104v38M116 104v38',ac,2.2,' opacity=".8"')+
+           PS('M98 150v8M108 150v8M118 150v8',ad,2.6);
+      }
+    }
+  }
+  /* rim light down the lit side */
+  if(v!=='side')s+=PS('M76 104C72 140 72 200 76 252','rgba(56,246,255,.28)',2.4);
+  var inner=(v==='side'&&sgn<0)
+    ?'<g transform="translate(220 0) scale(-1 1)">'+s+'</g>':s;
+  return '<svg viewBox="0 0 220 300" role="img" aria-label="Character preview, '+
+    DIR_LABELS[dir]+'">'+defs+inner+'</svg>';
+}
+/* mini item preview for grid cards (current color), viewBox 0 0 84 64 */
+function itemThumbSVG(item,color){
+  var c=color,d=shade(c,.64),dd=shade(c,.48),l=shade(c,1.42),h='';
+  function P(p,f,x){return '<path d="'+p+'" fill="'+f+'" stroke="rgba(10,15,26,.4)" '+
+    'stroke-width="1.4" stroke-linejoin="round"'+(x||'')+'/>'}
+  function PS(p,st,w,x){return '<path d="'+p+'" fill="none" stroke="'+st+
+    '" stroke-width="'+(w||2)+'" stroke-linecap="round"'+(x||'')+'/>'}
+  function R(x,y,w,hh,r,f){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+
+    '" rx="'+r+'" fill="'+f+'" stroke="rgba(10,15,26,.4)" stroke-width="1.4"/>'}
+  function E(cx,cy,rx,ry,f,x){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+
+    '" fill="'+f+'"'+(x||'')+'/>'}
+  switch(item.shape){
+    case 'none':
+      h+='<circle cx="42" cy="32" r="17" fill="none" stroke="#64748b" stroke-width="3" '+
+         'stroke-dasharray="6 5"/><path d="M30 44L54 20" stroke="#64748b" stroke-width="3" '+
+         'stroke-linecap="round"/>';break;
+    case 'cap':
+      h+=P('M20 38C22 20 32 12 42 12C52 12 62 20 64 38z',c)+
+         PS('M32 16q-3 10-3 22M42 13v25M52 16q3 10 3 22',d,2)+
+         P('M14 38h56q3 8-7 9H21q-10-1-7-9z',d)+E(42,12,3.6,3.6,d)+
+         '<text x="42" y="34" text-anchor="middle" font-family="Inter,sans-serif" '+
+         'font-size="13" font-weight="800" fill="#f8fafc">H</text>';break;
+    case 'beanie':
+      h+=P('M19 40C21 18 31 9 42 9C53 9 63 18 65 40z',c)+
+         PS('M31 13q-4 12-4 26M42 10v29M53 13q4 12 4 26',d,2)+
+         R(17,37,50,12,6,d)+E(42,8,7,7,l);break;
+    case 'mohawk':
+      h+=P('M32 52l3-38 6 16 5-22 5 22 6-16 3 38q-14-8-28 0z',c)+
+         PS('M39 46l2-24M46 44l3-28M53 46l2-22',l,2);break;
+    case 'halo':
+      h+=E(42,30,26,10,'none',' stroke="'+c+'" stroke-width="6"')+
+         E(42,30,26,10,'none',' stroke="'+l+'" stroke-width="2" opacity=".85"')+
+         E(20,34,2.6,2.6,'#ffffff')+E(64,34,2.6,2.6,'#ffffff');break;
+    case 'crown':
+      h+=P('M18 48l4-28 13 12 7-20 7 20 13-12 4 28z',c)+R(16,44,52,11,4,d)+
+         E(42,34,4.6,4.6,'#e879f9')+E(28,49.5,3.2,3.2,'#38f6ff')+
+         E(56,49.5,3.2,3.2,'#f43f5e');break;
+    case 'tee':
+      h+=P('M28 14h28l14 14-11 8-3-6v26H28V30l-3 6-11-8z',c)+
+         P('M34 14q8 7 16 0l-3 6q-5 4-10 0z',d)+R(45,34,10,9,2,d)+
+         PS('M28 50h28',d,2.4);break;
+    case 'hoodie':
+      h+=P('M26 16h32l8 36-11 3-3-24v25H32V31l-3 24-11-3z',c)+
+         P('M30 16q12-9 24 0l-5 10q-7-5-14 0z',d)+
+         PS('M38 27v12M46 27v12',l,2.6)+P('M33 42h18l-3 12H36z',d);break;
+    case 'jersey':
+      h+=P('M28 14h28l14 14-11 8-3-6v26H28V30l-3 6-11-8z',c)+
+         '<text x="42" y="42" text-anchor="middle" font-family="Inter,sans-serif" '+
+         'font-size="19" font-weight="800" fill="#f8fafc">74</text>'+
+         P('M28 48h28v8H28z','#f8fafc');break;
+    case 'jacket':
+      h+=P('M26 14h32l8 38-11 3-3-25v26H32V30l-3 25-11-3z',c)+
+         P('M35 14h14l-7 42z','#141a26')+P('M32 13l10 10-5 9-9-11z',d)+
+         P('M52 13l-10 10 5 9 9-11z',d)+R(27,50,30,7,2,dd);break;
+    case 'suit':
+      h+=P('M26 14h32l8 38-11 3-3-25v26H32V30l-3 25-11-3z',c)+
+         P('M34 14h16l-8 22z','#f8fafc')+P('M42 19l-3.4 5L42 40l3.4-16z','#7c3aed')+
+         PS('M34 16l8 20M50 16l-8 20',dd,2.2);break;
     case 'jeans':case 'cargo':case 'leggings':
-      s+='<path d="M72 138h56l4 100h-24l-8-70-8 70H68z" fill="'+bc+'"/>';
-      s+='<path d="M72 138h56l1 12H71z" fill="'+bd+'"/>';
-      if(shape('bottom')==='cargo')
-        s+='<rect x="70" y="186" width="17" height="20" rx="3" fill="'+bd+'"/>'+
-           '<rect x="113" y="186" width="17" height="20" rx="3" fill="'+bd+'"/>';
-      if(shape('bottom')==='leggings')
-        s+='<path d="M76 152l-3 84M124 152l3 84" stroke="#38f6ff" stroke-width="3" fill="none"/>';
+      h+=P('M26 8h32l4 48H47l-5-34-5 34H22z',c)+R(25,8,34,9,2,d)+
+         E(42,12.5,2.6,2.6,l);
+      if(item.shape==='cargo')h+=R(23,32,13,15,3,d)+R(48,32,13,15,3,d);
+      if(item.shape==='leggings')h+=PS('M28 20l-3 34M56 20l3 34','#38f6ff',3);
+      if(item.shape==='jeans')h+=PS('M29 20q8-1 9 8M55 20q-8-1-9 8',d,2.2)+
+        E(33,38,5,11,'rgba(255,255,255,.14)')+E(51,38,5,11,'rgba(255,255,255,.12)');
       break;
     case 'shorts':
-      s+='<path d="M72 138h56l3 44h-23l-8-26-8 26H69z" fill="'+bc+'"/>'+
-         '<path d="M72 138h56l1 12H71z" fill="'+bd+'"/>';
-      break;
+      h+=P('M25 10h34l3 30H47l-5-16-5 16H22z',c)+R(24,10,36,9,2,d)+
+         R(21,33,17,8,3,d)+R(46,33,17,8,3,d)+E(42,14.5,2.6,2.6,l);break;
     case 'skirt':
-      s+='<path d="M74 138h52l14 52H60z" fill="'+bc+'"/>'+
-         '<path d="M86 140l-6 48M100 140v48M114 140l6 48" stroke="'+bd+'" stroke-width="3"/>'+
-         '<path d="M74 138h52l1 10H73z" fill="'+bd+'"/>';
+      h+=P('M27 10h30l11 42H16z',c)+R(26,10,32,9,2,d)+
+         PS('M33 21l-5 28M42 21v29M51 21l5 28',d,2.6)+PS('M18 49h48',dd,2.4);break;
+    case 'sneakers':case 'hitops':case 'boots':case 'glow':
+      if(item.shape==='boots')h+=P('M24 12h20l1 28H23z',c)+R(22,12,24,8,3,d);
+      if(item.shape==='hitops')h+=P('M24 20h20l1 20H23z',c)+R(22,20,24,7,3,d);
+      h+=P('M23 38h22C56 42 64 47 66 54H22z',c)+
+         P('M21 52h46l1 7H20z','#f1f5f9')+
+         PS('M34 41l11 6M41 39l10 7',l,2.6)+PS('M57 45q6 4 7 8',d,2);
+      if(item.shape==='glow')h+=PS('M21 58h46','#38f6ff',3.6);
       break;
-  }
-  /* arms (skin) behind top sleeves */
-  s+='<path d="M66 92l-12 62 13 4 12-58zM134 92l12 62-13 4-12-58z" fill="'+skin+'"/>';
-  s+='<circle cx="60" cy="160" r="8" fill="'+skin+'"/><circle cx="140" cy="160" r="8" fill="'+skin+'"/>';
-  /* torso base */
-  s+='<path d="M72 84h56l4 58H68z" fill="'+skin+'"/>';
-  /* tops */
-  var tc=col('top'),td=shade(tc,.7),tl=shade(tc,1.35);
-  switch(shape('top')){
-    case 'tee':
-      s+='<path d="M70 82h60l6 60H64z" fill="'+tc+'"/>'+
-         '<path d="M70 82l-14 26 16 8 6-18zM130 82l14 26-16 8-6-18z" fill="'+td+'"/>'+
-         '<path d="M88 82a12 9 0 0 0 24 0z" fill="'+td+'"/>';
-      break;
-    case 'hoodie':
-      s+='<path d="M68 80h64l6 64H62z" fill="'+tc+'"/>'+
-         '<path d="M68 82l-16 70 15 4 11-60zM132 82l16 70-15 4-11-60z" fill="'+td+'"/>'+
-         '<path d="M80 80a20 14 0 0 1 40 0l-6 12H86z" fill="'+td+'"/>'+
-         '<rect x="82" y="118" width="36" height="20" rx="5" fill="'+td+'"/>'+
-         '<path d="M94 96v14M106 96v14" stroke="'+tl+'" stroke-width="3" stroke-linecap="round"/>';
-      break;
-    case 'jersey':
-      s+='<path d="M70 82h60l6 60H64z" fill="'+tc+'"/>'+
-         '<path d="M70 82l-14 26 16 8 6-18zM130 82l14 26-16 8-6-18z" fill="'+td+'"/>'+
-         '<path d="M64 128h72l1 14H63z" fill="#f8fafc" opacity=".9"/>'+
-         '<text x="100" y="120" text-anchor="middle" font-family="Inter,sans-serif" '+
-         'font-size="30" font-weight="800" fill="#f8fafc">74</text>';
-      break;
-    case 'jacket':
-      s+='<path d="M68 80h64l6 64H62z" fill="'+tc+'"/>'+
-         '<path d="M68 82l-16 70 15 4 11-60zM132 82l16 70-15 4-11-60z" fill="'+td+'"/>'+
-         '<path d="M100 84l-14 60h28z" fill="#0f172a"/>'+
-         '<path d="M86 80l14 16 14-16-6-6H92z" fill="'+td+'"/>'+
-         '<path d="M72 108h18M110 108h18" stroke="'+tl+'" stroke-width="3" stroke-linecap="round"/>';
-      break;
-    case 'suit':
-      s+='<path d="M68 80h64l6 64H62z" fill="'+tc+'"/>'+
-         '<path d="M68 82l-16 70 15 4 11-60zM132 82l16 70-15 4-11-60z" fill="'+td+'"/>'+
-         '<path d="M84 80h32l-16 40z" fill="#f8fafc"/>'+
-         '<path d="M100 88l-5 8 5 26 5-26z" fill="#7c3aed"/>'+
-         '<path d="M84 80l16 40 16-40-10-4H94z" fill="none" stroke="'+td+'" stroke-width="4"/>';
-      break;
-  }
-  /* neck + head + hair */
-  s+='<rect x="91" y="66" width="18" height="18" rx="5" fill="'+shade(skin,.92)+'"/>';
-  s+='<circle cx="100" cy="46" r="27" fill="'+skin+'"/>';
-  s+='<path d="M73 44a27 27 0 0 1 54 0l-3-14a30 22 0 0 0-48 0z" fill="'+hair+'"/>';
-  s+='<circle cx="90" cy="48" r="3" fill="#0f172a"/><circle cx="110" cy="48" r="3" fill="#0f172a"/>';
-  s+='<path d="M92 60a9 6 0 0 0 16 0" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  /* accessories (under hat for phones band order handled by drawing order) */
-  var ac=col('acc'),ad=shade(ac,.7);
-  switch(shape('acc')){
     case 'glasses':
-      s+='<g fill="none" stroke="'+ac+'" stroke-width="3">'+
-         '<rect x="76" y="40" width="20" height="15" rx="5"/><rect x="104" y="40" width="20" height="15" rx="5"/>'+
-         '<path d="M96 46h8M76 44l-5-3M124 44l5-3"/></g>';
-      break;
+      h+='<g fill="rgba(190,242,255,.22)" stroke="'+c+'" stroke-width="3.4">'+
+         '<rect x="13" y="24" width="25" height="19" rx="7"/>'+
+         '<rect x="46" y="24" width="25" height="19" rx="7"/>'+
+         '<path d="M38 30h8M13 28l-6-4M71 28l6-4" fill="none"/></g>'+
+         PS('M19 40l9-13M52 40l9-13','rgba(255,255,255,.8)',2.6);break;
     case 'shades':
-      s+='<path d="M74 40h52l-4 16a8 8 0 0 1-8 6h-8a8 8 0 0 1-6-4 8 8 0 0 1-6 4h-8a8 8 0 0 1-8-6z" fill="#0b0f16"/>'+
-         '<path d="M74 40h52" stroke="'+ac+'" stroke-width="4"/>';
-      break;
+      h+=P('M12 24h60l-5 20q-2 8-11 8h-6q-6 0-8-6q-2 6-8 6h-6q-9 0-11-8z','#0b0f16')+
+         PS('M12 24h60',c,4.4)+PS('M21 46l12-17M51 46l12-17','rgba(56,246,255,.7)',3);break;
     case 'phones':
-      s+='<path d="M72 48a28 28 0 0 1 56 0" fill="none" stroke="'+ad+'" stroke-width="7"/>'+
-         '<rect x="64" y="42" width="15" height="26" rx="6" fill="'+ac+'"/>'+
-         '<rect x="121" y="42" width="15" height="26" rx="6" fill="'+ac+'"/>'+
-         '<circle cx="71" cy="55" r="4" fill="#38f6ff"/><circle cx="129" cy="55" r="4" fill="#38f6ff"/>';
-      break;
+      h+=PS('M18 44C16 18 28 8 42 8C56 8 68 18 66 44',d,7)+
+         R(10,36,19,24,8,c)+R(55,36,19,24,8,c)+
+         E(19.5,48,3.6,3.6,'#38f6ff')+E(64.5,48,3.6,3.6,'#38f6ff');break;
     case 'scarf':
-      s+='<path d="M78 72h44l4 14H74z" fill="'+ac+'"/>'+
-         '<path d="M112 84h16l3 40h-17z" fill="'+ad+'"/>';
-      break;
+      h+=P('M18 18h48l4 15H14z',c)+PS('M16 26h52',d,2.6)+
+         P('M48 32h17l3 26H50z',d)+PS('M53 58v5M60 58v5M67 58v5',d,2.6)+
+         E(50,34,5.4,5.4,l);break;
     case 'chain':
-      s+='<path d="M82 80a20 16 0 0 0 36 0" fill="none" stroke="'+ac+'" stroke-width="5"/>'+
-         '<circle cx="100" cy="98" r="6" fill="'+ac+'" stroke="'+ad+'" stroke-width="2"/>';
-      break;
+      h+=PS('M20 12a26 30 0 0 0 44 0',d,6.4)+
+         PS('M20 12a26 30 0 0 0 44 0',c,4.8,' stroke-dasharray="5 3.4"')+
+         P('M42 40l10 10-10 13-10-13z',c)+P('M42 45l5.6 5.6L42 59l-5.6-8.4z','#38f6ff');break;
+    case 'bag':
+      h+=PS('M24 6L58 34',d,8)+PS('M24 6L58 34',c,5.6)+
+         R(30,30,42,28,8,c)+P('M30 34h42l-3 13H33z',d)+
+         R(44,43,14,10,3,l)+E(51,54,2.8,2.8,'#38f6ff');break;
+    default:
+      h+='<circle cx="42" cy="32" r="16" fill="'+c+'"/>';
   }
-  /* hats */
-  var hc=col('hat'),hd=shade(hc,.7);
-  switch(shape('hat')){
-    case 'cap':
-      s+='<path d="M72 38a28 24 0 0 1 56 0z" fill="'+hc+'"/>'+
-         '<path d="M66 40h68a6 6 0 0 1-6 8H72a6 6 0 0 1-6-8z" fill="'+hd+'"/>'+
-         '<circle cx="100" cy="15" r="4" fill="'+hd+'"/>';
-      break;
-    case 'beanie':
-      s+='<path d="M71 42a29 26 0 0 1 58 0z" fill="'+hc+'"/>'+
-         '<rect x="69" y="38" width="62" height="12" rx="6" fill="'+hd+'"/>'+
-         '<circle cx="100" cy="12" r="7" fill="'+shade(hc,1.4)+'"/>';
-      break;
-    case 'mohawk':
-      s+='<path d="M92 34l4-30 5 18 4-22 4 22 5-16 3 28a30 20 0 0 0-25 0z" fill="'+hc+'"/>';
-      break;
-    case 'halo':
-      s+='<ellipse cx="100" cy="8" rx="24" ry="7" fill="none" stroke="'+hc+'" stroke-width="5" opacity=".95"/>';
-      break;
-    case 'crown':
-      s+='<path d="M74 36l4-22 12 12 10-18 10 18 12-12 4 22z" fill="'+hc+'" stroke="'+hd+'" stroke-width="2"/>'+
-         '<circle cx="100" cy="28" r="4" fill="#e879f9"/>';
-      break;
+  return '<svg viewBox="0 0 84 64" aria-hidden="true">'+h+'</svg>';
+}
+/* mini head preview for hair-style cards */
+function hairThumbSVG(style,color,skin){
+  var c=color,d=shade(c,.62),l=shade(c,1.5),h='';
+  function P(p,f){return '<path d="'+p+'" fill="'+f+'" stroke="rgba(10,15,26,.4)" '+
+    'stroke-width="1.4" stroke-linejoin="round"/>'}
+  function E(cx,cy,rx,ry,f){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+
+    '" ry="'+ry+'" fill="'+f+'" stroke="rgba(10,15,26,.35)" stroke-width="1.2"/>'}
+  if(style==='bob')h+=P('M20 56C16 30 22 8 42 7C62 8 68 30 64 56l-11 3C55 40 55 24 51 18H33C29 24 29 40 31 59z',c);
+  if(style==='afro')h+=E(42,28,27,25,c)+E(20,38,11,12,c)+E(64,38,11,12,c);
+  if(style==='dreads')[22,32,48,58].forEach(function(x,i){
+    h+='<rect x="'+(x-5)+'" y="24" width="10" height="'+(34-(i%2)*6)+'" rx="5" fill="'+
+      (i%2?d:c)+'"/>'});
+  h+=E(42,36,17,19,skin);
+  h+='<circle cx="36" cy="37" r="2" fill="#14100c"/><circle cx="48" cy="37" r="2" fill="#14100c"/>'+
+     '<path d="M37 47q5 4 10 0" fill="none" stroke="#8a4a44" stroke-width="2" stroke-linecap="round"/>';
+  switch(style){
+    case 'bob':h+=P('M26 26q16-11 32 0l-3 7q-13-7-26 0z',c);break;
+    case 'afro':h+=E(42,16,24,15,c)+
+      '<path d="M28 14q9-6 19-4M50 10q10 1 15 9" fill="none" stroke="'+l+
+      '" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>';break;
+    case 'bun':h+=E(42,8,10,9,c)+P('M24 34C24 18 32 10 42 10C52 10 60 18 60 34l-6-9q-12-7-24 0z',c);break;
+    case 'pompadour':h+=P('M24 34C22 14 33 5 44 6C56 7 62 16 60 32l-7-8q-12-8-23-1z',c)+
+      P('M28 16C35 6 52 5 59 14C48 9 37 10 28 16z',l);break;
+    case 'dreads':h+=P('M24 32C24 17 32 9 42 9C52 9 60 17 60 32l-6-8q-12-7-24 0z',c);break;
+    case 'mohawk':h+=P('M33 32l2-26 5 14 4-19 4 19 5-14 2 26q-11-7-22 0z',c);break;
+    default:h+=P('M24 34l3-18 7 9 5-15 5 12 6-14 5 12 7-8 2 22q-20-10-40 0z',c);
   }
-  /* shoes over leg bottoms */
-  var sc=col('shoes'),sd=shade(sc,.7);
-  function shoe(x,extra){return '<path d="M'+x+' 232h22l8 12a6 6 0 0 1-6 8h-24z" fill="'+sc+'"/>'+
-    '<path d="M'+x+' 246h36v6h-36z" fill="'+sd+'"/>'+(extra||'')}
-  switch(shape('shoes')){
-    case 'sneakers': s+=shoe(76)+shoe(102); break;
-    case 'hitops':
-      s+='<path d="M78 214h20v20H78zM102 214h20v20h-20z" fill="'+sd+'"/>'+shoe(76)+shoe(102);break;
-    case 'boots':
-      s+='<path d="M77 206h21v28H77zM102 206h21v28h-21z" fill="'+sc+'"/>'+
-         '<path d="M76 232h23l8 12a6 6 0 0 1-6 8H76zM102 232h23l8 12a6 6 0 0 1-6 8h-25z" fill="'+sd+'"/>';break;
-    case 'glow':
-      s+=shoe(76,'<path d="M76 249h36" stroke="#38f6ff" stroke-width="4"/>')+
-         shoe(102,'<path d="M102 249h36" stroke="#38f6ff" stroke-width="4"/>');break;
-  }
-  return '<svg viewBox="0 0 200 264" role="img" aria-label="Avatar preview">'+s+'</svg>';
+  return '<svg viewBox="0 0 84 64" aria-hidden="true">'+h+'</svg>';
 }
 /* ============ wardrobe ON the in-room avatar (v7.4 tweak #1) ============
    The bundle avatar is already a layered, tinted, 8-direction sprite
@@ -6960,6 +7626,7 @@ function validateOutfit(o){
     if(id&&ITEM[id]&&ITEM[id].cat===c[0])out[c[0]]=id;
     if(o.colors)out.colors[c[0]]=validColor(o.colors[c[0]],out.colors[c[0]])});
   out.skin=validColor(o.skin,out.skin);out.hair=validColor(o.hair,out.hair);
+  out.hairStyle=validHairStyle(o.hairStyle);
   return out;
 }
 var TOP_STYLE={'top-tee':'tshirt','top-hoodie':'hoodie','top-jersey':'tracksuit',
@@ -6976,8 +7643,15 @@ function outfitToCustomization(outfit,base){
   cust.bottomStyle=BOT_STYLE[o.bottom]||'jeans';cust.bottomColor=o.colors.bottom;
   cust.shoeStyle=SHOE_STYLE[o.shoes]||'sneakers';cust.shoeColor=o.colors.shoes;
   cust.skinColor=o.skin;
+  /* always set hairStyle: a stale native mohawk must not survive a hat
+     change, and the wardrobe hair pick must win over the figure editor */
   if(o.hat==='hat-mohawk'){cust.hairStyle='mohawk';cust.hairColor=o.colors.hat}
-  else cust.hairColor=o.hair;
+  else{cust.hairStyle=validHairStyle(o.hairStyle);cust.hairColor=o.hair}
+  cust.hairHighlightColor=shade(cust.hairColor,1.45);
+  /* trim/accent so tops read distinctly on the sprite (jersey stripes,
+     suit shirt, hoodie strings) instead of inheriting a stale accent */
+  cust.secondaryTopColor=o.top==='top-jersey'||o.top==='top-suit'?'#f8fafc':
+    o.top==='top-jacket'?'#38f6ff':shade(o.colors.top,1.5);
   var headwear=HAT_HEADWEAR[o.hat]||'none';
   var headwearColor=o.colors.hat;
   if(o.acc==='acc-phones'&&headwear==='none'){
@@ -6987,8 +7661,9 @@ function outfitToCustomization(outfit,base){
   cust.faceAccessoryColor=o.colors.acc;
   cust.accessory=headwear!=='none'?headwear:cust.faceAccessory;
   cust.accessoryColor=headwear!=='none'?headwearColor:o.colors.acc;
-  cust.rhcOutfit={v:1,hat:o.hat,top:o.top,bottom:o.bottom,shoes:o.shoes,
-    acc:o.acc,colors:o.colors,skin:o.skin,hair:o.hair};
+  cust.rhcOutfit={v:2,hat:o.hat,top:o.top,bottom:o.bottom,shoes:o.shoes,
+    acc:o.acc,colors:o.colors,skin:o.skin,hair:o.hair,
+    hairStyle:validHairStyle(o.hairStyle)};
   return cust;
 }
 /* overlay-only pieces for an outfit (everything else is native) */
@@ -7000,26 +7675,58 @@ function overlayPieces(o){
   if(o.acc==='acc-scarf')p.push('scarf');
   if(o.acc==='acc-chain')p.push('chain');
   if(o.bottom==='bot-skirt')p.push('skirt');
+  if(o.bottom==='bot-leggings')p.push('leggings');
+  if(o.top==='top-jersey')p.push('jersey');
   if(o.shoes==='sho-glow')p.push('glow');
+  if(o.acc==='acc-bag')p.push('bag');
   return p;
 }
-/* bundle direction -> facing: 7 S,6 SE,0 SW front; 5 E,1 W side; 4/3/2 back */
+/* bundle calcDirection -> sprite facing: 0 S,1 SE,7 SW front;
+   2 E,6 W side; 3 NE,4 N,5 NW back. (v7.4 rotated this one step, so
+   glasses/chain showed facing W and hid facing SE.) */
 function dirVariant(dir){
   dir=((Math.round(dir||0)%8)+8)%8;
-  if(dir===7||dir===6||dir===0)return'front';
-  if(dir===5||dir===1)return'side';
+  if(dir===0||dir===1||dir===7)return'front';
+  if(dir===2||dir===6)return'side';
   return'back';
+}
+function dirSideSign(dir){ /* +1 right-facing strips, -1 left, 0 centre */
+  dir=((Math.round(dir||0)%8)+8)%8;
+  if(dir===1||dir===2||dir===3)return 1;
+  if(dir===5||dir===6||dir===7)return-1;
+  return 0;
 }
 /* overlay SVG, viewBox 0 0 100 150, feet at y=150, head centre (50,27) */
 function overlaySVG(outfit,dir,sitting){
   var o=validateOutfit(outfit);if(!o)return'';
   var pieces=overlayPieces(o);if(!pieces.length)return'';
-  var v=dirVariant(dir),sideSign=(dir===1||dir===0)?-1:1;
+  dir=((Math.round(dir||0)%8)+8)%8;
+  var v=dirVariant(dir),sideSign=dirSideSign(dir)||1;
   var s='';
   pieces.forEach(function(p){
-    if(p==='glow'){
-      s+='<ellipse cx="38" cy="147" rx="12" ry="3.4" fill="#38f6ff" opacity=".85"/>'+
-         '<ellipse cx="62" cy="147" rx="12" ry="3.4" fill="#38f6ff" opacity=".85"/>';
+    if(p==='jersey'){
+      var jc=o.colors.top;
+      if(v==='side'){
+        var jx=50+sideSign*4;
+        s+='<path d="M'+(jx-11)+' 76h22l1 7H'+(jx-12)+'z" fill="#f8fafc" opacity=".92"/>';
+      }else{
+        s+='<path d="M35 76h30l1 7H34z" fill="#f8fafc" opacity=".92"/>'+
+           '<text x="50" y="73" text-anchor="middle" font-family="Inter,sans-serif" '+
+           'font-size="15" font-weight="800" fill="#f8fafc" stroke="'+shade(jc,.6)+
+           '" stroke-width=".6">74</text>';
+      }
+    }else if(p==='leggings'&&!sitting){
+      if(v==='side'){
+        s+='<path d="M'+(50+sideSign*9)+' 98l'+(sideSign*2)+' 42" stroke="#38f6ff" '+
+           'stroke-width="3" fill="none" stroke-linecap="round"/>';
+      }else{
+        s+='<path d="M38 98l-2 42M62 98l2 42" stroke="#38f6ff" stroke-width="3" '+
+           'fill="none" stroke-linecap="round"/>';
+      }
+    }else if(p==='glow'){
+      s+='<ellipse cx="38" cy="147" rx="10" ry="3.2" fill="#38f6ff" opacity=".85"/>'+
+         '<ellipse cx="62" cy="147" rx="10" ry="3.2" fill="#38f6ff" opacity=".85"/>'+
+         '<path d="M29 143h18M53 143h18" stroke="#38f6ff" stroke-width="3.2" stroke-linecap="round"/>';
     }else if(p==='skirt'){
       var bc=o.colors.bottom,bd=shade(bc,.68),top=sitting?92:88,hem=sitting?118:124,
           spread=sitting?30:24;
@@ -7028,10 +7735,13 @@ function overlaySVG(outfit,dir,sitting){
          'M58 '+(top+3)+'l5 '+(hem-top-6)+'" stroke="'+bd+'" stroke-width="2.4" fill="none"/>'+
          '<path d="M34 '+top+'h32l1 7H33z" fill="'+bd+'"/>';
     }else if(p==='chain'&&v!=='back'){
-      var ac=o.colors.acc,ad=shade(ac,.7),cx=v==='side'?50+sideSign*7:50;
-      s+='<path d="M'+(cx-14)+' 50a15 13 0 0 0 28 0" fill="none" stroke="'+ac+
-         '" stroke-width="3.4"/><circle cx="'+cx+'" cy="65" r="4.4" fill="'+ac+
-         '" stroke="'+ad+'" stroke-width="1.6"/>';
+      var ac=o.colors.acc,ad=shade(ac,.7),cx=v==='side'?50+sideSign*5:50;
+      s+='<path d="M'+(cx-13)+' 50a14 13 0 0 0 26 0" fill="none" stroke="'+ad+
+         '" stroke-width="4.2"/><path d="M'+(cx-13)+' 50a14 13 0 0 0 26 0" fill="none" stroke="'+ac+
+         '" stroke-width="3" stroke-dasharray="3.6 2.6"/>';
+      s+='<path d="M'+cx+' 62l5.4 5.4L'+cx+' 75l-5.4-7.6z" fill="'+ac+
+         '" stroke="'+ad+'" stroke-width="1.4"/>'+
+         '<path d="M'+cx+' 65.4l3 3L'+cx+' 72.6l-3-4.2z" fill="#38f6ff"/>';
     }else if(p==='scarf'){
       var sc=o.colors.acc,sd=shade(sc,.7);
       if(v==='back')
@@ -7057,16 +7767,42 @@ function overlaySVG(outfit,dir,sitting){
     }else if(p==='phones'){
       var pc=o.colors.acc,pd=shade(pc,.68);
       s+='<path d="M31 38a19 18 0 0 1 38 0" fill="none" stroke="'+pd+'" stroke-width="5.4"/>'+
-         '<rect x="25" y="32" width="10" height="17" rx="4.4" fill="'+pc+'"/>'+
-         '<rect x="65" y="32" width="10" height="17" rx="4.4" fill="'+pc+'"/>'+
-         '<circle cx="30" cy="40.5" r="2.6" fill="#38f6ff"/>'+
-         '<circle cx="70" cy="40.5" r="2.6" fill="#38f6ff"/>';
+         '<rect x="23" y="32" width="10" height="17" rx="4.4" fill="'+pc+'"/>'+
+         '<rect x="67" y="32" width="10" height="17" rx="4.4" fill="'+pc+'"/>'+
+         '<circle cx="28" cy="40.5" r="2.6" fill="#38f6ff"/>'+
+         '<circle cx="72" cy="40.5" r="2.6" fill="#38f6ff"/>';
+    }else if(p==='bag'){
+      var bgc=o.colors.acc,bgd=shade(bgc,.66),bgl=shade(bgc,1.45),
+          by=sitting?84:88;
+      function bagBox(x,y){
+        return '<rect x="'+x+'" y="'+y+'" width="24" height="19" rx="4.6" fill="'+bgc+
+          '" stroke="rgba(10,15,26,.4)" stroke-width="1.2"/>'+
+          '<path d="M'+x+' '+(y+2)+'h24l-2 8H'+(x+2)+'z" fill="'+bgd+'"/>'+
+          '<rect x="'+(x+8)+'" y="'+(y+7)+'" width="8" height="6" rx="1.8" fill="'+bgl+'"/>'+
+          '<circle cx="'+(x+12)+'" cy="'+(y+16)+'" r="1.8" fill="#38f6ff"/>';
+      }
+      if(v==='front'){
+        s+='<path d="M38 52L66 '+(by+4)+'" stroke="'+bgd+'" stroke-width="6" stroke-linecap="round"/>'+
+           '<path d="M38 52L66 '+(by+4)+'" stroke="'+bgc+'" stroke-width="4.2" stroke-linecap="round"/>';
+        s+=bagBox(58,by);
+      }else if(v==='back'){
+        s+='<path d="M62 52L34 '+(by+4)+'" stroke="'+bgd+'" stroke-width="6" stroke-linecap="round"/>'+
+           '<path d="M62 52L34 '+(by+4)+'" stroke="'+bgc+'" stroke-width="4.2" stroke-linecap="round"/>';
+        s+=bagBox(18,by);
+      }else{
+        var hx=50-sideSign*16;
+        s+='<path d="M'+(50+sideSign*10)+' 52L'+(hx+6)+' '+(by+4)+'" stroke="'+bgd+
+           '" stroke-width="6" stroke-linecap="round"/>'+
+           '<path d="M'+(50+sideSign*10)+' 52L'+(hx+6)+' '+(by+4)+'" stroke="'+bgc+
+           '" stroke-width="4.2" stroke-linecap="round"/>';
+        s+=bagBox(hx-6,by);
+      }
     }else if(p==='cap'){
       var hc=o.colors.hat,hd=shade(hc,.68);
       s+='<path d="M32 31a18 16 0 0 1 36 0z" fill="'+hc+'"/>';
       if(v==='front'){
-        var bx=50+(dir===6?6:dir===0?-6:0);
-        s+='<ellipse cx="'+bx+'" cy="32" rx="21" ry="5" fill="'+hd+'"/>';
+        var bx=50+(dir===1?6:dir===7?-6:0);
+        s+='<ellipse cx="'+bx+'" cy="29.5" rx="20" ry="4.2" fill="'+hd+'"/>';
       }else if(v==='side'){
         s+='<path d="M'+(50+sideSign*8)+' 27h'+(sideSign*20)+
            'a5 4.4 0 0 1 '+(sideSign>0?'-':'')+'2 7H'+(50+sideSign*10)+'z" fill="'+hd+'"/>';
@@ -7081,6 +7817,7 @@ function overlaySVG(outfit,dir,sitting){
 /* ---- sync: inject outfit into outgoing presence, learn others' ---- */
 var selfId=null,selfRoom=null,selfPlayer=null,bundleWs=null;
 var remoteOutfits={}; /* playerId -> validated outfit */
+var woPaths={}; /* playerId -> pending walk path from move frames */
 var meshBC=null;
 try{meshBC=new BroadcastChannel('hypercity_mesh')}catch(e){}
 function noteRemotePlayer(p){
@@ -7125,8 +7862,11 @@ function handleOutfitFrame(m,outgoing,ws){
         if(m.type!=='presence_ping')selfPlayer=m.player;
         postSelfToBundle();
       }
-    }else if(m.type==='move'&&selfPlayer){
-      if(typeof m.targetX==='number'){selfPlayer.gridX=m.targetX;selfPlayer.gridY=m.targetY}
+    }else if(m.type==='move'){
+      if(selfPlayer&&typeof m.targetX==='number'){
+        selfPlayer.gridX=m.targetX;selfPlayer.gridY=m.targetY}
+      if(Array.isArray(m.path)&&m.path.length>1)
+        woPaths[m.playerId||selfId]=m.path;
     }else if(m.type==='action'&&selfPlayer&&m.action){
       selfPlayer.action=m.action;
     }
@@ -7135,7 +7875,10 @@ function handleOutfitFrame(m,outgoing,ws){
       noteRemotePlayer(m.player);
     else if(m.type==='sync_room'&&m.room&&Array.isArray(m.room.players))
       m.room.players.forEach(noteRemotePlayer);
-    else if(m.type==='leave'&&m.playerId)delete remoteOutfits[m.playerId];
+    else if(m.type==='move'&&m.playerId&&Array.isArray(m.path)&&m.path.length>1)
+      woPaths[m.playerId]=m.path;
+    else if(m.type==='leave'&&m.playerId){
+      delete remoteOutfits[m.playerId];delete woPaths[m.playerId]}
   }
   return m;
 }
@@ -7234,8 +7977,12 @@ addEventListener('wheel',function(e){
   if(e.target.closest&&e.target.closest('#rhc-soc-root,#rhc-mega-root,#rhc-v74a-root'))return;
   var step=e.ctrlKey?Math.min(.22,Math.max(.03,Math.abs(e.deltaY)*.012)):.14;
   var delta=e.deltaY>0?-step:step;
-  var base=woZoomGoal?woZoomGoal.scale:woCam.scale;
-  var next=Math.max(.22,Math.min(2.5,Number((base+delta).toFixed(3))));
+  /* bundle zoomByFactorAtPoint verbatim: base is the CURRENT scale
+     (not the goal), raw clamp .5-3, then .55-2.5. The old replica
+     accumulated from the goal and clamped the target at .75, so the
+     overlay over-zoomed and drifted off the avatar (plaza fit ~.29). */
+  var raw=Math.max(.5,Math.min(3,Number((woCam.scale+delta).toFixed(3))));
+  var next=Math.max(.55,Math.min(2.5,raw));
   woZoomGoal={scale:next,anchorX:e.clientX,anchorY:e.clientY};
 },{passive:true,capture:true});
 var woResizeT=null;
@@ -7244,7 +7991,7 @@ addEventListener('resize',function(){clearTimeout(woResizeT);
 function woStepCam(dt){
   if(selfRoom&&woCam.roomId!==selfRoom)woFitCam(selfRoom);
   if(!woZoomGoal)return;
-  var target=Math.max(.75,Math.min(2.5,woZoomGoal.scale));
+  var target=Math.max(.75,Math.min(2.5,woZoomGoal.scale)); /* bundle stepSmoothCameraZoom clamp */
   var diff=target-woCam.scale,next;
   if(Math.abs(diff)<.0025)next=Number(target.toFixed(4));
   else{
@@ -7267,7 +8014,54 @@ function woStepCam(dt){
 var woLayer=document.createElement('div');woLayer.id='rhc-wardrobe-layer';
 woLayer.setAttribute('aria-hidden','true');document.body.appendChild(woLayer);
 var woEls={}; /* playerId -> {el,key} */
-function woRemove(id){var r=woEls[id];if(r){r.el.remove();delete woEls[id]}}
+var woFacing={}; /* playerId -> {dir} bundle calcDirection, for QA state */
+var woSim={}; /* playerId -> bundle-mirroring walk sim */
+function woRemove(id){var r=woEls[id];if(r){r.el.remove();delete woEls[id]}
+  delete woFacing[id];delete woSim[id];delete woPaths[id]}
+function calcDirFromDelta(dx,dy,fallback){ /* bundle isometric calcDirection */
+  var sx=dx>0.004?1:dx<-0.004?-1:0,sy=dy>0.004?1:dy<-0.004?-1:0;
+  if(!sx&&!sy)return fallback;
+  if(sx===0&&sy>0)return 0; if(sx<0&&sy>0)return 1;
+  if(sx<0&&sy===0)return 2; if(sx<0&&sy<0)return 3;
+  if(sx===0&&sy<0)return 4; if(sx>0&&sy<0)return 5;
+  if(sx>0&&sy===0)return 6; return 7;
+}
+/* Overlay position sim mirroring the bundle render loop: per-tile
+   stepProgress += dt*4.4 (diagonals take a full step, unlike the pets
+   sim's Euclidean speed, which ran the overlay ahead of the avatar),
+   render pos lerps grid node -> next node, facing = calcDirection of
+   the current step. Idle/teleport snaps to the pets-layer position. */
+function woSimFor(id,p,dt){
+  var s=woSim[id];
+  if(!s){s=woSim[id]={gx:Math.round(p.x),gy:Math.round(p.y),rx:p.x,ry:p.y,
+    path:[],prog:0,dir:typeof p.dir==='number'?((Math.round(p.dir)%8)+8)%8:0}}
+  if(woPaths[id]){var path=woPaths[id];delete woPaths[id];
+    s.path=path.slice();s.gx=path[0].x;s.gy=path[0].y;s.prog=0;
+    s.rx=s.gx;s.ry=s.gy}
+  if(s.path.length>1){
+    var next=s.path[1];
+    s.dir=calcDirFromDelta(next.x-s.gx,next.y-s.gy,s.dir);
+    /* bound the lead over the pets sim: the bundle avatar starts the
+       walk a beat after the move broadcast (React state), so an
+       unclamped mirror runs ~1 tile ahead on slow frames */
+    var lead=Math.hypot(s.rx-p.x,s.ry-p.y);
+    s.prog+=dt*4.4*(lead>0.65?0.3:1);
+    if(s.prog>=1){s.prog=0;s.path.shift();
+      s.gx=s.path[0].x;s.gy=s.path[0].y;s.rx=s.gx;s.ry=s.gy;
+      if(s.path.length<=1)s.path=[]}
+    else{s.rx=s.gx+(next.x-s.gx)*s.prog;s.ry=s.gy+(next.y-s.gy)*s.prog}
+  }else if(p.action==='walk'&&Math.hypot(p.x-s.rx,p.y-s.ry)>0.05){
+    /* missed the move frame (joined mid-walk): follow pets pos, but
+       derive facing from its delta in bundle terms */
+    s.dir=calcDirFromDelta(p.x-s.rx,p.y-s.ry,s.dir);
+    s.rx=p.x;s.ry=p.y;s.gx=Math.round(p.x);s.gy=Math.round(p.y);
+  }else{
+    if(Math.hypot(p.x-s.rx,p.y-s.ry)>1.6||p.action!=='walk'){
+      s.rx=p.x;s.ry=p.y;s.gx=Math.round(p.x);s.gy=Math.round(p.y)}
+  }
+  woFacing[id]={dir:s.dir};
+  return s;
+}
 var woLastT=performance.now();
 function woRender(now){
   var dt=Math.min(.1,(now-woLastT)/1000);woLastT=now;
@@ -7286,12 +8080,13 @@ function woRender(now){
     if(!r){var el=document.createElement('div');el.className='rhc-wo';
       woLayer.appendChild(el);r=woEls[id]={el:el,key:''}}
     var sitting=p.action==='sit'||p.action==='lay';
-    var key=JSON.stringify(outfit)+'|'+(p.dir||0)+'|'+(sitting?1:0);
-    if(r.key!==key){r.key=key;r.el.innerHTML=overlaySVG(outfit,p.dir,sitting)}
-    var isoX=(p.x-p.y)*32,isoY=(p.x+p.y)*16-(p.elev||0)*32;
+    var sim=woSimFor(id,p,dt),dir=sim.dir;
+    var key=JSON.stringify(outfit)+'|'+dir+'|'+(sitting?1:0);
+    if(r.key!==key){r.key=key;r.el.innerHTML=overlaySVG(outfit,dir,sitting)}
+    var isoX=(sim.rx-sim.ry)*32,isoY=(sim.rx+sim.ry)*16-(p.elev||0)*32;
     var fx=cam.x+isoX*cam.scale,fy=cam.y+isoY*cam.scale+16*cam.scale;
     var bob=0,sway=0;
-    if(p.action==='walk')bob=-Math.abs(Math.sin(now/140))*1.2*cam.scale;
+    if(sim.path.length>1||p.action==='walk')bob=-Math.abs(Math.sin(now/140))*1.2*cam.scale;
     else if(p.action==='dance'){bob=-Math.abs(Math.sin(now/160))*2.6*cam.scale;
       sway=Math.cos(now/320)*2*cam.scale}
     else if(sitting)bob=4*cam.scale;
@@ -7363,6 +8158,99 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){closePanels();closePhoto()}
 });
+
+/* ===== raster hero preview (v7.5 tweak): Blender-rendered layers,
+   white/gray shading tinted per outfit color on canvas. Vector dollSVG
+   remains the fallback if any layer fails to load. ===== */
+var RASTER_VIEWS=['front','diag','side','backdiag','back','backdiag','side','diag'];
+var _rasterImgs={},_rasterTint={},_rasterPainted=0,_rasterFailed=false;
+function rasterLayerImg(name,view){
+  var key=name+'-'+view;
+  if(!_rasterImgs[key]){
+    _rasterImgs[key]=new Promise(function(res,rej){
+      var im=new Image();
+      im.onload=function(){res(im)}; im.onerror=rej;
+      im.src='assets/sprites/wardrobe-raster/'+key+'.webp';
+    });
+  }
+  return _rasterImgs[key];
+}
+function hexRGB(hex){var n=parseInt(String(hex).slice(1),16);
+  return [(n>>16)&255,(n>>8)&255,n&255]}
+function tintedLayer(img,color){
+  if(!color)return img;
+  var key=img.src+'|'+color;
+  if(_rasterTint[key])return _rasterTint[key];
+  var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  var x=c.getContext('2d');x.drawImage(img,0,0);
+  var d=x.getImageData(0,0,c.width,c.height),px=d.data,rgb=hexRGB(color);
+  for(var i=0;i<px.length;i+=4){
+    if(px[i+3]<8)continue;
+    var lum=(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])/255;
+    var sat=Math.max(px[i],px[i+1],px[i+2])-Math.min(px[i],px[i+1],px[i+2]);
+    if(sat>42)continue; /* keep gold/gem/glow detail colors as rendered */
+    var k=0.16+1.06*lum, spec=lum>0.88?(lum-0.88)*1.2:0;
+    px[i]=Math.min(255,rgb[0]*k+spec*255);
+    px[i+1]=Math.min(255,rgb[1]*k+spec*255);
+    px[i+2]=Math.min(255,rgb[2]*k+spec*255);
+  }
+  x.putImageData(d,0,0);
+  _rasterTint[key]=c;return c;
+}
+function rasterStack(o,dir){
+  var view=RASTER_VIEWS[dir],mirror=dir>=5;
+  var hairStyle=o.hat==='hat-mohawk'?'mohawk':validHairStyle(o.hairStyle);
+  var hairColor=o.hat==='hat-mohawk'?o.colors.hat:o.hair;
+  var isBack=(dir>=3&&dir<=5);
+  var stack=[
+    ['hair-'+hairStyle,hairColor,'back'],
+    ['body',o.skin]]; if(!isBack)stack.push(['face',null]); stack.push(
+    [o.bottom,o.colors.bottom],[o.shoes,o.colors.shoes],
+    [o.top,o.colors.top]);
+  if(o.hat&&o.hat!=='hat-none'&&o.hat!=='hat-mohawk')
+    stack.push([o.hat,(o.hat==='hat-crown'||o.hat==='hat-halo')?null:o.colors.hat]);
+  if(o.acc&&o.acc!=='acc-none'&&!(isBack&&(o.acc==='acc-glasses'||o.acc==='acc-shades'||o.acc==='acc-chain')))
+    stack.push([o.acc,o.acc==='acc-chain'?null:o.colors.acc]);
+  return {view:view,mirror:mirror,stack:stack};
+}
+function paintRasterDoll(canvas,o,dir){
+  var plan=rasterStack(o,dir);
+  var jobs=plan.stack.map(function(l){return rasterLayerImg(l[0],plan.view)});
+  Promise.all(jobs).then(function(imgs){
+    if(!canvas.isConnected)return;
+    var x=canvas.getContext('2d');
+    x.clearRect(0,0,canvas.width,canvas.height);
+    /* contact shadow */
+    x.fillStyle='rgba(0,0,0,.55)';
+    x.beginPath();x.ellipse(canvas.width/2,canvas.height-18,canvas.width*0.32,14,0,0,6.29);x.fill();
+    x.strokeStyle='rgba(56,246,255,.5)';x.lineWidth=3;
+    x.beginPath();x.ellipse(canvas.width/2,canvas.height-18,canvas.width*0.32,14,0,0.15,Math.PI-0.15);x.stroke();
+    plan.stack.forEach(function(l,i){
+      var img=tintedLayer(imgs[i],l[1]);
+      x.save();
+      if(plan.mirror){x.translate(canvas.width,0);x.scale(-1,1)}
+      var dw=canvas.width*1.10,dh=canvas.height*1.10;
+      x.drawImage(img,(canvas.width-dw)/2,canvas.height-dh+42,dw,dh);
+      x.restore();
+    });
+    _rasterPainted++;
+    canvas.setAttribute('data-raster','painted');
+  }).catch(function(){
+    _rasterFailed=true;
+    if(canvas.isConnected&&canvas.parentNode)
+      canvas.parentNode.innerHTML=dollSVG(o,dir);
+  });
+}
+function dollHTML(o,dir){
+  return '<canvas class="v74-raster" width="480" height="672" role="img" '+
+    'aria-label="Character preview"></canvas>';
+}
+function mountRasterDoll(scope){
+  var c=scope?scope.querySelector('canvas.v74-raster'):null;
+  if(c)paintRasterDoll(c,W.outfit,previewDir);
+  return c;
+}
+
 /* ================= wardrobe panel ================= */
 var wTab='closet',wCat='top';
 var wp=makePanel('wardrobe','Wardrobe');
@@ -7371,7 +8259,15 @@ function outfitSummary(o){return CATS.map(function(c){
 function renderWardrobe(){
   var coins=localCoins();
   wp.sub.textContent=coins==null?'':'· '+coins.toLocaleString()+' coins';
-  var h='<div class="v74-dollwrap"><div class="v74-doll">'+dollSVG(W.outfit)+'</div>'+
+  var h='<div class="v74-dollwrap"><div class="v74-dollcol"><div class="v74-doll">'+
+    dollHTML(W.outfit,previewDir)+'</div>'+
+    '<div class="v74-rotate"><button type="button" class="v74-rotbtn" data-rotate="-1" '+
+    'aria-label="Rotate character left">\u2039</button>'+
+    '<div class="v74-rotmid"><div class="v74-rotlab" data-rotlab>'+DIR_LABELS[previewDir]+'</div>'+
+    '<div class="v74-rotdots" data-rotdots>'+DIR_LABELS.map(function(_,i){
+      return '<i'+(i===previewDir?' class="v74-on"':'')+'></i>'}).join('')+'</div></div>'+
+    '<button type="button" class="v74-rotbtn" data-rotate="1" '+
+    'aria-label="Rotate character right">\u203a</button></div></div>'+
     '<div class="v74-dollside"><div class="v74-coins">'+ICONS.coin+
     (coins==null?'<span>—</span><small>balance unknown</small>'
       :'<span>'+coins.toLocaleString()+'</span><small>coins</small>')+'</div>'+
@@ -7398,12 +8294,14 @@ function renderWardrobe(){
       if(wTab==='shop'){
         var afford=coins!=null&&coins>=i.price;
         return '<button type="button" class="v74-item" data-buy="'+i.id+'"'+
-          (afford||hook('buyClothing')?'':' disabled')+'>'+esc(i.name)+
-          '<small class="v74-price">'+i.price.toLocaleString()+' coins</small></button>';
+          (afford||hook('buyClothing')?'':' disabled')+'><span class="v74-thumb">'+
+          itemThumbSVG(i,W.outfit.colors[wCat])+'</span><span class="v74-itemtx">'+esc(i.name)+
+          '<small class="v74-price">'+i.price.toLocaleString()+' coins</small></span></button>';
       }
       return '<button type="button" class="v74-item'+(on?' v74-on':'')+
-        '" data-wear="'+i.id+'">'+esc(i.name)+
-        '<small>'+(on?'Wearing':'Tap to wear')+'</small></button>';
+        '" data-wear="'+i.id+'"><span class="v74-thumb">'+
+        itemThumbSVG(i,W.outfit.colors[wCat])+'</span><span class="v74-itemtx">'+esc(i.name)+
+        '<small>'+(on?'Wearing':'Tap to wear')+'</small></span></button>';
     }).join('')+'</div>';
     if(wTab==='shop'&&coins==null&&!hook('buyClothing'))
       h+='<p class="v74-note">Coin balance is not readable yet — earn or check '+
@@ -7416,6 +8314,13 @@ function renderWardrobe(){
       SKINS.map(function(c){return '<button type="button" class="v74-sw'+
         (W.outfit.skin===c?' v74-on':'')+'" data-wskin="'+c+
         '" style="background:'+c+'" aria-label="Skin tone"></button>'}).join('')+'</div>';
+    h+='<div class="v74-sec">Hair style</div><div class="v74-grid">'+
+      HAIR_STYLES.map(function(s){
+        var on=validHairStyle(W.outfit.hairStyle)===s[0];
+        return '<button type="button" class="v74-item'+(on?' v74-on':'')+
+          '" data-whair-style="'+s[0]+'"><span class="v74-thumb">'+
+          hairThumbSVG(s[0],W.outfit.hair,W.outfit.skin)+'</span><span class="v74-itemtx">'+s[1]+
+          '<small>'+(on?'Wearing':'Tap to wear')+'</small></span></button>'}).join('')+'</div>';
     h+='<div class="v74-sec">Hair color</div><div class="v74-swatches">'+
       HAIRS.map(function(c){return '<button type="button" class="v74-sw'+
         (W.outfit.hair===c?' v74-on':'')+'" data-whair="'+c+
@@ -7435,10 +8340,11 @@ function renderWardrobe(){
       '<input class="v74-input" id="v74-slot-name" maxlength="24" '+
       'placeholder="Outfit name (optional)" autocomplete="off">';
   }
-  h+='<p class="v74-note" style="margin-top:12px">Preview is your paper-doll. '+
+  h+='<p class="v74-note" style="margin-top:12px">Use the arrows to rotate your character through all 8 directions. '+
      'Wearing applies to your in-room avatar instantly, and other players '+
      'in the room see it too.</p>';
   wp.body.innerHTML=h;
+  mountRasterDoll(wp.body);
 }
 function wear(itemId){
   var it=ITEM[itemId];if(!it||!W.owned[itemId])return;
@@ -7469,11 +8375,22 @@ function buy(itemId){
   grant();
 }
 wp.body.addEventListener('click',function(e){
-  var t=e.target.closest('[data-wcat],[data-wtab],[data-wear],[data-buy],'+
-    '[data-wcolor],[data-wskin],[data-whair],[data-slot-save],'+
-    '[data-slot-apply],[data-slot-clear]');
+  var t=e.target.closest('[data-rotate],[data-wcat],[data-wtab],[data-wear],[data-buy],'+
+    '[data-wcolor],[data-wskin],[data-whair],[data-whair-style],'+
+    '[data-slot-save],[data-slot-apply],[data-slot-clear]');
   if(!t)return;
-  if(t.hasAttribute('data-wcat')){wCat=t.getAttribute('data-wcat');renderWardrobe()}
+  if(t.hasAttribute('data-rotate')){
+    previewDir=((previewDir+(+t.getAttribute('data-rotate')))%8+8)%8;
+    var dollEl=$('.v74-doll',wp.body);
+    if(dollEl){dollEl.innerHTML=dollHTML(W.outfit,previewDir);
+      var cvEl=mountRasterDoll(dollEl);
+      if(cvEl){void cvEl.getBoundingClientRect();cvEl.classList.add('v74-flip')}}
+    var lab=$('[data-rotlab]',wp.body);if(lab)lab.textContent=DIR_LABELS[previewDir];
+    var dots=$('[data-rotdots]',wp.body);
+    if(dots)[].forEach.call(dots.children,function(d,i){
+      d.classList.toggle('v74-on',i===previewDir)});
+  }
+  else if(t.hasAttribute('data-wcat')){wCat=t.getAttribute('data-wcat');renderWardrobe()}
   else if(t.hasAttribute('data-wtab')){wTab=t.getAttribute('data-wtab');renderWardrobe()}
   else if(t.hasAttribute('data-wear'))wear(t.getAttribute('data-wear'));
   else if(t.hasAttribute('data-buy'))buy(t.getAttribute('data-buy'));
@@ -7483,6 +8400,10 @@ wp.body.addEventListener('click',function(e){
     wornChanged();renderWardrobe()}
   else if(t.hasAttribute('data-whair')){W.outfit.hair=t.getAttribute('data-whair');
     wornChanged();renderWardrobe()}
+  else if(t.hasAttribute('data-whair-style')){
+    W.outfit.hairStyle=validHairStyle(t.getAttribute('data-whair-style'));
+    wornChanged();callHook('applyOutfit',[JSON.parse(JSON.stringify(W.outfit))]);
+    renderWardrobe()}
   else if(t.hasAttribute('data-slot-save')){
     var i=+t.getAttribute('data-slot-save');
     var nameEl=$('#v74-slot-name',wp.body);
@@ -7496,7 +8417,7 @@ wp.body.addEventListener('click',function(e){
     var s=W.slots[+t.getAttribute('data-slot-apply')];if(!s)return;
     var missing=CATS.filter(function(c){return !W.owned[s.outfit[c[0]]]});
     if(missing.length){toast('That outfit needs items you no longer own.');return}
-    W.outfit=JSON.parse(JSON.stringify(s.outfit));wornChanged();
+    W.outfit=validateOutfit(s.outfit)||JSON.parse(JSON.stringify(DEF_OUTFIT));wornChanged();
     callHook('applyOutfit',[JSON.parse(JSON.stringify(W.outfit))]);
     toast('Wearing "'+s.name+'".');renderWardrobe();
   }
@@ -8106,8 +9027,8 @@ function shareCard(){
   ctx.fillStyle='#a8b3c2';ctx.font='500 28px Inter,system-ui,sans-serif';
   ctx.fillText(playerName()+' · '+new Date().toLocaleDateString(
     undefined,{year:'numeric',month:'short',day:'numeric'}),56,202);
-  var jobs=[svgImage(dollSVG(W.outfit),380,502).then(function(img){
-    ctx.drawImage(img,90,240,380,502)}).catch(function(){})];
+  var jobs=[svgImage(dollSVG(W.outfit,0),368,502).then(function(img){
+    ctx.drawImage(img,96,240,368,502)}).catch(function(){})];
   var p=existingPet();
   if(p){
     var c=applyDecay(loadCare(p),Date.now());
@@ -8202,15 +9123,25 @@ var injectTries=0;
 })();
 /* ================= QA hooks ================= */
 window.RHC_V74A={
-  applyInWorld:applyInWorld,overlaySVG:overlaySVG,
+  applyInWorld:applyInWorld,overlaySVG:overlaySVG,dirVariant:dirVariant,
+  dollSVG:dollSVG,itemThumbSVG:itemThumbSVG,hairThumbSVG:hairThumbSVG,
+  overlayPieces:overlayPieces,validateOutfit:validateOutfit,
   outfitToCustomization:outfitToCustomization,
   open:openPanel,close:function(){closePanels();closePhoto()},
   state:function(){return{
     injectedIntoMenu:injected,open:openName,photoOpen:photoOpen,
+    previewDir:previewDir,previewLabel:DIR_LABELS[previewDir],
+    catalogItems:CATALOG.length,rasterPainted:_rasterPainted,rasterFailed:_rasterFailed,
     coins:localCoins(),room:roomName(),player:playerName(),
     outfit:JSON.parse(JSON.stringify(W.outfit)),
     inWorld:{worn:wardrobeWorn,selfId:selfId,selfRoom:selfRoom,
       overlay:Object.keys(woEls),remoteOutfits:Object.keys(remoteOutfits),
+      facing:Object.keys(woFacing).reduce(function(a,id){
+        a[id]=woFacing[id].dir;return a},{}),
+      overlayPieces:wardrobeWorn?overlayPieces(W.outfit):[],
+      sim:Object.keys(woSim).reduce(function(a,id){var s=woSim[id];
+        a[id]={rx:+s.rx.toFixed(2),ry:+s.ry.toFixed(2),dir:s.dir,
+          path:s.path.length};return a},{}),
       customization:wardrobeWorn?mergedSelfCustomization():null},
     owned:Object.keys(W.owned).length,
     pet:existingPet(),
@@ -8928,6 +9859,1639 @@ window.RHC74B={open:openPanel,close:closePanel,bump:bump,
   refresh:function(){renderQuests();renderBoards();renderEvents();renderDJ();updateBadge();fetchQuests(true);}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);
 else build();
+})();
+</script>
+<!-- Real HyperCity v7.5 MEGA layer, lane B STORY (2026-12-28):
+     "The Glitch" Chapter 1 - playable 7-step quest chain across
+     Central Plaza -> Cyber Cafe -> Market District -> Grand Lobby ->
+     Central Plaza finale. Self-contained injection layer, id/class
+     prefix rhc-v75story-, marker rhc-v75story-style. Coordinator
+     injects with the other mega-*.html layers (after mega-v74-b).
+     Entry: "Story" section injected into the clean-HUD menu
+     (#rhc-clean-more), same pattern as mega-v74-a; a quest tracker
+     pill + in-room objective marker show while the chapter is active.
+     Travel uses the EXISTING navigator: window.__rhcMega.openNav()
+     (mega-hud) then clicks that room's real navigator row, which runs
+     mega-hud navigateTo() -> bundle Rooms/ENTER path, so room gates
+     still apply. Current room is read from [data-rhc="roomcard"]
+     (same read as mega-gfx-rooms / mega-anim-furni), falling back to
+     rhc_soc_room. No direct teleport is faked.
+     Progress persists in localStorage, keyed per account name
+     (rhc_soc_me) or guest, AND syncs to the server (v75_story_* in
+     src/v75.js) when signed in: the server validates step order and
+     challenge answers, grants the Glitch Mender badge once and pays
+     the one-time coin reward; replay never re-pays. Guests and
+     offline play stay local and the panel labels them honestly;
+     local progress is pushed (in order, with answers/skips) on the
+     next signed-in open/advance, and server progress ahead of local
+     (another device) is adopted. QA step/room jumps never write.
+     QA: ?rhc_v75_open=story opens the panel; &rhc_v75_step=N (0-6,
+     only with rhc_v75_open) jumps to a step for screenshots, and
+     &rhc_v75_room=<roomId> (only with rhc_v75_open) pins the read
+     current room so later-step panels can be shot without travel.
+     window.RHC_V75_STORY.state() / .step / .open() / .close().
+     Clean HUD: one panel at a time, Esc closes, no backdrop blur
+     (v7.2.1 no-smoke rule), no emoji icons, no green primaries. -->
+<style id="rhc-v75story-style">
+#rhc-v75story-tracker{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:134px;z-index:63;
+  display:none;align-items:center;gap:8px;max-width:min(340px,calc(100vw - 20px));min-height:40px;
+  background:rgba(5,10,24,.92);color:#e2e8f0;border:1px solid rgba(167,139,250,.55);
+  border-radius:999px;padding:7px 14px 7px 11px;font:600 12px Inter,system-ui,sans-serif;
+  cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);text-align:left}
+#rhc-v75story-tracker.rhc-v75story-on{display:flex}
+#rhc-v75story-tracker:hover{border-color:#a78bfa;color:#fff}
+#rhc-v75story-tracker svg{flex:none;color:#a78bfa}
+#rhc-v75story-tracker .rhc-v75story-tmain{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rhc-v75story-tracker .rhc-v75story-tsub{display:block;font-size:10.5px;font-weight:600;color:#a5b4fc;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rhc-v75story-marker{position:fixed;z-index:61;display:none;width:46px;height:46px;margin:-23px 0 0 -23px;
+  background:rgba(5,10,24,.9);color:#fde68a;border:2px solid #f59e0b;border-radius:13px;
+  transform:rotate(45deg);cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55);
+  font:800 19px Inter,system-ui,sans-serif;animation:rhc-v75story-pulse 1.6s ease-in-out infinite}
+#rhc-v75story-marker span{display:block;transform:rotate(-45deg);line-height:42px;text-align:center}
+#rhc-v75story-marker.rhc-v75story-on{display:block}
+@keyframes rhc-v75story-pulse{0%,100%{box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 0 rgba(245,158,11,.45)}
+  50%{box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 12px rgba(245,158,11,0)}}
+@media (prefers-reduced-motion:reduce){#rhc-v75story-marker{animation:none}}
+#rhc-v75story-panel{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:89;box-sizing:border-box;
+  width:min(680px,calc(100vw - 16px));max-height:calc(100dvh - 20px);
+  display:none;flex-direction:column;background:rgba(4,8,20,.97);
+  border:1px solid rgba(167,139,250,.45);border-radius:18px;color:#e2e8f0;
+  font:400 13px/1.45 Inter,system-ui,sans-serif;overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.65)}
+#rhc-v75story-panel.rhc-v75story-open{display:flex}
+#rhc-v75story-head{display:flex;align-items:center;gap:10px;padding:11px 16px 6px;flex:none}
+#rhc-v75story-head h2{margin:0;font-size:15.5px;letter-spacing:.03em;color:#f8fafc;flex:1;min-width:0}
+#rhc-v75story-head h2 small{display:block;font-size:10px;color:#a5b4fc;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700}
+#rhc-v75story-close{background:rgba(30,41,59,.9);color:#cbd5e1;border:1px solid rgba(148,163,184,.3);
+  width:40px;height:40px;min-width:40px;border-radius:11px;cursor:pointer;font-size:15px}
+#rhc-v75story-close:hover{color:#fff;border-color:#a78bfa}
+#rhc-v75story-progress{display:flex;align-items:center;gap:6px;padding:2px 16px 8px;flex:none}
+#rhc-v75story-progress .rhc-v75story-dot{width:22px;height:6px;border-radius:999px;background:rgba(51,65,85,.95)}
+#rhc-v75story-progress .rhc-v75story-dot.rhc-v75story-done{background:#38f6ff}
+#rhc-v75story-progress .rhc-v75story-dot.rhc-v75story-now{background:#a78bfa}
+#rhc-v75story-progress span{font-size:11px;color:#94a3b8;font-weight:600;margin-left:4px}
+#rhc-v75story-body{flex:1;overflow-y:auto;padding:2px 16px 14px;min-height:0}
+.rhc-v75story-objective{display:flex;align-items:center;gap:8px;background:rgba(30,27,75,.65);
+  border:1px solid rgba(167,139,250,.4);border-radius:12px;padding:9px 12px;margin:0 0 11px;
+  font-size:12.5px;color:#e0e7ff}
+.rhc-v75story-objective svg{flex:none;color:#f59e0b}
+.rhc-v75story-objective b{color:#fff}
+.rhc-v75story-line{display:flex;gap:11px;margin:0 0 11px}
+.rhc-v75story-face{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font:800 18px Inter,system-ui,sans-serif;color:#ecfeff;
+  background:linear-gradient(150deg,#155e75,#4c1d95);border:1px solid rgba(56,246,255,.45)}
+.rhc-v75story-face.rhc-v75story-you{background:linear-gradient(150deg,#1e293b,#334155);
+  border-color:rgba(148,163,184,.45);color:#e2e8f0}
+.rhc-v75story-who{font-weight:700;color:#f1f5f9;font-size:13px}
+.rhc-v75story-chip{display:inline-flex;align-items:center;background:rgba(30,41,59,.88);
+  border:1px solid rgba(167,139,250,.5);border-radius:999px;padding:1px 8px;
+  font-size:10px;font-weight:700;letter-spacing:.06em;color:#c4b5fd;margin-left:6px;vertical-align:1px}
+.rhc-v75story-text{color:#cbd5e1;font-size:13.5px;margin-top:2px}
+.rhc-v75story-text i{color:#a5f3fc}
+.rhc-v75story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rhc-v75story-btn{background:rgba(8,145,178,.92);color:#fff;border:0;border-radius:10px;
+  padding:9px 16px;min-height:40px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.rhc-v75story-btn:hover{background:rgba(14,165,183,.95)}
+.rhc-v75story-btn:disabled{opacity:.45;cursor:not-allowed}
+.rhc-v75story-btn-violet{background:rgba(109,40,217,.9)}
+.rhc-v75story-btn-violet:hover{background:rgba(124,58,237,.95)}
+.rhc-v75story-btn2{background:rgba(30,41,59,.92);color:#cbd5e1;border:1px solid rgba(148,163,184,.35);
+  border-radius:10px;padding:9px 14px;min-height:40px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.rhc-v75story-btn2:hover{color:#fff;border-color:#a78bfa}
+.rhc-v75story-btn2.rhc-v75story-danger:hover{border-color:#fb7185;color:#fecdd3}
+.rhc-v75story-note{font-size:11.5px;color:#8fa3ba;background:rgba(15,23,42,.55);
+  border-left:3px solid rgba(167,139,250,.55);padding:8px 10px;border-radius:0 9px 9px 0;margin:11px 0 0}
+.rhc-v75story-foot{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px;flex:none;
+  border-top:1px solid rgba(148,163,184,.16)}
+.rhc-v75story-foot .rhc-v75story-spacer{flex:1}
+.rhc-v75story-shards{display:flex;gap:7px;align-items:center;font-size:11.5px;color:#94a3b8;font-weight:600}
+.rhc-v75story-shard{width:15px;height:15px;transform:rotate(45deg);border-radius:4px;
+  border:1.5px solid rgba(148,163,184,.5);background:rgba(15,23,42,.9)}
+.rhc-v75story-shard.rhc-v75story-got{background:#38f6ff;border-color:#a5f3fc;
+  box-shadow:0 0 10px rgba(56,246,255,.65)}
+/* mini challenges */
+.rhc-v75story-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:430px;margin:10px auto 4px}
+.rhc-v75story-pad{min-height:62px;border-radius:13px;border:1.5px solid;cursor:pointer;
+  font:800 15px Inter,system-ui,sans-serif;background:rgba(15,23,42,.92);color:#e2e8f0}
+.rhc-v75story-pad[data-pad="0"]{border-color:rgba(56,246,255,.6)}
+.rhc-v75story-pad[data-pad="1"]{border-color:rgba(167,139,250,.65)}
+.rhc-v75story-pad[data-pad="2"]{border-color:rgba(245,158,11,.65)}
+.rhc-v75story-pad[data-pad="3"]{border-color:rgba(251,113,133,.6)}
+.rhc-v75story-pad.rhc-v75story-lit[data-pad="0"]{background:rgba(8,145,178,.85);color:#fff}
+.rhc-v75story-pad.rhc-v75story-lit[data-pad="1"]{background:rgba(109,40,217,.85);color:#fff}
+.rhc-v75story-pad.rhc-v75story-lit[data-pad="2"]{background:rgba(180,83,9,.9);color:#fff}
+.rhc-v75story-pad.rhc-v75story-lit[data-pad="3"]{background:rgba(190,24,93,.85);color:#fff}
+.rhc-v75story-pad:disabled{cursor:default;opacity:.75}
+.rhc-v75story-stalls{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 4px}
+.rhc-v75story-stall{min-height:74px;border-radius:13px;border:1px solid rgba(148,163,184,.35);
+  background:rgba(15,23,42,.85);color:#e2e8f0;cursor:pointer;padding:10px;
+  font:600 12.5px Inter,system-ui,sans-serif;text-align:left}
+.rhc-v75story-stall small{display:block;color:#94a3b8;font-weight:400;margin-top:3px}
+.rhc-v75story-stall:hover{border-color:#f59e0b}
+.rhc-v75story-stall.rhc-v75story-wrong{border-color:rgba(251,113,133,.7);opacity:.65}
+.rhc-v75story-code{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.rhc-v75story-code input{width:150px;box-sizing:border-box;background:rgba(2,6,16,.85);color:#f1f5f9;
+  border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:10px 12px;min-height:44px;
+  font:700 19px Inter,system-ui,sans-serif;letter-spacing:.35em;text-align:center}
+.rhc-v75story-code input:focus{outline:2px solid rgba(167,139,250,.6);border-color:transparent}
+#rhc-v75story-timing{position:relative;height:34px;border-radius:11px;margin:12px 0 6px;
+  background:rgba(15,23,42,.95);border:1px solid rgba(148,163,184,.35);overflow:hidden}
+#rhc-v75story-zone{position:absolute;top:0;bottom:0;background:rgba(8,145,178,.55);
+  border-left:2px solid #38f6ff;border-right:2px solid #38f6ff}
+#rhc-v75story-needle{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#f8fafc;
+  box-shadow:0 0 9px rgba(248,250,252,.8)}
+.rhc-v75story-badge{display:flex;gap:13px;align-items:center;background:rgba(30,27,75,.6);
+  border:1px solid rgba(245,158,11,.55);border-radius:14px;padding:13px 15px;margin:4px 0 11px}
+.rhc-v75story-badge-medal{flex:none;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fde68a,#b45309);border:2px solid #f59e0b;
+  display:flex;align-items:center;justify-content:center;color:#451a03}
+.rhc-v75story-badge b{color:#fde68a;font-size:15px}
+.rhc-v75story-badge p{margin:2px 0 0;color:#cbd5e1;font-size:12.5px}
+#rhc-v75story-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:96;display:none;max-width:min(460px,92vw);
+  background:rgba(4,10,24,.97);color:#e2e8f0;border:1px solid rgba(167,139,250,.55);
+  border-radius:12px;padding:11px 16px;font:600 12.5px Inter,system-ui,sans-serif;
+  box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:center}
+@media (max-height:460px){ /* landscape phones, e.g. 844x390 */
+  #rhc-v75story-panel{max-height:calc(100dvh - 12px);bottom:6px}
+  #rhc-v75story-head{padding:8px 14px 3px}
+  #rhc-v75story-progress{padding-bottom:5px}
+  #rhc-v75story-body{padding:2px 14px 10px}
+  .rhc-v75story-pad{min-height:50px}
+  .rhc-v75story-stall{min-height:60px}
+  #rhc-v75story-tracker{bottom:128px}
+}
+</style>
+<script>
+(function(){
+'use strict';
+if(window.__rhcV75Story)return; window.__rhcV75Story=true;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var qs=new URLSearchParams(location.search);
+
+/* ---------- rooms (registry verified in mega-hud ROOMS) ---------- */
+var ROOMS={central_plaza:'Central Plaza',lobby:'Grand Hotel Lobby',
+  cafe:'Cyber Cafe & Arcade',market_district:'Market & Shopping District'};
+var ROOM_MATCH=[['market_district','MARKET & SHOPPING'],['lobby','GRAND HOTEL LOBBY'],
+  ['cafe','CYBER CAFE'],['central_plaza','CENTRAL PLAZA']];
+var QA_ROOM=(qs.get('rhc_v75_open')==='story'&&ROOMS[qs.get('rhc_v75_room')])
+  ?qs.get('rhc_v75_room'):null;
+function currentRoom(){
+  if(QA_ROOM)return QA_ROOM;
+  var card=$('[data-rhc="roomcard"]');
+  if(card){var t=(card.textContent||'').toUpperCase();
+    for(var i=0;i<ROOM_MATCH.length;i++)
+      if(t.indexOf(ROOM_MATCH[i][1])>-1)return ROOM_MATCH[i][0];}
+  try{var r=JSON.parse(localStorage.getItem('rhc_soc_room')||'null');
+    if(r&&ROOMS[r])return r;
+    if(r){var s=String(r).toLowerCase();
+      for(var id in ROOMS)if(ROOMS[id].toLowerCase()===s)return id;}
+  }catch(e){}
+  return null;
+}
+/* Travel through the existing navigator: mega-hud openNav() + click the
+   real room row (its handler runs navigateTo -> bundle ENTER path).
+   Fallback: the bundle radial path mega-hud itself drives. */
+function travel(roomId){
+  var name=ROOMS[roomId]; if(!name)return false;
+  closePanel();
+  if(window.__rhcMega&&typeof window.__rhcMega.openNav==='function'){
+    window.__rhcMega.openNav();
+    var tries=0;
+    (function pick(){
+      tries++;
+      var rows=$$('.rhc-mega-room');
+      for(var i=0;i<rows.length;i++){
+        var rn=$('.rhc-mega-rname',rows[i]);
+        if(rn&&(rn.textContent||'').trim()===name){
+          if(/YOU ARE HERE/.test(rows[i].textContent||'')){
+            var x=$('#rhc-mega-navx'); if(x)x.click(); return;
+          }
+          rows[i].click(); return;
+        }
+      }
+      if(tries<16)setTimeout(pick,150);
+      else toast('Pick '+name+' in the navigator to travel there.');
+    })();
+    return true;
+  }
+  var roomsBtn=$('button[title="Room Navigator"]');
+  if(roomsBtn){roomsBtn.click();
+    toast('Pick '+name+' in the navigator to travel there.');return true;}
+  toast('Open Rooms and pick '+name+' to travel there.');
+  return false;
+}
+
+/* ---------- persistence (local only, per account name) ---------- */
+function accountKey(){
+  try{var me=JSON.parse(localStorage.getItem('rhc_soc_me')||'null');
+    if(me&&(me.username||me.name))return 'u:'+String(me.username||me.name).toLowerCase();
+  }catch(e){}
+  return 'guest';
+}
+var LS_KEY='rhc_v75_story_ch1_'+accountKey();
+function freshState(){return{v:1,status:'not_started',step:0,phase:'talk',line:0,
+  shards:0,skipped:[],badge:null,startedAt:null,updatedAt:null,pendingReset:null,replay:false};}
+function loadState(){
+  try{var s=JSON.parse(localStorage.getItem(LS_KEY)||'null');
+    if(s&&s.v===1&&['not_started','active','complete'].indexOf(s.status)>-1){
+      s.step=Math.max(0,Math.min(6,s.step|0));
+      s.phase=['talk','act'].indexOf(s.phase)>-1?s.phase:'talk';
+      s.line=Math.max(0,s.line|0); s.shards=Math.max(0,Math.min(3,s.shards|0));
+      if(!Array.isArray(s.skipped))s.skipped=[];
+      if(['abandon','restart'].indexOf(s.pendingReset)<0)s.pendingReset=null;
+      s.replay=!!s.replay;
+      return s;}
+  }catch(e){}
+  return freshState();
+}
+var S=loadState();
+function save(){S.updatedAt=Date.now();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+  renderTracker(); renderMarker();}
+
+/* ---------- server sync (v75_story_*, own socket like guilds) ----------
+   Signed-in: server is authority for badge/reward. Local play stays
+   instant; sync pushes completed steps in order with the canonical
+   challenge answer (or the recorded skip) and adopts server progress
+   that is ahead. Guest/offline: local only, labelled as such. */
+var QA_JUMP=qs.get('rhc_v75_open')==='story'&&
+  (qs.get('rhc_v75_step')!=null||qs.get('rhc_v75_room')!=null);
+var WSURL=(window.RHC_SOC_WS||'wss://real-hypercity-server.yannicklaflamme25.workers.dev/ws');
+function socToken(){try{var t=localStorage.getItem('rhc_soc_token');
+  return t?JSON.parse(t):null;}catch(e){return null;}}
+var syncState=QA_JUMP?'qa':(socToken()?'unknown':'guest');
+var serverStory=null,syncing=false,syncQueued=false;
+var STORY_ANSWERS=[null,'7',[0,2,1,3],'neon','7391',3,null];
+var sws=null,sready=null,spending={},sseq=0;
+function sConnect(){
+  if(sws&&sws.readyState===1)return Promise.resolve(sws);
+  if(sready)return sready;
+  sready=new Promise(function(res,rej){
+    try{sws=new WebSocket(WSURL);}catch(e){sready=null;rej(e);return;}
+    var to=setTimeout(function(){sready=null;rej(new Error('timeout'));},7000);
+    sws.onopen=function(){clearTimeout(to);res(sws);};
+    sws.onerror=function(){clearTimeout(to);sready=null;rej(new Error('socket error'));};
+    sws.onclose=function(){sws=null;sready=null;};
+    sws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}
+      Object.keys(spending).forEach(function(k){var q=spending[k];
+        if(m.type==='v75_story_state'||(m.type==='v75_error'&&m.forType===q.forType)){
+          delete spending[k];clearTimeout(q.to);
+          if(m.type==='v75_error')q.rej(new Error(m.error||'server refused'));
+          else q.res(m);
+        }});};
+  });
+  return sready;
+}
+function sRequest(type,payload){
+  return sConnect().then(function(sock){
+    return new Promise(function(res,rej){
+      var id=++sseq;
+      spending[id]={forType:type,res:res,rej:rej,
+        to:setTimeout(function(){delete spending[id];rej(new Error('no answer'));},7000)};
+      var msg=Object.assign({type:type},payload||{});
+      if(socToken())msg.token=socToken();
+      sock.send(JSON.stringify(msg));
+    });
+  });
+}
+function localCompleted(){return S.status==='complete'?STEPS.length
+  :S.status==='active'?S.step:0;}
+function adoptServer(st){
+  serverStory=st;
+  if(st.status==='complete'){
+    S.status='complete';S.step=STEPS.length-1;S.phase='talk';S.line=0;S.shards=3;
+    if(Array.isArray(st.skipped))S.skipped=st.skipped.slice();
+    if(st.badge)S.badge={id:st.badge.id,name:st.badge.title,
+      earnedAt:st.badge.at,skippedSteps:S.skipped.slice(),source:'server'};
+  }else if(st.status==='active'){
+    S.status='active';S.step=st.step;S.phase='talk';S.line=0;
+    S.shards=Math.max(0,Math.min(3,st.step-1));
+    if(Array.isArray(st.skipped))S.skipped=st.skipped.slice();
+    if(st.badge&&!S.badge)S.badge={id:st.badge.id,name:st.badge.title,
+      earnedAt:st.badge.at,skippedSteps:[],source:'server'};
+    if(!S.startedAt)S.startedAt=Date.now();
+  }
+  save(); if(panelOpen)render();
+}
+function syncStory(){
+  if(QA_JUMP){syncState='qa';return Promise.resolve();}
+  if(!socToken()){syncState='guest';if(panelOpen)render();return Promise.resolve();}
+  if(syncing){syncQueued=true;return Promise.resolve();}
+  syncing=true;syncState='syncing';
+  var chain=Promise.resolve();
+  if(S.pendingReset){
+    var mode=S.pendingReset;
+    chain=chain.then(function(){return sRequest('v75_story_reset',{mode:mode});})
+      .then(function(m){S.pendingReset=null;serverStory=m.story;save();});
+  }
+  chain=chain.then(function(){return sRequest('v75_story_get',{});})
+  .then(function(m){
+    var st=m.story;serverStory=st;
+    var done=localCompleted();
+    var serverDone=st.status==='complete'?STEPS.length
+      :st.status==='active'?st.step:0;
+    if(st.status==='complete'&&S.status!=='complete'&&done<STEPS.length&&!S.replay){
+      adoptServer(st);return null; /* finished on another device */
+    }
+    if(st.status==='active'&&serverDone>done){adoptServer(st);return null;}
+    if(S.status==='not_started')return null;
+    var startNeeded=st.status==='not_started'||st.status==='complete';
+    var from=startNeeded?0:serverDone;
+    var seq=startNeeded?sRequest('v75_story_start',{}):Promise.resolve(null);
+    for(var step=from;step<done;step++)(function(step){
+      seq=seq.then(function(){
+        var skipped=S.skipped.indexOf(step)>-1&&step<STEPS.length-1;
+        return sRequest('v75_story_advance',{step:step,skipped:skipped,
+          answer:skipped?undefined:STORY_ANSWERS[step]});
+      }).then(function(r){
+        serverStory=r.story;
+        if(r.reward>0)toast('Server reward: +'+r.reward+' coins - Glitch Mender badge saved to your account.');
+        if(r.story&&r.story.badge&&S.status==='complete'){
+          S.badge={id:r.story.badge.id,name:r.story.badge.title,
+            earnedAt:r.story.badge.at,skippedSteps:S.skipped.slice(),source:'server'};
+          save();
+        }
+      });
+    })(step);
+    return seq;
+  }).then(function(){
+    syncState='server';syncing=false;
+    if(panelOpen)render();renderTracker();
+    if(syncQueued){syncQueued=false;syncStory();}
+  }).catch(function(){
+    syncState='offline';syncing=false;syncQueued=false;
+    if(panelOpen)render();
+  });
+  return chain;
+}
+function syncNote(){
+  if(syncState==='qa')return 'QA preview - server sync is off for this jump.';
+  if(syncState==='guest')return 'Guest play: progress and badge stay on this device. '+
+    'Log in and replay to earn the server badge and the one-time coin reward.';
+  if(syncState==='server')return 'Progress, badge and the one-time reward are saved '+
+    'to your account on the server.';
+  if(syncState==='offline')return 'Offline: progress is saved on this device and will '+
+    'sync to your account when the server is reachable again.';
+  return 'Syncing progress with your account...';
+}
+
+/* ---------- chapter script ----------
+   7 steps. kind: talk (dialogue then act button), collect, sequence,
+   stalls, code, timing, finale. marker = objective marker position
+   (% of viewport) shown in the right room while the panel is closed. */
+var STEPS=[
+ {room:'central_plaza',marker:[62,38],objective:'Talk to Lex by the fountain',
+  actLabel:'Hear Lex out',
+  lines:[
+   {who:'Lex',role:'NPC concierge',text:'Bonsoir, citizen. You picked a strange night to check in. See the fountain? It is stuttering - same splash, twice, like the city skipped a frame.'},
+   {who:'You',you:true,text:'A glitch in the Plaza? The signs flicker sometimes, but this feels different.'},
+   {who:'Lex',role:'NPC concierge',text:'Different is right. Three <i>glitch shards</i> tore loose when it happened - Plaza, Cafe, Market. Bring them to the Lobby terminal and I can stitch the frame back together.'},
+   {who:'Lex',role:'NPC concierge',text:'Start here: inspect the fountain. And keep the numbers etched on each shard - the terminal will ask. <i>Allez, on y va.</i>'}]},
+ {room:'central_plaza',marker:[50,44],objective:'Inspect the Plaza fountain',kind:'collect',
+  actLabel:'Take the first shard',
+  lines:[
+   {who:'Fountain',role:'objective',text:'The water hangs mid-air for a heartbeat, then falls twice. Something bright is caught in the spray, humming at the wrong pitch.'},
+   {who:'You',you:true,text:'Got it. A shard of... frozen light. There is a number etched on it: <i>7</i>.'},
+   {who:'Lex',role:'NPC concierge',text:'One down. Mina at the Cyber Cafe saw the second shard bounce behind her arcade cabinets. She is, how do you say, <i>not amused</i>.'}]},
+ {room:'cafe',marker:[70,40],objective:'Help Mina at the Cyber Cafe',kind:'sequence',
+  actLabel:'Play the cabinet sequence',
+  lines:[
+   {who:'Mina',role:'NPC barista',text:'You are Lex\u2019s runner? Good. The shard shorted my best cabinet - it only speaks in four pads now. Repeat its sequence and the drawer pops open.'},
+   {who:'You',you:true,text:'Watch the pads light up, then tap them back in order. Easy.'},
+   {who:'Mina',role:'NPC barista',text:'That is what the last citizen said. He is still here. He lives by the jukebox now.'}]},
+ {room:'market_district',marker:[34,42],objective:'Find the shard in the Market District',kind:'stalls',
+  actLabel:'Search the stalls',
+  lines:[
+   {who:'Omar',role:'NPC vendor',text:'Ah, the shard hunter! It landed somewhere in my row during the flicker. Three stalls, one shard, and every merchant swears it was not them.'},
+   {who:'You',you:true,text:'Any clue where it fell?'},
+   {who:'Omar',role:'NPC vendor',text:'It hums near neon and hates the smell of coffee. That is all I know, <i>mon ami</i>. Search - wrong guesses cost you nothing but pride.'}]},
+ {room:'lobby',marker:[58,40],objective:'Use the Lobby concierge terminal',kind:'code',
+  actLabel:'Enter the shard code',
+  lines:[
+   {who:'Lex',role:'NPC concierge',text:'Three shards, three numbers, one terminal. The Lobby desk machine wants the code in the order you collected them - plus the house digit I never write down: <i>1</i>.'},
+   {who:'You',you:true,text:'Fountain, cabinet, market... then your digit. Let me punch it in.'},
+   {who:'Lex',role:'NPC concierge',text:'Take your time. Wrong codes just make it beep in French. It is very judgemental.'}]},
+ {room:'central_plaza',marker:[50,44],objective:'Stabilize the Plaza fountain',kind:'timing',
+  actLabel:'Stabilize the fountain',
+  lines:[
+   {who:'Lex',role:'NPC concierge',text:'The terminal ate the shards and spat out a patch - but the fountain frame is still torn. Hold the patch steady: tap <i>Stabilize</i> each time the needle crosses the lit zone. Three clean hits.'},
+   {who:'You',you:true,text:'And if I miss?'},
+   {who:'Lex',role:'NPC concierge',text:'Then it splashes you and we try again. The city has survived worse. <i>Tabarouette</i>, it has survived me.'}]},
+ {room:'central_plaza',marker:[62,38],objective:'Report back to Lex',kind:'finale',
+  actLabel:'Finish Chapter 1',
+  lines:[
+   {who:'Lex',role:'NPC concierge',text:'Listen... one splash, one fall. The frame holds. Whatever tore the city tonight, it left fingerprints - and they were not from inside the hotel.'},
+   {who:'You',you:true,text:'So Chapter 1 ends with a mystery, not an answer.'},
+   {who:'Lex',role:'NPC concierge',text:'The best chapters do. Wear this badge, Glitch Mender. When the next frame tears, I will know who to call.'}]}
+];
+var SHARD_DIGITS=['7','3','9']; /* fountain, cafe, market; + house digit 1 */
+var CODE=SHARD_DIGITS.join('')+'1';
+
+/* ---------- DOM ---------- */
+var ICON_BOOK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>';
+var ICON_TARGET='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
+var ICON_MEDAL='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 5 3h5l2 4 2-4h5l-3.5 6"/><path d="m12 11 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 13.3 11 13Z"/></svg>';
+
+var tracker=document.createElement('button');
+tracker.type='button'; tracker.id='rhc-v75story-tracker';
+tracker.setAttribute('aria-label','Story quest tracker - The Glitch, Chapter 1');
+tracker.addEventListener('click',function(){openPanel();});
+document.body.appendChild(tracker);
+
+var marker=document.createElement('button');
+marker.type='button'; marker.id='rhc-v75story-marker';
+marker.innerHTML='<span>!</span>';
+marker.setAttribute('aria-label','Story objective here');
+marker.addEventListener('click',function(){openPanel();});
+document.body.appendChild(marker);
+
+var panel=document.createElement('div');
+panel.id='rhc-v75story-panel'; panel.setAttribute('role','dialog');
+panel.setAttribute('aria-label','The Glitch - Chapter 1 story quest');
+panel.innerHTML=
+ '<div id="rhc-v75story-head"><h2><small>Story - Chapter 1</small>The Glitch</h2>'+
+ '<button type="button" id="rhc-v75story-close" aria-label="Close story panel">&times;</button></div>'+
+ '<div id="rhc-v75story-progress"></div>'+
+ '<div id="rhc-v75story-body"></div>'+
+ '<div class="rhc-v75story-foot" id="rhc-v75story-foot"></div>';
+document.body.appendChild(panel);
+$('#rhc-v75story-close',panel).addEventListener('click',closePanel);
+
+var toastEl=document.createElement('div'); toastEl.id='rhc-v75story-toast';
+toastEl.setAttribute('role','status'); toastEl.setAttribute('aria-live','polite');
+document.body.appendChild(toastEl);
+var toastT=null;
+function toast(msg){toastEl.textContent=msg;toastEl.style.display='block';
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.style.display='none';},3600);}
+
+var panelOpen=false, confirmAbandon=false, confirmRestart=false;
+function openPanel(){
+  try{document.dispatchEvent(new CustomEvent('rhc-v75-panel-open',
+    {detail:{panel:'story'}}));}catch(e){}
+  $$('.rhc-clean-open').forEach(function(el){el.classList.remove('rhc-clean-open');});
+  panelOpen=true;panel.classList.add('rhc-v75story-open');
+  render();renderMarker();syncStory();}
+function closePanel(){panelOpen=false;panel.classList.remove('rhc-v75story-open');
+  stopTiming();renderMarker();}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&panelOpen){closePanel();e.preventDefault();e.stopPropagation();}
+},true);
+document.addEventListener('rhc-v75-panel-open',function(e){
+  if(panelOpen&&e.detail&&e.detail.panel!=='story')closePanel();
+});
+document.addEventListener('pointerdown',function(e){
+  if(!panelOpen)return;
+  var t=e.target;
+  if(panel.contains(t)||tracker.contains(t)||marker.contains(t))return;
+  if(t.closest&&t.closest('[data-v75story-open]'))return;
+  closePanel();
+},true);
+
+/* ---------- tracker + marker ---------- */
+function stepDef(){return STEPS[Math.min(S.step,STEPS.length-1)];}
+function renderTracker(){
+  var show=S.status==='active'||S.status==='complete'||menuFallback;
+  tracker.classList.toggle('rhc-v75story-on',!!show);
+  if(!show)return;
+  var main,sub;
+  if(S.status==='complete'){main='The Glitch - Chapter 1 complete';
+    sub='Badge: Glitch Mender - tap to view';}
+  else if(S.status==='active'){var d=stepDef(),here=currentRoom()===d.room;
+    main='The Glitch - step '+(S.step+1)+' of '+STEPS.length;
+    sub=(here?'Here: ':'Go to '+ROOMS[d.room]+' - ')+d.objective;}
+  else{main='The Glitch - Chapter 1';sub='Story quest - tap to start';}
+  tracker.innerHTML=ICON_BOOK+'<span class="rhc-v75story-tmain">'+esc(main)+
+    '<span class="rhc-v75story-tsub">'+esc(sub)+'</span></span>';
+}
+function renderMarker(){
+  var d=stepDef();
+  var show=S.status==='active'&&!panelOpen&&currentRoom()===d.room;
+  marker.classList.toggle('rhc-v75story-on',!!show);
+  if(show){marker.style.left=d.marker[0]+'vw';marker.style.top=d.marker[1]+'vh';
+    marker.setAttribute('aria-label','Story objective here: '+d.objective);}
+}
+
+/* ---------- flow ---------- */
+function startChapter(){
+  var badge=S.badge;S=freshState();S.badge=badge;S.replay=!!badge;
+  S.status='active'; S.startedAt=Date.now();
+  save(); render(); syncStory();
+  toast('Chapter 1 started - talk to Lex in Central Plaza.');
+}
+function advance(skipped){
+  stopTiming();
+  if(skipped&&S.skipped.indexOf(S.step)<0)S.skipped.push(S.step);
+  if(S.step===1||S.step===2||S.step===3)S.shards=Math.min(3,S.shards+1);
+  if(S.step>=STEPS.length-1){
+    S.status='complete';S.replay=false;
+    S.badge={id:'glitch-mender-ch1',name:'Glitch Mender - Chapter 1',
+      earnedAt:Date.now(),skippedSteps:S.skipped.slice()};
+    save(); render(); syncStory();
+    toast(socToken()&&!QA_JUMP
+      ?'Chapter 1 complete - saving badge and reward to your account...'
+      :'Chapter 1 complete - Glitch Mender badge earned (this device).');
+    return;
+  }
+  S.step++; S.phase='talk'; S.line=0; confirmAbandon=false;
+  save(); render(); syncStory();
+  var d=stepDef();
+  toast('Next: '+d.objective+' ('+ROOMS[d.room]+')');
+}
+function abandon(){
+  var badge=S.badge; S=freshState(); S.badge=badge; /* earned badge is kept */
+  if(badge)S.status='complete';
+  S.pendingReset='abandon';
+  confirmAbandon=false; save(); render(); syncStory();
+  toast(badge?'Chapter progress reset - your badge is kept.'
+             :'Chapter abandoned. Start again any time from the menu.');
+}
+function restart(){var badge=S.badge;S=freshState();S.badge=badge;S.replay=!!badge;
+  S.status='active';S.startedAt=Date.now();confirmRestart=false;
+  S.pendingReset='restart';
+  save();render();syncStory();
+  toast('Chapter 1 restarted - talk to Lex in Central Plaza.');}
+
+/* ---------- rendering ---------- */
+function shardsHTML(){
+  var h='<span class="rhc-v75story-shards">Shards';
+  for(var i=0;i<3;i++)h+='<span class="rhc-v75story-shard'+
+    (i<S.shards?' rhc-v75story-got':'')+'"></span>';
+  return h+'</span>';
+}
+function lineHTML(l){
+  return '<div class="rhc-v75story-line"><div class="rhc-v75story-face'+
+    (l.you?' rhc-v75story-you':'')+'">'+esc(l.who.charAt(0))+'</div><div>'+
+    '<span class="rhc-v75story-who">'+esc(l.who)+'</span>'+
+    (l.role?'<span class="rhc-v75story-chip">'+esc(l.role)+'</span>':'')+
+    '<div class="rhc-v75story-text">'+l.text+'</div></div></div>';
+}
+function render(){
+  var prog=$('#rhc-v75story-progress',panel),body=$('#rhc-v75story-body',panel),
+      foot=$('#rhc-v75story-foot',panel);
+  stopTiming();
+  var dots='';
+  for(var i=0;i<STEPS.length;i++){
+    var cls=S.status==='complete'||i<S.step?' rhc-v75story-done'
+      :(S.status==='active'&&i===S.step?' rhc-v75story-now':'');
+    dots+='<span class="rhc-v75story-dot'+cls+'"></span>';
+  }
+  prog.innerHTML=dots+'<span>'+(S.status==='complete'?'Chapter complete'
+    :S.status==='active'?'Step '+(S.step+1)+' of '+STEPS.length:'Not started')+'</span>';
+
+  if(S.status==='not_started'){
+    body.innerHTML=
+     '<div class="rhc-v75story-objective">'+ICON_TARGET+
+     '<span><b>Chapter 1:</b> the Plaza fountain is stuttering and three '+
+     'glitch shards tore loose across the city. Lex needs a runner.</span></div>'+
+     lineHTML({who:'Lex',role:'NPC concierge',
+       text:'Seven stops: Plaza, Cafe, Market, Lobby, and back to the fountain. '+
+       'About five minutes, citizen - longer if Mina makes you dance for the cabinet.'})+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn rhc-v75story-btn-violet" data-story="start">Start Chapter 1</button>'+
+     (currentRoom()!=='central_plaza'
+       ?'<button type="button" class="rhc-v75story-btn2" data-story="travel-start">Travel to Central Plaza</button>':'')+
+     '</div>'+
+     '<div class="rhc-v75story-note">'+esc(syncNote())+'</div>';
+    foot.innerHTML=shardsHTML()+'<span class="rhc-v75story-spacer"></span>';
+    wire(body,foot); return;
+  }
+
+  if(S.status==='complete'){
+    var when=S.badge&&S.badge.earnedAt
+      ?new Date(S.badge.earnedAt).toLocaleDateString():'';
+    body.innerHTML=
+     '<div class="rhc-v75story-badge"><div class="rhc-v75story-badge-medal">'+ICON_MEDAL+'</div>'+
+     '<div><b>Glitch Mender - Chapter 1</b><p>The fountain frame holds, and Lex '+
+     'owes you one. Badge earned'+(when?' '+esc(when):'')+
+     (S.skipped.length?' ('+S.skipped.length+' step'+(S.skipped.length>1?'s':'')+' skipped)':'')+
+     '. Chapter 2 is not written yet - the fingerprints mystery stays open.</p></div></div>'+
+     lineHTML({who:'Lex',role:'NPC concierge',
+       text:'Rest, citizen. If a sign flickers twice tonight, you know where to find me.'})+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn" data-story="quests">Open daily quests for server coins</button>'+
+     '</div>'+
+     '<div class="rhc-v75story-note">'+esc(S.badge&&S.badge.source==='server'
+       ?'Badge saved to your account on the server. The coin reward is paid once - replaying never re-pays.'
+       :syncNote())+'</div>';
+    foot.innerHTML=shardsHTML()+'<span class="rhc-v75story-spacer"></span>'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="restart">'+
+     (confirmRestart?'Tap again to replay':'Replay chapter')+'</button>';
+    wire(body,foot); return;
+  }
+
+  /* active */
+  var d=stepDef(),here=currentRoom()===d.room;
+  var h='<div class="rhc-v75story-objective">'+ICON_TARGET+'<span><b>Objective:</b> '+
+    esc(d.objective)+' - <b>'+esc(ROOMS[d.room])+'</b>'+
+    (here?' (you are here)':'')+'</span></div>';
+  if(!here){
+    h+=lineHTML({who:'Lex',role:'NPC concierge',
+      text:'This step happens in the <b>'+esc(ROOMS[d.room])+'</b>. '+
+      'Use the navigator - I will keep the tracker pinned for you.'})+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn" data-story="travel">Travel to '+esc(ROOMS[d.room])+'</button>'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="skip-step">Skip this step</button></div>';
+  }else if(S.phase==='talk'){
+    var upto=Math.min(S.line,d.lines.length-1);
+    for(var li=0;li<=upto;li++)h+=lineHTML(d.lines[li]);
+    h+='<div class="rhc-v75story-actions">';
+    if(S.line<d.lines.length-1)
+      h+='<button type="button" class="rhc-v75story-btn" data-story="next">Next</button>'+
+         '<button type="button" class="rhc-v75story-btn2" data-story="skip-talk">Skip dialogue</button>';
+    else
+      h+='<button type="button" class="rhc-v75story-btn rhc-v75story-btn-violet" data-story="act">'+
+         esc(d.actLabel||'Continue')+'</button>';
+    h+='</div>';
+  }else{
+    h+=actHTML(d);
+  }
+  body.innerHTML=h;
+  foot.innerHTML=shardsHTML()+'<span class="rhc-v75story-spacer"></span>'+
+   '<button type="button" class="rhc-v75story-btn2" data-story="restart">'+
+     (confirmRestart?'Tap again to restart':'Restart')+'</button>'+
+   '<button type="button" class="rhc-v75story-btn2 rhc-v75story-danger" data-story="abandon">'+
+     (confirmAbandon?'Tap again to abandon':'Abandon')+'</button>';
+  wire(body,foot);
+  if(here&&S.phase==='act')initAct(d,body);
+}
+
+function actHTML(d){
+  if(d.kind==='collect'||d.kind==='finale'||!d.kind){
+    return lineHTML(d.lines[d.lines.length-1])+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn rhc-v75story-btn-violet" data-story="complete-step">'+
+     (d.kind==='finale'?'Accept the Glitch Mender badge'
+       :d.kind==='collect'?'Take shard 1 (etched: 7)':'Continue')+'</button></div>';
+  }
+  if(d.kind==='sequence'){
+    return '<p class="rhc-v75story-text" id="rhc-v75story-seqmsg">Watch the cabinet pads, then repeat the sequence.</p>'+
+     '<div class="rhc-v75story-pads">'+[0,1,2,3].map(function(i){
+       return '<button type="button" class="rhc-v75story-pad" data-pad="'+i+'" disabled>'+
+         ['A','B','C','D'][i]+'</button>';}).join('')+'</div>'+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="seq-replay">Replay sequence</button>'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="skip-step">Skip challenge</button></div>';
+  }
+  if(d.kind==='stalls'){
+    return '<p class="rhc-v75story-text" id="rhc-v75story-stallmsg">Clue: it hums near neon, and hates the smell of coffee. Which stall?</p>'+
+     '<div class="rhc-v75story-stalls">'+
+     '<button type="button" class="rhc-v75story-stall" data-stall="coffee">Coffee cart<small>Fresh espresso, zero neon. Omar\u2019s cousin runs it.</small></button>'+
+     '<button type="button" class="rhc-v75story-stall" data-stall="neon">Neon sign shop<small>Buzzing tubes, spare letters, one very bright window.</small></button>'+
+     '<button type="button" class="rhc-v75story-stall" data-stall="hats">Hat stall<small>Quiet felt and straw. Nothing hums here.</small></button>'+
+     '</div><div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="skip-step">Skip search</button></div>';
+  }
+  if(d.kind==='code'){
+    return '<p class="rhc-v75story-text">Shard numbers in collection order - fountain <i>7</i>, '+
+     'cabinet <i>3</i>, market <i>9</i> - then Lex\u2019s house digit <i>1</i>. '+
+     'Enter the 4-digit terminal code.</p>'+
+     '<div class="rhc-v75story-code">'+
+     '<input id="rhc-v75story-codein" inputmode="numeric" autocomplete="off" maxlength="4" '+
+     'placeholder="0000" aria-label="4 digit terminal code">'+
+     '<button type="button" class="rhc-v75story-btn" data-story="code-submit">Submit code</button></div>'+
+     '<p class="rhc-v75story-text" id="rhc-v75story-codemsg"></p>'+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="skip-step">Skip code (Lex overrides)</button></div>';
+  }
+  if(d.kind==='timing'){
+    return '<p class="rhc-v75story-text" id="rhc-v75story-timemsg">Tap Stabilize when the needle '+
+     'crosses the lit zone. Clean hits: <b id="rhc-v75story-hits">0 / 3</b></p>'+
+     '<div id="rhc-v75story-timing"><div id="rhc-v75story-zone"></div>'+
+     '<div id="rhc-v75story-needle"></div></div>'+
+     '<div class="rhc-v75story-actions">'+
+     '<button type="button" class="rhc-v75story-btn rhc-v75story-btn-violet" data-story="stabilize">Stabilize</button>'+
+     '<button type="button" class="rhc-v75story-btn2" data-story="skip-step">Skip (Lex holds it)</button></div>';
+  }
+  return '';
+}
+
+/* ---------- mini challenges ---------- */
+var seq={pattern:[],input:[],playing:false};
+function playSequence(body){
+  var pads=$$('.rhc-v75story-pad',body),msg=$('#rhc-v75story-seqmsg',body);
+  seq.pattern=[0,2,1,3]; seq.input=[]; seq.playing=true;
+  pads.forEach(function(p){p.disabled=true;p.classList.remove('rhc-v75story-lit');});
+  if(msg)msg.textContent='Watch the cabinet pads...';
+  seq.pattern.forEach(function(pad,i){
+    setTimeout(function(){
+      if(!panelOpen)return;
+      pads[pad].classList.add('rhc-v75story-lit');
+      setTimeout(function(){pads[pad].classList.remove('rhc-v75story-lit');},420);
+      if(i===seq.pattern.length-1)setTimeout(function(){
+        seq.playing=false;
+        pads.forEach(function(p){p.disabled=false;});
+        if(msg)msg.textContent='Your turn - tap the pads in the same order.';
+      },520);
+    },450+i*620);
+  });
+}
+var timing={raf:0,pos:0,dir:1,hits:0,zone:[38,62],last:0};
+function stopTiming(){if(timing.raf)cancelAnimationFrame(timing.raf);timing.raf=0;}
+function startTiming(body){
+  var needle=$('#rhc-v75story-needle',body),zone=$('#rhc-v75story-zone',body);
+  if(!needle||!zone)return;
+  timing.hits=0;timing.pos=0;timing.dir=1;timing.zone=[38,62];timing.last=0;
+  function frame(ts){
+    if(!panelOpen||!document.body.contains(needle)){stopTiming();return;}
+    var dt=timing.last?Math.min(50,ts-timing.last):16; timing.last=ts;
+    timing.pos+=timing.dir*dt*0.055;
+    if(timing.pos>=100){timing.pos=100;timing.dir=-1;}
+    if(timing.pos<=0){timing.pos=0;timing.dir=1;}
+    needle.style.left=timing.pos+'%';
+    zone.style.left=timing.zone[0]+'%';
+    zone.style.width=(timing.zone[1]-timing.zone[0])+'%';
+    timing.raf=requestAnimationFrame(frame);
+  }
+  timing.raf=requestAnimationFrame(frame);
+}
+function initAct(d,body){
+  if(d.kind==='sequence'){
+    playSequence(body);
+    $$('.rhc-v75story-pad',body).forEach(function(p){
+      p.addEventListener('click',function(){
+        if(seq.playing)return;
+        var pad=+p.getAttribute('data-pad'),msg=$('#rhc-v75story-seqmsg',body);
+        p.classList.add('rhc-v75story-lit');
+        setTimeout(function(){p.classList.remove('rhc-v75story-lit');},240);
+        if(pad!==seq.pattern[seq.input.length]){
+          seq.input=[];
+          if(msg)msg.textContent='Wrong pad - the cabinet buzzes. Replay the sequence and try again.';
+          return;
+        }
+        seq.input.push(pad);
+        if(msg)msg.textContent='Good - '+seq.input.length+' of '+seq.pattern.length+'.';
+        if(seq.input.length===seq.pattern.length){
+          if(msg)msg.textContent='Drawer pops open: shard 2, etched with a 3.';
+          setTimeout(function(){advance(false);},750);
+        }
+      });
+    });
+  }
+  if(d.kind==='stalls'){
+    $$('.rhc-v75story-stall',body).forEach(function(b){
+      b.addEventListener('click',function(){
+        var msg=$('#rhc-v75story-stallmsg',body);
+        if(b.getAttribute('data-stall')==='neon'){
+          if(msg)msg.textContent='Behind the buzzing sign: shard 3, etched with a 9. Omar applauds.';
+          setTimeout(function(){advance(false);},800);
+        }else{
+          b.classList.add('rhc-v75story-wrong');
+          if(msg)msg.textContent='No shard there. Remember: hums near neon, hates coffee.';
+        }
+      });
+    });
+  }
+  if(d.kind==='timing')startTiming(body);
+}
+
+/* ---------- actions ---------- */
+function wire(body,foot){
+  $$('[data-story]',body).concat($$('[data-story]',foot)).forEach(function(b){
+    b.addEventListener('click',function(){
+      var act=b.getAttribute('data-story');
+      if(act==='start')startChapter();
+      else if(act==='travel-start')travel('central_plaza');
+      else if(act==='travel')travel(stepDef().room);
+      else if(act==='next'){S.line++;save();render();}
+      else if(act==='skip-talk'){S.line=stepDef().lines.length-1;save();render();}
+      else if(act==='act'){S.phase='act';save();render();}
+      else if(act==='complete-step')advance(false);
+      else if(act==='skip-step')advance(true);
+      else if(act==='seq-replay')playSequence(body);
+      else if(act==='code-submit'){
+        var inp=$('#rhc-v75story-codein',body),msg=$('#rhc-v75story-codemsg',body);
+        if(inp&&inp.value.trim()===CODE){
+          if(msg)msg.textContent='Terminal accepts. Patch compiled - back to the Plaza fountain.';
+          setTimeout(function(){advance(false);},800);
+        }else if(msg)msg.textContent='Beep. The terminal judges you in French. Check the shard order.';
+      }
+      else if(act==='stabilize'){
+        var hits=$('#rhc-v75story-hits',body),tmsg=$('#rhc-v75story-timemsg',body);
+        if(timing.pos>=timing.zone[0]&&timing.pos<=timing.zone[1]){
+          timing.hits++;
+          var w=Math.max(10,(timing.zone[1]-timing.zone[0])-6),c=22+Math.random()*56;
+          timing.zone=[Math.max(2,c-w/2),Math.min(98,c+w/2)];
+          if(hits)hits.textContent=timing.hits+' / 3';
+          if(timing.hits>=3){
+            if(tmsg)tmsg.textContent='The fountain settles into one clean splash.';
+            setTimeout(function(){advance(false);},800);
+          }
+        }else if(tmsg)tmsg.textContent='Missed the zone - splash. Wait for the needle, then tap.';
+      }
+      else if(act==='quests'){
+        closePanel();
+        if(window.RHC74B&&typeof window.RHC74B.open==='function')window.RHC74B.open('quests');
+        else toast('Open Play, then Quests, for the server daily quests.');
+      }
+      else if(act==='abandon'){
+        if(confirmAbandon)abandon();
+        else{confirmAbandon=true;confirmRestart=false;render();}
+      }
+      else if(act==='restart'){
+        if(confirmRestart)restart();
+        else{confirmRestart=true;confirmAbandon=false;render();}
+      }
+    });
+  });
+  var codeIn=$('#rhc-v75story-codein',body);
+  if(codeIn)codeIn.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var b=$('[data-story="code-submit"]',body);if(b)b.click();}
+  });
+}
+
+/* ---------- clean-HUD menu entry (mega-v74-a pattern) ---------- */
+var menuFallback=false,menuInjected=false;
+function tryInjectMenu(){
+  if(menuInjected)return true;
+  var body=$('#rhc-clean-more .rhc-clean-body');
+  if(!body)return false;
+  if($('[data-v75story-open]',body)){menuInjected=true;return true;}
+  var sec=document.createElement('div');
+  sec.className='rhc-clean-sec'; sec.textContent='Story';
+  var grid=document.createElement('div'); grid.className='rhc-clean-grid';
+  grid.innerHTML='<button type="button" class="rhc-clean-item" data-v75story-open="story">'+
+    ICON_BOOK+'The Glitch - Chapter 1</button>';
+  grid.querySelector('[data-v75story-open]').addEventListener('click',function(){
+    var more=$('#rhc-clean-more'); if(more)more.classList.remove('rhc-clean-open');
+    openPanel();
+  });
+  body.appendChild(sec); body.appendChild(grid);
+  menuInjected=true; menuFallback=false; renderTracker();
+  return true;
+}
+var injectTries=0;
+(function injectLoop(){
+  if(tryInjectMenu())return;
+  if(++injectTries>24){menuFallback=true;renderTracker();
+    setInterval(function(){tryInjectMenu();},4000);return;}
+  setTimeout(injectLoop,500);
+})();
+
+/* ---------- room watch: tracker/marker + arrival toast ---------- */
+var lastRoom=currentRoom();
+setInterval(function(){
+  var r=currentRoom();
+  if(r!==lastRoom){
+    lastRoom=r; renderTracker(); renderMarker();
+    if(S.status==='active'&&r===stepDef().room&&!panelOpen)
+      toast('Story objective here: '+stepDef().objective+' - tap the marker.');
+    if(panelOpen)render();
+  }
+},800);
+
+/* ---------- QA hooks ---------- */
+window.RHC_V75_STORY={
+  version:'v7.5-story-ch1',
+  open:openPanel, close:closePanel,
+  start:startChapter, restart:restart, abandon:abandon,
+  travel:function(){return travel(stepDef().room);},
+  state:function(){return{
+    status:S.status, step:S.step, phase:S.phase, line:S.line,
+    shards:S.shards, skipped:S.skipped.slice(), badge:S.badge,
+    objective:S.status==='active'?stepDef().objective:null,
+    targetRoom:S.status==='active'?stepDef().room:null,
+    currentRoom:currentRoom(), panelOpen:panelOpen,
+    menuInjected:menuInjected, account:accountKey(),
+    sync:syncState, serverStory:serverStory};
+  }
+};
+Object.defineProperty(window.RHC_V75_STORY,'step',
+  {get:function(){return S.step;},enumerable:true});
+renderTracker(); renderMarker();
+if(socToken()&&!QA_JUMP)syncStory();
+if(qs.get('rhc_v75_open')==='story'){
+  var jump=parseInt(qs.get('rhc_v75_step')||'',10);
+  if(!isNaN(jump)&&jump>=0&&jump<STEPS.length){
+    S.status='active'; S.step=jump; S.phase='talk'; S.line=0;
+    S.shards=Math.max(0,Math.min(3,jump-1));
+    if(!S.startedAt)S.startedAt=Date.now();
+    save();
+  }
+  setTimeout(openPanel,600);
+}
+})();
+</script>
+<!-- Real HyperCity v7.5 lane C CLIENT: guilds/clubs + club rooms + badges.
+     Self-contained injection layer, prefix rhc-v75g-, marker rhc-v75guild-style.
+     Coordinator injects with the other mega-*.html layers (after mega-social
+     so rhc_soc_token exists). Own socket to the game server; session token
+     rides each frame and is stripped server-side before any relay.
+     SERVER-ONLY state: guilds, members, roles, chat, badges and the club
+     room link all come from v75_* frames (src/v75.js). Guests can browse
+     guilds and visit club rooms; creating/joining/chat/roles need an
+     account and the panel says so plainly (login_required), never fakes.
+     Clean HUD: one small launcher pill, one panel at a time, Esc closes.
+     No backdrop blur / smoke (v7.2.1 rule), no emoji icons (inline SVG).
+     QA: ?rhc_v75_open=guilds|browse|mine|badges|create opens the panel;
+     ?rhc_v75_mock=1 renders labelled QA demo data (no server writes);
+     window.RHC_V75_GUILDS.open(tab)/close()/state()/refresh(). -->
+<style id="rhc-v75guild-style">
+#rhc-v75g-launch{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:184px;z-index:62;max-width:calc(100vw - 20px);
+  display:flex;align-items:center;gap:7px;min-height:40px;background:rgba(5,10,24,.92);color:#e2e8f0;
+  border:1px solid rgba(167,139,250,.55);border-radius:999px;padding:8px 15px;
+  font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#rhc-v75g-launch:hover{border-color:#a78bfa;color:#fff}
+#rhc-v75g-unread{display:none;background:#7c3aed;color:#fff;border-radius:999px;min-width:20px;height:20px;
+  align-items:center;justify-content:center;font-size:11px;font-weight:700;padding:0 6px}
+#rhc-v75g-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:88;box-sizing:border-box;
+  width:min(720px,calc(100vw - 16px));max-height:min(780px,calc(100dvh - 16px));
+  display:none;flex-direction:column;background:rgba(4,8,20,.97);border:1px solid rgba(167,139,250,.4);
+  border-radius:18px;color:#e2e8f0;font:400 13px/1.45 Inter,system-ui,sans-serif;overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.65)}
+#rhc-v75g-panel.rhc-v75g-open{display:flex}
+#rhc-v75g-head{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;flex:none}
+#rhc-v75g-head h2{margin:0;font-size:16px;letter-spacing:.03em;color:#f8fafc;flex:1;min-width:0}
+#rhc-v75g-head h2 small{display:block;font-size:10px;color:#94a3b8;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+#rhc-v75g-close{background:rgba(30,41,59,.9);color:#cbd5e1;border:1px solid rgba(148,163,184,.3);
+  width:40px;height:40px;min-width:40px;border-radius:11px;cursor:pointer;font-size:15px}
+#rhc-v75g-close:hover{color:#fff;border-color:#a78bfa}
+#rhc-v75g-tabs{display:flex;gap:5px;padding:4px 12px 10px;flex:none}
+#rhc-v75g-tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:40px;background:rgba(15,23,42,.8);color:#94a3b8;
+  border:1px solid rgba(148,163,184,.25);border-radius:11px;padding:8px 10px;
+  font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#rhc-v75g-tabs button.rhc-v75g-active{background:rgba(124,58,237,.32);color:#ede9fe;border-color:rgba(167,139,250,.65)}
+#rhc-v75g-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 18px;min-height:0}
+#rhc-v75g-panel input[type=checkbox]{width:22px;height:22px;flex:none}
+.rhc-v75g-check{display:flex;align-items:center;gap:9px;min-height:40px;margin:4px 0 10px;cursor:pointer}
+.rhc-v75g-sec{display:none}.rhc-v75g-sec.rhc-v75g-active{display:block}
+.rhc-v75g-sec h3{margin:8px 0 4px;font-size:14px;color:#f1f5f9}
+.rhc-v75g-sec p{margin:4px 0 10px;color:#a8b6c8;font-size:12.5px}
+.rhc-v75g-card{background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:12px;margin:0 0 10px}
+.rhc-v75g-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rhc-v75g-grow{flex:1;min-width:140px}
+.rhc-v75g-name{font-weight:700;color:#f1f5f9}
+.rhc-v75g-sub{font-size:11.5px;color:#94a3b8}
+.rhc-v75g-tag{display:inline-block;background:rgba(124,58,237,.3);border:1px solid rgba(167,139,250,.55);
+  color:#ede9fe;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.rhc-v75g-btn{background:rgba(124,58,237,.92);color:#fff;border:0;border-radius:10px;padding:9px 16px;min-height:40px;
+  font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+.rhc-v75g-btn:hover{background:rgba(139,92,246,.95)}
+.rhc-v75g-btn:disabled{opacity:.45;cursor:not-allowed}
+.rhc-v75g-btn2{background:rgba(30,41,59,.92);color:#cbd5e1;border:1px solid rgba(148,163,184,.35);border-radius:10px;
+  padding:9px 14px;min-height:40px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.rhc-v75g-btn2:hover{color:#fff;border-color:#a78bfa}
+.rhc-v75g-btn2:disabled{opacity:.45;cursor:not-allowed}
+.rhc-v75g-mini{min-height:40px;padding:8px 12px;font-size:11.5px;border-radius:8px}
+.rhc-v75g-danger{border-color:rgba(251,113,133,.5);color:#fecdd3}
+.rhc-v75g-input{width:100%;box-sizing:border-box;background:rgba(2,6,16,.85);color:#f1f5f9;
+  border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:10px 11px;min-height:40px;
+  font:400 13px Inter,system-ui,sans-serif;margin:0 0 8px}
+.rhc-v75g-input:focus{outline:2px solid rgba(167,139,250,.55);border-color:transparent}
+.rhc-v75g-note{font-size:11.5px;color:#8fa3ba;background:rgba(15,23,42,.55);
+  border-left:3px solid rgba(167,139,250,.55);padding:8px 10px;border-radius:0 9px 9px 0;margin:10px 0}
+.rhc-v75g-note b{color:#cbd5e1}
+.rhc-v75g-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(30,41,59,.88);
+  border:1px solid rgba(148,163,184,.3);border-radius:999px;padding:3px 10px;font-size:11px;color:#cbd5e1}
+.rhc-v75g-chip.rhc-v75g-live{border-color:rgba(56,246,255,.6);color:#a5f3fc}
+.rhc-v75g-chip.rhc-v75g-warn{border-color:rgba(251,191,36,.55);color:#fde68a}
+.rhc-v75g-emblem{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(148,163,184,.3);background:rgba(2,6,16,.7)}
+.rhc-v75g-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rhc-v75g-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rhc-v75g-wide{grid-column:1/-1}
+.rhc-v75g-label{display:block;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.05em;
+  text-transform:uppercase;margin:2px 0 4px}
+.rhc-v75g-pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.rhc-v75g-pick button{width:42px;height:42px;border-radius:11px;background:rgba(15,23,42,.85);cursor:pointer;
+  border:1px solid rgba(148,163,184,.3);display:flex;align-items:center;justify-content:center;padding:0}
+.rhc-v75g-pick button.rhc-v75g-sel{border-color:#a78bfa;box-shadow:0 0 0 2px rgba(167,139,250,.45)}
+.rhc-v75g-swatch{width:40px!important;height:40px!important;border-radius:9px!important}
+.rhc-v75g-empty{text-align:center;color:#8fa3ba;padding:20px 12px;font-size:12.5px}
+.rhc-v75g-empty b{display:block;color:#cbd5e1;font-size:13.5px;margin-bottom:4px}
+.rhc-v75g-dot{width:8px;height:8px;border-radius:50%;background:#475569;display:inline-block;flex:none}
+.rhc-v75g-dot.rhc-v75g-on{background:#34d399}
+.rhc-v75g-role{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c4b5fd}
+.rhc-v75g-chatlog{max-height:190px;overflow-y:auto;background:rgba(2,6,16,.65);
+  border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.rhc-v75g-msg{margin:0 0 7px;font-size:12.5px;color:#dbe4f0;word-wrap:break-word}
+.rhc-v75g-msg b{color:#c4b5fd}
+.rhc-v75g-msg time{color:#64748b;font-size:10.5px;margin-left:6px}
+.rhc-v75g-badgegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rhc-v75g-badge{display:flex;gap:10px;align-items:center;background:rgba(15,23,42,.78);
+  border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:11px}
+.rhc-v75g-badge.rhc-v75g-locked{opacity:.5}
+.rhc-v75g-medal{flex:none}
+#rhc-v75g-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:95;display:none;max-width:min(460px,92vw);background:rgba(4,10,24,.97);color:#e2e8f0;
+  border:1px solid rgba(167,139,250,.55);border-radius:12px;padding:11px 16px;
+  font:600 12.5px Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:center}
+@media (max-width:560px){
+  .rhc-v75g-grid,.rhc-v75g-badgegrid,.rhc-v75g-formgrid{grid-template-columns:1fr}
+  #rhc-v75g-body{padding:2px 12px 16px}
+  #rhc-v75g-launch{bottom:184px;padding:7px 12px}
+}
+@media (max-height:460px){ /* landscape phones, e.g. 844x390 */
+  #rhc-v75g-panel{max-height:calc(100dvh - 10px)}
+  #rhc-v75g-head{padding:8px 14px 4px}
+  #rhc-v75g-tabs{padding-bottom:6px}
+  .rhc-v75g-chatlog{max-height:120px}
+}
+</style>
+<script>
+(function(){
+'use strict';
+if(window.__rhcV75Guilds)return; window.__rhcV75Guilds=true;
+var qs=new URLSearchParams(location.search);
+var MOCK=qs.get('rhc_v75_mock')==='1';
+var WSURL=(window.RHC_SOC_WS||'wss://real-hypercity-server.yannicklaflamme25.workers.dev/ws');
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){
+  return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+        set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function token(){return ls.get('rhc_soc_token',null)}
+function me(){return ls.get('rhc_soc_me',null)}
+var toastT=null;
+function toast(msg){var t=$('rhc-v75g-toast');if(!t)return;t.textContent=msg;t.style.display='block';
+  clearTimeout(toastT);toastT=setTimeout(function(){t.style.display='none'},3600)}
+
+/* ---------- emblem + badge art (inline SVG, no emoji) ---------- */
+var EMBLEM_PATHS={
+  shield:'M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z',
+  bolt:'M13 2L4 14h6l-1 8 9-12h-6z',
+  star:'M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z',
+  crown:'M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6z',
+  moon:'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z',
+  wave:'M2 15c3-4 6-4 10 0s7 4 10 0v4c-3 4-6 4-10 0S5 15 2 19zM2 8c3-4 6-4 10 0s7 4 10 0v3c-3 4-6 4-10 0S5 8 2 12z',
+  diamond:'M12 2l7 7-7 13L5 9z',
+  key:'M14 3a7 7 0 1 0 4.9 12.1L21 17v4h-4v-3h-3v-3l-2.1-2.1A7 7 0 0 0 14 3zm0 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'
+};
+function emblemSVG(emblem,colors,size){
+  var p=EMBLEM_PATHS[emblem]||EMBLEM_PATHS.shield;
+  var c1=(colors&&colors.primary)||'#a78bfa',c2=(colors&&colors.secondary)||'#7c3aed';
+  size=size||30;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+
+    '<path d="'+p+'" fill="'+esc(c1)+'" stroke="'+esc(c2)+'" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+}
+function medalSVG(earned){
+  var fill=earned?'#f59e0b':'#475569',ring=earned?'#fbbf24':'#64748b';
+  return '<svg class="rhc-v75g-medal" width="36" height="42" viewBox="0 0 36 42" aria-hidden="true">'+
+    '<path d="M12 2h5l3 12-4 2zM24 2h-5l-3 12 4 2z" fill="'+(earned?'#7c3aed':'#334155')+'"/>'+
+    '<circle cx="18" cy="27" r="12" fill="'+fill+'" stroke="'+ring+'" stroke-width="2.5"/>'+
+    '<path d="M18 20l2.2 4.4 4.8.7-3.5 3.4.8 4.8L18 31l-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" fill="#fff7ed"/></svg>';
+}
+var ERRORS={
+  login_required:'Log in first — guilds need an account. Guests can browse and visit club rooms.',
+  already_in_guild:'You are already in a guild. Leave it before joining another.',
+  insufficient_funds:'Not enough server coins to found a guild.',
+  name_taken:'That guild name is taken.',tag_taken:'That tag is taken.',
+  invalid_name:'Name needs 3-28 letters/numbers (no reserved or blocked words).',
+  invalid_tag:'Tag needs 2-5 letters/numbers.',invalid_motto:'That motto is not allowed.',
+  guild_full:'That guild is full.',guild_closed:'That guild is closed to new members.',
+  unknown_guild:'That guild no longer exists.',not_in_guild:'You are not in a guild.',
+  leader_must_transfer:'Transfer leadership before leaving (or leave as sole member to disband).',
+  forbidden:'Your guild role cannot do that.',cannot_kick_leader:'The leader cannot be kicked.',
+  not_a_member:'That player is not in your guild.',invalid_target:'Invalid target.',
+  kick_cooldown:'You were kicked recently — wait before rejoining that guild.',
+  create_cooldown:'You founded/disbanded recently — wait before founding again.',
+  unknown_room:'No custom room with that id on the server.',
+  room_not_leader_owned:'The club room must be a custom room owned by the guild leader.',
+  invalid_room:'Invalid room id.',no_club_room:'That guild has no club room linked yet.',
+  rate_limited:'Slow down — guild chat is rate limited.',muted:'You are muted.',
+  blocked_text:'That message was blocked by moderation.',invalid_text:'Write something first.',
+  guild_limit:'The city guild registry is full.',economy_unavailable:'Economy unavailable right now.',
+  invalid_role:'That role cannot be set.'
+};
+function errText(e){var m=String((e&&e.message)||e||'');return ERRORS[m]||('Server refused ('+(m||'unknown')+').')}
+
+/* ---------- state ---------- */
+var S={tab:'browse',open:false,loading:true,error:'',guilds:[],mine:null,myRole:null,
+  chat:[],myBadges:[],badgeDefs:[],guildBadges:[],detail:null,createCost:500,memberCap:30,
+  emblems:Object.keys(EMBLEM_PATHS),
+  colors:['#38f6ff','#2563eb','#7c3aed','#db2777','#dc2626','#ea580c','#f59e0b','#16a34a','#0d9488','#f8fafc','#94a3b8','#111827'],
+  form:{emblem:'bolt',primary:'#db2777',secondary:'#111827'},
+  upd:{emblem:null,primary:null,secondary:null},unread:0,search:'',myAccountId:null,sendingChat:false};
+
+/* ---------- transport (own socket, token per frame) ---------- */
+var ws=null,ready=null,pending={},seq=0;
+function connect(){
+  if(MOCK)return Promise.resolve(null);
+  if(ws&&ws.readyState===1)return Promise.resolve(ws);
+  if(ready)return ready;
+  ready=new Promise(function(res,rej){
+    try{ws=new WebSocket(WSURL)}catch(e){ready=null;rej(e);return}
+    var to=setTimeout(function(){ready=null;rej(new Error('timeout'))},7000);
+    ws.onopen=function(){clearTimeout(to);res(ws)};
+    ws.onerror=function(){clearTimeout(to);ready=null;rej(new Error('socket error'))};
+    ws.onclose=function(){ws=null;ready=null};
+    ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data)}catch(e){return}onMsg(m)};
+  });
+  return ready;
+}
+function request(type,payload,replyTypes){
+  if(MOCK)return mockRequest(type,payload||{});
+  return connect().then(function(s){
+    return new Promise(function(res,rej){
+      var id=++seq;
+      pending[id]={types:replyTypes,forType:type,res:res,rej:rej,
+        to:setTimeout(function(){delete pending[id];rej(new Error('no answer'))},7000)};
+      var msg=Object.assign({type:type},payload||{});
+      if(token())msg.token=token();
+      s.send(JSON.stringify(msg));
+    });
+  });
+}
+function onMsg(m){
+  var handled=false;
+  Object.keys(pending).forEach(function(k){var p=pending[k];
+    if(p.types.indexOf(m.type)>-1||(m.type==='v75_error'&&m.forType===p.forType)){
+      handled=true;delete pending[k];clearTimeout(p.to);
+      if(m.type==='v75_error')p.rej(new Error(m.error||'server refused'));else p.res(m);
+    }});
+  if(handled)return;
+  /* Unsolicited guild events (other members' actions). */
+  if(m.type==='v75_guild_chat_msg'&&m.message){
+    if(!S.chat.some(function(x){return x.id===m.message.id}))S.chat.push(m.message);
+    if(!(S.open&&S.tab==='mine')){S.unread++;renderUnread()}
+    if(S.open)render();
+  }else if(m.type==='v75_guild_changed'){
+    if(S.mine&&m.guild&&m.guild.id===S.mine.id){S.mine=m.guild;if(S.open)render()}
+    else if(S.open)refresh();
+  }else if(m.type==='v75_badge_earned'&&m.badge){
+    toast('Badge earned: '+m.badge.title);
+    if(S.open)refresh();
+  }else if(m.type==='v75_guild_kicked'){
+    toast('You were removed from '+(m.guildName||'your guild')+'.');
+    S.mine=null;S.myRole=null;S.chat=[];if(S.open)refresh();
+  }
+}
+function applyMine(m){
+  if(!m)return;
+  if(m.accountId)S.myAccountId=m.accountId;
+  S.mine=m.guild||null;S.myRole=m.myRole||null;
+  if(Array.isArray(m.chat))S.chat=m.chat;
+  if(Array.isArray(m.myBadges))S.myBadges=m.myBadges;
+  if(m.createCost)S.createCost=m.createCost;
+  if(m.memberCap)S.memberCap=m.memberCap;
+  if(S.mine){S.upd={emblem:S.mine.emblem,primary:S.mine.colors.primary,secondary:S.mine.colors.secondary}}
+}
+var refreshSeq=0;
+function refresh(){
+  var mySeq=++refreshSeq;
+  S.loading=true;S.error='';if(S.open)render();
+  var jobs=[request('v75_guild_list',{},['v75_guilds']).then(function(m){
+      S.guilds=m.guilds||[];S.createCost=m.createCost||S.createCost;S.memberCap=m.memberCap||S.memberCap;
+      if(m.emblems)S.emblems=m.emblems;if(m.colors)S.colors=m.colors;
+    }),
+    request('v75_guild_badges',{},['v75_badges']).then(function(m){
+      S.badgeDefs=m.definitions||[];S.myBadges=m.myBadges||[];S.guildBadges=m.guildBadges||[];
+    })];
+  if(token()||MOCK)jobs.push(request('v75_guild_mine',{},['v75_guild_mine']).then(applyMine));
+  else{S.mine=null;S.myRole=null;S.chat=[]}
+  return Promise.all(jobs).then(function(){if(mySeq!==refreshSeq)return;
+      S.loading=false;if(S.open)render()})
+    .catch(function(e){if(mySeq!==refreshSeq)return;S.loading=false;
+      S.error='Could not reach the guild server ('+String((e&&e.message)||e)+'). Nothing here is faked — retry when back online.';
+      if(S.open)render()});
+}
+function act(type,payload,replyTypes,okMsg){
+  return request(type,payload,replyTypes||['v75_guild_result']).then(function(m){
+    if(m&&m.type==='v75_guild_result')applyMine(m);
+    if(okMsg)toast(okMsg);
+    return refresh().then(function(){return m});
+  }).catch(function(e){toast(errText(e));throw e});
+}
+
+/* ---------- QA mock (labelled, no server writes) ---------- */
+var mockGuilds=[
+  {id:'guild_1',name:'Neon Wolves',tag:'WOLF',motto:'Run the night',emblem:'bolt',
+   colors:{primary:'#db2777',secondary:'#111827'},founder:'Alice',createdAt:Date.now()-9*864e5,
+   open:true,memberCount:7,memberCap:30,clubRoom:{roomId:'custom_wolfden',name:'Wolf Den',linked:true},
+   badges:[{id:'clubhouse',title:'Clubhouse'},{id:'growing',title:'Growing Club'},{id:'established',title:'Established'}]},
+  {id:'guild_2',name:'Plaza Builders',tag:'BLD',motto:'We furnish everything',emblem:'diamond',
+   colors:{primary:'#38f6ff',secondary:'#2563eb'},founder:'Corey',createdAt:Date.now()-3*864e5,
+   open:true,memberCount:12,memberCap:30,clubRoom:null,
+   badges:[{id:'growing',title:'Growing Club'},{id:'full_house',title:'Full House'}]},
+  {id:'guild_3',name:'Duck Watch',tag:'DUCK',motto:'',emblem:'wave',
+   colors:{primary:'#f59e0b',secondary:'#16a34a'},founder:'Yan',createdAt:Date.now()-864e5,
+   open:false,memberCount:3,memberCap:30,clubRoom:null,badges:[]}];
+var mockMembers=[
+  {accountId:'alice',username:'Alice',role:'leader',joinedAt:Date.now()-9*864e5,contribution:42,online:true},
+  {accountId:'bob',username:'Bob',role:'officer',joinedAt:Date.now()-8*864e5,contribution:31,online:true},
+  {accountId:'carol',username:'Carol',role:'member',joinedAt:Date.now()-5*864e5,contribution:12,online:false},
+  {accountId:'dave',username:'Dave',role:'member',joinedAt:Date.now()-2*864e5,contribution:4,online:true}];
+function mockRequest(type,payload){
+  return new Promise(function(res,rej){setTimeout(function(){
+    if(type==='v75_guild_list')res({type:'v75_guilds',ok:true,guilds:mockGuilds,mine:'guild_1',
+      guest:false,createCost:500,memberCap:30,emblems:S.emblems,colors:S.colors});
+    else if(type==='v75_guild_mine')res({type:'v75_guild_mine',ok:true,accountId:'alice',
+      guild:Object.assign({},mockGuilds[0],{members:mockMembers}),myRole:'leader',
+      chat:[{id:'c1',username:'Bob',text:'club room looks sick tonight',at:Date.now()-36e5},
+            {id:'c2',username:'Alice',text:'event at 8, bring your best outfit',at:Date.now()-18e5}],
+      myBadges:[{id:'founder',title:'Founder',at:Date.now()-9*864e5}],
+      createCost:500,memberCap:30});
+    else if(type==='v75_guild_badges')res({type:'v75_badges',ok:true,
+      definitions:[
+        {id:'founder',scope:'member',title:'Founder',desc:'Founded a guild'},
+        {id:'club_member',scope:'member',title:'Club Member',desc:'Joined a guild'},
+        {id:'officer',scope:'member',title:'Officer',desc:'Promoted to guild officer'},
+        {id:'clubhouse',scope:'guild',title:'Clubhouse',desc:'Linked a club room'},
+        {id:'growing',scope:'guild',title:'Growing Club',desc:'Reached 5 members'},
+        {id:'full_house',scope:'guild',title:'Full House',desc:'Reached 10 members'},
+        {id:'chatterbox',scope:'guild',title:'Chatterbox',desc:'100 guild chat messages'},
+        {id:'established',scope:'guild',title:'Established',desc:'Guild is 7 days old'}],
+      myBadges:[{id:'founder',title:'Founder'}],guildBadges:mockGuilds[0].badges});
+    else if(type==='v75_guild_get'){var g=mockGuilds.find(function(x){return x.id===payload.guildId});
+      if(!g)rej(new Error('unknown_guild'));
+      else res({type:'v75_guild_detail',ok:true,accountId:'alice',guild:Object.assign({},g,{members:mockMembers}),
+        isMember:g.id==='guild_1',myRole:g.id==='guild_1'?'leader':null,chat:[]});}
+    else if(type==='v75_guild_club_visit')res({type:'v75_club_visit',ok:true,guildId:'guild_1',
+      guildName:'Neon Wolves',tag:'WOLF',roomId:'custom_wolfden',roomName:'Wolf Den',roomExists:true});
+    else rej(new Error('mock_read_only'));
+  },60)});
+}
+
+/* ---------- club room visit ---------- */
+function visitClubRoom(guildId){
+  request('v75_guild_club_visit',{guildId:guildId},['v75_club_visit']).then(function(m){
+    ls.set('rhc_soc_room',m.roomId);
+    try{window.dispatchEvent(new CustomEvent('rhc:visit-room',{detail:m}))}catch(e){}
+    /* Same honest navigation as mega-social: click a matching room button
+       if the game exposes one, else tell the player exactly where to go. */
+    var want=String(m.roomName||'').toLowerCase(),hit=null;
+    document.querySelectorAll('button').forEach(function(b){
+      if(!hit&&!b.closest('#rhc-v75g-panel')&&(b.textContent||'').trim().toLowerCase()===want)hit=b});
+    if(hit){hit.click();toast('Heading to '+m.roomName+' ('+m.guildName+' club room)');closePanel()}
+    else toast('Club room: open Rooms and pick "'+m.roomName+'" — direct teleport is not exposed to this panel yet.');
+  }).catch(function(e){toast(errText(e))});
+}
+function openLogin(){
+  if(window.RHC_SOC&&window.RHC_SOC.open){closePanel();window.RHC_SOC.open('account')}
+  else toast('Open the Social panel and log in first.');
+}
+
+/* ---------- rendering ---------- */
+function guildCard(g,opts){
+  opts=opts||{};
+  var mine=S.mine&&S.mine.id===g.id;
+  return '<div class="rhc-v75g-card"><div class="rhc-v75g-row">'+
+    '<div class="rhc-v75g-emblem">'+emblemSVG(g.emblem,g.colors,30)+'</div>'+
+    '<div class="rhc-v75g-grow"><span class="rhc-v75g-name">'+esc(g.name)+'</span> '+
+    '<span class="rhc-v75g-tag">['+esc(g.tag)+']</span>'+
+    (mine?' <span class="rhc-v75g-chip rhc-v75g-live">your guild</span>':'')+
+    '<div class="rhc-v75g-sub">'+(g.motto?esc(g.motto)+' · ':'')+
+    g.memberCount+'/'+g.memberCap+' members · founded by '+esc(g.founder)+
+    (g.open?'':' · closed')+
+    (g.clubRoom?' · club room: '+esc(g.clubRoom.name):'')+'</div>'+
+    (g.badges&&g.badges.length?'<div class="rhc-v75g-sub">Badges: '+
+      g.badges.map(function(b){return esc(b.title)}).join(', ')+'</div>':'')+
+    '</div></div>'+
+    '<div class="rhc-v75g-row" style="margin-top:10px">'+
+    (opts.detail?'':'<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="detail" data-id="'+esc(g.id)+'">View</button>')+
+    (g.clubRoom?'<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="visit" data-id="'+esc(g.id)+'">Visit club room</button>':'')+
+    (!mine&&!S.mine?(token()||MOCK
+      ?'<button type="button" class="rhc-v75g-btn rhc-v75g-mini" data-act="join" data-id="'+esc(g.id)+'"'+(g.open?'':' disabled')+'>'+(g.open?'Join':'Closed')+'</button>'
+      :'<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="login">Log in to join</button>'):'')+
+    '</div></div>';
+}
+function memberRows(g,manage){
+  if(!g.members||!g.members.length)return '<div class="rhc-v75g-empty">No members listed.</div>';
+  var myId=S.myAccountId||(me()&&me().username?String(me().username).toLowerCase():null);
+  return g.members.map(function(m){
+    var actions='';
+    if(manage&&S.myRole&&m.accountId!==myId){
+      if(S.myRole==='leader'){
+        if(m.role==='member')actions+='<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="promote" data-id="'+esc(m.accountId)+'" data-role="officer">Make officer</button>';
+        if(m.role==='officer')actions+='<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="promote" data-id="'+esc(m.accountId)+'" data-role="member">Demote</button>';
+        actions+='<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="promote" data-id="'+esc(m.accountId)+'" data-role="leader">Transfer lead</button>';
+        actions+='<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini rhc-v75g-danger" data-act="kick" data-id="'+esc(m.accountId)+'">Kick</button>';
+      }else if(S.myRole==='officer'&&m.role==='member'){
+        actions+='<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini rhc-v75g-danger" data-act="kick" data-id="'+esc(m.accountId)+'">Kick</button>';
+      }
+    }
+    return '<div class="rhc-v75g-row" style="padding:7px 2px;border-bottom:1px solid rgba(148,163,184,.12)">'+
+      '<span class="rhc-v75g-dot'+(m.online?' rhc-v75g-on':'')+'"></span>'+
+      '<div class="rhc-v75g-grow"><span class="rhc-v75g-name">'+esc(m.username)+'</span> '+
+      '<span class="rhc-v75g-role">'+esc(m.role)+'</span>'+
+      '<div class="rhc-v75g-sub">'+(m.online?'online':'offline')+' · contribution '+esc(m.contribution||0)+'</div></div>'+
+      actions+'</div>';
+  }).join('');
+}
+function pickRow(kind,current,colors){
+  return '<div class="rhc-v75g-pick" data-pick="'+kind+'">'+S.emblems.map(function(e){
+    return '<button type="button" data-emblem="'+e+'" class="'+(e===current?'rhc-v75g-sel':'')+'" title="'+e+'" aria-label="Emblem '+e+'">'+
+      emblemSVG(e,colors,26)+'</button>'}).join('')+'</div>';
+}
+function swatchRow(kind,current){
+  return '<div class="rhc-v75g-pick" data-pick="'+kind+'">'+S.colors.map(function(c){
+    return '<button type="button" data-color="'+c+'" class="rhc-v75g-swatch'+(c===current?' rhc-v75g-sel':'')+'" '+
+      'style="background:'+c+'" title="'+c+'" aria-label="Color '+c+'"></button>'}).join('')+'</div>';
+}
+function createForm(){
+  if(S.mine)return '';
+  if(!token()&&!MOCK)return '<div class="rhc-v75g-note"><b>Guests can browse.</b> '+
+    'Creating or joining a guild, guild chat and badges need an account. '+
+    '<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="login">Log in / create account</button></div>';
+  return '<div class="rhc-v75g-card" id="rhc-v75g-create"><h3>Found a guild</h3>'+
+    '<p>Costs <b>'+S.createCost+' server coins</b> (debited by the server, no refund). '+
+    'Name and tag are permanent and unique. One guild per account, up to '+S.memberCap+' members.</p>'+
+    '<div class="rhc-v75g-formgrid">'+
+    '<div><label class="rhc-v75g-label" for="rhc-v75g-cname">Guild name</label>'+
+    '<input class="rhc-v75g-input" id="rhc-v75g-cname" maxlength="28" placeholder="Neon Wolves"></div>'+
+    '<div><label class="rhc-v75g-label" for="rhc-v75g-ctag">Tag (2-5)</label>'+
+    '<input class="rhc-v75g-input" id="rhc-v75g-ctag" maxlength="5" placeholder="WOLF" style="text-transform:uppercase"></div>'+
+    '<div class="rhc-v75g-wide"><label class="rhc-v75g-label" for="rhc-v75g-cmotto">Motto</label>'+
+    '<input class="rhc-v75g-input" id="rhc-v75g-cmotto" maxlength="80" placeholder="Run the night"></div></div>'+
+    '<label class="rhc-v75g-label">Emblem</label>'+pickRow('form-emblem',S.form.emblem,{primary:S.form.primary,secondary:S.form.secondary})+
+    '<label class="rhc-v75g-label">Primary color</label>'+swatchRow('form-primary',S.form.primary)+
+    '<label class="rhc-v75g-label">Secondary color</label>'+swatchRow('form-secondary',S.form.secondary)+
+    '<label class="rhc-v75g-check"><input type="checkbox" id="rhc-v75g-copen" checked> '+
+    'Open to new members</label>'+
+    '<button type="button" class="rhc-v75g-btn" data-act="create">Found guild — '+S.createCost+' coins</button></div>';
+}
+function secBrowse(){
+  if(S.detail){
+    var g=S.detail;
+    return '<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="back">Back to guilds</button>'+
+      '<div style="height:10px"></div>'+guildCard(g,{detail:true})+
+      '<h3>Members ('+g.memberCount+'/'+g.memberCap+')</h3>'+memberRows(g,false);
+  }
+  var q=S.search.toLowerCase();
+  var list=S.guilds.filter(function(g){return !q||g.name.toLowerCase().indexOf(q)>-1||g.tag.toLowerCase().indexOf(q)>-1});
+  var h='<h3>Guilds &amp; clubs</h3><p>Browse city guilds, join one, or found your own. '+
+    'Club rooms are guild-linked custom rooms you can visit.</p>'+
+    '<input class="rhc-v75g-input" id="rhc-v75g-search" placeholder="Search name or tag" value="'+esc(S.search)+'">';
+  if(S.loading)h+='<div class="rhc-v75g-empty"><b>Asking the server…</b>Loading guilds.</div>';
+  else if(S.error)h+='<div class="rhc-v75g-empty"><b>Guilds are offline right now</b>'+esc(S.error)+
+    '<br><br><button type="button" class="rhc-v75g-btn" data-act="retry">Retry</button></div>';
+  else if(!list.length)h+='<div class="rhc-v75g-empty"><b>'+(q?'No guilds match that search':'No guilds yet')+'</b>'+
+    (q?'Try another name or tag.':'Be the first to found one below.')+'</div>';
+  else h+='<div class="rhc-v75g-grid">'+list.map(function(g){return guildCard(g)}).join('')+'</div>';
+  h+=createForm();
+  return h;
+}
+function secMine(){
+  if(!token()&&!MOCK)return '<h3>My guild</h3><div class="rhc-v75g-note"><b>Log in first.</b> '+
+    'Guild membership, chat, roles and badges live on your account. '+
+    '<button type="button" class="rhc-v75g-btn2 rhc-v75g-mini" data-act="login">Log in / create account</button></div>';
+  if(S.loading&&!S.mine)return '<div class="rhc-v75g-empty"><b>Asking the server…</b>Loading your guild.</div>';
+  if(S.error&&!S.mine)return '<div class="rhc-v75g-empty"><b>Guilds are offline right now</b>'+esc(S.error)+
+    '<br><br><button type="button" class="rhc-v75g-btn" data-act="retry">Retry</button></div>';
+  if(!S.mine)return '<h3>My guild</h3><p>You are not in a guild yet. Join one from Browse, or found your own:</p>'+createForm();
+  var g=S.mine,manage=S.myRole==='leader'||S.myRole==='officer';
+  var h='<div class="rhc-v75g-row"><div class="rhc-v75g-emblem">'+emblemSVG(g.emblem,g.colors,30)+'</div>'+
+    '<div class="rhc-v75g-grow"><span class="rhc-v75g-name" style="font-size:16px">'+esc(g.name)+'</span> '+
+    '<span class="rhc-v75g-tag">['+esc(g.tag)+']</span>'+
+    '<div class="rhc-v75g-sub">'+(g.motto?esc(g.motto)+' · ':'')+g.memberCount+'/'+g.memberCap+
+    ' members · you are '+esc(S.myRole||'member')+(g.open?' · open':' · closed')+'</div></div></div>';
+  /* Club room */
+  h+='<div class="rhc-v75g-card" style="margin-top:12px"><div class="rhc-v75g-row">'+
+    '<div class="rhc-v75g-grow"><span class="rhc-v75g-name">Club room</span>'+
+    '<div class="rhc-v75g-sub">'+(g.clubRoom
+      ?esc(g.clubRoom.name)+' ('+esc(g.clubRoom.roomId)+')'+(g.clubRoom.linked?'':' — room not found on server anymore')
+      :'No club room linked yet.')+'</div></div>'+
+    (g.clubRoom?'<button type="button" class="rhc-v75g-btn" data-act="visit" data-id="'+esc(g.id)+'">Visit</button>':'')+
+    '</div>';
+  if(manage&&S.myRole!=='leader')h+='<div class="rhc-v75g-note">Only the guild leader can link or unlink the club room.</div>';
+  if(S.myRole==='leader')h+='<div class="rhc-v75g-note">Link a <b>custom room owned by the guild leader</b>: '+
+    'paste its room id (from Rooms). The server checks ownership — a guild cannot claim someone else\'s room.</div>'+
+    '<div class="rhc-v75g-row"><input class="rhc-v75g-input" id="rhc-v75g-roomid" placeholder="custom room id" '+
+    'value="'+esc(g.clubRoom?g.clubRoom.roomId:'')+'" style="flex:1;min-width:160px;margin:0">'+
+    '<button type="button" class="rhc-v75g-btn2" data-act="linkroom">Link room</button>'+
+    (g.clubRoom?'<button type="button" class="rhc-v75g-btn2" data-act="unlinkroom">Unlink</button>':'')+'</div>';
+  h+='</div>';
+  /* Guild chat */
+  h+='<h3>Guild chat</h3><div class="rhc-v75g-chatlog" id="rhc-v75g-chatlog">'+
+    (S.chat.length?S.chat.map(function(m){
+      return '<div class="rhc-v75g-msg"><b>'+esc(m.username)+'</b> '+esc(m.text)+
+        '<time>'+new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</time></div>'}).join('')
+      :'<div class="rhc-v75g-sub">No guild messages yet. Say salut.</div>')+'</div>'+
+    '<div class="rhc-v75g-row"><input class="rhc-v75g-input" id="rhc-v75g-chatinput" maxlength="300" '+
+    'placeholder="Message your guild" style="flex:1;min-width:160px;margin:0">'+
+    '<button type="button" class="rhc-v75g-btn" data-act="sendchat">Send</button></div>';
+  /* Members */
+  h+='<h3>Members ('+g.memberCount+'/'+g.memberCap+')</h3>'+memberRows(g,true);
+  /* Manage */
+  if(manage){
+    h+='<h3>Guild settings</h3><div class="rhc-v75g-card">'+
+      '<label class="rhc-v75g-label" for="rhc-v75g-umotto">Motto</label>'+
+      '<input class="rhc-v75g-input" id="rhc-v75g-umotto" maxlength="80" value="'+esc(g.motto||'')+'">'+
+      '<label class="rhc-v75g-label">Emblem</label>'+pickRow('upd-emblem',S.upd.emblem||g.emblem,{primary:S.upd.primary||g.colors.primary,secondary:S.upd.secondary||g.colors.secondary})+
+      '<label class="rhc-v75g-label">Primary color</label>'+swatchRow('upd-primary',S.upd.primary||g.colors.primary)+
+      '<label class="rhc-v75g-label">Secondary color</label>'+swatchRow('upd-secondary',S.upd.secondary||g.colors.secondary)+
+      '<label class="rhc-v75g-check"><input type="checkbox" id="rhc-v75g-uopen"'+(g.open?' checked':'')+
+      (S.myRole==='leader'?'':' disabled')+'> '+
+      'Open to new members'+(S.myRole==='leader'?'':' (leader only)')+'</label>'+
+      '<button type="button" class="rhc-v75g-btn" data-act="update">Save settings</button>'+
+      '<div class="rhc-v75g-sub" style="margin-top:6px">Name and tag cannot change.</div></div>';
+  }
+  var sole=g.memberCount<=1;
+  h+='<div style="margin-top:14px"><button type="button" class="rhc-v75g-btn2 rhc-v75g-danger" data-act="leave">'+
+    (sole?'Disband guild':'Leave guild')+'</button>'+
+    (S.myRole==='leader'&&!sole?'<span class="rhc-v75g-sub"> Transfer leadership before leaving.</span>':'')+'</div>';
+  return h;
+}
+function secBadges(){
+  var earnedMine={};S.myBadges.forEach(function(b){earnedMine[b.id]=b});
+  var earnedGuild={};(S.mine&&S.mine.badges||S.guildBadges||[]).forEach(function(b){earnedGuild[b.id]=b});
+  var h='<h3>Badges</h3><p>Badges are earned from real server events — founding, joining, '+
+    'growing the club, linking a club room, guild chat. They cannot be bought or claimed.</p>';
+  if(!token()&&!MOCK)h+='<div class="rhc-v75g-note"><b>Guests:</b> badge list only. '+
+    'Log in to earn and keep badges on your account.</div>';
+  if(S.error&&!S.badgeDefs.length)h+='<div class="rhc-v75g-empty"><b>Badges are offline right now</b>'+esc(S.error)+
+    '<br><br><button type="button" class="rhc-v75g-btn" data-act="retry">Retry</button></div>';
+  else if(S.loading&&!S.badgeDefs.length)h+='<div class="rhc-v75g-empty"><b>Asking the server…</b>Loading badges.</div>';
+  else h+='<div class="rhc-v75g-badgegrid">'+S.badgeDefs.map(function(b){
+    var got=b.scope==='member'?earnedMine[b.id]:earnedGuild[b.id];
+    return '<div class="rhc-v75g-badge'+(got?'':' rhc-v75g-locked')+'">'+medalSVG(!!got)+
+      '<div><span class="rhc-v75g-name">'+esc(b.title)+'</span>'+
+      '<div class="rhc-v75g-sub">'+esc(b.desc)+' · '+(b.scope==='member'?'personal':'guild')+
+      (got?' · earned':' · locked')+'</div></div></div>'}).join('')+'</div>';
+  return h;
+}
+function render(){
+  var body=$('rhc-v75g-body');if(!body)return;
+  document.querySelectorAll('#rhc-v75g-tabs button').forEach(function(b){
+    b.classList.toggle('rhc-v75g-active',b.getAttribute('data-tab')===S.tab)});
+  var conn=$('rhc-v75g-conn');
+  if(conn){conn.textContent=MOCK?'QA mock':(token()?'signed in':'guest — browse only');
+    conn.className='rhc-v75g-chip'+(token()&&!MOCK?' rhc-v75g-live':(MOCK?' rhc-v75g-warn':''))}
+  var active=document.activeElement;
+  var keepId=active&&active.id,keepVal=keepId?active.value:null,keepSel=keepId?active.selectionStart:null;
+  body.innerHTML='<section class="rhc-v75g-sec rhc-v75g-active">'+
+    (S.tab==='mine'?secMine():S.tab==='badges'?secBadges():secBrowse())+'</section>';
+  if(keepId&&$(keepId)&&keepVal!=null&&document.activeElement!==$(keepId)){
+    var el=$(keepId);el.value=keepVal;
+    if(keepId==='rhc-v75g-search'||keepId==='rhc-v75g-chatinput'){
+      el.focus();try{el.setSelectionRange(keepSel,keepSel)}catch(e){}}
+  }
+  var log=$('rhc-v75g-chatlog');if(log)log.scrollTop=log.scrollHeight;
+}
+function renderUnread(){
+  var u=$('rhc-v75g-unread');if(!u)return;
+  u.textContent=S.unread>9?'9+':String(S.unread);
+  u.style.display=S.unread?'inline-flex':'none';
+}
+
+/* ---------- panel shell ---------- */
+function build(){
+  if($('rhc-v75g-panel'))return;
+  var launch=document.createElement('button');
+  launch.id='rhc-v75g-launch';launch.type='button';
+  launch.setAttribute('aria-label','Guilds');
+  launch.innerHTML=emblemSVG('shield',{primary:'#c4b5fd',secondary:'#7c3aed'},18)+
+    '<span>Guilds</span><span id="rhc-v75g-unread"></span>';
+  launch.addEventListener('click',function(){openPanel(S.mine?'mine':'browse')});
+  document.body.appendChild(launch);
+  var panel=document.createElement('div');
+  panel.id='rhc-v75g-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Guilds');
+  panel.innerHTML='<div id="rhc-v75g-head"><h2><small>Real HyperCity clubs</small>Guilds</h2>'+
+    '<span class="rhc-v75g-chip" id="rhc-v75g-conn">guest</span>'+
+    '<button type="button" id="rhc-v75g-close" aria-label="Close guilds">&times;</button></div>'+
+    '<div id="rhc-v75g-tabs">'+
+    '<button type="button" data-tab="browse">Browse</button>'+
+    '<button type="button" data-tab="mine">My Guild</button>'+
+    '<button type="button" data-tab="badges">Badges</button></div>'+
+    '<div id="rhc-v75g-body"></div>';
+  document.body.appendChild(panel);
+  var toastEl=document.createElement('div');toastEl.id='rhc-v75g-toast';
+  document.body.appendChild(toastEl);
+  $('rhc-v75g-close').addEventListener('click',closePanel);
+  panel.querySelectorAll('#rhc-v75g-tabs button').forEach(function(b){
+    b.addEventListener('click',function(){S.tab=b.getAttribute('data-tab');S.detail=null;render()})});
+  panel.addEventListener('click',onClick);
+  panel.addEventListener('input',function(ev){
+    if(ev.target.id==='rhc-v75g-search'){S.search=ev.target.value;render()}
+  });
+  panel.addEventListener('keydown',function(ev){
+    if(ev.key==='Enter'&&ev.target.id==='rhc-v75g-chatinput'){ev.preventDefault();sendChat()}
+  });
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'&&S.open){closePanel();ev.preventDefault();ev.stopPropagation()}},true);
+  document.addEventListener('rhc-v75-panel-open',function(ev){
+    if(S.open&&ev.detail&&ev.detail.panel!=='guilds')closePanel()});
+  document.addEventListener('pointerdown',function(ev){
+    if(!S.open)return;
+    var panel=$('rhc-v75g-panel'),launch=$('rhc-v75g-launch');
+    if(panel&&panel.contains(ev.target))return;
+    if(launch&&launch.contains(ev.target))return;
+    closePanel();
+  },true);
+}
+function openPanel(tab){
+  build();
+  try{document.dispatchEvent(new CustomEvent('rhc-v75-panel-open',
+    {detail:{panel:'guilds'}}))}catch(e){}
+  document.querySelectorAll('.rhc-clean-open').forEach(function(el){
+    el.classList.remove('rhc-clean-open')});
+  S.tab=(tab==='guilds'||!tab)?(S.mine?'mine':'browse'):
+    (tab==='create'?'browse':tab);
+  S.open=true;S.unread=0;renderUnread();
+  $('rhc-v75g-panel').classList.add('rhc-v75g-open');
+  render();refresh().then(function(){
+    if(tab==='create'){var el=$('rhc-v75g-cname');if(el)el.focus()}
+  });
+}
+function closePanel(){
+  S.open=false;
+  var p=$('rhc-v75g-panel');if(p)p.classList.remove('rhc-v75g-open');
+}
+function sendChat(){
+  var input=$('rhc-v75g-chatinput');if(!input||S.sendingChat)return;
+  var text=input.value.trim();if(!text)return;
+  input.value='';S.sendingChat=true;
+  request('v75_guild_chat',{text:text},['v75_guild_chat_msg']).then(function(m){
+    S.sendingChat=false;
+    if(m.message&&!S.chat.some(function(x){return x.id===m.message.id}))S.chat.push(m.message);
+    render();
+  }).catch(function(e){S.sendingChat=false;toast(errText(e));
+    var el=$('rhc-v75g-chatinput');if(el)el.value=text});
+}
+function onClick(ev){
+  var pick=ev.target.closest('[data-pick] button');
+  if(pick){
+    var kind=pick.parentElement.getAttribute('data-pick');
+    var val=pick.getAttribute('data-emblem')||pick.getAttribute('data-color');
+    if(kind.indexOf('form-')===0)S.form[kind.slice(5)]=val;
+    else S.upd[kind.slice(4)]=val;
+    render();return;
+  }
+  var btn=ev.target.closest('[data-act]');if(!btn)return;
+  var actName=btn.getAttribute('data-act'),id=btn.getAttribute('data-id');
+  if(actName==='login')openLogin();
+  else if(actName==='retry')refresh();
+  else if(actName==='back'){S.detail=null;render()}
+  else if(actName==='detail'){
+    request('v75_guild_get',{guildId:id},['v75_guild_detail']).then(function(m){
+      if(m.accountId)S.myAccountId=m.accountId;
+      S.detail=m.guild;render();
+    }).catch(function(e){toast(errText(e))});
+  }
+  else if(actName==='visit')visitClubRoom(id);
+  else if(actName==='join'){
+    btn.disabled=true;
+    act('v75_guild_join',{guildId:id},['v75_guild_result'],'Welcome to the guild.')
+      .then(function(){S.detail=null;S.tab='mine';render()}).catch(function(){btn.disabled=false});
+  }
+  else if(actName==='create'){
+    var name=($('rhc-v75g-cname')||{}).value||'',tag=($('rhc-v75g-ctag')||{}).value||'';
+    if(name.trim().length<3||tag.trim().length<2){toast('Name needs 3+ characters, tag 2-5.');return}
+    btn.disabled=true;
+    act('v75_guild_create',{name:name.trim(),tag:tag.trim().toUpperCase(),
+      motto:(($('rhc-v75g-cmotto')||{}).value||'').trim(),
+      emblem:S.form.emblem,colors:{primary:S.form.primary,secondary:S.form.secondary},
+      open:!!($('rhc-v75g-copen')||{}).checked},
+      ['v75_guild_result'],'Guild founded. You are its leader.')
+      .then(function(){S.tab='mine';render()}).catch(function(){btn.disabled=false});
+  }
+  else if(actName==='leave'){
+    if(!window.confirm(S.mine&&S.mine.memberCount<=1
+      ?'Disband your guild? This cannot be undone.':'Leave your guild?'))return;
+    act('v75_guild_leave',{},['v75_guild_result'],'You left the guild.')
+      .then(function(){S.tab='browse';render()}).catch(function(){});
+  }
+  else if(actName==='kick'){
+    if(!window.confirm('Kick this member? They cannot rejoin for 1 hour.'))return;
+    act('v75_guild_kick',{targetId:id},['v75_guild_result'],'Member kicked.').catch(function(){});
+  }
+  else if(actName==='promote'){
+    var role=btn.getAttribute('data-role');
+    if(role==='leader'&&!window.confirm('Transfer leadership? You become an officer.'))return;
+    act('v75_guild_promote',{targetId:id,role:role},['v75_guild_result'],
+      role==='leader'?'Leadership transferred.':'Role updated.').catch(function(){});
+  }
+  else if(actName==='update'){
+    act('v75_guild_update',{motto:(($('rhc-v75g-umotto')||{}).value||'').trim(),
+      emblem:S.upd.emblem,colors:{primary:S.upd.primary,secondary:S.upd.secondary},
+      open:!!($('rhc-v75g-uopen')||{}).checked},
+      ['v75_guild_result'],'Guild settings saved.').catch(function(){});
+  }
+  else if(actName==='linkroom'){
+    var roomId=(($('rhc-v75g-roomid')||{}).value||'').trim();
+    if(!roomId){toast('Paste your custom room id first.');return}
+    act('v75_guild_club_room',{roomId:roomId},['v75_guild_result'],'Club room linked.').catch(function(){});
+  }
+  else if(actName==='unlinkroom'){
+    act('v75_guild_club_room',{roomId:null},['v75_guild_result'],'Club room unlinked.').catch(function(){});
+  }
+  else if(actName==='sendchat')sendChat();
+}
+
+/* ---------- boot + QA hooks ---------- */
+function boot(){build();renderUnread();
+  /* Warm connection so guild chat/badge pushes arrive while playing,
+     but only for signed-in players (guests connect on panel open). */
+  if(token()&&!MOCK)connect().then(function(){return refresh()}).catch(function(){});
+  var openQ=qs.get('rhc_v75_open');
+  if(openQ&&['guilds','browse','mine','badges','create'].indexOf(openQ)>-1)
+    setTimeout(function(){openPanel(openQ)},600);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
+else boot();
+window.RHC_V75_GUILDS={
+  open:openPanel,close:closePanel,refresh:refresh,
+  state:function(){return{open:S.open,tab:S.tab,mock:MOCK,guest:!token(),
+    guilds:S.guilds.length,mine:S.mine?{id:S.mine.id,name:S.mine.name,tag:S.mine.tag}:null,
+    myRole:S.myRole,chat:S.chat.length,myBadges:S.myBadges.map(function(b){return b.id}),
+    createCost:S.createCost,memberCap:S.memberCap,unread:S.unread,error:S.error,myAccountId:S.myAccountId}}
+};
 })();
 </script>
 <!-- Real HyperCity v7.4 PANELS+PERF layer (track 5).

@@ -129,3 +129,206 @@ button.active{background:#26282c;border-color:#3a3d42;color:#fff}
 #mcpList code{word-break:break-all}
 #mechList,#kitList{overflow-wrap:anywhere}
 #sysList button{text-align:left}
+
+/* ===== mobile upgrade v4 + i18n ===== */
+.langToggle{display:inline-flex;gap:2px;align-items:center}
+.langToggle span{opacity:.45}.langToggle span.on{opacity:1;color:#fff;font-weight:800}
+.coverFallback{flex-direction:column;gap:2px;background:linear-gradient(140deg,hsl(var(--h,260) 55% 22%),hsl(calc(var(--h,260) + 50) 60% 34%) 60%,hsl(calc(var(--h,260) + 110) 55% 26%));position:relative;overflow:hidden}
+.coverFallback:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.22),transparent 42%),repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.045) 14px 15px)}
+.covInit{font-size:44px;font-weight:900;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.covTitle{font-size:14px;font-weight:800;color:#fff;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.covGenre{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+@media(max-width:640px){
+ html,body{overflow-x:hidden}
+ #banner{height:46px;padding:5px 38px 5px 12px;gap:8px;justify-content:space-between}
+ #banner .banner-ends{display:none}
+ #banner .banner-text{font-size:11.5px;line-height:1.3;text-align:left;flex:1;min-width:0}
+ #banner .banner-claim{flex:none;padding:7px 13px;font-size:12.5px;min-height:34px}
+ #banner .x{right:6px;top:50%;transform:translateY(-50%);font-size:18px;padding:6px}
+ #side{top:46px;width:min(84vw,300px)}
+ #topbar{top:46px;height:54px;padding:0 10px;gap:6px;background:#0c0d0e;border-bottom:1px solid var(--line)}
+ #burger{min-width:44px;min-height:44px;font-size:20px;margin-right:0}
+ #topTitle{font-size:16px;margin-right:auto;white-space:nowrap}
+ #topbar .pill{min-height:38px;padding:6px 11px;font-size:12.5px}
+ #topbar .pill.pricing{display:none}
+ main{padding:112px 14px 104px}
+ .heroExact{padding:18px 0 4px}
+ .heroExact h1{font-size:30px;line-height:1.16}
+ .pubto{font-size:12.5px}
+ .composer{border-radius:20px;margin-top:18px}
+ .composer .genres{padding:6px 6px 8px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .composer .genres button{min-height:40px;padding:8px 13px;font-size:13.5px}
+ .composer .box{padding:13px}
+ .composer textarea{font-size:15.5px;min-height:84px}
+ .composer .bar{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center}
+ .composer .bar .plus{width:44px;height:44px}
+ .composer .bar select{min-height:44px;width:100%;max-width:none;background:#17181a;border:1px solid var(--line);border-radius:11px;padding:0 8px;font-size:13px;text-overflow:ellipsis}
+ .composer .bar .sp{display:none}
+ .composer .cloud{grid-column:1/3;min-height:44px;background:#17181a;border:1px solid var(--line);border-radius:11px;padding:0 10px}
+ .composer .cloud select{background:none;border:0;min-height:42px;flex:1}
+ .composer .send{width:48px;height:48px;justify-self:end}
+ /* bottom tab bar */
+ .studioTabs{position:fixed;left:0;right:0;bottom:0;z-index:58;margin:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(16,17,18,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;flex-wrap:nowrap}
+ .studioTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:7px 2px;border-radius:12px;min-height:52px;white-space:nowrap}
+ .studioTabs button.active{background:#26282c;color:#fff}
+ .studioTabs .rand{display:none}
+ .filterRow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+ .filterRow::-webkit-scrollbar{display:none}
+ .filterRow .fp{min-height:40px;flex:none}
+ .filterRow .search{flex:none;width:150px;min-width:150px;min-height:42px;margin-left:4px}
+ .filterRow select{flex:none;min-height:42px}
+ .gal{grid-template-columns:repeat(2,1fr);gap:14px 12px}
+ .gcard h3{font-size:14px}
+ .gcard .meta{font-size:12px}
+ .gcard .row{display:flex;gap:7px}
+ .gcard .row button{flex:1;min-height:44px;padding:8px 6px;font-size:13px}
+ .covInit{font-size:34px}
+ #galMore{min-height:46px;padding:10px 22px}
+ .panel{padding:13px}
+ table{display:block;overflow-x:auto}
+}
+@media(max-width:380px){
+ .heroExact h1{font-size:27px}
+ #topTitle{font-size:15px}
+ #banner .banner-text{font-size:11px}
+ .studioTabs button{font-size:10.5px}
+}
+@media(max-width:640px){
+ #banner{height:58px}
+ #side{top:58px}#topbar{top:58px}
+ main{padding-top:126px}
+ .composer textarea{min-height:100px}
+ .composer .bar select[id$="Kind"]{grid-column:1/3}
+ .composer .cloud{grid-column:1/4;grid-row:3}
+ .composer .send{grid-column:3;grid-row:2}
+ .studioTabs button{font-size:10.5px;gap:1px;padding:6px 1px}
+ .studioTabs .tabIc{font-size:16px;line-height:1.1}
+}
+@media(min-width:641px){.studioTabs button.active{background:none;border:0;border-bottom:2px solid #fff;border-radius:0;padding-bottom:6px}}
+
+/* ===== glass beauty pass v5 =====
+   Frosted glass over aurora. Blur ONLY on fixed/floating surfaces;
+   content stays sharp (no smoke/haze), solid fallbacks everywhere. */
+:root{
+ --glass:rgba(24,26,36,.62); --glass-strong:rgba(20,22,32,.78);
+ --glass-soft:rgba(255,255,255,.055); --glass-line:rgba(255,255,255,.13);
+ --glass-hi:inset 0 1px 0 rgba(255,255,255,.16);
+ --cyan:#22d3ee; --violet:#8b5cf6;
+}
+html{background:#07080d}
+body{background:#07080d;position:relative}
+/* aurora backdrop: cyan/violet Hyper-Core glows, fixed, behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(720px 460px at 18% -6%,rgba(34,211,238,.20),transparent 62%),
+  radial-gradient(820px 540px at 88% 2%,rgba(139,92,246,.26),transparent 64%),
+  radial-gradient(640px 520px at 55% 108%,rgba(59,130,246,.13),transparent 62%),
+  linear-gradient(180deg,#0a0b12 0%,#07080d 46%,#090a10 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+ background:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1px 1px at 78% 14%,rgba(255,255,255,.4),transparent 60%),
+  radial-gradient(1.5px 1.5px at 64% 38%,rgba(165,243,252,.45),transparent 60%),
+  radial-gradient(1px 1px at 30% 64%,rgba(255,255,255,.32),transparent 60%),
+  radial-gradient(1px 1px at 90% 72%,rgba(221,214,254,.4),transparent 60%)}
+main{position:relative;z-index:1}
+/* banner: violet glass */
+#banner{background:linear-gradient(90deg,rgba(91,33,182,.82),rgba(124,58,237,.82) 55%,rgba(76,29,149,.82));
+ -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+ border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 6px 24px rgba(76,29,149,.35),var(--glass-hi)}
+#banner button{box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 #fff}
+/* sidebar + topbar: frosted */
+#side{background:rgba(14,15,22,.66);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+ border-right:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+#side button{border:1px solid transparent;transition:background .15s,border-color .15s}
+#side button:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.08)}
+#side button.active{background:linear-gradient(120deg,rgba(139,92,246,.34),rgba(34,211,238,.18));
+ border-color:rgba(255,255,255,.16);box-shadow:var(--glass-hi),0 4px 16px rgba(0,0,0,.3)}
+#side .upgrade{background:linear-gradient(160deg,rgba(76,52,160,.42),rgba(18,20,30,.72));
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ border:1px solid rgba(167,139,250,.35);box-shadow:var(--glass-hi),0 10px 28px rgba(0,0,0,.38)}
+#topbar{background:rgba(10,11,17,.58);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+ border-bottom:1px solid rgba(255,255,255,.07)}
+#topbar .pill{background:var(--glass-soft);border:1px solid var(--glass-line);
+ box-shadow:var(--glass-hi);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#topbar .pill.pricing{background:linear-gradient(90deg,rgba(109,40,217,.92),rgba(139,92,246,.92));
+ box-shadow:0 4px 18px rgba(109,40,217,.45),var(--glass-hi)}
+/* hero: brighter gradient text + glow */
+.heroExact h1{background:linear-gradient(180deg,#fff 30%,#dbeafe 72%,#a5b4fc);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 26px rgba(139,92,246,.28))}
+.pubto .ic{background:rgba(255,255,255,.07);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+/* composer: hero glass panel */
+.composer{background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.032) 46%,rgba(139,92,246,.07));
+ -webkit-backdrop-filter:blur(22px) saturate(1.55);backdrop-filter:blur(22px) saturate(1.55);
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:var(--glass-hi),0 24px 60px rgba(0,0,0,.52),0 0 0 1px rgba(0,0,0,.18),0 18px 44px rgba(109,40,217,.16)}
+.composer .genres button{border:1px solid transparent}
+.composer .genres button.active{background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
+ border-color:rgba(255,255,255,.15);box-shadow:var(--glass-hi)}
+.composer .box{background:rgba(8,9,14,.55);border:1px solid rgba(255,255,255,.10);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(0,0,0,.22)}
+.composer .bar .plus{background:rgba(255,255,255,.10);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+.composer .send{background:linear-gradient(160deg,#fff,#dbeafe);box-shadow:0 6px 20px rgba(34,211,238,.35),inset 0 1px 0 #fff}
+/* filter pills + search: glass */
+.filterRow .fp{border:1px solid transparent}
+.filterRow .fp.active{background:linear-gradient(120deg,rgba(139,92,246,.38),rgba(34,211,238,.20));
+ border-color:rgba(255,255,255,.16);box-shadow:var(--glass-hi)}
+.filterRow .search,.filterRow select{background:rgba(255,255,255,.055);border:1px solid var(--glass-line);
+ box-shadow:var(--glass-hi)}
+.filterRow .search:focus{outline:none;border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+/* game cards: glass frame, no backdrop blur (many cards, keep perf) */
+.gcard .cov{border:1px solid rgba(255,255,255,.14);
+ box-shadow:var(--glass-hi),0 14px 34px rgba(0,0,0,.46);transition:transform .18s,box-shadow .18s,border-color .18s}
+.gcard:hover .cov{transform:translateY(-3px);border-color:rgba(165,243,252,.42);
+ box-shadow:var(--glass-hi),0 20px 42px rgba(0,0,0,.52),0 10px 30px rgba(34,211,238,.16)}
+.gcard .cov .play{background:rgba(7,8,13,.38)}
+.gcard .cov .play span{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+.gcard .row button{background:rgba(255,255,255,.07);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+.gcard .row button.primary{background:linear-gradient(160deg,#fff,#e0e7ff);box-shadow:0 4px 16px rgba(255,255,255,.16),inset 0 1px 0 #fff}
+/* panels/cards/chat: layered glass */
+.panel,.card,.hero{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.026));
+ border:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 16px 40px rgba(0,0,0,.4)}
+button,input,select,textarea{background:rgba(255,255,255,.055);border:1px solid var(--glass-line)}
+button.primary{background:linear-gradient(160deg,#fff,#e0e7ff);box-shadow:inset 0 1px 0 #fff}
+button.active{background:linear-gradient(120deg,rgba(139,92,246,.36),rgba(34,211,238,.18));border-color:rgba(255,255,255,.16)}
+.msg.user{background:linear-gradient(140deg,rgba(109,40,217,.55),rgba(59,130,246,.42));border:1px solid rgba(255,255,255,.16);box-shadow:var(--glass-hi)}
+.msg.bot{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+#chatBar .box{background:rgba(10,11,17,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+ border:1px solid rgba(255,255,255,.14);box-shadow:var(--glass-hi),0 18px 44px rgba(0,0,0,.45)}
+.chips button{background:rgba(255,255,255,.055);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+.badge{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10)}
+/* no-backdrop-filter fallback: solid panels */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #side{background:#101118}#topbar{background:rgba(10,11,17,.94)}
+ .composer{background:#171923}.msg.bot{background:#171923}#chatBar .box{background:#12131b}
+}
+@media(max-width:640px){
+ #topbar{background:rgba(10,11,17,.62);border-bottom:1px solid rgba(255,255,255,.08)}
+ .composer .bar select,.composer .cloud{background:rgba(255,255,255,.065);border:1px solid var(--glass-line);box-shadow:var(--glass-hi)}
+ .composer .cloud select{background:none;border:0;box-shadow:none}
+ /* bottom tab bar: floating frosted glass */
+ .studioTabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+  padding:7px 6px;border-radius:22px;
+  background:rgba(18,19,28,.66);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:var(--glass-hi),0 18px 44px rgba(0,0,0,.55),0 8px 28px rgba(109,40,217,.18)}
+ .studioTabs button.active{background:linear-gradient(140deg,rgba(139,92,246,.42),rgba(34,211,238,.22));
+  border:1px solid rgba(255,255,255,.14);box-shadow:var(--glass-hi)}
+ main{padding-bottom:118px}
+ .heroExact h1{filter:drop-shadow(0 4px 18px rgba(139,92,246,.30))}
+}
+@media(max-width:640px){
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .studioTabs{background:rgba(18,19,28,.97)}#topbar{background:rgba(10,11,17,.96)}
+ }
+}
+
+/* glass v5 polish */
+#banner .x{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:50%;
+ width:26px;height:26px;display:flex;align-items:center;justify-content:center;box-shadow:none;line-height:1}
+@media(max-width:640px){
+ #topbar{background:rgba(10,11,17,.74)}
+ .studioTabs{background:rgba(18,19,28,.76)}
+ #banner .x{width:28px;height:28px}
+}

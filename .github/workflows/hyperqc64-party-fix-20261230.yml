@@ -1,0 +1,39 @@
+name: HyperQc-64 party fix 20261230
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hyperqc64-party-fix-20261230.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Un-nest hyperqc64 and verify Party netplay
+        run: |
+          set -euo pipefail
+          if [ -d hyperqc64/hyperqc64 ]; then
+            shopt -s dotglob nullglob
+            for item in hyperqc64/hyperqc64/*; do
+              mv "$item" hyperqc64/
+            done
+            rmdir hyperqc64/hyperqc64
+          fi
+          test -f hyperqc64/index.html
+          test ! -e hyperqc64/hyperqc64
+          grep -i -n -m 20 -E 'Party|netplay' hyperqc64/index.html hyperqc64/README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A hyperqc64
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m 'HyperQc-64: un-nest Party netplay fix'
+          git push

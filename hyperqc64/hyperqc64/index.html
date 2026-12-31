@@ -168,6 +168,11 @@ footer{border-top:1px solid #16263f;padding-top:18px}
 .lobitem.mine{border-color:var(--gold);box-shadow:0 0 0 2px #f59e0b33}
 .padstatus{display:flex;align-items:center;gap:11px;background:#050c1c;border:1px solid var(--line);border-radius:15px;padding:13px;font-size:13.5px;line-height:1.55}
 .padstatus .dot{flex:none}
+.partybox{border:1px solid #2c4472;background:linear-gradient(180deg,#0d1b36,#081226);border-radius:16px;padding:14px;margin:12px 0}
+.partyhead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.partyhead b{font-size:15px}
+.phasepill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:950;letter-spacing:.6px;background:#123524;color:#6ee7b7;border:1px solid #1f6b4a}
+.phasepill.mini{background:#3b1d5e;color:#d8b4fe;border-color:#6d28d9}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -190,13 +195,14 @@ footer{border-top:1px solid #16263f;padding-top:18px}
         <p>Load a ROM you dumped yourself, or try the free test ROM.
            Your ROM stays on your device — it is never uploaded.
            Online play: up to 4 players, WebRTC netplay.</p>
-        <div class="badges"><span><b>4P</b> online netplay</span><span>Admin game library</span><span>Auto leaderboards</span><span>Your ROM stays local</span></div>
+        <div class="badges"><span><b>4P</b> online netplay</span><span>Admin game library</span><span>Auto leaderboards</span><span><b>Party</b> Golf + rollback</span><span>Your ROM stays local</span></div>
         <button class="btn" id="quickTest" style="width:auto;padding:14px 30px;font-size:16px">Play free test ROM</button>
       </div>
     </div>
     <div class="features">
       <div class="feat"><div class="n">4 Players</div><p>Online netplay with room codes and invite links. Same ROM, hash-checked.</p></div>
       <div class="feat"><div class="n">Your Name</div><p>Hyper-Core username becomes your in-game name automatically.</p></div>
+      <div class="feat"><div class="n">Party Mode</div><p>Board turns in Golf Mode (instant), minigames in rollback-style phase. Host flips the phase for the lobby.</p></div>
       <div class="feat"><div class="n">Leaderboards</div><p>Supported games read score from memory and post it under your name.</p></div>
       <div class="feat"><div class="n">ROM Stays Local</div><p>Your dump never uploads. Admin library games are homebrew / freeware only.</p></div>
     </div>
@@ -271,6 +277,22 @@ footer{border-top:1px solid #16263f;padding-top:18px}
     <div class="panel" id="lobbyPanel">
       <h2><span class="step">5</span> Lobbies — click Join, play together</h2>
       <p class="sub">Create a lobby for your loaded game, or click <b>Join</b> on an open one: the game loads and netplay connects you automatically. Up to 4 players, same ROM hash-checked.</p>
+      <div class="partybox" id="partyBox">
+        <div class="partyhead"><b>Party netplay — Golf + rollback split</b><span class="phasepill" id="phasePill">GOLF · BOARD</span></div>
+        <p class="sub" style="margin:8px 0">Turns stay instant, minigames stay tight. Pick your character slot, create the lobby, host flips the phase when the minigame starts — everyone in the lobby sees it.</p>
+        <div class="tabs" role="tablist" aria-label="Party phase">
+          <button id="modeGolf" class="sel" type="button">Board · Golf Mode</button>
+          <button id="modeMini" type="button">Minigame · Rollback</button>
+        </div>
+        <p class="kv" id="modeDesc"></p>
+        <div class="row">
+          <div><label for="charSlot">Character slot</label>
+            <select id="charSlot"><option value="1">Player 1 · Red</option><option value="2">Player 2 · Blue</option><option value="3">Player 3 · Green</option><option value="4">Player 4 · Yellow</option></select></div>
+          <div><label for="partyTurns">Party turns</label>
+            <select id="partyTurns"><option>10</option><option selected>20</option><option>35</option><option>50</option></select></div>
+        </div>
+        <p class="kv" id="partyStatus" style="margin-top:9px"></p>
+      </div>
       <button class="btn" id="createLobbyBtn">Create lobby (my loaded game)</button>
       <div class="loblist" id="lobbyList"><p class="kv">No open lobbies yet — create the first one.</p></div>
       <div id="myLobbyBox" class="hidden">
@@ -279,6 +301,7 @@ footer{border-top:1px solid #16263f;padding-top:18px}
         <div style="height:10px"></div>
         <div class="row">
           <button class="btn2" id="readyBtn">Ready</button>
+          <button class="btn2" id="startNowBtn">Start now</button>
           <button class="btn2" id="copyInviteBtn">Copy invite link</button>
           <button class="btn2" id="leaveLobbyBtn">Leave</button>
         </div>
@@ -337,7 +360,7 @@ footer{border-top:1px solid #16263f;padding-top:18px}
   HyperQc-64 · made in quebec by yan · No ROMs included or linked — bring your own dump.
   Emulation: <a href="https://github.com/EmulatorJS/EmulatorJS" rel="noopener">EmulatorJS</a> (GPL-3.0) running the
   mupen64plus_next core (GPL) in WebAssembly. Test ROM: m64p_test_rom by Marshallh (GPL-2.0 / CC-BY-SA-3.0).
-  Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
+  Party phase model inspired by <a href="https://github.com/FuzzynessUK/MarioPartyUltimate" rel="noopener">Mario Party Ultimate</a> (GPL-3.0) — original HyperQc-64 implementation, no code, assets or ROMs from it; bring your own dumps. Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
 </footer>
 
 <script>
@@ -551,6 +574,48 @@ async function apiJson(path, opts){
 }
 function authOpts(body){ return {method:"POST", headers:{"Content-Type":"application/json",
   Authorization:"Bearer " + (me && me.token || "")}, body: JSON.stringify(body || {})}; }
+/* Party netplay model: Golf (board turns, host-led, active player first)
+   vs Minigame (rollback-style, all inputs every frame). Phase lives on
+   the server lobby; only the host flips it. */
+let partyMode = params.get("mode") === "minigame" ? "minigame"
+  : (localStorage.getItem("hyperqc64_party_mode") || "golf");
+function partyDesc(){
+  return partyMode === "golf"
+    ? "Golf Mode: your board turn is host-led with no added delay preset — dice, shops and events feel instant, friends watch the board sync."
+    : "Minigame phase: rollback-style — every player's input counts every frame, so low ping / wired wins. Host flips back to Golf when the board returns.";
+}
+function renderParty(){
+  $("modeGolf").classList.toggle("sel", partyMode === "golf");
+  $("modeMini").classList.toggle("sel", partyMode === "minigame");
+  $("modeDesc").textContent = partyDesc();
+  const pill = $("phasePill");
+  pill.textContent = partyMode === "golf" ? "GOLF · BOARD" : "ROLLBACK · MINIGAME";
+  pill.className = "phasepill" + (partyMode === "minigame" ? " mini" : "");
+  const slot = $("charSlot").value, turns = $("partyTurns").value;
+  $("partyStatus").innerHTML = "You: <b>Player " + slot + "</b> · <b>" + turns + " turns</b> · phase <b>" +
+    (partyMode === "golf" ? "Golf (board)" : "Rollback (minigame)") + "</b>" +
+    (myLobby ? " · lobby <b>" + escHtml(myLobby.code) + "</b>" : " · create or join a lobby to lock it in");
+}
+async function setPartyMode(m){
+  partyMode = m === "minigame" ? "minigame" : "golf";
+  try { localStorage.setItem("hyperqc64_party_mode", partyMode); } catch(e) {}
+  renderParty();
+  // Host flip is server truth for the whole lobby; guests just preview.
+  if (myLobby && me && myLobby.host.toLowerCase() === me.username.toLowerCase()){
+    try {
+      const d = await apiJson("/api/hyperqc64/lobbies/" + myLobby.code + "/ready",
+        authOpts({ready: true, phase: partyMode}));
+      myLobby = d.lobby; renderOnline(); renderParty();
+      setMsg($("lobbyMsg"), "Phase flipped for the lobby: " +
+        (partyMode === "golf" ? "Golf Mode — board turns instant." : "Minigame — rollback-style inputs."), "ok");
+    } catch(e){ setMsg($("lobbyMsg"), "Phase flip failed: " + e.message, "err"); }
+  }
+  refreshOnline();
+}
+$("modeGolf").onclick = () => setPartyMode("golf");
+$("modeMini").onclick = () => setPartyMode("minigame");
+$("charSlot").onchange = renderParty;
+$("partyTurns").onchange = renderParty;
 function renderOnline(){
   const list = onlineData.online || [];
   $("onlineList").innerHTML = list.length ? list.map(u =>
@@ -560,6 +625,7 @@ function renderOnline(){
     escHtml(u.rank || "Player") + '</span></b><span>' +
     (u.state === "playing" ? "Playing: " : u.state === "lobby" ? "In lobby · " : "") +
     escHtml(u.game || "In menu") + (u.lobby ? " · lobby " + escHtml(u.lobby) : "") +
+    (u.mode === "minigame" ? " · rollback minigame" : u.lobby ? " · golf board" : "") +
     '</span></div></div>').join("")
     : '<p class="kv">Nobody online yet — log in and be first.</p>';
   const lobs = onlineData.lobbies || [];
@@ -569,7 +635,10 @@ function renderOnline(){
     return '<div class="lobitem' + (mine ? " mine" : "") + '"><div class="meta"><b>' +
       escHtml(l.game) + '</b><span>Host ' + escHtml(l.host) + ' · ' + l.players.length + '/' + l.max +
       ' · ' + l.players.map(x => escHtml(x.username) + (x.ready ? " ✓" : "")).join(", ") +
-      ' · code ' + escHtml(l.code) + '</span></div>' +
+      ' · code ' + escHtml(l.code) + '</span><span class="phasepill' +
+      (l.phase === "minigame" ? " mini" : "") + '">' +
+      (l.phase === "minigame" ? "ROLLBACK · MINIGAME" : "GOLF · BOARD") +
+      '</span> <span>' + (l.turns || 20) + ' turns</span></div>' +
       (inIt ? '<button class="btn2" disabled>In lobby</button>'
             : '<button class="btn" data-join="' + escHtml(l.code) + '">Join</button>') + '</div>';
   }).join("") : '<p class="kv">No open lobbies yet — create the first one.</p>';
@@ -584,14 +653,16 @@ async function refreshOnline(){
       onlineData = await apiJson("/api/hyperqc64/presence", authOpts({
         game: rom ? rom.title : "In menu", hash: rom ? rom.hash.slice(0,16) : "",
         lobby: myLobby ? myLobby.code : room,
-        state: started ? "playing" : myLobby ? "lobby" : "menu"}));
+        state: started ? "playing" : myLobby ? "lobby" : "menu",
+        mode: partyMode, slot: Number($("charSlot").value)}));
     } else {
       onlineData = await apiJson("/api/hyperqc64/online");
     }
     // Keep myLobby in sync with server truth (players/ready/host changes).
     if (myLobby){
       const fresh = (onlineData.lobbies || []).find(l => l.code === myLobby.code);
-      if (fresh) myLobby = fresh;
+      if (fresh){ myLobby = fresh;
+        if (fresh.phase && fresh.phase !== partyMode){ partyMode = fresh.phase; renderParty(); } }
     }
     renderOnline();
   } catch(e){ /* server hiccup: keep last list */ }
@@ -671,7 +742,8 @@ $("createLobbyBtn").onclick = async () => {
   $("createLobbyBtn").disabled = true;
   try {
     const d = await apiJson("/api/hyperqc64/lobbies", authOpts({
-      game: rom.title, hash: rom.hash.slice(0,16), romId: selectedRomId || ""}));
+      game: rom.title, hash: rom.hash.slice(0,16), romId: selectedRomId || "",
+      phase: partyMode, turns: Number($("partyTurns").value), slot: Number($("charSlot").value)}));
     myLobby = d.lobby; room = myLobby.code;
     setMsg($("lobbyMsg"), "Lobby " + room + " created for " + rom.title + ". Starting game…", "info");
     renderOnline(); refreshOnline();
@@ -685,7 +757,7 @@ async function joinLobbyByCode(code){
   code = String(code || "").toUpperCase().trim();
   if (code.length < 4){ setMsg($("lobbyMsg"), "Enter the lobby code from your friend.", "err"); return; }
   try {
-    const d = await apiJson("/api/hyperqc64/lobbies/" + code + "/join", authOpts({}));
+    const d = await apiJson("/api/hyperqc64/lobbies/" + code + "/join", authOpts({slot: Number($("charSlot").value)}));
     myLobby = d.lobby; room = code; pendingJoin = d.lobby;
     renderOnline(); refreshOnline();
     // Auto-load the same game when it is in the library / test ROM.
@@ -728,10 +800,18 @@ $("leaveLobbyBtn").onclick = async () => {
 };
 $("copyInviteBtn").onclick = async () => {
   const code = myLobby ? myLobby.code : room;
-  const link = location.origin + location.pathname + "?room=" + code + (rom ? "&game=" + rom.hash.slice(0,16) : "");
+  const link = location.origin + location.pathname + "?room=" + code + "&mode=" + partyMode + (rom ? "&game=" + rom.hash.slice(0,16) : "");
   try { await navigator.clipboard.writeText(link); setMsg($("lobbyMsg"), "Invite link copied: " + link, "ok"); }
   catch(e){ setMsg($("lobbyMsg"), "Copy this invite link: " + link, "info"); }
 };
+$("startNowBtn").onclick = () => {
+  if (!myLobby) return;
+  setMsg($("lobbyMsg"), "Starting now — " + (partyMode === "golf" ? "Golf Mode board turns." : "rollback minigame phase."), "info");
+  if (!started) startGame();
+  if (me && myLobby.host.toLowerCase() === me.username.toLowerCase()) hostNetplay(myLobby.code);
+  else guestNetplay(myLobby.code);
+};
+renderParty();
 if (room) setMsg($("lobbyMsg"), "Invite loaded: lobby " + room + ". Log in, then click Join on that lobby above — game and netplay connect automatically.", "info");
 
 /* ---------- controller ---------- */

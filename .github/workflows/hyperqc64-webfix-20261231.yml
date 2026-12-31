@@ -1,0 +1,41 @@
+name: hyperqc64-webfix-20261231
+on:
+  push:
+    paths: [".github/workflows/hyperqc64-webfix-20261231.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download + verify webfix pack (SHA-pinned)
+        run: |
+          curl -fL "https://muse.ai/files/1498128833390443/1212581748380905/iw5uk3yh12ggw88vxksgbtvp/HyperQc-64-Web-WEBFIX-20261231.zip" -o /tmp/pack.zip
+          echo "6dbedb3da4a95a9b2e6f11872161c8c312a95e17314dd4eaf6a3bd1ba8711eb2  /tmp/pack.zip" | sha256sum -c -
+          rm -rf /tmp/unpack && mkdir /tmp/unpack && unzip -q /tmp/pack.zip -d /tmp/unpack
+          test -f /tmp/unpack/hyperqc64/index.html
+          echo "aecf663da41c00a704caf85b17cfcc8c8b797ba0dff6e588a80604e5fb5a4507  /tmp/unpack/hyperqc64/downloads/HyperQc-64-v2.1.0.apk" | sha256sum -c -
+          echo "91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1  /tmp/unpack/hyperqc64/games/hyperqc-party-64/HyperQc-Party-64-v1.1.0.z64" | sha256sum -c -
+          grep -q "hypergfxPanel" /tmp/unpack/hyperqc64/index.html
+          grep -q "hyperonlinePanel" /tmp/unpack/hyperqc64/index.html
+          grep -q "downloadsPanel" /tmp/unpack/hyperqc64/index.html
+          for f in mupen64plus_next-wasm.data mupen64plus_next-legacy-wasm.data mupen64plus_next-thread-wasm.data mupen64plus_next-thread-legacy-wasm.data; do test "$(md5sum /tmp/unpack/hyperqc64/data/cores/$f | cut -d" " -f1)" = "2b2b53fee043fb802e0042db44b575c9"; test "$(stat -c%s /tmp/unpack/hyperqc64/data/cores/$f)" = "1530988"; done
+          grep -q "\"mupen64plus-rsp-plugin\":\"cxd4\"" /tmp/unpack/hyperqc64/index.html
+          grep -q "\"mupen64plus-rdp-plugin\":\"angrylion\"" /tmp/unpack/hyperqc64/index.html
+          grep -q "EJS_threads = false" /tmp/unpack/hyperqc64/index.html
+          grep -q "mupen64plus-next-psxforge-source.tar.xz" /tmp/unpack/hyperqc64/index.html
+          test -f /tmp/unpack/hyperqc64/data/cores/NOTICE-psxforge.txt
+          test -f /tmp/unpack/hyperqc64/data/cores/README-psxforge.txt
+          ! grep -q "HLE-only" /tmp/unpack/hyperqc64/index.html
+      - name: Replace only hyperqc64/ and commit
+        run: |
+          rm -rf hyperqc64
+          cp -r /tmp/unpack/hyperqc64 hyperqc64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A hyperqc64
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "HyperQc-64 web fix: Party playable on web (PSXForge LLE cxd4+angrylion core)"
+          git push

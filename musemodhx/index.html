@@ -1,6 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="assets/icon.png">
-<title>MuseModHx — AI Apps · One Pass $16.99/mo</title><meta name="description" content="MuseModHx AI apps store: TeamMuseGpt, Bolt AI, BoltLM and BoltAi Router. One Pass, $16.99 USD/month, 7-day trial.">
+<title>MuseModHx — AI Apps · One Pass $16.99/mo</title><meta name="description" content="MuseModHx AI apps store: TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge. One Pass covering all 7 AI apps, $16.99 USD/month, 7-day trial.">
+<!-- Static-site protection layer. TODO at deploy: add the license Worker origin to connect-src below (LICENSE_API is '' until then), or checkout/portal fetches will be blocked by CSP. frame-ancestors/X-Frame-Options, HSTS and a real CSP header cannot be set from a meta tag or GitHub Pages - they need Cloudflare (or another header-setting host) in front. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://coreclips.xyz; form-action 'self' https://*.lemonsqueezy.com; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070B14;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
@@ -80,7 +84,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 .bigprice{font-family:"Space Grotesk",Inter,sans-serif;font-size:44px;margin:12px 0 4px}.bigprice small{font-size:14px;color:#94A3B8;font-family:Inter}
 .included{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .included span{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;font-size:13px;color:#E2E8F0;background:rgba(255,255,255,.04)}
-.modal .shots img{width:100%;height:90px;object-fit:cover;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.12)}
+.modal .shots img{width:100%;height:90px;object-fit:cover;object-position:top;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.12)}
 .steps{color:#CBD5E1;line-height:1.65;font-size:14px;padding-left:20px}.steps li{margin:6px 0}
 .bottom{flex-wrap:wrap;gap:10px}
 .portal-card{background:rgba(15,22,35,.92);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:26px;backdrop-filter:blur(12px)}
@@ -95,21 +99,30 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 .ticket{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;color:#CBD5E1}
 .ticket b{color:#fff}
 .note{color:#94A3B8;font-size:13px;line-height:1.6}
+.card{overflow:hidden}.cover{width:calc(100% + 44px);max-width:none;margin:-22px -22px 18px;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid rgba(255,255,255,.1);background:#070B14}
+.value-anchor{color:#14F1C5;font-weight:600}.signin-short{display:none}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+button[disabled]{opacity:.55;cursor:not-allowed}
+.dl-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.dl-row>*{min-width:0}.dl-meta{flex:1;min-width:min(260px,100%)}
+.dl-meta code{display:block;color:#64748B;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.dl-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:900px){.flag-grid{grid-template-columns:1fr}.portal-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.cartbtn{white-space:nowrap}.logo{font-size:19px}.actions{gap:6px}.flagship{padding:20px}.flag-head h2{font-size:28px}.trailer-row{grid-template-columns:1fr}.trailer-row video{width:min(260px,100%);margin:auto}.price-grid{grid-template-columns:1fr}.portal-card{padding:20px}.bigprice{font-size:38px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.links.open{display:flex;position:absolute;top:68px;left:0;right:0;background:#0F1623;flex-direction:column;padding:20px}.burger{display:block}.split{grid-template-columns:1fr}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.search{margin-left:0;width:100%}.signin{display:none}.hero{padding:52px 0 36px}.wrap{padding:0 16px}h2{font-size:30px}.split{padding:22px}}
+@media(max-width:600px){.nav{gap:8px}.logo{gap:6px;font-size:17px;white-space:nowrap}.logo img{width:34px;height:34px}.actions{gap:5px}.cartbtn{padding:8px 10px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.search{margin-left:0;width:100%}.signin{padding:8px 11px;white-space:nowrap}.signin-full{display:none}.signin-short{display:inline}.iconbtn{display:none}.hero{padding:52px 0 36px}.wrap{padding:0 16px}h2{font-size:30px}.split{padding:22px}}
 </style></head><body>
 <div class="glow g1"></div><div class="glow g2"></div>
 <nav><div class="wrap nav">
 <a class="logo" href="#"><img src="assets/icon.png" alt="MuseModHx icon"><span>Muse<span class="grad">ModHx</span></span></a>
 <div class="links" id="links"><a href="#flagship">Flagship</a><a href="#catalog">AI Apps</a><a href="#pricing">Pass $16.99/mo</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a><a class="member-link" href="#portal" onclick="openPortal();links.classList.remove('open');return false">Member Login</a></div>
-<div class="actions"><button class="iconbtn" onclick="document.getElementById('q').focus()" aria-label="Search">⌕</button><button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button><button class="signin" onclick="openPortal()">Member Login</button><button class="burger" onclick="links.classList.toggle('open')">☰</button></div>
+<div class="actions"><button class="iconbtn" onclick="document.getElementById('q').focus()" aria-label="Search">⌕</button><button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button><button class="signin" onclick="openPortal()"><span class="signin-full">Member Login</span><span class="signin-short">Member</span></button><button class="burger" onclick="links.classList.toggle('open')">☰</button></div>
 </div></nav>
 <main class="wrap">
 <header class="hero"><img class="hero-logo" src="assets/logo-mark.png" alt="MuseModHx logo"><span class="pill">AI APPS STORE · VERIFIED BUILDS</span>
 <h1>AI Apps. One Pass.<br><span class="grad">Built to Work.</span></h1>
-<p class="sub">Every AI app made by Yan — TeamMuseGpt, Bolt AI, BoltLM and BoltAi Router — in one MuseModHx Pass: <b style="color:#fff">$<span data-pricing="passMonthly">16.99</span> USD/month</b> for all of them, with a <span data-pricing="trialDays">7</span>-day free trial.</p>
+<p class="sub">Every AI app made by Yan — TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge, all 7 AI apps — in one MuseModHx Pass: <b style="color:#fff">$<span data-pricing="passMonthly">16.99</span> USD/month</b> for all of them, with a <span data-pricing="trialDays">7</span>-day free trial.</p>
 <div class="cta"><a class="btn primary" href="#pricing">Get the Pass — $<span data-pricing="passMonthly">16.99</span>/mo</a><a class="btn" href="#catalog">Browse AI Apps</a></div>
 <div class="trust"><span><span data-pricing="trialDays">7</span>-day free trial</span><span>SHA-256 verified builds</span><span>License key by email</span></div></header>
 
@@ -160,17 +173,17 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 
 
 <section id="pricing"><h2>One Pass. Every AI app.</h2>
-<p class="muted">The MuseModHx Pass covers all 5 AI apps in this store while your subscription is active. Start with a <span data-pricing="trialDays">7</span>-day free trial — your key arrives by email.</p>
-<div class="included"><span>TeamMuseGpt</span><span>Bolt AI Android</span><span>Bolt AI Windows</span><span>BoltLM</span><span>BoltAi Router</span></div>
+<p class="muted">The MuseModHx Pass covers all 7 AI apps in this store while your subscription is active. Start with a <span data-pricing="trialDays">7</span>-day free trial — your key arrives by email.</p>
+<div class="included"><span>TeamMuseGpt</span><span>Bolt AI Android</span><span>Bolt AI Windows</span><span>BoltLM</span><span>BoltAi Router</span><span>Muse Bridge</span><span>Muse Skill Forge</span></div>
 <div class="price-grid">
 <div class="price-card hot"><span class="badge win">PASS · MONTHLY</span>
 <div class="bigprice">$<span data-pricing="passMonthly">16.99</span><small> USD / month</small></div>
-<p class="muted">All 5 AI apps. The headline plan — cancel anytime, access runs to the end of the paid month.</p>
+<p class="muted">All 7 AI apps. The headline plan — cancel anytime, access runs to the end of the paid month.</p>
 <ul class="feat"><li><span data-pricing="trialDays">7</span>-day free trial, key by email</li><li>Active month = every app works; expired = locked until you renew</li><li>3-day offline grace</li><li>Max 2 devices per key</li></ul>
 <button class="btn primary" style="width:100%" onclick="addCart('pass-monthly')">Add Pass Monthly to Cart</button></div>
 <div class="price-card"><span class="badge and">PASS · YEARLY · SAVE 37%</span>
 <div class="bigprice">$<span data-pricing="passYearly">129</span><small> USD / year</small></div>
-<p class="muted">≈$10.75/mo billed yearly, vs $203.88 paying monthly. Same 5 apps, same trial.</p>
+<p class="muted">≈$10.75/mo billed yearly, vs $203.88 paying monthly. Same 7 apps, same trial.</p>
 <ul class="feat"><li><span data-pricing="trialDays">7</span>-day free trial, key by email</li><li>Active year = every app works; expired = locked until you renew</li><li>3-day offline grace</li><li>Max 2 devices per key</li></ul>
 <button class="btn" style="width:100%" onclick="addCart('pass-yearly')">Add Pass Yearly to Cart</button></div>
 </div>
@@ -180,14 +193,14 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 
 
 <section id="portal" hidden><h2>Member portal</h2>
-<p class="muted">Log in with the email and license key from your purchase to see your subscription, manage auto-renew, and request fixes, features or new apps.</p>
+<p class="muted">Log in with the email and license key from your purchase to see your subscription, download your 7 Pass apps, manage auto-renew, and request fixes, features or new apps.</p>
 <div class="preview-banner" id="portalPreviewBanner" hidden>PREVIEW — sample data only. The member portal opens at launch; nothing here is a real account.</div>
 <div class="portal-card" id="portalLogin" style="max-width:520px;margin-top:20px">
 <h3 style="font-size:22px">Member login</h3>
 <label>Email</label><input id="portalEmail" type="email" placeholder="you@example.com" autocomplete="email">
 <label>License key</label><input id="portalKey" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px">
 <div class="err" id="portalErr"></div>
-<button class="btn primary" style="width:100%" onclick="portalLogin()">Log in</button>
+<button class="btn primary" id="portalLoginBtn" style="width:100%" onclick="portalLogin()">Log in</button>
 <button class="btn" style="width:100%;margin-top:10px" onclick="portalPreview()">Preview portal (sample data)</button>
 <p class="note" style="margin:12px 0 0">Your key is never stored. Only a session token is kept, in sessionStorage, and cleared on logout.</p>
 </div>
@@ -208,6 +221,10 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 <div id="subDevices"></div>
 <p class="note">Max 2 devices per key. Deactivate one to free a slot for a new device.</p></div>
 </div>
+<div class="portal-card" id="portalDownloads" style="margin-top:20px"><h3 style="font-size:22px">Downloads</h3>
+<p class="note" style="margin:6px 0 4px">Your Pass apps, latest verified builds. Downloads are served by the license server after it checks your subscription — there are no public download links.</p>
+<div id="dlList"></div>
+<p class="note" id="dlMsg"></p></div>
 <div class="portal-grid">
 <div class="portal-card" id="portalRequestCard"><h3 style="font-size:22px">Request something</h3>
 <div class="req-tabs" id="reqTabs">
@@ -215,10 +232,10 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 <button class="tab" data-cat="bug" onclick="reqTab(this)">Report a bug</button>
 <button class="tab" data-cat="new-app" onclick="reqTab(this)">Request a new app</button>
 <button class="tab" data-cat="feature" onclick="reqTab(this)">Request a feature</button></div>
-<label>App</label><select id="reqApp"><option value="general">General</option><option value="teammuse">TeamMuseGpt</option><option value="bolt-android">Bolt AI Android</option><option value="bolt-windows">Bolt AI Windows</option><option value="boltlm">BoltLM</option><option value="boltai-router">BoltAi Router</option></select>
+<label>App</label><select id="reqApp"><option value="general">General</option><option value="teammuse">TeamMuseGpt</option><option value="bolt-android">Bolt AI Android</option><option value="bolt-windows">Bolt AI Windows</option><option value="boltlm">BoltLM</option><option value="boltai-router">BoltAi Router</option><option value="muse-bridge">Muse Bridge</option><option value="muse-skill-forge">Muse Skill Forge</option></select>
 <label>Title</label><input id="reqTitle" type="text" placeholder="Short summary">
 <label>Description</label><textarea id="reqDesc" rows="4" placeholder="What happened, or what should it do?"></textarea>
-<label>Link (optional)</label><input id="reqLink" type="url" placeholder="https://… screenshot or reference link">
+<input class="hp" id="reqHp" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Link (optional)</label><input id="reqLink" type="url" placeholder="https://… screenshot or reference link">
 <div class="err" id="reqErr"></div>
 <button class="btn primary" style="width:100%" onclick="portalTicket()">Send request</button>
 <p class="note" id="reqMsg"></p></div>
@@ -233,13 +250,13 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 <label>Platform</label><select id="platform"><option>Windows</option><option>Android</option><option>Both</option></select>
 <label>Your app idea</label><textarea id="idea" rows="4" placeholder="What should it do?"></textarea><div class="err" id="ideaErr"></div>
 <label>Budget range</label><select id="budget"><option value="">Select…</option><option>$100–$300</option><option>$300–$800</option><option>$800–$2,000</option><option>$2,000+</option></select><div class="err" id="budgetErr"></div>
-<label>Contact email</label><input id="email" type="email" placeholder="you@example.com"><div class="err" id="emailErr"></div>
+<input class="hp" id="buildHp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Contact email</label><input id="email" type="email" placeholder="you@example.com"><div class="err" id="emailErr"></div>
 <button class="btn primary" style="width:100%">Send Build Request</button><p class="ok" id="formOk"></p>
 </form></div></section>
 
-<section id="docs"><h2>Docs</h2><p class="muted">Install: Windows — run the setup or unzip the portable build (TeamMuseGpt: Linux binary + Rust source, Windows via <code>cargo build --release</code>). Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Activate with the email + key sent after purchase; Pass apps work while your subscription is active, with a 3-day offline grace.</p></section>
+<section id="docs"><h2>Docs</h2><p class="muted">Install: Windows — run the setup or unzip the portable build (TeamMuseGpt: Linux binary + Rust source, Windows via <code>cargo build --release</code>). Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Muse Bridge and Muse Skill Forge are local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183) — bring your own tokens/keys where the app asks. Activate with the email + key sent after purchase; all 7 Pass apps work while your subscription is active, with a 3-day offline grace. Member downloads come from the portal after activation, never from public links.</p></section>
 </main>
-<footer><div class="wrap foot"><span class="foot-logo"><img src="assets/icon.png" alt="">MuseModHx · made in Quebec by Yan</span><span><a href="https://coreclips.xyz">coreclips.xyz</a> · <a href="#docs">Terms</a> · <a href="#custom">Support</a></span></div></footer>
+<footer><div class="wrap foot"><span class="foot-logo"><img src="assets/icon.png" alt="">MuseModHx · made in Quebec by Yan</span><span><a href="https://coreclips.xyz" target="_blank" rel="noopener noreferrer">coreclips.xyz</a> · <a href="#docs">Terms</a> · <a href="#custom">Support</a></span></div></footer>
 
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 <aside class="drawer" id="drawer"><button class="close" onclick="toggleCart(false)">×</button><h2 style="font-size:26px">Your cart</h2><div id="cartItems"></div><p class="muted" id="cartEmpty">Cart is empty. Add an app from the catalog.</p><h3 id="total"></h3><input class="search" id="buyerEmail" type="email" placeholder="Email for license key" style="width:100%;margin:10px 0;box-sizing:border-box">
@@ -247,20 +264,22 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;f
 <button type="button" class="payopt on" id="payLemon" onclick="setPay('lemon')"><span style="color:#14F1C5;font-weight:700">LS</span><span><b>Lemon Squeezy</b><small>Card / Apple Pay / Google Pay · tax handled · key emailed instantly</small></span></button>
 <button type="button" class="payopt" id="payEtransfer" onclick="setPay('etransfer')"><span style="color:#9B5CFF;font-weight:700">CA</span><span><b>Interac e-Transfer</b><small>From your Canadian bank · reference code · key after we confirm</small></span></button>
 </div>
-<button class="btn primary" style="width:100%" onclick="checkout()">Checkout — license by email</button><p class="muted" id="checkoutMsg"></p><div id="payBox"></div></aside>
+<button class="btn primary" id="checkoutBtn" style="width:100%" onclick="checkout()">Checkout — license by email</button><p class="muted" id="checkoutMsg"></p><div id="payBox"></div></aside>
 
 <script>
 const PRICING={passMonthly:16.99,passYearly:129,trialDays:7};
 const ICONS={bot:'M12 3v3M5 10h14v9H5zM9 14h.01M15 14h.01M9 18h6',chat:'M4 5h16v11H9l-5 4z',cube:'M12 3l8 4v10l-8 4-8-4V7zM12 3v18M4 7l8 4 8-4',route:'M5 19a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 12a2 2 0 1 0 .01 0M6.5 17.5L10.5 13.5M13.5 10.5L17.5 6.5'};
 const APPS=[
-{id:'teammuse',name:'TeamMuseGpt',ver:'v1.0.0',plat:'cross',label:'Linux + Windows source',price:29,icon:'chat',img:'assets/teammuse/icon.webp',req:'Linux binary included · Windows: cargo build --release',desc:'Muse + ChatGPT side by side — debate, relay and consensus modes with role pickers. Flagship, included in the Pass.',sha:'b1775ba908ad2b6edfe59cdb4883c7baf3f34513498d8e067022a1a435d60fcb',change:'v1.0.0 — Universal TEAM CONNECT, role picker per AI, 5 interaction modes, OpenAI-compatible team API, MCP addon, signed auto-upgrade.'},
+{id:'teammuse',name:'TeamMuseGpt',ver:'v1.0.0',plat:'cross',label:'Linux + Windows source',price:29,icon:'chat',img:'assets/teammuse/icon.webp',cover:'assets/teammuse/connect.webp',req:'Linux binary included · Windows: cargo build --release',desc:'Muse + ChatGPT side by side — debate, relay and consensus modes with role pickers. Flagship, included in the Pass.',sha:'b1775ba908ad2b6edfe59cdb4883c7baf3f34513498d8e067022a1a435d60fcb',change:'v1.0.0 — Universal TEAM CONNECT, role picker per AI, 5 interaction modes, OpenAI-compatible team API, MCP addon, signed auto-upgrade.'},
+{id:'muse-bridge',name:'Muse Bridge',ver:'v1.0.0',plat:'cross',label:'Cross-Platform (local web app)',price:null,passOnly:true,value:'$9.99/mo value — included in Pass',icon:'route',cover:'assets/bridge/main-desktop.webp',req:'Node 18+ · runs locally at localhost:4182 · zero dependencies · bring your own tokens',desc:'Connect Muse to Discord, Telegram, WhatsApp, VS Code and your home PC — one local bridge, your tokens, your machine.',zip:'Muse-Bridge-v1.0.0.zip',size:'~985 KB (1,008,573 bytes)',sha:'7a1133701206bf6241fbbd0f9fcb994c395867e7e65147f099ccba600374087c',change:'v1.0.0 — Discord, Telegram, WhatsApp Cloud API, VS Code and home-PC connectors, routing rules, Muse inbox/outbox queue. 45/45 tests passed.',features:['<b>Discord</b> — webhook and bot connectors.','<b>Telegram</b> — bot connector.','<b>WhatsApp</b> — official Cloud API connector.','<b>VS Code</b> — mcp.json generator.','<b>Home PC</b> — agent with allowlisted actions only.','<b>Generic webhook + MCP config</b> for anything else.','<b>Muse inbox/outbox queue</b> with a universal command, plus routing rules.','<b>Runs locally</b> — Node 18+, zero dependencies, localhost:4182. Bring your own tokens; nothing routes through our servers.'],limits:'<b>Honest limit:</b> WhatsApp works through the official Cloud API only — a personal WhatsApp account cannot be automated. You bring your own Discord/Telegram/WhatsApp tokens. <b>7-day demo</b> is built into the app; after that it needs an active Pass.',shots:[['assets/bridge/main-desktop.webp','Muse Bridge main screen'],['assets/bridge/activation-desktop.webp','Muse Bridge activation screen'],['assets/bridge/main-mobile.webp','Muse Bridge on mobile']]},
+{id:'muse-skill-forge',name:'Muse Skill Forge',ver:'v1.0.0',plat:'cross',label:'Cross-Platform (local web app)',price:null,passOnly:true,value:'$9.99/mo value — included in Pass',icon:'cube',cover:'assets/skillforge/desktop-forge.webp',req:'Node 18+ · runs locally at localhost:4183 · works offline · optional BYOK AI',desc:'Create, test, package and sell Muse skills without coding — wizard, validator, test bench and an installable skill zip.',zip:'Muse-Skill-Forge-v1.0.0.zip',size:'~1.4 MB (1,402,664 bytes)',sha:'73ff3e2cd67db47b8977dbe86eebf0fce8ee3a4a12815b2a401e702e388c2206',change:'v1.0.0 — 4-step wizard, 8 templates, live SKILL.md preview, validator, test bench, library import/export, listing generator. 27/27 tests passed.',features:['<b>4-step wizard</b> — build a skill without coding, from 8 templates.','<b>Live SKILL.md preview</b> as you type.','<b>Validator</b> — scored /100 before you ship.','<b>Test bench</b> — 6 test prompts against your skill.','<b>Library</b> — import/export your skills.','<b>Installable skill zip</b> output, ready to share.','<b>MuseModHx listing generator</b> — drafts your store listing.','<b>Runs locally</b> — Node 18+, localhost:4183, works offline; optional bring-your-own-key AI.'],limits:'<b>Honest limit:</b> the listing generator drafts your MuseModHx listing — it does not auto-publish anything. <b>7-day demo</b> is built into the app; after that it needs an active Pass.',shots:[['assets/skillforge/desktop-forge.webp','Muse Skill Forge wizard'],['assets/skillforge/desktop-library.webp','Muse Skill Forge library'],['assets/skillforge/desktop-validator.webp','Muse Skill Forge validator']]},
 {id:'bolt-android',name:'Bolt AI',ver:'v1.32.0',plat:'android',label:'Android APK',price:19,icon:'bot',req:'Android 9+ · arm64',desc:'Phone agent with multiple brains, on-device GGUF models and a living hacker companion.',sha:'3d267824afd2cfc3a98fce6940dc9cf68f4b1fdb1db35721c4c9c7eed29c6b16',change:'Cluster relay, terminal, voice, cluster RPC hardened to loopback/relay only.'},
 {id:'bolt-windows',name:'Bolt AI Windows',ver:'v1.9.0',plat:'windows',label:'Windows',price:24,icon:'bot',req:'Windows 10/11 · x64',desc:'Full PC agent with login, LiveChat, relay, models, auto-update and emergency STOP.',sha:'46eb331ad6161d536890f81d1ec046d2bd776b26ab6b93f17f9affffd1fbfe72',change:'Hey Bolt wake, hero voice, Gen1 model support, cluster pairing.'},
 {id:'boltlm',name:'BoltLM',ver:'v1.3.0',plat:'cross',label:'Windows + Android',price:17,icon:'cube',req:'Android 10+ / Windows 10+',desc:'Local LLM playground — run GGUF models on phone or PC, split inference over LAN.',sha:'23b0bb300edb85de98ff72334aad32f191e272fabc4d55f0b9dbe7debdfb7c89',change:'Galaxy pack, Split PC + Android LAN mode, BoltSpeed tuning.'},
 {id:'boltai-router',name:'BoltAi Router',ver:'v1.3.0',plat:'android',label:'Android APK',price:null,passOnly:true,icon:'route',req:'Android · your own API keys',desc:'Multi-provider AI router — your own keys stay on your phone, paid providers are never auto-used unless you enable them.',sha:'4a95503c79c7b9c12c6b5668af5d02462ce57637f3ceaa8248e2e8e465001c4d',change:'v1.3.0 — 24 providers, keys encrypted in Android Keystore, paid providers off unless enabled, hero voice.'}];
 const SUBS=[
-{id:'pass-monthly',name:'MuseModHx Pass — Monthly',ver:PRICING.trialDays+'-day trial',label:'Subscription · all 5 AI apps',price:PRICING.passMonthly,sub:true},
-{id:'pass-yearly',name:'MuseModHx Pass — Yearly',ver:PRICING.trialDays+'-day trial',label:'Subscription · all 5 AI apps · save 37%',price:PRICING.passYearly,sub:true}];
+{id:'pass-monthly',name:'MuseModHx Pass — Monthly',ver:PRICING.trialDays+'-day trial',label:'Subscription · all 7 AI apps',price:PRICING.passMonthly,sub:true},
+{id:'pass-yearly',name:'MuseModHx Pass — Yearly',ver:PRICING.trialDays+'-day trial',label:'Subscription · all 7 AI apps · save 37%',price:PRICING.passYearly,sub:true}];
 function findItem(id){return APPS.find(a=>a.id===id)||SUBS.find(a=>a.id===id)}
 function fmt(n){return '$'+(Number.isInteger(n)?n:n.toFixed(2))}
 document.querySelectorAll('[data-pricing]').forEach(el=>{el.textContent=PRICING[el.dataset.pricing]});
@@ -270,18 +289,23 @@ function badgeClass(p){return p==='windows'?'win':p==='android'?'and':'dual'}
 function render(){
  const q=document.getElementById('q').value.toLowerCase();
  const list=APPS.filter(a=>(filter==='all'||a.plat===filter)&&(a.name+' '+a.desc).toLowerCase().includes(q));
- grid.innerHTML=list.map(a=>`<article class="card"><div class="top"><span class="badge ${badgeClass(a.plat)}">${a.label}</span><span class="verified"><span class="dot"></span>Tested & Verified</span></div>
+ grid.innerHTML=list.map(a=>`<article class="card">${a.cover?`<img class="cover" src="${a.cover}" alt="${a.name} screenshot" loading="lazy">`:''}<div class="top"><span class="badge ${badgeClass(a.plat)}">${a.label}</span><span class="verified"><span class="dot"></span>Tested & Verified</span></div>
  <div class="appicon">${a.img?`<img src="${a.img}" alt="${a.name} icon">`:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${a.plat==='android'?'#9B5CFF':'#14F1C5'}" stroke-width="1.7" stroke-linecap="round"><path d="${ICONS[a.icon]}"/></svg>`}</div>
  <h3>${a.name}<span class="ver">${a.ver}</span></h3><p class="desc">${a.desc}</p><p class="req">${a.req}</p>
- <div class="bottom">${a.passOnly?`<span class="price" style="font-size:16px">Included in Pass <small>$${PRICING.passMonthly}/mo</small></span>`:`<span class="price">$${a.price} <small>USD one-time</small></span>`}<button class="view" onclick="openApp('${a.id}')">View App</button></div></article>`).join('');
+ <div class="bottom">${a.passOnly?`<span class="price value-anchor" style="font-size:15px">${a.value||('Included in Pass <small>$'+PRICING.passMonthly+'/mo</small>')}</span>`:`<span class="price">$${a.price} <small>USD one-time</small></span>`}<button class="view" onclick="openApp('${a.id}')">View App</button></div></article>`).join('');
  document.getElementById('empty').hidden=list.length>0;
 }
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render()});
+document.querySelectorAll('#catalog .tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('#catalog .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render()});
 document.getElementById('q').addEventListener('input',render);render();
 function openApp(id){const a=APPS.find(x=>x.id===id);
- const shots=a.id==='teammuse'
+ const shots=a.shots
+  ?`<div class="shots">${a.shots.map(x=>`<img src="${x[0]}" alt="${x[1]}">`).join('')}</div>`
+  :a.id==='teammuse'
   ?`<div class="shots"><img src="assets/teammuse/fullscreen.webp" alt="TeamMuseGpt fullscreen team chat"><img src="assets/teammuse/connect.webp" alt="TeamMuseGpt Connect panel"><img src="assets/teammuse/features.webp" alt="TeamMuseGpt Features panel"></div>`
   :`<div class="shots"><div class="shot">Screenshot 1</div><div class="shot">Screenshot 2</div><div class="shot">Screenshot 3</div></div>`;
+ const detail=(a.features?`<h3 style="margin:20px 0 8px">What it does</h3><ul class="feat">${a.features.map(f=>`<li>${f}</li>`).join('')}</ul>`:'')
+  +(a.limits?`<div class="limits">${a.limits}</div>`:'')
+  +(a.zip?`<p class="note" style="margin:12px 0 0">Download: ${a.zip} · ${a.size} · member download from the portal after activation — no public link.</p>`:'');
  const extra=a.id==='teammuse'?`
  <h3 style="margin:20px 0 8px">Activation</h3><ol class="steps">
  <li>Buy the Pass ($${PRICING.passMonthly} USD/mo, ${PRICING.trialDays}-day trial) or the $29 one-time TeamMuseGpt license.</li>
@@ -289,15 +313,15 @@ function openApp(id){const a=APPS.find(x=>x.id===id);
  <li>Activate in the app with your email + key. Max 2 devices.</li></ol>
  <h3 style="margin:16px 0 8px">Honest platform note</h3>
  <p class="muted">The download (2.8 MB zip) is a Linux binary + full Rust source. There is no Windows installer — on Windows, build from source with <code>cargo build --release</code>. Bring your own Muse / ChatGPT accounts or API keys; universal-command replies arrive at inbox-check speed over a reachable HTTPS/tunnel.</p>`
- :a.passOnly?`<h3 style="margin:20px 0 8px">Included in the Pass</h3><p class="muted">BoltAi Router has no one-time price — it is included in the MuseModHx Pass ($${PRICING.passMonthly} USD/mo, ${PRICING.trialDays}-day trial) with the other 4 AI apps. Your own provider keys stay on your phone; paid providers are never auto-used unless you enable them.</p>`:'';
+ :a.passOnly?`<h3 style="margin:20px 0 8px">Included in the Pass</h3><p class="muted">${a.name} has no standalone or one-time price — it is included in the MuseModHx Pass ($${PRICING.passMonthly} USD/mo, ${PRICING.trialDays}-day trial) with the other 6 AI apps.${a.id==='boltai-router'?' Your own provider keys stay on your phone; paid providers are never auto-used unless you enable them.':''}</p>`:'';
  const buy=a.passOnly
-  ?`<span class="price" style="font-size:17px">Included in Pass <small>$${PRICING.passMonthly}/mo</small></span><button class="btn primary" onclick="addCart('pass-monthly')">Add Pass to Cart</button>`
+  ?`<span class="price value-anchor" style="font-size:16px">${a.value||'Included in Pass'}</span><button class="btn primary" onclick="addCart('pass-monthly')">Get the Pass $${PRICING.passMonthly}/mo</button>`
   :a.id==='teammuse'
   ?`<span class="price">$29 <small>USD one-time · TeamMuseGpt only</small></span><button class="btn primary" onclick="addCart('pass-monthly')">Add Pass $${PRICING.passMonthly}/mo</button><button class="btn" onclick="addCart('teammuse')">Add one-time</button>`
   :`<span class="price">$${a.price} <small>USD one-time</small></span><button class="btn" onclick="addCart('pass-monthly')">Pass $${PRICING.passMonthly}/mo</button><button class="btn primary" onclick="addCart('${a.id}')">Add to Cart</button>`;
  document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="badge ${badgeClass(a.plat)}">${a.label}</span>
  <h2 style="margin-top:14px">${a.name} <span class="ver">${a.ver}</span></h2><p class="muted">${a.desc}</p>
- ${shots}
+ ${shots}${detail}
  <h3 style="margin:20px 0 8px">Changelog</h3><p class="muted">${a.change}</p>${extra}
  <h3 style="margin:16px 0 8px">System requirements</h3><p class="muted">${a.req}</p>
  <h3 style="margin:16px 0 8px">SHA-256</h3><div class="sha"><code id="sha-modal">${a.sha}</code><button class="view" onclick="copySha(this)">Copy</button></div>
@@ -315,7 +339,7 @@ function updateCart(){document.getElementById('cartCount').textContent=cart.leng
  document.getElementById('cartEmpty').style.display=cart.length?'none':'block';
  document.getElementById('total').textContent=cart.length?('Total: '+fmt(items.reduce((s,a)=>s+a.price,0))+' USD'+(items.some(a=>a.sub)?' · '+PRICING.trialDays+'-day trial first':'')):'';}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open)}
-const LICENSE_API=''; // set to Worker URL after deploy approval
+const LICENSE_API=''; // set to Worker URL after deploy approval — ALSO add that origin to connect-src in the CSP meta in <head>, or fetches are blocked
 let payMethod='lemon';
 function setPay(m){payMethod=m;document.getElementById('payLemon').classList.toggle('on',m==='lemon');document.getElementById('payEtransfer').classList.toggle('on',m==='etransfer');document.getElementById('payBox').innerHTML='';document.getElementById('checkoutMsg').textContent='';}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -325,9 +349,18 @@ function showEtransfer(j,email){document.getElementById('payBox').innerHTML=`<di
 <ol>${j.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;}
 function showLemon(j){const links=(j.checkout_links||[]).filter(l=>l.url);
 document.getElementById('payBox').innerHTML=`<div class="paybox"><b>Lemon Squeezy checkout</b><br>${esc(j.message||'')}
-${links.map(l=>`<a class="btn primary lemonlink" href="${esc(l.url)}" target="_blank" rel="noopener">Pay for ${esc((findItem(l.app_id)||{}).name||l.app_id)} →</a>`).join('')}
+${links.map(l=>`<a class="btn primary lemonlink" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">Pay for ${esc((findItem(l.app_id)||{}).name||l.app_id)} →</a>`).join('')}
 ${links.length?'':'<br><span class="muted">Checkout links activate once the Lemon Squeezy store is configured.</span>'}</div>`;}
-async function checkout(){const m=document.getElementById('checkoutMsg'),email=document.getElementById('buyerEmail').value.trim();
+/* Client-side rate-limit/backoff: UX layer only — it slows casual abuse and
+   double-clicks in this browser. Real enforcement is server-side on the Worker. */
+const backoff={loginFails:0,loginUntil:0,checkoutClicks:[],checkoutUntil:0};
+function cooldown(btn,until,label){const tick=()=>{const left=Math.ceil((until-Date.now())/1000);
+ if(left<=0){btn.disabled=false;btn.textContent=label;return}
+ btn.disabled=true;btn.textContent='Wait '+left+'s…';setTimeout(tick,250)};tick()}
+async function checkout(){const cbtn=document.getElementById('checkoutBtn');
+ const now=Date.now();backoff.checkoutClicks=backoff.checkoutClicks.filter(t=>now-t<60000);backoff.checkoutClicks.push(now);
+ if(now<backoff.checkoutUntil)return;
+ if(backoff.checkoutClicks.length>4){backoff.checkoutUntil=now+Math.min(60000,5000*2**(backoff.checkoutClicks.length-5));cooldown(cbtn,backoff.checkoutUntil,'Checkout — license by email');document.getElementById('checkoutMsg').textContent='Too many checkout attempts — wait a moment and try again.';return}const m=document.getElementById('checkoutMsg'),email=document.getElementById('buyerEmail').value.trim();
 if(!cart.length){m.textContent='Add an app first.';return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Enter a valid email — your license key is sent there.';return}
 const total=cart.reduce((sum,id)=>sum+findItem(id).price,0);const hasPass=cart.some(id=>id.startsWith('pass-'));const passNote=hasPass?(' Pass: '+PRICING.trialDays+'-day free trial, key by email, apps work while the paid period is active (3-day offline grace), expired = locked until renew.'):'';
@@ -342,36 +375,40 @@ if(!j.order_id){m.textContent='Error: '+(j.error||'try again');return}
 m.textContent='Order '+j.order_id+' — $'+j.total_usd+' USD.';
 if(payMethod==='etransfer')showEtransfer(j,email);else showLemon(j);}
 catch(e){m.textContent='Network error — try again.'}}
+let buildFormStart=Date.now();
 document.getElementById('buildForm').addEventListener('submit',e=>{e.preventDefault();
+ if(document.getElementById('buildHp').value||Date.now()-buildFormStart<2500){document.getElementById('formOk').textContent='Something went wrong — please try again.';return}
  const idea=document.getElementById('idea').value.trim(),budget=document.getElementById('budget').value,email=document.getElementById('email').value.trim();
  document.getElementById('ideaErr').textContent=idea.length<10?'Tell us a bit more (10+ characters).':'';
  document.getElementById('budgetErr').textContent=budget?'':'Pick a budget range.';
  document.getElementById('emailErr').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'':'Enter a valid email.';
- if(idea.length>=10&&budget&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('formOk').textContent='Request received ✓ We reply to '+email+' with scope + timeline.';e.target.reset();}});
+ if(idea.length>=10&&budget&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('formOk').textContent='Request received ✓ We reply to '+email+' with scope + timeline.';e.target.reset();buildFormStart=Date.now();}});
 updateCart();
 /* ---- Member portal ---- */
-let portalPreviewMode=false,portalSub=null,reqCategory='fix';
-const APP_NAMES={'teammuse':'TeamMuseGpt','bolt-android':'Bolt AI Android','bolt-windows':'Bolt AI Windows','boltlm':'BoltLM','boltai-router':'BoltAi Router','general':'General'};
+let portalPreviewMode=false,portalSub=null,reqCategory='fix',reqFormStart=Date.now();
+const APP_NAMES={'teammuse':'TeamMuseGpt','bolt-android':'Bolt AI Android','bolt-windows':'Bolt AI Windows','boltlm':'BoltLM','boltai-router':'BoltAi Router','muse-bridge':'Muse Bridge','muse-skill-forge':'Muse Skill Forge','general':'General'};
 function openPortal(){const el=document.getElementById('portal');el.hidden=false;el.scrollIntoView({behavior:'smooth'});
  const tok=sessionStorage.getItem('mhx_portal_token');
  if(tok&&LICENSE_API&&!portalSub)portalFetchMe();}
 function fmtDate(ms){return ms?new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'—'}
 document.getElementById('portalKey').addEventListener('input',e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.replace(/(.{4})(?=.)/g,'$1-')});
-async function portalLogin(){const email=document.getElementById('portalEmail').value.trim(),key=document.getElementById('portalKey').value.trim(),err=document.getElementById('portalErr');
+async function portalLogin(){if(Date.now()<backoff.loginUntil)return;
+ const email=document.getElementById('portalEmail').value.trim(),key=document.getElementById('portalKey').value.trim(),err=document.getElementById('portalErr');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter the email you bought with.';return}
  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)){err.textContent='Key format is XXXX-XXXX-XXXX.';return}
- if(!LICENSE_API){err.textContent='Member portal opens at launch — login is not live yet. Use the preview below to see it.';return}
+ if(!LICENSE_API){err.textContent='Member portal opens at launch — login is not live yet. Use the preview below to see it.';loginFailed();return}
  err.textContent='Logging in…';
  try{const r=await fetch(LICENSE_API+'/api/portal/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,key})});
  const j=await r.json();
- if(!r.ok){err.textContent=j.error==='rate_limited'?'Too many attempts — wait a few minutes and try again.':'Email or key not recognized. Check both and try again.';return}
+ if(!r.ok){err.textContent=j.error==='rate_limited'?'Too many attempts — wait a few minutes and try again.':'Email or key not recognized. Check both and try again.';loginFailed();return}
  sessionStorage.setItem('mhx_portal_token',j.token);portalPreviewMode=false;portalSub=j.subscription;err.textContent='';renderPortal();portalFetchTickets();}
- catch(e){err.textContent='Network error — try again.'}}
+ catch(e){err.textContent='Network error — try again.';loginFailed()}}
+function loginFailed(){backoff.loginFails++;if(backoff.loginFails>=2){backoff.loginUntil=Date.now()+Math.min(60000,2000*2**(backoff.loginFails-2));cooldown(document.getElementById('portalLoginBtn'),backoff.loginUntil,'Log in')}}
 async function portalFetchMe(){try{const r=await fetch(LICENSE_API+'/api/portal/me',{headers:{Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')}});
  if(!r.ok){sessionStorage.removeItem('mhx_portal_token');return}
  const j=await r.json();portalSub=j.subscription;renderPortal();portalFetchTickets();}catch(e){}}
 function portalPreview(){portalPreviewMode=true;const now=Date.now();
- portalSub={plan:'pass',price_usd:PRICING.passMonthly,interval:'monthly',status:'active',current_period_end:now+21*864e5,next_renewal:now+21*864e5,auto_renew:true,method:'lemon',apps:['teammuse','bolt-android','bolt-windows','boltlm','boltai-router'],devices:[{device_id:'sample-phone-01',created_at:now-9*864e5},{device_id:'sample-pc-02',created_at:now-3*864e5}],max_devices:2,email:'sample@example.com',key_hint:'XXXX-XXXX-SAMP'};
+ portalSub={plan:'pass',price_usd:PRICING.passMonthly,interval:'monthly',status:'active',current_period_end:now+21*864e5,next_renewal:now+21*864e5,auto_renew:true,method:'lemon',apps:['teammuse','muse-bridge','muse-skill-forge','bolt-android','bolt-windows','boltlm','boltai-router'],devices:[{device_id:'sample-phone-01',created_at:now-9*864e5},{device_id:'sample-pc-02',created_at:now-3*864e5}],max_devices:2,email:'sample@example.com',key_hint:'XXXX-XXXX-SAMP'};
  renderPortal();renderTickets([{id:'PREVIEW-1',category:'bug',app_id:'teammuse',title:'Sample bug report',status:'open'},{id:'PREVIEW-2',category:'feature',app_id:'boltlm',title:'Sample feature request',status:'in progress'}]);}
 function renderPortal(){const s=portalSub;if(!s)return;
  document.getElementById('portalLogin').hidden=true;document.getElementById('portalDash').hidden=false;
@@ -393,7 +430,30 @@ function renderPortal(){const s=portalSub;if(!s)return;
  document.getElementById('subDeviceCount').textContent='('+(s.devices||[]).length+' / '+(s.max_devices||2)+')';
  document.getElementById('subDevices').innerHTML=(s.devices||[]).length?(s.devices||[]).map(d=>
   `<div class="kv"><span>${esc(d.device_id)}<br><small>since ${fmtDate(d.created_at)}</small></span><button class="view" onclick="portalDeactivate('${esc(d.device_id)}')">Deactivate</button></div>`).join('')
-  :'<p class="note">No devices activated yet.</p>';}
+  :'<p class="note">No devices activated yet.</p>';
+ reqFormStart=Date.now();
+ const dlApps=(s.apps||[]).map(id=>APPS.find(a=>a.id===id)).filter(Boolean);
+ document.getElementById('dlList').innerHTML=dlApps.length?dlApps.map(a=>
+  `<div class="dl-row"><div class="dl-meta"><b>${esc(a.name)}</b> <span class="ver">${esc(a.ver)}</span>${a.zip?`<br><small class="muted">${esc(a.zip)} · ${esc(a.size||'')}</small>`:''}<code title="${esc(a.sha||'')}">SHA-256 ${esc(a.sha||'')}</code></div>
+   <div class="dl-actions"><button class="view" onclick="copyDlSha(this,'${a.id}')">Copy SHA</button><button class="btn primary" style="padding:10px 16px" onclick="portalDownload('${a.id}')">Download</button></div></div>`).join('')
+  :'<p class="note">No downloads on this plan yet.</p>';
+ document.getElementById('dlMsg').textContent=(!LICENSE_API||portalPreviewMode)
+  ?'Downloads open after activation once the license server is deployed — no public links.':'';
+}
+async function copyDlSha(btn,id){const a=APPS.find(x=>x.id===id);try{await navigator.clipboard.writeText(a.sha);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}}
+/* Downloads are only ever served by the license Worker as a short-lived signed
+   URL after it checks the session + subscription. Never link a zip directly. */
+async function portalDownload(id){const msg=document.getElementById('dlMsg');
+ const honest='Downloads open after activation once the license server is deployed — no public links.';
+ if(portalPreviewMode||!LICENSE_API){msg.textContent=honest;return}
+ msg.textContent='Preparing your download…';
+ try{const r=await fetch(LICENSE_API+'/api/portal/download',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')},body:JSON.stringify({app_id:id})});
+  if(r.status===501){msg.textContent=honest;return}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.url){msg.textContent=j.error==='subscription_inactive'?'Your subscription is not active — renew the Pass to download.':'Download unavailable right now — try again or contact support.';return}
+  msg.textContent='Download started — verify the SHA-256 above after it finishes.';
+  window.open(j.url,'_blank','noopener,noreferrer');}
+ catch(e){msg.textContent='Network error — nothing was downloaded.'}}
 function previewNote(id){document.getElementById(id).textContent='Preview only — this opens at launch. No change was made.'}
 function portalCancelAsk(){if(portalPreviewMode)return previewNote('subMsg');
  document.getElementById('subConfirm').innerHTML=`<div class="paybox">Cancel auto-renew? You keep access until <b>${fmtDate(portalSub.current_period_end)}</b>, then the apps lock until you renew.
@@ -419,7 +479,9 @@ async function portalDeactivate(id){if(portalPreviewMode||!LICENSE_API)return pr
  portalSub.devices=j.devices;renderPortal();document.getElementById('subMsg').textContent='Device deactivated — slot freed.';}
  catch(e){document.getElementById('subMsg').textContent='Network error — nothing was changed.'}}
 function reqTab(btn){reqCategory=btn.dataset.cat;document.querySelectorAll('#reqTabs .tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on')}
-async function portalTicket(){const title=document.getElementById('reqTitle').value.trim(),desc=document.getElementById('reqDesc').value.trim(),
+async function portalTicket(){
+ if(document.getElementById('reqHp').value||Date.now()-reqFormStart<2500){document.getElementById('reqMsg').textContent='Something went wrong — please try again.';return}
+ const title=document.getElementById('reqTitle').value.trim(),desc=document.getElementById('reqDesc').value.trim(),
  link=document.getElementById('reqLink').value.trim(),app=document.getElementById('reqApp').value,err=document.getElementById('reqErr'),msg=document.getElementById('reqMsg');
  if(title.length<4){err.textContent='Give it a short title (4+ characters).';return}
  if(desc.length<10){err.textContent='Describe it a bit more (10+ characters).';return}
@@ -443,5 +505,12 @@ function renderTickets(list){document.getElementById('myTickets').innerHTML=list
 function portalLogout(){sessionStorage.removeItem('mhx_portal_token');portalSub=null;portalPreviewMode=false;
  document.getElementById('portalDash').hidden=true;document.getElementById('portalLogin').hidden=false;
  document.getElementById('portalPreviewBanner').hidden=true;document.getElementById('portalKey').value='';}
+/* Deep links: ?app=<id> opens that app's modal, ?portal=preview opens the
+   portal preview, ?portal=downloads opens the preview at Downloads. */
+(function(){const q=new URLSearchParams(location.search);
+ if(q.get('app')&&APPS.some(a=>a.id===q.get('app')))openApp(q.get('app'));
+ const pv=q.get('portal');
+ if(pv==='preview'||pv==='downloads'){openPortal();portalPreview();
+  if(pv==='downloads')setTimeout(()=>document.getElementById('portalDownloads').scrollIntoView({behavior:'instant'}),500);}})();
 
 </script></body></html>

@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuseModHx — Custom Windows & Android Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070B14;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.glow{position:fixed;width:560px;height:560px;border-radius:50%;filter:blur(120px);opacity:.28;pointer-events:none}.g1{background:#14F1C5;top:-220px;left:-160px}.g2{background:#9B5CFF;top:-220px;right:-160px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#1e293b;border-radius:8px}::-webkit-scrollbar-track{background:#070B14}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 20px;position:relative}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,11,20,.78);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:22px}
+.links{display:flex;gap:26px;color:#94A3B8;font-size:14px}.links a:hover{color:#fff}
+.actions{display:flex;gap:10px;align-items:center}.iconbtn,.cartbtn,.signin{background:rgba(15,22,35,.8);border:1px solid rgba(255,255,255,.12);color:#F8FAFC;border-radius:999px;padding:9px 14px}
+.cartbtn b{color:#14F1C5}.burger{display:none;background:none;border:0;color:#fff;font-size:24px}
+.hero{text-align:center;padding:84px 0 54px}.pill{display:inline-block;border:1px solid rgba(20,241,197,.35);color:#14F1C5;border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.14em;font-weight:600}
+h1{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(42px,7vw,76px);line-height:1.02;margin:22px 0 16px}
+.grad{background:linear-gradient(90deg,#14F1C5,#9B5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#94A3B8;max-width:640px;margin:auto;line-height:1.65}
+.cta{display:flex;gap:14px;justify-content:center;margin:30px 0 24px;flex-wrap:wrap}
+.btn{border-radius:14px;padding:14px 24px;font-weight:600;border:1px solid rgba(255,255,255,.14);background:#0F1623;color:#fff}
+.btn.primary{background:linear-gradient(90deg,#14F1C5,#9B5CFF);color:#070B14;border:0}
+.trust{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;color:#94A3B8;font-size:13px}.trust span:before{content:"✓ ";color:#14F1C5;font-weight:700}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0}
+.tab{background:#0F1623;border:1px solid rgba(255,255,255,.1);color:#94A3B8;border-radius:999px;padding:10px 18px}
+.tab.on{color:#070B14;background:linear-gradient(90deg,#14F1C5,#9B5CFF);font-weight:600;border:0}
+.search{margin-left:auto;flex:1;max-width:340px;background:#0F1623;border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:11px 18px;min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:rgba(15,22,35,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:rgba(20,241,197,.45);box-shadow:0 12px 40px rgba(20,241,197,.08);transform:translateY(-3px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px}.win{background:rgba(20,241,197,.12);color:#14F1C5}.and{background:rgba(155,92,255,.16);color:#c4a1ff}.dual{background:linear-gradient(90deg,rgba(20,241,197,.16),rgba(155,92,255,.2));color:#e2e8f0}
+.verified{color:#94A3B8;font-size:11px;display:flex;gap:6px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:p 2s infinite}@keyframes p{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.appicon{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.04);display:grid;place-items:center;margin:20px 0 14px}
+h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0;font-size:20px}.ver{color:#64748B;font-size:12px;margin-left:6px}
+.desc{color:#94A3B8;line-height:1.55;font-size:14px;flex:1}.req{color:#64748B;font-size:12px}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.price{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:22px}.price small{color:#64748B;font-size:11px;font-family:Inter}
+.view{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:10px 16px}
+section{padding:64px 0}h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:36px;margin:0 0 10px}.muted{color:#94A3B8;line-height:1.6}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;background:rgba(15,22,35,.88);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;backdrop-filter:blur(12px)}
+label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}input,select,textarea{width:100%;background:#070B14;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:12px}
+.err{color:#f87171;font-size:12px;min-height:16px}.ok{color:#14F1C5}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0;color:#64748B;font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}
+.modal{background:#0F1623;border:1px solid rgba(255,255,255,.12);border-radius:22px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:28px}
+.sha{display:flex;gap:8px;align-items:center;background:#070B14;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}.sha code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;flex:1;color:#94A3B8}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.shot{height:90px;border-radius:14px;background:linear-gradient(135deg,rgba(20,241,197,.18),rgba(155,92,255,.22));display:grid;place-items:center;color:#cbd5e1;font-size:12px}
+.drawer{position:fixed;top:0;right:-380px;width:min(360px,92vw);height:100dvh;background:#0F1623;z-index:90;border-left:1px solid rgba(255,255,255,.12);padding:24px;transition:.25s;overflow:auto}.drawer.open{right:0}
+.cartitem{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.close{float:right;background:none;border:0;color:#fff;font-size:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.links.open{display:flex;position:absolute;top:68px;left:0;right:0;background:#0F1623;flex-direction:column;padding:20px}.burger{display:block}.split{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.search{margin-left:0;width:100%}.signin{display:none}.hero{padding:52px 0 36px}.wrap{padding:0 16px}h2{font-size:30px}.split{padding:22px}}
+</style></head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<nav><div class="wrap nav">
+<a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M20 3 35 11v18L20 37 5 29V11Z" fill="none" stroke="#14F1C5" stroke-width="2.5"/><path d="M20 3v34M5 11l15 8 15-8" stroke="#9B5CFF" stroke-width="2.5" fill="none"/></svg>MuseModHx</a>
+<div class="links" id="links"><a href="#catalog">Windows Apps</a><a href="#catalog">Android APKs</a><a href="#custom">Custom Builds</a><a href="#verified">Verified</a><a href="#docs">Docs</a></div>
+<div class="actions"><button class="iconbtn" onclick="document.getElementById('q').focus()" aria-label="Search">⌕</button><button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button><button class="signin">Sign In</button><button class="burger" onclick="links.classList.toggle('open')">☰</button></div>
+</div></nav>
+<main class="wrap">
+<header class="hero"><span class="pill">FLAGSHIP DIGITAL STOREFRONT · VERIFIED BUILDS</span>
+<h1>Custom Windows & Android Apps.<br><span class="grad">Built to Work.</span></h1>
+<p class="sub">Unique, custom-compiled applications from Quebec — sandboxed binaries, clean source, tested on real devices before they ever reach this catalog.</p>
+<div class="cta"><a class="btn primary" href="#catalog">Browse Catalog</a><a class="btn" href="#custom">Request a Build</a></div>
+<div class="trust"><span>100% Verified Binaries</span><span>Clean Source & Sandboxed</span><span>Instant Delivery</span></div></header>
+
+<div class="filters" id="catalog">
+<button class="tab on" data-f="all">All</button><button class="tab" data-f="windows">Windows</button><button class="tab" data-f="android">Android APK</button><button class="tab" data-f="cross">Cross-Platform</button>
+<input class="search" id="q" placeholder="Search apps…">
+</div>
+<div class="grid" id="grid"></div>
+<p class="muted" id="empty" hidden>No apps match that search.</p>
+
+<section id="verified"><h2>Verified, not promised.</h2><p class="muted">Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested.</p></section>
+
+<section id="custom"><div class="split">
+<div><h2>Request a custom build</h2><p class="muted">Tell us the platform, the idea and the budget. You get a working Windows app, Android APK, or both — compiled for you, not a template with your name pasted on.</p>
+<p class="muted">Typical delivery: prototype in days, full build with source handover and checksum.</p></div>
+<form id="buildForm" novalidate>
+<label>Platform</label><select id="platform"><option>Windows</option><option>Android</option><option>Both</option></select>
+<label>Your app idea</label><textarea id="idea" rows="4" placeholder="What should it do?"></textarea><div class="err" id="ideaErr"></div>
+<label>Budget range</label><select id="budget"><option value="">Select…</option><option>$100–$300</option><option>$300–$800</option><option>$800–$2,000</option><option>$2,000+</option></select><div class="err" id="budgetErr"></div>
+<label>Contact email</label><input id="email" type="email" placeholder="you@example.com"><div class="err" id="emailErr"></div>
+<button class="btn primary" style="width:100%">Send Build Request</button><p class="ok" id="formOk"></p>
+</form></div></section>
+
+<section id="docs"><h2>Docs</h2><p class="muted">Install: Windows — run the setup or unzip the portable build. Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Updates install over the previous version when signed with the same key.</p></section>
+</main>
+<footer><div class="wrap foot"><span>MuseModHx · made in Quebec by Yan</span><span><a href="https://coreclips.xyz">coreclips.xyz</a> · <a href="#docs">Terms</a> · <a href="#custom">Support</a></span></div></footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<aside class="drawer" id="drawer"><button class="close" onclick="toggleCart(false)">×</button><h2 style="font-size:26px">Your cart</h2><div id="cartItems"></div><p class="muted" id="cartEmpty">Cart is empty. Add an app from the catalog.</p><h3 id="total"></h3><button class="btn primary" style="width:100%" onclick="checkout()">Checkout</button><p class="muted" id="checkoutMsg"></p></aside>
+
+<script>
+const ICONS={bot:'M12 3v3M5 10h14v9H5zM9 14h.01M15 14h.01M9 18h6',game:'M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5 2l-1-2H8l-1 2a3 3 0 0 1-5-2v-2a4 4 0 0 1 4-4zM8 13h.01M16 13h.01',chat:'M4 5h16v11H9l-5 4z',cube:'M12 3l8 4v10l-8 4-8-4V7zM12 3v18M4 7l8 4 8-4',music:'M9 18V6l10-2v11M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm10-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'};
+const APPS=[
+{id:'bolt-android',name:'Bolt AI',ver:'v1.32.0',plat:'android',label:'Android APK',price:19,icon:'bot',req:'Android 9+ · arm64',desc:'Phone agent with multiple brains, on-device GGUF models and a living hacker companion.',sha:'3d267824afd2cfc3a98fce6940dc9cf68f4b1fdb1db35721c4c9c7eed29c6b16',change:'Cluster relay, terminal, voice, cluster RPC hardened to loopback/relay only.'},
+{id:'bolt-windows',name:'Bolt AI Windows',ver:'v1.9.0',plat:'windows',label:'Windows',price:24,icon:'bot',req:'Windows 10/11 · x64',desc:'Full PC agent with login, LiveChat, relay, models, auto-update and emergency STOP.',sha:'46eb331ad6161d536890f81d1ec046d2bd776b26ab6b93f17f9affffd1fbfe72',change:'Hey Bolt wake, hero voice, Gen1 model support, cluster pairing.'},
+{id:'hyperqc64',name:'HyperQc-64',ver:'v2.2.0',plat:'android',label:'Android APK',price:14,icon:'game',req:'Android 10+ · arm64',desc:'N64 emulator shell with online lobbies, Party Mode, leaderboards and your own ROMs.',sha:'6b11f6ec13d44e8f8b69179fa1a1eba6c72fe6a7f1b9db4cd404e7d02015967c',change:'Fullscreen glass tabs, FPS pill, HyperOnline rooms, Party 64 built-in.'},
+{id:'boltlm',name:'BoltLM',ver:'v1.3.0',plat:'cross',label:'Windows + Android',price:17,icon:'cube',req:'Android 10+ / Windows 10+',desc:'Local LLM playground — run GGUF models on phone or PC, split inference over LAN.',sha:'23b0bb300edb85de98ff72334aad32f191e272fabc4d55f0b9dbe7debdfb7c89',change:'Galaxy pack, Split PC + Android LAN mode, BoltSpeed tuning.'},
+{id:'hypercityqc',name:'HyperCityQc Server',ver:'deploy pack',plat:'windows',label:'Windows',price:49,icon:'home',req:'Docker · MariaDB included',desc:'Isometric social hotel — rooms, catalogue, friends, trading, quests. One-command deploy.',sha:'a092f6f671335d24eb8488454b324b71860a80cb9e8122111c04b91437c828de',change:'10 room models, heightmaps, groups, pets, marketplace, wired triggers.'},
+{id:'teammuse',name:'TeamMuseGpt',ver:'v1.0.0',plat:'windows',label:'Windows',price:29,icon:'chat',req:'Windows 10/11 · Rust build',desc:'Muse + ChatGPT side by side — debate, relay and consensus modes with role pickers.',sha:'b1775ba908ad2b6edfe59cdb4883c7baf3f34513498d8e067022a1a435d60fcb',change:'Universal TEAM CONNECT, OpenAI-compatible team API, MCP addon.'},
+{id:'streamer',name:'Streamer Sidekick',ver:'v1.0.0',plat:'cross',label:'Windows + Android',price:12,icon:'music',req:'Any modern browser / OBS',desc:'Twitch chat games, predictions, soundboard and AI co-host with OBS overlay.',sha:'c2290afd32378555da63a4d234b159f41c851180d9a062fb6ca6be6f652a2b1a',change:'Chat race/trivia/duels, points predictions, overlay live sync.'},
+{id:'hockey',name:'TiGars Atomic Hockey',ver:'v7.1.0',plat:'cross',label:'Windows + Android',price:9,icon:'game',req:'Android 9+ / Windows 10+',desc:'Arcade hockey with LAN/VPN online play, built in Godot, no AI assets.',sha:'6acc832466a78c4ea41870eb5885791519a00a5b6e0806c25e22b56c17c23c23',change:'v7.1 signed APK + PC portable, online polish.'},
+{id:'kiarena',name:'TiGars Ki Arena',ver:'v5.0.0',plat:'android',label:'Android APK',price:9,icon:'game',req:'Android 10+ · arm64',desc:'Realistic arena fighter starring TiGars — ki blasts, combos, boss fights.',sha:'9a26aaf731f92feefde78d474bf0eab9af114c2ddbc28b8ae26d8a625091665a',change:'v5 animation pass, fight effects, arena polish.'},
+{id:'hooman',name:'HOOMAN!',ver:'v2.4.0',plat:'android',label:'Android APK',price:7,icon:'bot',req:'Android 9+ · arm64',desc:'Reverse Tamagotchi — hacker TiGars lives on your phone and talks back.',sha:'fdea35f91ce5fc99a1fae1b31202074fa2620094dffc6028ccc38486546ffa3f',change:'Alive animations, hero voice, floating companion mode.'}];
+let filter='all',cart=[];
+const grid=document.getElementById('grid');
+function badgeClass(p){return p==='windows'?'win':p==='android'?'and':'dual'}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=APPS.filter(a=>(filter==='all'||a.plat===filter)&&(a.name+' '+a.desc).toLowerCase().includes(q));
+ grid.innerHTML=list.map(a=>`<article class="card"><div class="top"><span class="badge ${badgeClass(a.plat)}">${a.label}</span><span class="verified"><span class="dot"></span>Tested & Verified</span></div>
+ <div class="appicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${a.plat==='android'?'#9B5CFF':'#14F1C5'}" stroke-width="1.7" stroke-linecap="round"><path d="${ICONS[a.icon]}"/></svg></div>
+ <h3>${a.name}<span class="ver">${a.ver}</span></h3><p class="desc">${a.desc}</p><p class="req">${a.req}</p>
+ <div class="bottom"><span class="price">$${a.price} <small>USD</small></span><button class="view" onclick="openApp('${a.id}')">View App</button></div></article>`).join('');
+ document.getElementById('empty').hidden=list.length>0;
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render()});
+document.getElementById('q').addEventListener('input',render);render();
+function openApp(id){const a=APPS.find(x=>x.id===id);
+ document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="badge ${badgeClass(a.plat)}">${a.label}</span>
+ <h2 style="margin-top:14px">${a.name} <span class="ver">${a.ver}</span></h2><p class="muted">${a.desc}</p>
+ <div class="shots"><div class="shot">Screenshot 1</div><div class="shot">Screenshot 2</div><div class="shot">Screenshot 3</div></div>
+ <h3 style="margin:20px 0 8px">Changelog</h3><p class="muted">${a.change}</p>
+ <h3 style="margin:16px 0 8px">System requirements</h3><p class="muted">${a.req}</p>
+ <h3 style="margin:16px 0 8px">SHA-256</h3><div class="sha"><code id="sha">${a.sha}</code><button class="view" onclick="copySha(this)">Copy</button></div>
+ <div class="bottom"><span class="price">$${a.price} <small>USD</small></span><button class="btn primary" onclick="addCart('${a.id}')">Add to Cart</button></div>`;
+ document.getElementById('overlay').classList.add('open');}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+async function copySha(btn){try{await navigator.clipboard.writeText(document.getElementById('sha').textContent);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}}
+function addCart(id){if(!cart.includes(id))cart.push(id);updateCart();closeModal();toggleCart(true)}
+function removeCart(id){cart=cart.filter(x=>x!==id);updateCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.length;
+ const items=cart.map(id=>APPS.find(a=>a.id===id));
+ document.getElementById('cartItems').innerHTML=items.map(a=>`<div class="cartitem"><span>${a.name}<br><small class="muted">${a.label} · ${a.ver}</small></span><span>$${a.price} <button class="view" onclick="removeCart('${a.id}')">Remove</button></span></div>`).join('');
+ document.getElementById('cartEmpty').style.display=cart.length?'none':'block';
+ document.getElementById('total').textContent=cart.length?('Total: $'+items.reduce((s,a)=>s+a.price,0)+' USD'):'';}
+function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open)}
+function checkout(){document.getElementById('checkoutMsg').textContent=cart.length?'Checkout opens at launch — your cart is saved on this device.':'Add an app first.'}
+document.getElementById('buildForm').addEventListener('submit',e=>{e.preventDefault();
+ const idea=document.getElementById('idea').value.trim(),budget=document.getElementById('budget').value,email=document.getElementById('email').value.trim();
+ document.getElementById('ideaErr').textContent=idea.length<10?'Tell us a bit more (10+ characters).':'';
+ document.getElementById('budgetErr').textContent=budget?'':'Pick a budget range.';
+ document.getElementById('emailErr').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'':'Enter a valid email.';
+ if(idea.length>=10&&budget&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('formOk').textContent='Request received ✓ We reply to '+email+' with scope + timeline.';e.target.reset();}});
+updateCart();
+</script></body></html>

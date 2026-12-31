@@ -1,0 +1,59 @@
+name: HyperQc-64 online import 20261230
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hyperqc64-online-import-20261230.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and unpack HyperQc-64 only
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --output '/tmp/coreclips.zip' 'https://muse.ai/files/1498128833390443/1660395149451984/cbfatq5sct3nv29xcvvqixie/HyperQc-64-web-coreclips.zip'
+          echo 'c057c19cdbd1bdaec8b3f619febb9668857455b1b8bf9cc9b878153857aa9907  /tmp/coreclips.zip' | sha256sum --check -
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path, PurePosixPath
+          dest = Path('hyperqc64')
+          dest.mkdir(exist_ok=True)
+          with zipfile.ZipFile('/tmp/coreclips.zip') as z:
+              for info in z.infolist():
+                  p = PurePosixPath(info.filename)
+                  if p.is_absolute() or '..' in p.parts:
+                      raise ValueError(info.filename)
+                  if not p.parts or p.parts[0] != 'hyperqc64':
+                      continue
+                  rel = Path(*p.parts[1:])
+                  if not rel.parts:
+                      continue
+                  target = dest / rel
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(z.read(info))
+          PY
+          rm -f hyperqc64/README.md
+          git status --short hyperqc64
+      - name: Commit only hyperqc64 changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add hyperqc64
+          if git diff --cached --quiet; then
+            echo 'No hyperqc64 changes to commit.'
+            exit 0
+          fi
+          git commit -m 'HyperQc-64: controller support, online players rank/game, click-join lobbies auto netplay'
+          git push

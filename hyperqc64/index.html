@@ -216,9 +216,9 @@ footer{border-top:1px solid #16263f;padding-top:18px}
 
     <div class="panel">
       <h2><span class="step">2</span> Load your ROM</h2>
-      <p class="sub">.z64 / .v64 / .n64 from your own cartridge dump. Local only, never sent anywhere.</p>
+      <p class="sub">.z64 / .v64 / .n64 — or a <b>.zip</b> containing one — from your own cartridge dump. Local only, never sent anywhere.</p>
       <div class="drop" id="drop"><b>Drop ROM here</b><br>or tap to pick a file</div>
-      <input type="file" id="romFile" accept=".z64,.v64,.n64" class="hidden">
+      <input type="file" id="romFile" accept=".z64,.v64,.n64,.zip" class="hidden">
       <div style="height:10px"></div>
       <button class="btn2" id="testRomBtn">Use free test ROM (GPL)</button>
       <p class="kv" id="romInfo" style="margin-top:12px">No ROM loaded yet.</p>
@@ -234,8 +234,8 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <div class="msg" id="libraryMsg"></div>
       <div class="adminbox hidden" id="adminInstall">
         <p class="kv"><span class="badge">ADMIN</span> <b>Install a ROM to the library</b></p>
-        <label for="adminRomFile">ROM file (.z64 / .v64 / .n64)</label>
-        <input type="file" id="adminRomFile" accept=".z64,.v64,.n64" style="color:var(--txt);font-size:14px">
+        <label for="adminRomFile">ROM file (.z64 / .v64 / .n64 / .zip with ROM inside)</label>
+        <input type="file" id="adminRomFile" accept=".z64,.v64,.n64,.zip" style="color:var(--txt);font-size:14px">
         <label for="adminRomLicence">Licence / rights</label>
         <select id="adminRomLicence">
           <option value="homebrew">Homebrew (author allows distribution)</option>
@@ -424,11 +424,78 @@ async function setRom(name, buf, url){
   else setMsg($("romMsg"), "Ready. Press Start game.", "ok");
   if (window.renderBoard) renderBoard();
 }
+/* ---------- .zip ROM extraction (admin install + own ROM) ---------- */
+// Accepts a .zip containing a .z64/.v64/.n64: stored + deflate entries,
+// largest ROM inside wins, extracted cap 32 MiB. Returns {name, buf}.
+async function extractRomFromZip(buf){
+  try {
+    const bytes = new Uint8Array(buf);
+    if (bytes.length < 22) return null;
+    const dv = new DataView(buf);
+    let eocd = -1;
+    const floor = Math.max(0, bytes.length - 22 - 65535);
+    for (let i = bytes.length - 22; i >= floor; i--)
+      if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    if (eocd < 0) return null;
+    const count = dv.getUint16(eocd + 10, true);
+    let cd = dv.getUint32(eocd + 16, true);
+    if (count === 0xffff || cd === 0xffffffff) return null;
+    const dec = new TextDecoder(); let best = null;
+    for (let n = 0; n < count; n++){
+      if (cd + 46 > bytes.length || dv.getUint32(cd, true) !== 0x02014b50) return null;
+      const method = dv.getUint16(cd + 10, true);
+      const compSize = dv.getUint32(cd + 20, true);
+      const rawSize = dv.getUint32(cd + 24, true);
+      const nameLen = dv.getUint16(cd + 28, true);
+      const extraLen = dv.getUint16(cd + 30, true);
+      const commentLen = dv.getUint16(cd + 32, true);
+      const localOff = dv.getUint32(cd + 42, true);
+      const name = dec.decode(bytes.subarray(cd + 46, cd + 46 + nameLen));
+      cd += 46 + nameLen + extraLen + commentLen;
+      const base = name.split(/[\\/]/).pop() || "";
+      if (!/\.(z64|v64|n64)$/i.test(base)) continue;
+      if (!rawSize || rawSize > 32*1024*1024 || compSize === 0xffffffff) continue;
+      if (method !== 0 && method !== 8) continue;
+      if (!best || rawSize > best.rawSize) best = {name: base, method, compSize, rawSize, localOff};
+    }
+    if (!best) return null;
+    const lo = best.localOff;
+    if (lo + 30 > bytes.length || dv.getUint32(lo, true) !== 0x04034b50) return null;
+    const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+    const comp = bytes.subarray(start, start + best.compSize);
+    if (comp.length !== best.compSize) return null;
+    let out;
+    if (best.method === 0) out = comp.slice();
+    else {
+      const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const reader = stream.getReader(); const parts = []; let total = 0;
+      for (;;){ const r = await reader.read(); if (r.done) break;
+        total += r.value.length;
+        if (total > 32*1024*1024){ try { await reader.cancel(); } catch(e){} return null; }
+        parts.push(r.value); }
+      out = new Uint8Array(total); let off = 0;
+      for (const part of parts){ out.set(part, off); off += part.length; }
+    }
+    if (out.length !== best.rawSize || !out.length) return null;
+    return {name: best.name, buf: out.buffer};
+  } catch(e){ return null; }
+}
+// Normalizes a picked file: plain ROM passes through, .zip extracts.
+async function romFromFile(file){
+  const buf = await file.arrayBuffer();
+  if (/\.zip$/i.test(file.name)){
+    const ex = await extractRomFromZip(buf);
+    return ex ? {name: ex.name, buf: ex.buf, fromZip: file.name} : null;
+  }
+  return {name: file.name, buf, fromZip: null};
+}
 async function loadFile(file){
   if (!file) return;
-  if (!/\.(z64|v64|n64)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64 or .n64 ROM file.", "err"); return; }
-  const buf = await file.arrayBuffer();
-  await setRom(file.name, buf, URL.createObjectURL(new Blob([buf])));
+  if (!/\.(z64|v64|n64|zip)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64, .n64 or .zip ROM file.", "err"); return; }
+  const got = await romFromFile(file);
+  if (!got){ setMsg($("romMsg"), "No .z64/.v64/.n64 ROM found inside that .zip.", "err"); return; }
+  await setRom(got.name, got.buf, URL.createObjectURL(new Blob([got.buf])));
+  if (got.fromZip) setMsg($("romMsg"), "Extracted " + got.name + " from " + got.fromZip + ". Press Start game.", "ok");
 }
 $("drop").onclick = () => $("romFile").click();
 $("romFile").onchange = e => loadFile(e.target.files[0]);
@@ -647,6 +714,8 @@ function renderLibrary(){
   $("adminOnlyNote").classList.toggle("hidden", isAdmin());
   if (!libraryShared)
     setMsg($("libraryMsg"), "Showing built-in free games. Admin-installed library goes live with the next server deploy.", "info");
+  else if ($("libraryMsg").textContent.includes("next server deploy"))
+    setMsg($("libraryMsg"), "", "info");
 }
 async function selectLibraryRom(id){
   const g = library.find(x => x.id === id); if (!g) return;
@@ -664,22 +733,25 @@ async function selectLibraryRom(id){
 $("adminInstallBtn").onclick = async () => {
   if (!isAdmin()){ setMsg($("adminMsg"), "Admin only.", "err"); return; }
   const file = $("adminRomFile").files[0];
-  if (!file || !/\.(z64|v64|n64)$/i.test(file.name)){ setMsg($("adminMsg"), "Pick a .z64 / .v64 / .n64 file.", "err"); return; }
+  if (!file || !/\.(z64|v64|n64|zip)$/i.test(file.name)){ setMsg($("adminMsg"), "Pick a .z64 / .v64 / .n64 / .zip file.", "err"); return; }
   if (!$("adminRomRights").checked){ setMsg($("adminMsg"), "Confirm distribution rights first — no copyrighted ROMs.", "err"); return; }
   $("adminInstallBtn").disabled = true;
   setMsg($("adminMsg"), "Installing " + file.name + "…", "info");
   try {
-    const buf = await file.arrayBuffer();
+    const got = await romFromFile(file);
+    if (!got) throw new Error("No .z64/.v64/.n64 ROM found inside that .zip.");
+    if (got.fromZip) setMsg($("adminMsg"), "Extracted " + got.name + " from " + got.fromZip + " — installing…", "info");
+    const buf = got.buf;
     const fd = new FormData();
-    fd.append("rom", new Blob([buf]), file.name);
-    fd.append("title", romTitle(buf) || file.name);
+    fd.append("rom", new Blob([buf]), got.name);
+    fd.append("title", romTitle(buf) || got.name);
     fd.append("licence", $("adminRomLicence").value);
     fd.append("rights", "confirmed");
     const r = await fetch(API + "/api/hyperqc64/roms", {method:"POST",
       headers:{Authorization:"Bearer " + me.token}, body:fd});
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) throw new Error(d.error === "forbidden" ? "Server says admin only." :
-      d.error === "not_deployed" || r.status === 404 ? "Library API not deployed yet — install goes live with the next server deploy." :
+      d.error === "zip_no_rom" ? "Server found no ROM inside that .zip." : d.error === "not_deployed" || r.status === 404 ? "Library API not deployed yet — install goes live with the next server deploy." :
       ("Install failed: " + (d.error || r.status)));
     setMsg($("adminMsg"), "Installed. Players can now select it from the list.", "ok");
     fetchLibrary();

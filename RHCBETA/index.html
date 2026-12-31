@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Real HyperCity BETA — iso-scene + HyperGlow</title>
+<meta name="description" content="Real HyperCity beta clone built 100% with iso-scene furni and HyperGlow. Single-player test build.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#070a16;color:#e8f4ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #app{position:fixed;inset:0}
+  #app canvas{display:block}
+  .glass{background:rgba(10,16,32,.82);border:1px solid rgba(0,229,255,.35);border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  #topbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;align-items:center;gap:8px;padding:8px 10px;z-index:10}
+  #logo{font-weight:800;letter-spacing:.04em;font-size:15px;white-space:nowrap}
+  #logo .beta{color:#ff2e9a}
+  #logo .sub{display:block;font-size:10px;font-weight:600;color:#8fd8ff;letter-spacing:.08em}
+  #rooms{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  #rooms::-webkit-scrollbar{display:none}
+  button{font:inherit;color:#e8f4ff;background:rgba(20,32,58,.9);border:1px solid rgba(0,229,255,.35);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  button:active{transform:translateY(1px)}
+  button.active{background:#5b2ee5;border-color:#9d7bff;color:#fff}
+  button.on{background:#0e4d63;border-color:#00e5ff;color:#bffcff}
+  #roomname{position:fixed;top:calc(74px + env(safe-area-inset-top));left:8px;padding:6px 12px;z-index:10;font-size:13px;font-weight:700}
+  #roomname span{color:#8fd8ff;font-weight:600;font-size:11px;display:block}
+  #hint{position:fixed;left:8px;bottom:calc(76px + env(safe-area-inset-bottom));padding:6px 10px;z-index:10;font-size:11px;color:#bfe9ff;max-width:62vw}
+  #chatbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;z-index:10}
+  #chatinput{flex:1;min-width:0;background:rgba(6,10,22,.9);border:1px solid rgba(0,229,255,.3);border-radius:10px;color:#e8f4ff;padding:10px 12px;font-size:15px;outline:none}
+  #chatinput:focus{border-color:#00e5ff}
+  #send{background:#5b2ee5;border-color:#9d7bff;color:#fff;padding:10px 18px}
+  #loading{position:fixed;inset:0;background:#070a16;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  #loading h1{font-size:26px;letter-spacing:.04em}
+  #loading h1 .beta{color:#ff2e9a}
+  #loading p{color:#8fd8ff;font-size:13px;max-width:420px;line-height:1.5}
+  #barwrap{width:min(420px,84vw);height:12px;border:1px solid rgba(0,229,255,.4);border-radius:8px;overflow:hidden;background:rgba(20,32,58,.8)}
+  #bar{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#5b2ee5,#ff2e9a);transition:width .2s}
+  #loadmsg{font-size:12px;color:#bfe9ff}
+  .hidden{display:none!important}
+  @media (max-width:560px){#logo .sub{display:none}#logo{font-size:12px}button{padding:6px 8px;font-size:11px}#hint{display:none}
+  #topbar{flex-wrap:wrap}#rooms{order:3;width:100%;margin-left:0}#rooms button{flex:1}
+  #roomname{top:calc(118px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading">
+  <h1>REAL HYPERCITY <span class="beta">BETA</span></h1>
+  <p>Clone test build — every room and furni generated in iso-scene, finished with HyperGlow. Single-player beta with NPCs.</p>
+  <div id="barwrap"><div id="bar"></div></div>
+  <div id="loadmsg">Loading…</div>
+</div>
+<div id="topbar" class="glass hidden">
+  <div id="logo">REAL HYPERCITY <span class="beta">BETA</span><span class="sub">ISO-SCENE + HYPERGLOW</span></div>
+  <nav id="rooms"></nav>
+  <button id="rotateBtn" title="Rotate furni mode">Rotate</button>
+  <button id="fsBtn" title="Fullscreen">Full</button>
+</div>
+<div id="roomname" class="glass hidden"></div>
+<div id="hint" class="glass hidden">Tap / click to walk · WASD or arrows · click a bench to sit · Rotate mode: click furni to spin it</div>
+<form id="chatbar" class="glass hidden">
+  <input id="chatinput" maxlength="90" placeholder="Say something…" autocomplete="off">
+  <button id="send" type="submit">Send</button>
+</form>
+<script src="assets/pixi.min.js"></script>
+<script src="rooms.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HyperQc-64 — Online N64 Emulator</title>
+<meta name="description" content="HyperQc-64: play your own N64 ROMs in the browser, online multiplayer netplay, Hyper-Core account.">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--bg:#04060c;--panel:#0a1120;--panel2:#0e1830;--line:#24365e;--txt:#f4f8ff;--mut:#a9bcdc;--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--gold:#fbbf24;--red:#fb7185;--mint:#34d399;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:
+ radial-gradient(1100px 560px at 8% -10%,#1d4e8f59,transparent 62%),
+ radial-gradient(950px 560px at 98% -6%,#6d28d959,transparent 62%),
+ radial-gradient(760px 480px at 55% 115%,#0e74904d,transparent 65%),
+ linear-gradient(180deg,#070c18,#04060c 460px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:
+ linear-gradient(#7dd3fc08 1px,transparent 1px),linear-gradient(90deg,#7dd3fc08 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(90% 60% at 50% 0%,#000,transparent)}
+a{color:var(--cyan)}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 22px;max-width:1400px;margin:0 auto;background:#04060cd9;backdrop-filter:blur(14px);border-bottom:1px solid #1e3054}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--violet),var(--gold),transparent);opacity:.75}
+header .icon{width:54px;height:54px;border-radius:15px;box-shadow:0 10px 30px #000c,0 0 0 1px #ffffff2e}
+.wordmark{line-height:1.05}.wordmark b{font-size:23px;letter-spacing:-.4px;background:linear-gradient(92deg,#fff,#9fd8ff 45%,#c4b5fd 75%,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-top:3px}
+header .sp{flex:1}
+@media(max-width:760px){.tagline{display:none}.wordmark b{font-size:19px}}
+.chip{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#101c36,#0a1326);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;font-size:14px;box-shadow:0 8px 24px #0008}
+.chip b{color:var(--cyan)}.dot{width:9px;height:9px;border-radius:50%;background:#64748b}.dot.on{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+main>*{min-width:0}main{position:relative;max-width:1400px;margin:0 auto;padding:24px 22px;display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:22px;align-items:start}
+@media(max-width:980px){main{padding:16px}}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.stagewrap{position:sticky;top:92px}@media(max-width:760px){.stagewrap{position:static}}
+.stage{background:#000;border-radius:26px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:0 34px 90px #000d,0 0 60px #2563eb33,inset 0 0 0 1px #3b82f655}
+.stage::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:26px;padding:2px;background:linear-gradient(135deg,#38bdf8,#8b5cf6 45%,#f59e0b 80%,#38bdf8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
+#game{width:100%;height:100%}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;background:
+ radial-gradient(700px 380px at 50% 16%,#2563eb66,transparent 65%),
+ radial-gradient(560px 340px at 86% 96%,#7c3aed59,transparent 65%),
+ radial-gradient(420px 260px at 8% 92%,#0891b24d,transparent 65%),#04060c}
+.placeholder::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);pointer-events:none}
+.placeholder .hero-logo{width:min(430px,78%);max-height:46%;object-fit:contain;filter:drop-shadow(0 22px 44px #000c);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.placeholder p{margin:0;color:#c3d4f2;max-width:540px;line-height:1.65;font-size:15.5px;position:relative}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative}
+.badges span{border:1px solid #2c4472;background:#0b1730e6;color:#dbeafe;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;box-shadow:0 6px 18px #0007}
+.badges b{color:var(--gold)}
+#quickTest{position:relative;font-size:17px;padding:16px 38px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#7c3aed 70%,#9333ea);box-shadow:0 14px 38px #6d28d966,inset 0 1px 0 #ffffff55}
+.player-tag{position:absolute;top:14px;left:14px;z-index:5;background:#0b1220e6;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;display:none}
+.player-tag b{color:var(--gold)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.feat{min-width:0;background:linear-gradient(180deg,#0e1a33,#081226);border:1px solid var(--line);border-radius:17px;padding:15px 14px;box-shadow:0 12px 30px #0007;transition:transform .15s,border-color .15s}
+.feat:hover{transform:translateY(-3px);border-color:#3b82f6}
+.feat .n{font-size:21px;font-weight:950;letter-spacing:-.4px}
+.feat:nth-child(1) .n{color:var(--cyan)}.feat:nth-child(2) .n{color:#c4b5fd}.feat:nth-child(3) .n{color:var(--gold)}.feat:nth-child(4) .n{color:#fda4af}
+.feat p{margin:5px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
+@media(max-width:760px){.features{grid-template-columns:repeat(2,1fr)}}
+.panel{background:linear-gradient(180deg,#101c36f2,#0a1326f2);border:1px solid var(--line);border-radius:var(--r);padding:19px;margin-bottom:15px;box-shadow:0 16px 40px #0008;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet));opacity:.85}
+aside .panel:nth-child(2)::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+aside .panel:nth-child(3)::before{background:linear-gradient(90deg,var(--violet),#ec4899)}
+aside .panel:nth-child(4)::before{background:linear-gradient(90deg,var(--gold),#f97316)}
+aside .panel:nth-child(5)::before{background:linear-gradient(90deg,#f59e0b,var(--violet))}
+.panel h2{margin:0 0 4px;font-size:17.5px;display:flex;align-items:center;gap:11px;letter-spacing:-.2px}
+.step{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:950;flex:none;box-shadow:0 6px 18px #3b82f655,inset 0 1px 0 #ffffff55}
+aside .panel:nth-child(2) .step{background:linear-gradient(135deg,#0891b2,var(--blue))}
+aside .panel:nth-child(3) .step{background:linear-gradient(135deg,var(--violet),#db2777)}
+aside .panel:nth-child(4) .step{background:linear-gradient(135deg,#d97706,#ea580c)}
+aside .panel:nth-child(5) .step{background:linear-gradient(135deg,#b45309,var(--violet))}
+.panel .sub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:8px 0 13px}
+label{display:block;font-size:11.5px;color:var(--mut);margin:12px 0 6px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+input[type=text],input[type=password],select{width:100%;background:#050c1c;border:1px solid var(--line);color:var(--txt);border-radius:13px;padding:13px 14px;font-size:15px;outline:none;min-height:49px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #22d3ee33}
+button{font:inherit;font-weight:850;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;min-height:49px;transition:transform .08s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.13)}button:active{transform:scale(.985)}button:disabled{opacity:.55;cursor:wait}
+.btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;width:100%;box-shadow:0 10px 28px #3b82f64d,inset 0 1px 0 #ffffff44}
+.btn2{background:linear-gradient(180deg,#18294c,#101e3a);color:var(--txt);border:1px solid #2c4472;width:100%}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tabs{display:flex;background:#050c1c;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;background:transparent;color:var(--mut);min-height:45px;border-radius:11px}
+.tabs button.sel{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 6px 18px #6d28d955}
+.drop{border:1.5px dashed #3d63a3;border-radius:16px;padding:24px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s;background:radial-gradient(300px 120px at 50% 0%,#2563eb26,transparent),#071228}
+.drop:hover,.drop.over{border-color:var(--cyan);color:var(--txt);background:#0a1c3d;transform:translateY(-1px)}.drop b{color:var(--txt);font-size:16.5px}
+.kv{font-size:13.5px;color:var(--mut);line-height:1.65;word-break:break-all}.kv b{color:var(--txt)}
+.msg{font-size:13.5px;margin-top:10px;line-height:1.55;display:none}
+.msg.err{color:var(--red);display:block}.msg.ok{color:var(--mint);display:block}.msg.info{color:var(--cyan);display:block}
+.code{font-size:32px;font-weight:950;letter-spacing:7px;text-align:center;background:radial-gradient(320px 90px at 50% 0%,#f59e0b26,transparent),#050c1c;border:1px solid #57451c;border-radius:16px;padding:15px;color:var(--gold);text-shadow:0 0 24px #f59e0b66}
+ol.how{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:13.5px;line-height:1.8}ol.how b{color:var(--txt)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px;color:var(--mut)}.keys b{color:var(--txt);background:#0b1730;border:1px solid var(--line);border-radius:7px;padding:2px 9px;text-align:center;font-size:12.5px}
+footer{position:relative;max-width:1400px;margin:0 auto;padding:0 22px 38px;color:var(--mut);font-size:12.5px;line-height:1.7}
+.hidden{display:none!important}
+.romlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.romitem{display:flex;align-items:center;gap:13px;background:linear-gradient(180deg,#101f3e,#081226);border:1px solid var(--line);border-radius:16px;padding:12px;transition:transform .13s,border-color .13s}
+.romitem:hover{transform:translateY(-2px);border-color:#3d63a3}
+.romitem.sel{border-color:var(--cyan);box-shadow:0 0 0 2px #22d3ee40,0 12px 30px #0891b233}
+.romitem .cart{width:48px;height:54px;flex:none;border-radius:9px 9px 6px 6px;background:linear-gradient(160deg,#274b8f,#3b1d6e 70%);display:flex;align-items:center;justify-content:center;font-weight:950;color:var(--gold);font-size:16px;border:1px solid #4a6db3;box-shadow:inset 0 8px 0 #ffffff14,inset 0 -10px 0 #00000040;text-shadow:0 2px 8px #000}
+.romitem .meta{flex:1;min-width:0}.romitem b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.romitem span{color:var(--mut);font-size:12px}
+.romitem button{flex:0 0 auto;width:auto;padding:10px 17px;min-height:45px}
+.badge{display:inline-block;background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:950;letter-spacing:.7px}
+.adminbox{border:1px solid #8a5f14;background:linear-gradient(180deg,#241a07,#171106);border-radius:16px;padding:15px;margin-top:13px}
+@media(max-width:520px){main{padding:11px}.panel{padding:16px}.placeholder{gap:10px;padding:16px}.placeholder .hero-logo{width:72%}.placeholder p{font-size:13.5px;line-height:1.5}.badges{display:none}.code{font-size:25px}header{gap:10px;padding:9px 12px}header .icon{width:44px;height:44px}.features{gap:9px}.feat{min-width:0;padding:12px}}
+@media(max-height:500px){header{padding:7px 14px}header .icon{width:40px;height:40px}.placeholder{gap:8px;padding:13px}.placeholder .hero-logo{width:300px;max-height:52%}.placeholder p{font-size:13px}.badges{display:none}main{padding:12px}.features{display:none}}
+/* ===== Beauty pass 3 ===== */
+::selection{background:#7c3aed;color:#fff}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#050a16}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2563eb,#7c3aed,#f59e0b);border-radius:99px;border:2px solid #050a16}
+body::after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.55;background:
+ radial-gradient(420px 420px at 18% 22%,#2563eb38,transparent 70%),
+ radial-gradient(380px 380px at 84% 30%,#db27772e,transparent 70%),
+ radial-gradient(460px 460px at 55% 88%,#0891b22e,transparent 70%);
+ animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate(-2%,-1%) rotate(0deg) scale(1)}to{transform:translate(2%,2%) rotate(4deg) scale(1.08)}}
+header,main,footer{position:relative;z-index:1}
+.wordmark b{background-size:220% 100%;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+header .icon{animation:iconpulse 4.5s ease-in-out infinite}
+@keyframes iconpulse{0%,100%{box-shadow:0 10px 30px #000c,0 0 0 1px #ffffff2e,0 0 22px #3b82f655}50%{box-shadow:0 10px 30px #000c,0 0 0 1px #ffffff44,0 0 38px #8b5cf688}}
+.stage{box-shadow:0 40px 110px #000e,0 0 90px #2563eb40,0 0 140px #7c3aed2e,inset 0 0 0 1px #3b82f666}
+.stage::before{background:linear-gradient(135deg,#38bdf8,#8b5cf6,#ec4899,#f59e0b,#34d399,#38bdf8);background-size:300% 300%;animation:frameflow 9s linear infinite}
+@keyframes frameflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.placeholder{background:
+ radial-gradient(760px 420px at 50% 8%,#2563eb7a,transparent 65%),
+ radial-gradient(600px 380px at 88% 100%,#db277759,transparent 65%),
+ radial-gradient(460px 300px at 6% 96%,#0891b259,transparent 65%),
+ radial-gradient(300px 200px at 50% 115%,#f59e0b33,transparent 70%),#03050b}
+.placeholder::after{content:"";position:absolute;left:50%;top:42%;width:min(560px,92%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,transparent 58%,#38bdf814 59%,transparent 62%,transparent 70%,#8b5cf614 71%,transparent 74%,transparent 82%,#f59e0b12 83%,transparent 86%);
+ animation:halo 22s linear infinite}
+@keyframes halo{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.placeholder .hero-logo{filter:drop-shadow(0 26px 54px #000d) drop-shadow(0 0 34px #3b82f666)}
+.badges span{transition:transform .15s,border-color .15s,box-shadow .15s}
+.badges span:hover{transform:translateY(-2px) scale(1.04);border-color:#38bdf8;box-shadow:0 10px 26px #0891b244}
+#quickTest{animation:ctapulse 2.8s ease-in-out infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 14px 38px #6d28d966,inset 0 1px 0 #ffffff55,0 0 0 0 #8b5cf655}50%{box-shadow:0 18px 48px #6d28d999,inset 0 1px 0 #ffffff77,0 0 0 9px #8b5cf600}}
+.feat{position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#ffffff14 48%,transparent 64%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.feat:hover::before{transform:translateX(120%)}
+.feat:hover{box-shadow:0 20px 44px #000a,0 0 34px #2563eb33}
+.feat .n{text-shadow:0 0 26px currentColor}
+.panel{backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s}
+.panel:hover{border-color:#35558f;box-shadow:0 22px 52px #000a,0 0 40px #2563eb1f}
+.panel h2{font-size:18.5px}
+.step{border-radius:50%}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff30 50%,transparent 65%);transform:translateX(-130%);transition:transform .55s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(130%)}
+.drop{border-radius:18px}
+.drop:hover{box-shadow:0 0 0 3px #22d3ee26,0 16px 36px #0008}
+.romitem{position:relative;overflow:hidden}
+.romitem::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#ffffff10 50%,transparent 62%);transform:translateX(-130%);transition:transform .55s ease;pointer-events:none}
+.romitem:hover::after{transform:translateX(130%)}
+.romitem .cart{transform:perspective(300px) rotateY(-10deg);transition:transform .25s}
+.romitem:hover .cart{transform:perspective(300px) rotateY(6deg) translateY(-2px)}
+.code{animation:codeglow 3.4s ease-in-out infinite}
+@keyframes codeglow{0%,100%{box-shadow:inset 0 0 34px #f59e0b14,0 0 0 #f59e0b00}50%{box-shadow:inset 0 0 44px #f59e0b26,0 0 34px #f59e0b2e}}
+.chip{transition:border-color .2s,box-shadow .2s}.chip:hover{border-color:#3d63a3;box-shadow:0 10px 30px #0009,0 0 26px #2563eb2e}
+footer{border-top:1px solid #16263f;padding-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <img class="icon" src="assets/icon.png" alt="HyperQc-64 icon">
+  <div class="wordmark"><b>HyperQc-64</b><div class="tagline">Online N64 · up to 4 players</div></div><div class="sp"></div>
+  <div class="chip"><span class="dot" id="acctDot"></span><span id="acctLabel">Guest</span>
+    <button class="btn2" id="acctBtn" style="width:auto;padding:8px 14px;min-height:36px">Log in</button></div>
+</header>
+
+<main>
+  <section class="stagewrap">
+    <div class="stage">
+      <div class="player-tag" id="playerTag">Player: <b id="playerTagName"></b></div>
+      <div id="game"></div>
+      <div class="placeholder" id="placeholder">
+        <img class="hero-logo" src="assets/logo-transparent.png" alt="HyperQc-64 — Online N64 Emulator">
+        <h1 class="sr">HyperQc-64</h1>
+        <p>Load a ROM you dumped yourself, or try the free test ROM.
+           Your ROM stays on your device — it is never uploaded.
+           Online play: up to 4 players, WebRTC netplay.</p>
+        <div class="badges"><span><b>4P</b> online netplay</span><span>Admin game library</span><span>Auto leaderboards</span><span>Your ROM stays local</span></div>
+        <button class="btn" id="quickTest" style="width:auto;padding:14px 30px;font-size:16px">Play free test ROM</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="n">4 Players</div><p>Online netplay with room codes and invite links. Same ROM, hash-checked.</p></div>
+      <div class="feat"><div class="n">Your Name</div><p>Hyper-Core username becomes your in-game name automatically.</p></div>
+      <div class="feat"><div class="n">Leaderboards</div><p>Supported games read score from memory and post it under your name.</p></div>
+      <div class="feat"><div class="n">ROM Stays Local</div><p>Your dump never uploads. Admin library games are homebrew / freeware only.</p></div>
+    </div>
+    <p class="kv" style="margin-top:12px">Tip: gamepad works automatically. Fullscreen, save states and netplay live in the emulator menu (bottom bar once a game starts).</p>
+  </section>
+
+  <aside>
+    <div class="panel" id="accountPanel">
+      <h2><span class="step">1</span> Hyper-Core account</h2>
+      <p class="sub">Same account as Real HyperCity. Your username becomes your in-game / netplay name automatically.</p>
+      <div id="authForms">
+        <div class="tabs">
+          <button id="tabLogin" class="sel" type="button">Log in</button>
+          <button id="tabRegister" type="button">Create account</button>
+        </div>
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" maxlength="20" placeholder="3-20 chars, letters / numbers / _ . -">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" maxlength="128" placeholder="8+ characters">
+        <div style="height:12px"></div>
+        <button class="btn" id="authSubmit">Log in</button>
+        <div class="msg" id="authMsg"></div>
+      </div>
+      <div id="authDone" class="hidden">
+        <p class="kv">Signed in as <b id="meName"></b><br>Netplay name: <b id="meNetplay"></b></p>
+        <button class="btn2" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="step">2</span> Load your ROM</h2>
+      <p class="sub">.z64 / .v64 / .n64 from your own cartridge dump. Local only, never sent anywhere.</p>
+      <div class="drop" id="drop"><b>Drop ROM here</b><br>or tap to pick a file</div>
+      <input type="file" id="romFile" accept=".z64,.v64,.n64" class="hidden">
+      <div style="height:10px"></div>
+      <button class="btn2" id="testRomBtn">Use free test ROM (GPL)</button>
+      <p class="kv" id="romInfo" style="margin-top:12px">No ROM loaded yet.</p>
+      <button class="btn hidden" id="startBtn">Start game</button>
+      <div class="msg" id="romMsg"></div>
+    </div>
+
+
+    <div class="panel" id="libraryPanel">
+      <h2><span class="step">3</span> Game library</h2>
+      <p class="sub">Pick a game from the list and play. <b>Only an admin can install ROMs</b> — homebrew / freeware / admin-owned with distribution rights only. No copyrighted ROMs.</p>
+      <div class="romlist" id="romList"><p class="kv">Loading library…</p></div>
+      <div class="msg" id="libraryMsg"></div>
+      <div class="adminbox hidden" id="adminInstall">
+        <p class="kv"><span class="badge">ADMIN</span> <b>Install a ROM to the library</b></p>
+        <label for="adminRomFile">ROM file (.z64 / .v64 / .n64)</label>
+        <input type="file" id="adminRomFile" accept=".z64,.v64,.n64" style="color:var(--txt);font-size:14px">
+        <label for="adminRomLicence">Licence / rights</label>
+        <select id="adminRomLicence">
+          <option value="homebrew">Homebrew (author allows distribution)</option>
+          <option value="freeware">Freeware / public domain</option>
+          <option value="admin-own">Admin-owned, I have distribution rights</option>
+        </select>
+        <label style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--txt)"><input type="checkbox" id="adminRomRights"> I confirm this is legal to distribute to players.</label>
+        <div style="height:10px"></div>
+        <button class="btn" id="adminInstallBtn">Install ROM (admin only)</button>
+        <div class="msg" id="adminMsg"></div>
+      </div>
+      <p class="sub hidden" id="adminOnlyNote" style="margin-top:10px">Installing ROMs is admin-only. You can select and play anything in the list above.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="step">4</span> Online lobby</h2>
+      <p class="sub">Everyone loads the <b>same ROM</b> (hash-checked below), then host creates the room in the emulator's Netplay menu with this code as room name.</p>
+      <div class="code" id="roomCode">------</div>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="btn2" id="newCodeBtn">New code</button>
+        <button class="btn2" id="copyInviteBtn">Copy invite link</button>
+      </div>
+      <label for="joinCode">Join with a code</label>
+      <div class="row">
+        <input type="text" id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase">
+        <button class="btn" id="joinBtn" style="flex:0 0 110px">Join</button>
+      </div>
+      <div class="msg" id="lobbyMsg"></div>
+      <ol class="how">
+        <li>Log in (step 1) — your username is your netplay name.</li>
+        <li>Load the same ROM as your friends, press <b>Start game</b>.</li>
+        <li>Host: emulator menu → <b>Netplay → Create room</b>, name it the code above.</li>
+        <li>Friends: open the invite link, load the same ROM, <b>Netplay → Join</b> that room. Up to 4 players.</li>
+      </ol>
+    </div>
+
+
+    <div class="panel" id="boardPanel">
+      <h2><span class="step">5</span> Leaderboard</h2>
+      <p class="sub" id="boardProfile">Load a ROM — supported games read score straight from N64 memory and auto-update under your username.</p>
+      <div id="liveScore" class="kv">No live score yet.</div>
+      <label style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--txt)"><input type="checkbox" id="autoSubmit" checked> Auto-submit my score (logged in)</label>
+      <div id="boardTable" style="margin-top:10px"></div>
+      <div class="msg" id="boardMsg"></div>
+      <label for="manualScore">Manual / host-verified score (unsupported games)</label>
+      <div class="row">
+        <input type="text" id="manualScore" inputmode="numeric" placeholder="Score">
+        <button class="btn2" id="manualBtn" style="flex:0 0 130px">Submit</button>
+      </div>
+      <p class="sub">Manual scores are labelled manual — host confirms the result in room chat. Auto scores come from game memory (Mario Party, Mario Party 3, Super Mario 64 NTSC).</p>
+      <button class="btn2" id="boardRefresh">Refresh leaderboard</button>
+    </div>
+
+    <div class="panel">
+      <h2>Controls</h2>
+      <div class="keys" style="margin-top:10px">
+        <b>Stick</b><span>Arrow keys / gamepad left stick</span>
+        <b>A / B</b><span>X / Z</span>
+        <b>Start</b><span>Enter</span>
+        <b>Z trigger</b><span>Shift</span>
+        <b>L / R</b><span>Q / W</span>
+        <b>C buttons</b><span>I J K L</span>
+        <b>D-pad</b><span>T F G H</span>
+      </div>
+      <p class="sub" style="margin-top:10px">Remap anytime in the emulator menu → Controls. Touch controls appear on phones.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  HyperQc-64 · made in quebec by yan · No ROMs included or linked — bring your own dump.
+  Emulation: <a href="https://github.com/EmulatorJS/EmulatorJS" rel="noopener">EmulatorJS</a> (GPL-3.0) running the
+  mupen64plus_next core (GPL) in WebAssembly. Test ROM: m64p_test_rom by Marshallh (GPL-2.0 / CC-BY-SA-3.0).
+  Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
+</footer>
+
+<script>
+"use strict";
+const API = "https://real-hypercity-server.yannicklaflamme25.workers.dev";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+/* ---------- account ---------- */
+let me = null, authMode = "login";
+try { me = JSON.parse(localStorage.getItem("hyperqc64_me") || "null"); } catch(e) {}
+function setMsg(el, text, kind){ el.textContent = text; el.className = "msg " + kind; }
+function renderAccount(){
+  const logged = !!(me && me.username);
+  $("acctDot").className = "dot" + (logged ? " on" : "");
+  $("acctLabel").innerHTML = logged ? "Player <b>" + me.username + "</b>" : "Guest";
+  $("acctBtn").textContent = logged ? "Account" : "Log in";
+  $("authForms").classList.toggle("hidden", logged);
+  $("authDone").classList.toggle("hidden", !logged);
+  if (logged){ $("meName").textContent = me.username; $("meNetplay").textContent = me.username; }
+  $("playerTag").style.display = logged ? "block" : "none";
+  if (logged) $("playerTagName").textContent = me.username;
+  applyNetplayName();
+  if (window.renderLibrary) renderLibrary();
+}
+function applyNetplayName(){
+  if (!me || !me.username) return;
+  try {
+    const emu = window.EJS_emulator;
+    if (emu && emu.netplay) emu.netplay.name = me.username;
+  } catch(e) {}
+}
+setInterval(applyNetplayName, 1500);
+function setAuthMode(mode){
+  authMode = mode;
+  $("tabLogin").classList.toggle("sel", mode === "login");
+  $("tabRegister").classList.toggle("sel", mode === "register");
+  $("authSubmit").textContent = mode === "login" ? "Log in" : "Create account";
+  $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+}
+$("tabLogin").onclick = () => setAuthMode("login");
+$("tabRegister").onclick = () => setAuthMode("register");
+$("acctBtn").onclick = () => $("accountPanel").scrollIntoView({behavior:"smooth"});
+const AUTH_ERRORS = {invalid_username:"Username must be 3-20 chars: letters, numbers, _ . -",weak_password:"Password needs 8+ characters.",username_taken:"That username is taken — log in instead?",invalid_credentials:"Wrong username or password.",banned:"This account is banned.",rate_limited:"Too many tries — wait a minute."};
+$("authSubmit").onclick = async () => {
+  const username = $("username").value.trim(), password = $("password").value;
+  if (!username || !password){ setMsg($("authMsg"), "Enter username and password.", "err"); return; }
+  $("authSubmit").disabled = true;
+  setMsg($("authMsg"), authMode === "login" ? "Logging in…" : "Creating account…", "info");
+  try {
+    const r = await fetch(API + "/api/" + authMode, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, password})});
+    const data = await r.json().catch(() => ({}));
+    if (!data.ok) throw new Error(AUTH_ERRORS[data.error] || ("Server said: " + (data.error || r.status)));
+    me = {username: data.account.username, token: data.token, role: data.account.role || "user"};
+    localStorage.setItem("hyperqc64_me", JSON.stringify(me));
+    $("password").value = "";
+    renderAccount();
+    setMsg($("authMsg"), "", "ok");
+  } catch(e){ setMsg($("authMsg"), e.message || "Network error — server unreachable.", "err"); }
+  $("authSubmit").disabled = false;
+};
+$("password").addEventListener("keydown", e => { if (e.key === "Enter") $("authSubmit").click(); });
+$("logoutBtn").onclick = async () => {
+  try { if (me && me.token) await fetch(API + "/api/logout", {method:"POST", headers:{Authorization:"Bearer " + me.token}}); } catch(e) {}
+  me = null; localStorage.removeItem("hyperqc64_me"); renderAccount();
+};
+(async () => { // validate saved session
+  if (me && me.token){
+    try {
+      const r = await fetch(API + "/api/me", {headers:{Authorization:"Bearer " + me.token}});
+      const data = await r.json().catch(() => ({}));
+      if (data.ok && data.account){ me.username = data.account.username; me.role = data.account.role || "user"; localStorage.setItem("hyperqc64_me", JSON.stringify(me)); }
+      else if (r.status === 401){ me = null; localStorage.removeItem("hyperqc64_me"); }
+    } catch(e) {}
+  }
+  renderAccount();
+})();
+
+/* ---------- ROM ---------- */
+let rom = null; // {name,title,hash,gameId,url}
+function romTitle(buf){
+  const b = new Uint8Array(buf);
+  if (b.length < 0x40) return "";
+  const magic = (b[0]<<24 | b[1]<<16 | b[2]<<8 | b[3]) >>> 0;
+  const swap = magic === 0x37804012 ? 1 : magic === 0x40123780 ? 3 : 0; // .v64 / .n64
+  let out = "";
+  for (let i = 0x20; i < 0x34; i++){
+    let idx = i;
+    if (swap === 1) idx = i ^ 1;
+    if (swap === 3) idx = (i & ~3) + (3 - (i & 3));
+    const c = b[idx];
+    if (c >= 32 && c < 127) out += String.fromCharCode(c);
+  }
+  return out.trim();
+}
+async function setRom(name, buf, url){
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  const hash = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2,"0")).join("");
+  const raw = new Uint8Array(buf); const magic = (raw[0]<<24|raw[1]<<16|raw[2]<<8|raw[3])>>>0;
+  const anchor = new Uint8Array(64);
+  for (let i=0;i<64;i++){ let idx=0x1000+i;
+    if (magic===0x37804012) idx ^= 1; else if (magic===0x40123780) idx=(idx&~3)+(3-(idx&3));
+    anchor[i]=raw[idx]||0; }
+  rom = {name, title: romTitle(buf) || name, hash, size: buf.byteLength, anchor,
+         gameId: parseInt(hash.slice(0,8), 16) % 2000000000, url};
+  $("romInfo").innerHTML = "<b>" + rom.title + "</b><br>" + name + " · " + (rom.size/1048576).toFixed(1) + " MB<br>SHA-256 " + hash.slice(0,16) + "… (friends need the same hash)";
+  $("startBtn").classList.remove("hidden");
+  const want = params.get("game");
+  if (want && want !== hash.slice(0,16))
+    setMsg($("romMsg"), "Heads up: this ROM hash doesn't match your invite link — netplay needs the exact same ROM as the host.", "err");
+  else setMsg($("romMsg"), "Ready. Press Start game.", "ok");
+  if (window.renderBoard) renderBoard();
+}
+async function loadFile(file){
+  if (!file) return;
+  if (!/\.(z64|v64|n64)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64 or .n64 ROM file.", "err"); return; }
+  const buf = await file.arrayBuffer();
+  await setRom(file.name, buf, URL.createObjectURL(new Blob([buf])));
+}
+$("drop").onclick = () => $("romFile").click();
+$("romFile").onchange = e => loadFile(e.target.files[0]);
+["dragover","dragleave","drop"].forEach(ev => $("drop").addEventListener(ev, e => {
+  e.preventDefault(); $("drop").classList.toggle("over", ev === "dragover");
+  if (ev === "drop") loadFile(e.dataTransfer.files[0]);
+}));
+async function loadTestRom(){
+  setMsg($("romMsg"), "Loading test ROM…", "info");
+  const buf = await (await fetch("test-rom/m64p_test_rom.v64")).arrayBuffer();
+  await setRom("m64p_test_rom.v64 (free test ROM)", buf, "test-rom/m64p_test_rom.v64");
+}
+$("testRomBtn").onclick = loadTestRom;
+$("quickTest").onclick = async () => { await loadTestRom(); startGame(); };
+
+/* ---------- lobby ---------- */
+function newCode(){
+  const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  return Array.from(crypto.getRandomValues(new Uint8Array(6)), x => abc[x % abc.length]).join("");
+}
+let room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6) || newCode();
+$("roomCode").textContent = room;
+if (params.get("room")) setMsg($("lobbyMsg"), "Invite loaded: room " + room + ". Log in, load the same ROM, Start, then Netplay → Join room " + room + ".", "info");
+$("newCodeBtn").onclick = () => { room = newCode(); $("roomCode").textContent = room; setMsg($("lobbyMsg"), "New room code: " + room, "info"); };
+$("joinBtn").onclick = () => {
+  const code = $("joinCode").value.trim().toUpperCase();
+  if (code.length < 4){ setMsg($("lobbyMsg"), "Enter the 6-letter room code from your friend.", "err"); return; }
+  room = code; $("roomCode").textContent = room;
+  setMsg($("lobbyMsg"), "Joining room " + room + ": load the same ROM, Start game, then emulator menu → Netplay → Join " + room + ".", "info");
+};
+$("copyInviteBtn").onclick = async () => {
+  const link = location.origin + location.pathname + "?room=" + room + (rom ? "&game=" + rom.hash.slice(0,16) : "");
+  try { await navigator.clipboard.writeText(link); setMsg($("lobbyMsg"), "Invite link copied: " + link, "ok"); }
+  catch(e){ setMsg($("lobbyMsg"), "Copy this invite link: " + link, "info"); }
+};
+
+/* ---------- emulator ---------- */
+let started = false;
+function startGame(){
+  if (!rom){ setMsg($("romMsg"), "Load a ROM first.", "err"); return; }
+  if (started){ setMsg($("romMsg"), "Game already running — refresh the page to switch ROMs.", "info"); return; }
+  started = true;
+  $("placeholder").style.display = "none";
+  window.EJS_player = "#game";
+  window.EJS_core = "n64";
+  window.EJS_gameUrl = rom.url;
+  window.EJS_gameName = rom.title;
+  window.EJS_gameID = rom.gameId;
+  window.EJS_pathtodata = "data/";
+  window.EJS_startOnLoaded = true;
+  window.EJS_color = "#3b82f6";
+  window.EJS_backgroundImage = "";
+  window.EJS_netplayServer = "https://netplay.emulatorjs.org/";
+  window.EJS_netplayICEServers = [
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"},
+    {urls:"turn:openrelay.metered.ca:80", username:"openrelayproject", credential:"openrelayproject"},
+    {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"}
+  ];
+  window.EJS_onGameStart = () => applyNetplayName();
+  const s = document.createElement("script");
+  s.src = "data/loader.js";
+  document.body.appendChild(s);
+  document.querySelector(".stage").scrollIntoView({behavior:"smooth"});
+}
+$("startBtn").onclick = startGame;
+
+/* ---------- leaderboard: memory profiles + auto/manual scores ---------- */
+// RAM offsets from published GameShark/memory-map references (NTSC):
+// Mario Party: P1 coins u16 0x800F32B8, stars u16 +4, player stride 0x30.
+// Mario Party 3: P1 coins s16 0x800D1112, stars u8 0x800D1116, stride 0x38.
+// Super Mario 64 NTSC: stars u16 0x8033B21A, lives u8 0x8033B21D.
+const PROFILES = [
+  {id:"mario-party", match:/MARIO PARTY(?! ?[23])/i, label:"Mario Party — stars ×1000 + coins (P1)",
+   read(r){ const ps=[0,1,2,3].map(i=>({coins:r.u16(0x0F32B8+0x30*i),stars:r.u16(0x0F32BC+0x30*i)}));
+     if (ps.some(p=>p.coins>999||p.stars>99)) return null;
+     return {score:ps[0].stars*1000+ps[0].coins, detail:ps.map((p,i)=>"P"+(i+1)+" "+p.stars+"★ "+p.coins+"c").join(" · ")}; }},
+  {id:"mario-party-3", match:/MARIO PARTY ?3/i, label:"Mario Party 3 — stars ×1000 + coins (P1)",
+   read(r){ const ps=[0,1,2,3].map(i=>({coins:r.s16(0x0D1112+0x38*i),stars:r.u8(0x0D1116+0x38*i)}));
+     if (ps.some(p=>p.coins<-999||p.coins>999||p.stars>99)) return null;
+     return {score:ps[0].stars*1000+Math.max(0,ps[0].coins), detail:ps.map((p,i)=>"P"+(i+1)+" "+p.stars+"★ "+p.coins+"c").join(" · ")}; }},
+  {id:"super-mario-64", match:/SUPER MARIO 64/i, label:"Super Mario 64 — stars (NTSC)",
+   read(r){ const stars=r.u16(0x33B21A), lives=r.u8(0x33B21D);
+     if (stars>120||lives>99) return null;
+     return {score:stars, detail:stars+" stars · "+lives+" lives"}; }},
+];
+function gameSlug(){ return rom ? rom.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48) || "unknown" : "none"; }
+function profile(){ return rom ? PROFILES.find(p=>p.match.test(rom.title)) || null : null; }
+// RAM access: this core build doesn't export retro_get_memory_data, so read
+// RDRAM from a save-state snapshot. RDRAM base is located by anchoring on
+// the ROM boot code (ROM 0x1000 loads to RDRAM 0x400), then profile offsets
+// are read big-endian. Sanity ranges in each profile reject bad reads.
+async function ramReader(){
+  try {
+    const M = window.EJS_emulator && window.EJS_emulator.Module;
+    if (M && M.HEAPU8 && typeof M._retro_get_memory_data === "function"){
+      const ptr = M._retro_get_memory_data(2);
+      if (ptr) { const heap=M.HEAPU8; return {
+        u8:o=>heap[ptr+o]||0, u16:o=>((heap[ptr+o]<<8)|heap[ptr+o+1])||0,
+        s16:o=>{const v=((heap[ptr+o]<<8)|heap[ptr+o+1])||0; return v>32767?v-65536:v;} }; }
+    }
+    const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+    if (!gm || !gm.getState || !rom || !rom.anchor) return null;
+    const st = await gm.getState();
+    if (!st || !st.length) return null;
+    const a = rom.anchor;
+    // RDRAM may be stored big-endian or word-swapped depending on core build.
+    const transforms = [i=>i, i=>i^1, i=>(i&~3)+(3-(i&3))];
+    for (const tr of transforms){
+      let base = -1;
+      outer: for (let i=0;i<st.length-64;i++){
+        if (st[i]!==a[tr(0)]||st[i+1]!==a[tr(1)]||st[i+2]!==a[tr(2)]||st[i+3]!==a[tr(3)]) continue;
+        for (let j=4;j<64;j++) if (st[i+j]!==a[tr(j)]) continue outer;
+        base = i - 0x400; break;
+      }
+      if (base < 0) continue;
+      const rd = o => st[base + tr(o)] || 0;
+      return { u8:o=>rd(o), u16:o=>((rd(o)<<8)|rd(o+1)),
+               s16:o=>{const v=((rd(o)<<8)|rd(o+1)); return v>32767?v-65536:v;} };
+    }
+    return null;
+  } catch(e){ return null; }
+}
+let lastAuto = {score:-1, at:0};
+async function submitScore(score, source, detail){
+  if (!me || !me.username){ setMsg($("boardMsg"), "Log in first — scores post under your username.", "err"); return false; }
+  const entry = {game:gameSlug(), title:rom?rom.title:"", username:me.username, score, source, detail:detail||"", room, ts:Date.now()};
+  try {
+    const r = await fetch(API + "/api/hyperqc64/score", {method:"POST",
+      headers:{"Content-Type":"application/json", Authorization:"Bearer "+(me.token||"")}, body:JSON.stringify(entry)});
+    if (!r.ok) throw new Error("api " + r.status);
+    setMsg($("boardMsg"), "Score posted: " + score + " (" + source + ") as " + me.username + ".", "ok");
+  } catch(e){
+    const key = "hyperqc64_board_" + entry.game;
+    const rows = JSON.parse(localStorage.getItem(key) || "[]");
+    const i = rows.findIndex(x=>x.username===entry.username);
+    if (i>=0){ if (score>rows[i].score) rows[i]=entry; } else rows.push(entry);
+    localStorage.setItem(key, JSON.stringify(rows));
+    setMsg($("boardMsg"), "Saved on this device (" + score + ", " + source + "). Shared server leaderboard goes live with the next server deploy.", "info");
+  }
+  renderBoard();
+  return true;
+}
+async function renderBoard(){
+  const slug = gameSlug();
+  let rows = null, shared = false;
+  try {
+    const r = await fetch(API + "/api/hyperqc64/leaderboard?game=" + encodeURIComponent(slug));
+    if (r.ok){ const d = await r.json(); if (d && d.ok && Array.isArray(d.rows)){ rows = d.rows; shared = true; } }
+  } catch(e){}
+  if (!rows) rows = JSON.parse(localStorage.getItem("hyperqc64_board_" + slug) || "[]");
+  rows = rows.slice().sort((a,b)=>b.score-a.score).slice(0,10);
+  $("boardTable").innerHTML = "<p class='kv'><b>" + (rom?rom.title:"No game") + "</b> · " +
+    (shared ? "shared leaderboard" : "this device only (server pending deploy)") + "</p>" +
+    (rows.length ? "<table style='width:100%;border-collapse:collapse;font-size:14px'>" +
+      rows.map((x,i)=>"<tr style='border-top:1px solid var(--line)'><td style='padding:7px 4px;color:var(--mut)'>"+(i+1)+"</td><td style='padding:7px 4px'><b>"+x.username+"</b> <span style='color:var(--mut);font-size:12px'>"+x.source+"</span></td><td style='padding:7px 4px;text-align:right;color:var(--gold);font-weight:800'>"+x.score+"</td></tr>").join("") + "</table>"
+      : "<p class='kv'>No scores yet — be first.</p>");
+}
+let polling=false;
+async function pollScore(){
+  if (polling) return; polling=true;
+  try { await pollScoreInner(); } finally { polling=false; }
+}
+async function pollScoreInner(){
+  const prof = profile();
+  if (rom) $("boardProfile").textContent = prof
+    ? "Auto score: " + prof.label + ". Updates under your username while you play."
+    : "This game has no known memory profile — honest manual/host-verified scores below.";
+  if (!prof || !started) return;
+  const r = await ramReader();
+  if (!r){ $("liveScore").textContent = "Reading game memory… (first read can take a few seconds)"; return; }
+  const out = prof.read(r);
+  if (!out){ $("liveScore").textContent = "In game, score not readable yet (menus / wrong region ROM?)."; return; }
+  $("liveScore").innerHTML = "Live: <b>" + out.detail + "</b> · score <b>" + out.score + "</b>";
+  const now = Date.now();
+  if ($("autoSubmit").checked && me && out.score > 0 && out.score !== lastAuto.score && now - lastAuto.at > 10000){
+    lastAuto = {score:out.score, at:now};
+    submitScore(out.score, "auto", out.detail);
+  }
+}
+setInterval(pollScore, 20000);
+$("manualBtn").onclick = () => {
+  const v = parseInt($("manualScore").value, 10);
+  if (!rom){ setMsg($("boardMsg"), "Load a ROM first so the score lands on the right board.", "err"); return; }
+  if (!Number.isFinite(v) || v < 0){ setMsg($("boardMsg"), "Enter a score number.", "err"); return; }
+  submitScore(v, "manual", "host-verified in room " + room);
+};
+$("boardRefresh").onclick = renderBoard;
+
+
+/* ---------- game library: admin installs, users select ---------- */
+const LOCAL_LIBRARY = [{id:"test-rom", title:"Mupen64Plus Test ROM", name:"m64p_test_rom.v64",
+  licence:"GPL-2.0 / CC-BY-SA-3.0", size:null, url:"test-rom/m64p_test_rom.v64", builtin:true}];
+let library = LOCAL_LIBRARY.slice(), selectedRomId = null, libraryShared = false; window.__hq64LibraryReady = true;
+const esc = t => String(t||"").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+function isAdmin(){ return !!(me && me.role === "admin"); }
+async function fetchLibrary(){
+  try {
+    const r = await fetch(API + "/api/hyperqc64/roms");
+    if (r.ok){ const d = await r.json();
+      if (d && d.ok && Array.isArray(d.roms)){ library = LOCAL_LIBRARY.concat(d.roms); libraryShared = true; } }
+  } catch(e){}
+  renderLibrary();
+}
+function renderLibrary(){
+  const box = $("romList"); if (!box || !window.__hq64LibraryReady) return;
+  box.innerHTML = library.map(g =>
+    '<div class="romitem' + (g.id===selectedRomId ? ' sel' : '') + '"><div class="cart">64</div>' +
+    '<div class="meta"><b>' + esc(g.title) + '</b><span>' + esc(g.licence||"") +
+    (g.size ? ' · ' + (g.size/1048576).toFixed(1) + ' MB' : '') +
+    (g.installedBy ? ' · installed by ' + esc(g.installedBy) : '') + '</span></div>' +
+    '<button class="btn2" data-play="' + g.id + '">' + (g.id===selectedRomId ? 'Selected' : 'Select') + '</button></div>'
+  ).join("") || '<p class="kv">Library is empty — an admin installs the first game.</p>';
+  box.querySelectorAll("[data-play]").forEach(b => b.onclick = () => selectLibraryRom(b.dataset.play));
+  $("adminInstall").classList.toggle("hidden", !isAdmin());
+  $("adminOnlyNote").classList.toggle("hidden", isAdmin());
+  if (!libraryShared)
+    setMsg($("libraryMsg"), "Showing built-in free games. Admin-installed library goes live with the next server deploy.", "info");
+}
+async function selectLibraryRom(id){
+  const g = library.find(x => x.id === id); if (!g) return;
+  selectedRomId = id; renderLibrary();
+  setMsg($("libraryMsg"), "Loading " + g.title + "…", "info");
+  try {
+    const url = g.url || (API + "/api/hyperqc64/roms/" + encodeURIComponent(g.id) + "/download");
+    const r = await fetch(url, g.url ? {} : {headers:{Authorization:"Bearer " + (me && me.token || "")}});
+    if (!r.ok) throw new Error("download " + r.status);
+    const buf = await r.arrayBuffer();
+    await setRom(g.name || (g.title + ".z64"), buf, URL.createObjectURL(new Blob([buf])));
+    setMsg($("libraryMsg"), g.title + " selected — press Start game (step 2).", "ok");
+  } catch(e){ setMsg($("libraryMsg"), "Could not load that game: " + e.message, "err"); }
+}
+$("adminInstallBtn").onclick = async () => {
+  if (!isAdmin()){ setMsg($("adminMsg"), "Admin only.", "err"); return; }
+  const file = $("adminRomFile").files[0];
+  if (!file || !/\.(z64|v64|n64)$/i.test(file.name)){ setMsg($("adminMsg"), "Pick a .z64 / .v64 / .n64 file.", "err"); return; }
+  if (!$("adminRomRights").checked){ setMsg($("adminMsg"), "Confirm distribution rights first — no copyrighted ROMs.", "err"); return; }
+  $("adminInstallBtn").disabled = true;
+  setMsg($("adminMsg"), "Installing " + file.name + "…", "info");
+  try {
+    const buf = await file.arrayBuffer();
+    const fd = new FormData();
+    fd.append("rom", new Blob([buf]), file.name);
+    fd.append("title", romTitle(buf) || file.name);
+    fd.append("licence", $("adminRomLicence").value);
+    fd.append("rights", "confirmed");
+    const r = await fetch(API + "/api/hyperqc64/roms", {method:"POST",
+      headers:{Authorization:"Bearer " + me.token}, body:fd});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error === "forbidden" ? "Server says admin only." :
+      d.error === "not_deployed" || r.status === 404 ? "Library API not deployed yet — install goes live with the next server deploy." :
+      ("Install failed: " + (d.error || r.status)));
+    setMsg($("adminMsg"), "Installed. Players can now select it from the list.", "ok");
+    fetchLibrary();
+  } catch(e){ setMsg($("adminMsg"), e.message, "err"); }
+  $("adminInstallBtn").disabled = false;
+};
+fetchLibrary();
+
+renderAccount(); renderBoard();
+if (params.get("demo") === "test") loadTestRom().then(startGame);
+</script>
+</body>
+</html>

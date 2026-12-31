@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="assets/icon.png">
 <title>MuseModHx — AI Apps · One Pass $16.99/mo</title><meta name="description" content="MuseModHx AI apps store: TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge. One Pass covering all 7 AI apps, $16.99 USD/month, 7-day trial.">
-<!-- Static-site protection layer. TODO at deploy: add the license Worker origin to connect-src below (LICENSE_API is '' until then), or checkout/portal fetches will be blocked by CSP. frame-ancestors/X-Frame-Options, HSTS and a real CSP header cannot be set from a meta tag or GitHub Pages - they need Cloudflare (or another header-setting host) in front. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://coreclips.xyz; form-action 'self' https://*.lemonsqueezy.com; base-uri 'self'; object-src 'none'">
+<!-- Static-site protection layer. TODO at deploy: add the MuseModHx Accounts Space origin to connect-src below (MHX_ACCOUNTS.apiBase is '' until then), or register/login fetches will be blocked by CSP. frame-ancestors/X-Frame-Options, HSTS and a real CSP header cannot be set from a meta tag or GitHub Pages - they need Cloudflare (or another header-setting host) in front. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://coreclips.xyz https://muse.ai; form-action 'self' https://*.lemonsqueezy.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
@@ -112,6 +112,10 @@ button[disabled]{opacity:.55;cursor:not-allowed}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.links.open{display:flex;position:absolute;top:68px;left:0;right:0;background:#0F1623;flex-direction:column;padding:20px}.burger{display:block}.split{grid-template-columns:1fr}}
 @media(max-width:600px){.nav{gap:8px}.logo{gap:6px;font-size:17px;white-space:nowrap}.logo img{width:34px;height:34px}.actions{gap:5px}.cartbtn{padding:8px 10px}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.search{margin-left:0;width:100%}.signin{padding:8px 11px;white-space:nowrap}.signin-full{display:none}.signin-short{display:inline}.iconbtn{display:none}.hero{padding:52px 0 36px}.wrap{padding:0 16px}h2{font-size:30px}.split{padding:22px}}
+.auth-tabs{display:flex;gap:8px;margin:16px 0 4px}.auth-tabs .tab{flex:1;text-align:center}
+.st-none,.st-pending{background:rgba(148,163,184,.16);color:#CBD5E1}
+.pass-cta{margin-top:14px}.pass-cta .btn{display:inline-block}
+input{font-size:16px}
 </style></head><body>
 <div class="glow g1"></div><div class="glow g2"></div>
 <nav><div class="wrap nav">
@@ -193,21 +197,34 @@ button[disabled]{opacity:.55;cursor:not-allowed}
 
 
 <section id="portal" hidden><h2>Member portal</h2>
-<p class="muted">Log in with the email and license key from your purchase to see your subscription, download your 7 Pass apps, manage auto-renew, and request fixes, features or new apps.</p>
+<p class="muted">Register or log in with your email and password to see your Pass, your owned apps, and request fixes, features or new apps.</p>
 <div class="preview-banner" id="portalPreviewBanner" hidden>PREVIEW — sample data only. The member portal opens at launch; nothing here is a real account.</div>
 <div class="portal-card" id="portalLogin" style="max-width:520px;margin-top:20px">
-<h3 style="font-size:22px">Member login</h3>
+<h3 style="font-size:22px">Member account</h3>
+<div class="auth-tabs" role="tablist" aria-label="Login or register">
+<button type="button" class="tab on" id="authTabLogin" onclick="authTab('login')">Log in</button>
+<button type="button" class="tab" id="authTabRegister" onclick="authTab('register')">Register</button></div>
+<div id="authLoginForm">
 <label>Email</label><input id="portalEmail" type="email" placeholder="you@example.com" autocomplete="email">
-<label>License key</label><input id="portalKey" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px">
-<div class="err" id="portalErr"></div>
+<label>Password</label><input id="portalPassword" type="password" placeholder="Your password" autocomplete="current-password">
+</div>
+<div id="authRegisterForm" hidden>
+<label>Name</label><input id="regName" type="text" placeholder="Your name" autocomplete="name">
+<label>Email</label><input id="regEmail" type="email" placeholder="you@example.com" autocomplete="email">
+<label>Password</label><input id="regPassword" type="password" placeholder="8+ characters" autocomplete="new-password">
+<label>Confirm password</label><input id="regPassword2" type="password" placeholder="Same password again" autocomplete="new-password">
+<p class="note" style="margin:8px 0 0">Use 8 or more characters. One account for the whole MuseModHx store.</p>
+</div>
+<div class="err" id="portalErr" role="alert"></div>
 <button class="btn primary" id="portalLoginBtn" style="width:100%" onclick="portalLogin()">Log in</button>
+<button class="btn primary" id="portalRegisterBtn" style="width:100%" onclick="portalRegister()" hidden>Create account</button>
 <button class="btn" style="width:100%;margin-top:10px" onclick="portalPreview()">Preview portal (sample data)</button>
-<p class="note" style="margin:12px 0 0">Your key is never stored. Only a session token is kept, in sessionStorage, and cleared on logout.</p>
+<p class="note" style="margin:12px 0 0">Your password is never stored on this page. Only a session token is kept, in sessionStorage, and cleared on logout.</p>
 </div>
 <div id="portalDash" hidden>
 <div class="portal-grid">
-<div class="portal-card"><div class="top"><h3 style="font-size:22px">Your subscription</h3><span class="statuspill" id="subStatus"></span></div>
-<div id="subKv"></div>
+<div class="portal-card"><div class="top"><h3 style="font-size:22px">Your account &amp; Pass</h3><span class="statuspill" id="subStatus"></span></div>
+<div id="subKv"></div><div id="subCta" class="pass-cta"></div><div id="subOrders"></div>
 <p class="note" id="subMethodNote"></p>
 <div id="subConfirm"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -215,11 +232,11 @@ button[disabled]{opacity:.55;cursor:not-allowed}
 <button class="btn" id="subCancelBtn" onclick="portalCancelAsk()">Cancel subscription</button>
 <button class="btn" onclick="portalLogout()">Log out</button></div>
 <p class="note" id="subMsg"></p></div>
-<div class="portal-card"><h3 style="font-size:22px">Included apps & devices</h3>
+<div class="portal-card"><h3 style="font-size:22px">Your apps &amp; devices</h3>
 <div class="included" id="subApps"></div>
 <h3 style="margin:18px 0 4px">Devices <span class="ver" id="subDeviceCount"></span></h3>
 <div id="subDevices"></div>
-<p class="note">Max 2 devices per key. Deactivate one to free a slot for a new device.</p></div>
+<p class="note" id="subDeviceNote">Device limit applies across your Pass apps.</p></div>
 </div>
 <div class="portal-card" id="portalDownloads" style="margin-top:20px"><h3 style="font-size:22px">Downloads</h3>
 <p class="note" style="margin:6px 0 4px">Your Pass apps, latest verified builds. Downloads are served by the license server after it checks your subscription — there are no public download links.</p>
@@ -339,7 +356,18 @@ function updateCart(){document.getElementById('cartCount').textContent=cart.leng
  document.getElementById('cartEmpty').style.display=cart.length?'none':'block';
  document.getElementById('total').textContent=cart.length?('Total: '+fmt(items.reduce((s,a)=>s+a.price,0))+' USD'+(items.some(a=>a.sub)?' · '+PRICING.trialDays+'-day trial first':'')):'';}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open)}
-const LICENSE_API=''; // set to Worker URL after deploy approval — ALSO add that origin to connect-src in the CSP meta in <head>, or fetches are blocked
+/* ---- MuseModHx Accounts (Space) config ----
+   Fill BOTH values from the MuseModHx Accounts Space Admin > API tab:
+   apiBase = the published Space /actions URL (paste exactly as shown
+   there), publishableKey = the publishable key from the same tab, scoped
+   register+login for coreclips.xyz. ALSO add the Space origin (scheme+host
+   of apiBase) to connect-src in the CSP meta in <head>, or the browser
+   blocks register/login fetches. The publishable key is public by design
+   and travels in the JSON body as apiKey (Space action contract);
+   NEVER put the secret key in this page. Empty values = accounts not live
+   yet: the portal shows an honest "opening soon" message, no fake signup. */
+const MHX_ACCOUNTS={apiBase:'https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE/actions',publishableKey:'mhx_pk_dfef0241fb45a91adf1dcf3b3e015fa5a95292e229d0719f',paths:{register:'/apiregister',login:'/apilogin',me:'/apifetchuser',logout:'/apilogout'}};
+const LICENSE_API=''; // legacy checkout/downloads Worker: NOT the Accounts Space. Old endpoints are never fired at the Space; checkout/downloads stay gated preview until separately wired.
 let payMethod='lemon';
 function setPay(m){payMethod=m;document.getElementById('payLemon').classList.toggle('on',m==='lemon');document.getElementById('payEtransfer').classList.toggle('on',m==='etransfer');document.getElementById('payBox').innerHTML='';document.getElementById('checkoutMsg').textContent='';}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -384,127 +412,214 @@ document.getElementById('buildForm').addEventListener('submit',e=>{e.preventDefa
  document.getElementById('emailErr').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'':'Enter a valid email.';
  if(idea.length>=10&&budget&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('formOk').textContent='Request received ✓ We reply to '+email+' with scope + timeline.';e.target.reset();buildFormStart=Date.now();}});
 updateCart();
-/* ---- Member portal ---- */
-let portalPreviewMode=false,portalSub=null,reqCategory='fix',reqFormStart=Date.now();
+/* ---- Member portal: email+password accounts via MuseModHx Accounts Space ---- */
+let portalPreviewMode=false,portalMe=null,reqCategory='fix',reqFormStart=Date.now(),authMode='login';
 const APP_NAMES={'teammuse':'TeamMuseGpt','bolt-android':'Bolt AI Android','bolt-windows':'Bolt AI Windows','boltlm':'BoltLM','boltai-router':'BoltAi Router','muse-bridge':'Muse Bridge','muse-skill-forge':'Muse Skill Forge','general':'General'};
+function accountsLive(){return !!(MHX_ACCOUNTS.apiBase&&MHX_ACCOUNTS.publishableKey)}
+function authTab(mode){authMode=mode;
+ document.getElementById('authTabLogin').classList.toggle('on',mode==='login');
+ document.getElementById('authTabRegister').classList.toggle('on',mode==='register');
+ document.getElementById('authLoginForm').hidden=mode!=='login';
+ document.getElementById('authRegisterForm').hidden=mode!=='register';
+ document.getElementById('portalLoginBtn').hidden=mode!=='login';
+ document.getElementById('portalRegisterBtn').hidden=mode!=='register';
+ document.getElementById('portalErr').textContent='';}
 function openPortal(){const el=document.getElementById('portal');el.hidden=false;el.scrollIntoView({behavior:'smooth'});
  const tok=sessionStorage.getItem('mhx_portal_token');
- if(tok&&LICENSE_API&&!portalSub)portalFetchMe();}
-function fmtDate(ms){return ms?new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'—'}
-document.getElementById('portalKey').addEventListener('input',e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.replace(/(.{4})(?=.)/g,'$1-')});
+ if(tok&&accountsLive()&&!portalMe)portalFetchMe();}
+function fmtDate(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}
+const AUTH_ERRORS={invalid_credentials:'Email or password not recognized. Check both and try again.',
+ email_taken:'An account with this email already exists — log in instead.',
+ rate_limited:'Too many attempts — wait a few minutes and try again.',
+ invalid_api_key:'Accounts are not connected yet — registration and login will open once the store finishes connecting. Nothing was created.',
+ invalid_session:'Session expired — log in again.',
+ network:'Network error — check your connection and try again.',
+ accounts_not_live:'Accounts opening soon — registration and login are not live yet. Use the preview below to see the portal.'};
+/* Space action contract: apiKey (publishable) travels in the JSON body on
+   every call; the member sessionToken also travels in the body for
+   fetch-user/logout. No auth headers — fewer CORS preflight headers. */
+async function apiFetch(pathKey,opts){
+ if(!accountsLive()){const e=new Error(AUTH_ERRORS.accounts_not_live);e.code='accounts_not_live';throw e}
+ const o=opts||{},body=Object.assign({},o.body||{},{apiKey:MHX_ACCOUNTS.publishableKey});
+ const tok=sessionStorage.getItem('mhx_portal_token');
+ if(tok&&o.auth!==false)body.sessionToken=tok;
+ const ctrl=('AbortController' in window)?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+ let r;
+ try{r=await fetch(MHX_ACCOUNTS.apiBase.replace(/\/+$/,'')+MHX_ACCOUNTS.paths[pathKey],
+   {method:o.method||'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined});}
+ catch(e){const err=new Error(AUTH_ERRORS.network);err.code='network';throw err}
+ finally{if(timer)clearTimeout(timer)}
+ const j=await r.json().catch(()=>({}));
+ const code=(typeof j.error==='string'?j.error:(j.error&&j.error.code))||j.code||null;
+ if(!r.ok||j.ok===false||code){const c=code||(r.status===429?'rate_limited':r.status===401?'invalid_credentials':'network');
+  if(c==='invalid_api_key')console.error('[MuseModHx Accounts] invalid_api_key: publishable key rejected by the Space — check MHX_ACCOUNTS.publishableKey / Admin > API tab (revoked or wrong key).');
+  const err=new Error(AUTH_ERRORS[c]||j.message||'Something went wrong — try again.');
+  err.code=c;err.status=r.status;throw err}
+ return j;}
+/* Tolerate payload nesting: {user,pass,...}, {data:{...}}, {result:{...}},
+   or flat fields. Always returns the canonical dashboard shape. */
+function normalizeMe(j){
+ let m=(j&&typeof j==='object')?j:{};
+ if(m.data&&typeof m.data==='object')m=Object.assign({},m,m.data);
+ if(m.result&&typeof m.result==='object')m=Object.assign({},m,m.result);
+ const user=m.user||{id:m.id||m.userId||null,name:m.name||null,email:m.email||null,role:m.role||'member'};
+ let pass=m.pass||m.subscription||null;
+ if(!pass&&(m.passStatus||m.pass_status))pass={status:m.passStatus||m.pass_status,interval:m.interval||null,
+  periodEnd:m.periodEnd||m.period_end||m.currentPeriodEnd||m.current_period_end||null,
+  autoRenew:!!(m.autoRenew??m.auto_renew)};
+ if(pass&&pass.periodEnd===undefined)pass=Object.assign({},pass,{periodEnd:pass.period_end||pass.currentPeriodEnd||pass.current_period_end||null});
+ let ents=m.entitlements||m.apps||[];
+ if(!Array.isArray(ents))ents=[];
+ ents=ents.map(e=>typeof e==='string'?{appId:e,name:APP_NAMES[e]||e,status:'active'}
+  :{appId:e.appId||e.app_id||e.id||null,name:e.name||APP_NAMES[e.appId||e.app_id||e.id]||null,
+    status:e.status||'active',expiresAt:e.expiresAt||e.expires_at||null});
+ let lic=m.license||null;
+ if(!lic&&(m.licenseMasked||m.license_masked))lic={masked:m.licenseMasked||m.license_masked,status:m.licenseStatus||m.license_status||''};
+ return {user,pass,entitlements:ents,
+  orders:Array.isArray(m.orders)?m.orders:[],license:lic,
+  devices:Array.isArray(m.devices)?m.devices:[],
+  maxDevices:m.maxDevices||m.max_devices||m.deviceLimit||2,
+  sessionToken:m.sessionToken||m.token||null};}
+function authBusy(btn,busy,label){btn.disabled=busy;btn.textContent=busy?'Please wait…':label}
+async function finishAuth(j,err){
+ const m=normalizeMe(j),token=m.sessionToken;
+ if(!token){err.textContent='Account service returned no session — try logging in.';return}
+ sessionStorage.setItem('mhx_portal_token',token);portalPreviewMode=false;
+ /* Prefer a real fetch-user round-trip; fall back to the auth payload. */
+ const ok=await portalFetchMe();
+ if(!ok&&(m.user.name||m.user.email)){portalMe=m;renderPortal()}
+ err.textContent='';}
+async function portalRegister(){const err=document.getElementById('portalErr'),btn=document.getElementById('portalRegisterBtn');
+ const name=document.getElementById('regName').value.trim(),
+ email=document.getElementById('regEmail').value.trim(),
+ pw=document.getElementById('regPassword').value,pw2=document.getElementById('regPassword2').value;
+ if(name.length<2){err.textContent='Enter your name.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter a valid email.';return}
+ if(pw.length<8){err.textContent='Password needs 8 or more characters.';return}
+ if(pw!==pw2){err.textContent='Passwords do not match.';return}
+ if(!accountsLive()){err.textContent=AUTH_ERRORS.accounts_not_live;return}
+ err.textContent='Creating your account…';authBusy(btn,true,'Create account');
+ try{const j=await apiFetch('register',{method:'POST',auth:false,body:{name,email,password:pw}});
+  document.getElementById('regPassword').value='';document.getElementById('regPassword2').value='';
+  await finishAuth(j,err);}
+ catch(e){err.textContent=e.message}
+ finally{authBusy(btn,false,'Create account')}}
 async function portalLogin(){if(Date.now()<backoff.loginUntil)return;
- const email=document.getElementById('portalEmail').value.trim(),key=document.getElementById('portalKey').value.trim(),err=document.getElementById('portalErr');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter the email you bought with.';return}
- if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)){err.textContent='Key format is XXXX-XXXX-XXXX.';return}
- if(!LICENSE_API){err.textContent='Member portal opens at launch — login is not live yet. Use the preview below to see it.';loginFailed();return}
- err.textContent='Logging in…';
- try{const r=await fetch(LICENSE_API+'/api/portal/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,key})});
- const j=await r.json();
- if(!r.ok){err.textContent=j.error==='rate_limited'?'Too many attempts — wait a few minutes and try again.':'Email or key not recognized. Check both and try again.';loginFailed();return}
- sessionStorage.setItem('mhx_portal_token',j.token);portalPreviewMode=false;portalSub=j.subscription;err.textContent='';renderPortal();portalFetchTickets();}
- catch(e){err.textContent='Network error — try again.';loginFailed()}}
+ const err=document.getElementById('portalErr'),btn=document.getElementById('portalLoginBtn');
+ const email=document.getElementById('portalEmail').value.trim(),pw=document.getElementById('portalPassword').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Enter a valid email.';return}
+ if(!pw){err.textContent='Enter your password.';return}
+ if(!accountsLive()){err.textContent=AUTH_ERRORS.accounts_not_live;return}
+ err.textContent='Logging in…';authBusy(btn,true,'Log in');
+ try{const j=await apiFetch('login',{method:'POST',auth:false,body:{email,password:pw}});
+  document.getElementById('portalPassword').value='';
+  backoff.loginFails=0;await finishAuth(j,err);}
+ catch(e){err.textContent=e.message;if(e.code==='invalid_credentials'||e.code==='rate_limited')loginFailed()}
+ finally{if(Date.now()>=backoff.loginUntil)authBusy(btn,false,'Log in')}}
 function loginFailed(){backoff.loginFails++;if(backoff.loginFails>=2){backoff.loginUntil=Date.now()+Math.min(60000,2000*2**(backoff.loginFails-2));cooldown(document.getElementById('portalLoginBtn'),backoff.loginUntil,'Log in')}}
-async function portalFetchMe(){try{const r=await fetch(LICENSE_API+'/api/portal/me',{headers:{Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')}});
- if(!r.ok){sessionStorage.removeItem('mhx_portal_token');return}
- const j=await r.json();portalSub=j.subscription;renderPortal();portalFetchTickets();}catch(e){}}
+async function portalFetchMe(){
+ try{const j=await apiFetch('me',{method:'POST',body:{}});portalPreviewMode=false;portalMe=normalizeMe(j);renderPortal();return true}
+ catch(e){if(e.code==='invalid_session'||e.status===401||e.code==='invalid_credentials'){sessionStorage.removeItem('mhx_portal_token');portalMe=null;
+   document.getElementById('portalDash').hidden=true;document.getElementById('portalLogin').hidden=false;
+   document.getElementById('portalErr').textContent=AUTH_ERRORS.invalid_session}
+  else if(e.code==='invalid_api_key'){portalMe=null;
+   document.getElementById('portalDash').hidden=true;document.getElementById('portalLogin').hidden=false;
+   document.getElementById('portalErr').textContent=AUTH_ERRORS.invalid_api_key}
+  return false}}
+['portalPassword','portalEmail'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')portalLogin()}));
+['regName','regEmail','regPassword','regPassword2'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')portalRegister()}));
 function portalPreview(){portalPreviewMode=true;const now=Date.now();
- portalSub={plan:'pass',price_usd:PRICING.passMonthly,interval:'monthly',status:'active',current_period_end:now+21*864e5,next_renewal:now+21*864e5,auto_renew:true,method:'lemon',apps:['teammuse','muse-bridge','muse-skill-forge','bolt-android','bolt-windows','boltlm','boltai-router'],devices:[{device_id:'sample-phone-01',created_at:now-9*864e5},{device_id:'sample-pc-02',created_at:now-3*864e5}],max_devices:2,email:'sample@example.com',key_hint:'XXXX-XXXX-SAMP'};
+ portalMe={user:{id:'sample',name:'Sample Member',email:'sample@example.com',role:'member'},
+  pass:{status:'active',interval:'monthly',periodEnd:now+21*864e5,autoRenew:true},
+  entitlements:Object.keys(APP_NAMES).filter(id=>id!=='general').map(id=>({appId:id,name:APP_NAMES[id],status:'active',expiresAt:now+21*864e5})),
+  orders:[{id:'MHX-SAMPLE',label:'MuseModHx Pass — monthly',status:'paid',totalUsd:PRICING.passMonthly,createdAt:now-9*864e5}],
+  license:{masked:'XXXX-XXXX-SAMP',status:'active'},
+  devices:[{id:'sample-phone-01',name:'Sample phone',createdAt:now-9*864e5},{id:'sample-pc-02',name:'Sample PC',createdAt:now-3*864e5}],maxDevices:2};
  renderPortal();renderTickets([{id:'PREVIEW-1',category:'bug',app_id:'teammuse',title:'Sample bug report',status:'open'},{id:'PREVIEW-2',category:'feature',app_id:'boltlm',title:'Sample feature request',status:'in progress'}]);}
-function renderPortal(){const s=portalSub;if(!s)return;
+function renderPortal(){if(!portalMe)return;const m=normalizeMe(portalMe);
+ const user=m.user||{},pass=m.pass||null,ents=Array.isArray(m.entitlements)?m.entitlements:[],
+ orders=Array.isArray(m.orders)?m.orders:[],lic=m.license||null,
+ devices=Array.isArray(m.devices)?m.devices:[],maxDevices=m.maxDevices||2;
  document.getElementById('portalLogin').hidden=true;document.getElementById('portalDash').hidden=false;
  document.getElementById('portalPreviewBanner').hidden=!portalPreviewMode;
- const st=document.getElementById('subStatus');st.textContent=s.status.replace('_',' ').toUpperCase();st.className='statuspill st-'+s.status;
+ const hasPass=!!(pass&&pass.status&&pass.status!=='none');
+ const st=document.getElementById('subStatus');
+ st.textContent=hasPass?String(pass.status).replace(/_/g,' ').toUpperCase():'NO PASS YET';
+ st.className='statuspill st-'+(hasPass?pass.status:'none');
  document.getElementById('subKv').innerHTML=
- `<div class="kv"><span>Plan</span><b>MuseModHx Pass — $${s.price_usd} USD/${s.interval==='yearly'?'year':'month'}</b></div>
-  <div class="kv"><span>Account</span><b>${esc(s.email||'')} · key ${esc(s.key_hint||'')}</b></div>
-  <div class="kv"><span>${s.status==='cancelled'?'Access until':'Current period ends'}</span><b>${fmtDate(s.current_period_end)}</b></div>
-  <div class="kv"><span>Next renewal</span><b>${s.auto_renew&&s.next_renewal?fmtDate(s.next_renewal):'None — auto-renew off'}</b></div>
-  <div class="kv"><span>Auto-renew</span><b>${s.auto_renew?'ON':'OFF'}</b></div>
-  <div class="kv"><span>Payment</span><b>${s.method==='lemon'?'Lemon Squeezy (automated)':s.method==='etransfer'?'Interac e-Transfer (manual)':'Manual'}</b></div>`;
- document.getElementById('subMethodNote').textContent=s.method==='lemon'
-  ?'Lemon Squeezy bills automatically each period. Cancelling stops future billing; access runs to the period end.'
-  :'e-Transfer is manual monthly: renewing means a new e-Transfer reference each month, and cancelling is simply not sending the next one. Access runs to the period end either way.';
- document.getElementById('subResumeBtn').style.display=s.auto_renew?'none':'';
- document.getElementById('subCancelBtn').style.display=s.auto_renew?'':'none';
- document.getElementById('subApps').innerHTML=(s.apps||[]).map(id=>`<span>${esc(APP_NAMES[id]||id)}</span>`).join('');
- document.getElementById('subDeviceCount').textContent='('+(s.devices||[]).length+' / '+(s.max_devices||2)+')';
- document.getElementById('subDevices').innerHTML=(s.devices||[]).length?(s.devices||[]).map(d=>
-  `<div class="kv"><span>${esc(d.device_id)}<br><small>since ${fmtDate(d.created_at)}</small></span><button class="view" onclick="portalDeactivate('${esc(d.device_id)}')">Deactivate</button></div>`).join('')
+ `<div class="kv"><span>Account</span><b>${esc(user.name||'Member')}</b></div>
+  <div class="kv"><span>Email</span><b>${esc(user.email||'—')}</b></div>
+  ${hasPass?`<div class="kv"><span>Plan</span><b>MuseModHx Pass${pass.interval?' — '+esc(pass.interval):''}</b></div>
+  <div class="kv"><span>Current period ends</span><b>${fmtDate(pass.periodEnd)}</b></div>
+  <div class="kv"><span>Auto-renew</span><b>${pass.autoRenew?'ON':'OFF'}</b></div>`
+  :`<div class="kv"><span>Pass</span><b>No Pass yet</b></div>`}
+  ${lic?`<div class="kv"><span>License</span><b>${esc(lic.masked||'—')} · ${esc(lic.status||'')}</b></div>`:''}`;
+ document.getElementById('subCta').innerHTML=hasPass?''
+  :`<a class="btn primary" href="#pricing">Get the Pass — $${PRICING.passMonthly}/mo</a>
+    <p class="note" style="margin:10px 0 0">Your account is ready. The Pass unlocks all 7 AI apps, with a ${PRICING.trialDays}-day free trial.</p>`;
+ document.getElementById('subOrders').innerHTML=orders.length
+  ?'<h3 style="margin:18px 0 4px">Orders</h3>'+orders.map(o=>
+   `<div class="kv"><span>${esc(o.label||o.id||'Order')}<br><small>${fmtDate(o.createdAt)}</small></span><b>${esc(o.status||'')}${o.totalUsd!=null?' · $'+esc(o.totalUsd)+' USD':''}</b></div>`).join('')
+  :'';
+ document.getElementById('subMethodNote').textContent=hasPass
+  ?'Pass apps work while your subscription is active; expired = locked until you renew.'
+  :'';
+ /* Cancel/resume are not part of the accounts API contract yet: gated, honest. */
+ document.getElementById('subResumeBtn').style.display='none';
+ document.getElementById('subCancelBtn').style.display=hasPass?'':'none';
+ const activeEnts=ents.filter(e=>!e.status||e.status==='active'||e.status==='trial');
+ document.getElementById('subApps').innerHTML=activeEnts.length
+  ?activeEnts.map(e=>`<span>${esc(e.name||APP_NAMES[e.appId]||e.appId||'App')}</span>`).join('')
+  :'<p class="note">No apps on this account yet. Get the Pass to unlock all 7 AI apps.</p>';
+ document.getElementById('subDeviceCount').textContent='('+devices.length+' / '+maxDevices+')';
+ document.getElementById('subDevices').innerHTML=devices.length?devices.map(d=>
+  `<div class="kv"><span>${esc(d.name||d.id||d.device_id||'Device')}<br><small>since ${fmtDate(d.createdAt||d.created_at)}</small></span></div>`).join('')
   :'<p class="note">No devices activated yet.</p>';
+ document.getElementById('subDeviceNote').textContent='Max '+maxDevices+' devices across your Pass apps.';
  reqFormStart=Date.now();
- const dlApps=(s.apps||[]).map(id=>APPS.find(a=>a.id===id)).filter(Boolean);
+ const dlApps=activeEnts.map(e=>APPS.find(a=>a.id===e.appId)).filter(Boolean);
  document.getElementById('dlList').innerHTML=dlApps.length?dlApps.map(a=>
   `<div class="dl-row"><div class="dl-meta"><b>${esc(a.name)}</b> <span class="ver">${esc(a.ver)}</span>${a.zip?`<br><small class="muted">${esc(a.zip)} · ${esc(a.size||'')}</small>`:''}<code title="${esc(a.sha||'')}">SHA-256 ${esc(a.sha||'')}</code></div>
    <div class="dl-actions"><button class="view" onclick="copyDlSha(this,'${a.id}')">Copy SHA</button><button class="btn primary" style="padding:10px 16px" onclick="portalDownload('${a.id}')">Download</button></div></div>`).join('')
-  :'<p class="note">No downloads on this plan yet.</p>';
- document.getElementById('dlMsg').textContent=(!LICENSE_API||portalPreviewMode)
-  ?'Downloads open after activation once the license server is deployed — no public links.':'';
+  :'<p class="note">No downloads on this account yet.</p>';
+ document.getElementById('dlMsg').textContent='Downloads open after activation once member download serving is wired — no public links.';
+ const be=document.getElementById('buyerEmail');
+ if(be&&user.email&&!portalPreviewMode)be.value=user.email;
 }
 async function copyDlSha(btn,id){const a=APPS.find(x=>x.id===id);try{await navigator.clipboard.writeText(a.sha);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}}
-/* Downloads are only ever served by the license Worker as a short-lived signed
-   URL after it checks the session + subscription. Never link a zip directly. */
-async function portalDownload(id){const msg=document.getElementById('dlMsg');
- const honest='Downloads open after activation once the license server is deployed — no public links.';
- if(portalPreviewMode||!LICENSE_API){msg.textContent=honest;return}
- msg.textContent='Preparing your download…';
- try{const r=await fetch(LICENSE_API+'/api/portal/download',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')},body:JSON.stringify({app_id:id})});
-  if(r.status===501){msg.textContent=honest;return}
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.url){msg.textContent=j.error==='subscription_inactive'?'Your subscription is not active — renew the Pass to download.':'Download unavailable right now — try again or contact support.';return}
-  msg.textContent='Download started — verify the SHA-256 above after it finishes.';
-  window.open(j.url,'_blank','noopener,noreferrer');}
- catch(e){msg.textContent='Network error — nothing was downloaded.'}}
-function previewNote(id){document.getElementById(id).textContent='Preview only — this opens at launch. No change was made.'}
-function portalCancelAsk(){if(portalPreviewMode)return previewNote('subMsg');
- document.getElementById('subConfirm').innerHTML=`<div class="paybox">Cancel auto-renew? You keep access until <b>${fmtDate(portalSub.current_period_end)}</b>, then the apps lock until you renew.
- <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn primary" onclick="portalCancel()">Yes, cancel</button><button class="btn" onclick="document.getElementById('subConfirm').innerHTML=''">Keep my Pass</button></div></div>`;}
-async function portalCancel(){if(!LICENSE_API)return previewNote('subMsg');
- try{const r=await fetch(LICENSE_API+'/api/portal/cancel',{method:'POST',headers:{Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')}});
- const j=await r.json();document.getElementById('subConfirm').innerHTML='';
- if(!r.ok){document.getElementById('subMsg').textContent='Could not cancel — try again or contact support.';return}
- portalSub.status=j.status;portalSub.auto_renew=false;portalSub.current_period_end=j.access_until||portalSub.current_period_end;portalSub.next_renewal=null;
- renderPortal();document.getElementById('subMsg').textContent=j.note||('Cancelled. Access until '+fmtDate(j.access_until)+'.');}
- catch(e){document.getElementById('subMsg').textContent='Network error — nothing was changed.'}}
-async function portalResume(){if(portalPreviewMode||!LICENSE_API)return previewNote('subMsg');
- try{const r=await fetch(LICENSE_API+'/api/portal/resume',{method:'POST',headers:{Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')}});
- const j=await r.json();
- if(r.status===409){document.getElementById('subMsg').textContent='Subscription expired — renew from the pricing section to turn auto-renew back on.';return}
- if(!r.ok){document.getElementById('subMsg').textContent='Could not resume — try again.';return}
- portalSub.status=j.status||portalSub.status;portalSub.auto_renew=true;renderPortal();
- document.getElementById('subMsg').textContent='Auto-renew is on.';}
- catch(e){document.getElementById('subMsg').textContent='Network error — nothing was changed.'}}
-async function portalDeactivate(id){if(portalPreviewMode||!LICENSE_API)return previewNote('subMsg');
- try{const r=await fetch(LICENSE_API+'/api/portal/devices/deactivate',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')},body:JSON.stringify({device_id:id})});
- const j=await r.json();if(!r.ok){document.getElementById('subMsg').textContent='Could not deactivate — try again.';return}
- portalSub.devices=j.devices;renderPortal();document.getElementById('subMsg').textContent='Device deactivated — slot freed.';}
- catch(e){document.getElementById('subMsg').textContent='Network error — nothing was changed.'}}
+/* Downloads/cancel/resume/tickets are NOT in the accounts API contract.
+   They stay honestly gated here; old LICENSE_API endpoints are never fired
+   at the Accounts Space and no success is ever faked. */
+function gatedNote(id,text){document.getElementById(id).textContent=text}
+async function portalDownload(id){gatedNote('dlMsg','Downloads open after activation once member download serving is wired — no public links. Nothing was downloaded.')}
+function previewNote(id){gatedNote(id,portalPreviewMode?'Preview only — sample data. No change was made.':'This opens at launch. No change was made.')}
+function portalCancelAsk(){previewNote('subMsg')}
+async function portalCancel(){previewNote('subMsg')}
+async function portalResume(){previewNote('subMsg')}
+async function portalDeactivate(id){previewNote('subMsg')}
 function reqTab(btn){reqCategory=btn.dataset.cat;document.querySelectorAll('#reqTabs .tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on')}
 async function portalTicket(){
  if(document.getElementById('reqHp').value||Date.now()-reqFormStart<2500){document.getElementById('reqMsg').textContent='Something went wrong — please try again.';return}
  const title=document.getElementById('reqTitle').value.trim(),desc=document.getElementById('reqDesc').value.trim(),
- link=document.getElementById('reqLink').value.trim(),app=document.getElementById('reqApp').value,err=document.getElementById('reqErr'),msg=document.getElementById('reqMsg');
+ link=document.getElementById('reqLink').value.trim(),err=document.getElementById('reqErr'),msg=document.getElementById('reqMsg');
  if(title.length<4){err.textContent='Give it a short title (4+ characters).';return}
  if(desc.length<10){err.textContent='Describe it a bit more (10+ characters).';return}
  if(link&&!/^https?:\/\//.test(link)){err.textContent='Link must start with http:// or https:// — or leave it empty.';return}
  err.textContent='';
- if(portalPreviewMode||!LICENSE_API){msg.textContent='Preview only — requests open at launch. Nothing was sent.';return}
- msg.textContent='Sending…';
- try{const r=await fetch(LICENSE_API+'/api/portal/tickets',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')},body:JSON.stringify({category:reqCategory,app_id:app,title,description:desc,link:link||undefined})});
- const j=await r.json();
- if(!r.ok){msg.textContent='Could not send — try again.';return}
- msg.textContent='Request received — ticket '+j.ticket.id+' ('+j.ticket.status+').';
- document.getElementById('reqTitle').value='';document.getElementById('reqDesc').value='';document.getElementById('reqLink').value='';
- portalFetchTickets();}
- catch(e){msg.textContent='Network error — nothing was sent.'}}
-async function portalFetchTickets(){if(!LICENSE_API||portalPreviewMode)return;
- try{const r=await fetch(LICENSE_API+'/api/portal/tickets',{headers:{Authorization:'Bearer '+sessionStorage.getItem('mhx_portal_token')}});
- if(!r.ok)return;const j=await r.json();renderTickets(j.tickets||[]);}catch(e){}}
+ msg.textContent=portalPreviewMode?'Preview only — sample data. Nothing was sent.':'Requests open at launch. Nothing was sent.';}
+async function portalFetchTickets(){/* tickets not in accounts contract yet */}
 function renderTickets(list){document.getElementById('myTickets').innerHTML=list.length?list.map(t=>
  `<div class="ticket"><b>${esc(t.title)}</b><br><small>${esc(t.id)} · ${esc(t.category)} · ${esc(APP_NAMES[t.app_id]||t.app_id||'General')} · status: ${esc(t.status)}</small></div>`).join('')
  :'<p class="note">No requests yet.</p>';}
-function portalLogout(){sessionStorage.removeItem('mhx_portal_token');portalSub=null;portalPreviewMode=false;
+async function portalLogout(){
+ if(accountsLive()&&sessionStorage.getItem('mhx_portal_token')&&!portalPreviewMode){
+  try{await apiFetch('logout',{method:'POST',body:{}})}catch(e){/* best effort */}}
+ sessionStorage.removeItem('mhx_portal_token');portalMe=null;portalPreviewMode=false;
  document.getElementById('portalDash').hidden=true;document.getElementById('portalLogin').hidden=false;
- document.getElementById('portalPreviewBanner').hidden=true;document.getElementById('portalKey').value='';}
+ document.getElementById('portalPreviewBanner').hidden=true;
+ ['portalPassword','regPassword','regPassword2'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('portalErr').textContent='';authTab('login');}
 /* Deep links: ?app=<id> opens that app's modal, ?portal=preview opens the
    portal preview, ?portal=downloads opens the preview at Downloads. */
 (function(){const q=new URLSearchParams(location.search);

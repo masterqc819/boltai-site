@@ -1,0 +1,37 @@
+name: hyperqc64-v13-20261231
+on:
+  push:
+    paths: [".github/workflows/hyperqc64-v13-20261231.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download + verify v13 pack (SHA-pinned)
+        run: |
+          curl -fL "https://muse.ai/files/1498128833390443/29542226328738206/icv34m4zs93ijtmm9feb396q/HyperQc-64-Web-V13-20261231.zip" -o /tmp/pack.zip
+          echo "da19cf22f59e3f8075c45237d8409fc35b9cf1f81e0e1c73ca04af12bcd9702e  /tmp/pack.zip" | sha256sum -c -
+          rm -rf /tmp/unpack && mkdir /tmp/unpack && unzip -q /tmp/pack.zip -d /tmp/unpack
+          test -f /tmp/unpack/hyperqc64/index.html
+          echo "6b11f6ec13d44e8f8b69179fa1a1eba6c72fe6a7f1b9db4cd404e7d02015967c  /tmp/unpack/hyperqc64/downloads/HyperQc-64-v2.2.0.apk" | sha256sum -c -
+          echo "5131313cd5163817e8ac293f5de9fc9c7d2a92e527a374fb6a8561eb3cd44bb8  /tmp/unpack/hyperqc64/games/hyperqc-party-64/HyperQc-Party-64-v1.3.0.z64" | sha256sum -c -
+          grep -q "hyperonline-mailbox.js" /tmp/unpack/hyperqc64/index.html
+          grep -q "EJS_defaultControls" /tmp/unpack/hyperqc64/index.html
+          grep -q '"mupen64plus-rsp-plugin":"cxd4"' /tmp/unpack/hyperqc64/index.html
+          grep -q '"mupen64plus-rdp-plugin":"angrylion"' /tmp/unpack/hyperqc64/index.html
+          grep -q "EJS_threads = false" /tmp/unpack/hyperqc64/index.html
+          ! grep -q "waits-lle" /tmp/unpack/hyperqc64/games/hyperqc-party-64/hyperqc.json
+          grep -q '"party": "1.3.0"' /tmp/unpack/hyperqc64/version.json
+      - name: Replace only hyperqc64/ and commit
+        run: |
+          rm -rf hyperqc64
+          cp -r /tmp/unpack/hyperqc64 hyperqc64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A hyperqc64
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "HyperQc-64: Party v1.3.0 (13 minigames) + HyperOnline mailbox fix + controls/touch"
+          git push

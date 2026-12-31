@@ -205,6 +205,36 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
 .gfxproof summary{cursor:pointer;color:var(--cyan);font-size:12.5px;font-weight:800}
 .gfxproof pre{background:#030711;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:10.5px;line-height:1.5;overflow:auto;max-height:260px;color:#a5f3fc;white-space:pre-wrap;word-break:break-word}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== v1.2 integration: loading, Party touch deck, HyperGFX lock ===== */
+#loadOverlay{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#04060cd9;text-align:center;padding:24px}
+#loadOverlay.show{display:flex}
+#loadOverlay .spin{width:52px;height:52px;border-radius:50%;border:5px solid #24365e;border-top-color:var(--cyan);animation:hqspin .9s linear infinite}
+@keyframes hqspin{to{transform:rotate(360deg)}}
+#loadOverlay b{font-size:18px}#loadOverlay span{color:var(--mut);font-size:14px;max-width:420px;line-height:1.5}
+.gfxlock{display:none;margin-top:10px;padding:11px 13px;border:1px solid #155e75;border-radius:12px;background:#082f3d;color:#a5f3fc;font-size:13.5px;line-height:1.55}
+.gfxlock.show{display:block}
+#hypergfxPanel.locked .presets button,#hypergfxPanel.locked select,#hypergfxPanel.locked .switchrow{opacity:.45}
+.ejs_virtualGamepad_button{min-width:48px;min-height:48px}
+body.party-mode .ejs_virtualGamepad_button.b_a{width:64px!important;height:64px!important;line-height:64px!important;font-size:30px}
+body.party-mode .ejs_virtualGamepad_button.b_b,body.party-mode .ejs_virtualGamepad_button.b_z,
+body.party-mode .ejs_virtualGamepad_button.b_r{width:56px!important;height:56px!important;line-height:56px!important}
+body.party-mode .nipple .back{background:#164e63!important;opacity:.85!important}
+body.party-mode .nipple .front{background:#22d3ee!important;opacity:.9!important}
+body.party-mode .ejs_virtualGamepad_button.b_start{width:64px!important;height:48px!important;line-height:48px!important;border-radius:24px!important;font-size:15px!important}
+@media(max-width:760px) and (orientation:portrait){
+ body.party-mode .stage{aspect-ratio:auto;height:calc((100vw - 22px)*.75 + 200px)}
+ body.party-mode #game{height:calc((100vw - 22px)*.75)}
+ body.party-mode .ejs_virtualGamepad_parent{bottom:-200px!important;height:200px;background:linear-gradient(180deg,#0a1120,#04060c);border-top:1px solid var(--line)}
+ body.party-mode .ejs_virtualGamepad_left,body.party-mode .ejs_virtualGamepad_right{bottom:18px!important}
+ body.party-mode .ejs_virtualGamepad_bottom{bottom:14px!important}
+ body.party-mode .placeholder{bottom:200px}
+ body.party-mode .ejs_virtualGamepad_parent{display:block!important}
+ body.party-mode #game{overflow:visible!important}
+}
+@media(pointer:coarse){
+ body.party-mode .ejs_virtualGamepad_parent{display:block!important}
+}
 </style>
 </head>
 <body>
@@ -220,6 +250,7 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
     <div class="stage">
       <div class="player-tag" id="playerTag">Player: <b id="playerTagName"></b></div>
       <div id="game"></div>
+      <div id="loadOverlay" role="status" aria-live="polite"><div class="spin"></div><b id="loadTitle">Loading game…</b><span id="loadSub">Downloading core + ROM, then compiling. First load can take 20-60s on a phone — keep this tab open.</span></div>
       <div class="placeholder" id="placeholder">
         <img class="hero-logo" src="assets/logo-transparent.png" alt="HyperQc-64 — Online N64 Emulator">
         <h1 class="sr">HyperQc-64</h1>
@@ -328,6 +359,7 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
         <span class="switch"><input type="checkbox" id="gfxOverclock"><i></i></span></label>
       <label class="switchrow"><span class="meta"><b data-i18n="manifestAuto">Auto-apply game manifest</b><span data-i18n="manifestAutoSub">hyperqc.json in the .zip, a sidecar file, or a built-in profile.</span></span>
         <span class="switch"><input type="checkbox" id="gfxManifestAuto"><i></i></span></label>
+      <div class="gfxlock" id="gfxLock">Party 64 locked profile: LLE cxd4 + angrylion, <b>320×240 actual</b> (native framebuffer), 4:3, Expansion Pak on. HyperGFX preset/resolution/RSP edits are ignored for Party — they apply to your other ROMs (HLE + GLideN64).</div>
       <div class="gfxwarn" id="gfxWarn"></div>
       <div style="height:10px"></div>
       <div class="row">
@@ -353,7 +385,7 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
       <div class="padstatus"><span class="dot" id="honDot"></span><span id="honStatus">Offline — load an online game or press Connect.</span></div>
       <div class="gfxgrid">
         <div><label data-hon-i18n="playerName">Player name (Hyper-Core)</label>
-          <input type="text" id="honName" readonly value="Guest"></div>
+          <input type="text" id="honName" maxlength="15" placeholder="Guest"></div>
         <div><label for="honRegion" data-hon-i18n="region">Region</label>
           <select id="honRegion">
             <option value="0">Auto</option><option value="1">NA-East</option><option value="2">NA-West</option>
@@ -424,12 +456,12 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
 
         <div class="panel" id="downloadsPanel">
       <h2><span class="step">DL</span> Downloads — Android + Party ROM</h2>
-      <p class="sub"><b>HyperQc-64 Android v2.1.0</b> — HyperGFX + HyperOnline, Party 64 playable on Android today (LLE core). <b>Uninstall v2.0.2 first</b> (its signing key was lost; v2.1.0 cannot install over it — app data from v2.0.2 will be removed). Future builds install over v2.1.0 normally.</p>
-      <p><a class="btn" href="downloads/HyperQc-64-v2.1.0.apk" download>Download HyperQc-64 v2.1.0 APK (31.5 MB)</a></p>
-      <p class="sub" style="margin-top:12px"><b>HyperQc Party 64 v1.1.0 ROM</b> — original homebrew, free to distribute. Also built into the Game library above (select it there). Party is <b>playable on web now</b>: select it in the Game library above and press Start (LLE core, cxd4 + angrylion — software RDP, so a strong device/browser helps). Also playable on Android (APK above).</p>
-      <p><a class="btn2" href="downloads/HyperQc-Party-64-v1.1.0.z64" download>Download Party 64 v1.1.0 ROM (1.3 MB)</a>
+      <p class="sub"><b>HyperQc-64 Android v2.2.0</b> — HyperGFX + HyperOnline mailbox fix, Party 64 v1.3.0 (13 minigames). <b>Installs over v2.1.0</b> (same signer). Coming from v2.0.2? <b>Uninstall v2.0.2 first</b> (its signing key was lost; app data from v2.0.2 will be removed).</p>
+      <p><a class="btn" href="downloads/HyperQc-64-v2.2.0.apk" download id="apkDl">Download HyperQc-64 v2.2.0 APK (30.1 MB)</a></p>
+      <p class="sub" style="margin-top:12px"><b>HyperQc Party 64 v1.3.0 ROM</b> — original homebrew, free to distribute. Also built into the Game library above (select it there). Party is <b>playable on web now</b>: select it in the Game library above and press Start (LLE core, cxd4 + angrylion — software RDP, so a strong device/browser helps). Also playable on Android (APK above).</p>
+      <p><a class="btn2" href="downloads/HyperQc-Party-64-v1.3.0.z64" download>Download Party 64 v1.3.0 ROM (2.0 MB)</a>
       <a class="btn2" href="games/hyperqc-party-64/hyperqc.json" download>HyperGFX/HyperOnline manifest</a></p>
-      <p class="kv">APK SHA-256 aecf663d…a4507 · ROM SHA-256 91bea81b…9f1 · HyperOnline directory: production /api/hyperonline</p>
+      <p class="kv">APK SHA-256 6b11f6ec13d44e8f8b69179fa1a1eba6c72fe6a7f1b9db4cd404e7d02015967c · ROM SHA-256 8dd6cbb94032636107ecff89014f1f322fee387c44b652c49046a5a577a6a875 · HyperOnline directory: production /api/hyperonline</p>
     </div>
 
     <div class="panel" id="onlinePanel">
@@ -510,12 +542,12 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
         <b>Stick</b><span>Arrow keys / gamepad left stick</span>
         <b>A / B</b><span>X / Z</span>
         <b>Start</b><span>Enter</span>
-        <b>Z trigger</b><span>Shift</span>
-        <b>L / R</b><span>Q / W</span>
+        <b>Z trigger</b><span>Shift (Party: Practice / item)</span>
+        <b>L / R</b><span>Q / E (Party: R = Online)</span>
         <b>C buttons</b><span>I J K L</span>
-        <b>D-pad</b><span>T F G H</span>
+        <b>D-pad</b><span>W A S D</span>
       </div>
-      <p class="sub" style="margin-top:10px">Remap anytime in the emulator menu → Controls. Touch controls appear on phones.</p>
+      <p class="sub" style="margin-top:10px">Remap anytime in the emulator menu → Controls. Touch controls appear on phones (Party gets a clean deck: stick + Z/B/A/R/Start, no C/Fast/Slow). Note: v1.2 fixed the old wrong defaults (R was E, Z was Tab, B was S) — stored controls migrate once to this map on first v1.2 start; remaps after that stick.</p>
     </div>
   </aside>
 </main>
@@ -529,6 +561,7 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
   Party phase model inspired by <a href="https://github.com/FuzzynessUK/MarioPartyUltimate" rel="noopener">Mario Party Ultimate</a> (GPL-3.0) — original HyperQc-64 implementation, no code, assets or ROMs from it; bring your own dumps. Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
 </footer>
 
+<script src="hyperonline-mailbox.js"></script>
 <script>
 "use strict";
 const API = "https://real-hypercity-server.yannicklaflamme25.workers.dev";
@@ -1063,6 +1096,15 @@ function startGame(){
   if (started){ setMsg($("romMsg"), "Game already running — refresh the page to switch ROMs.", "info"); return; }
   started = true;
   $("placeholder").style.display = "none";
+  document.body.classList.toggle("party-mode", !!(window.__isPartyRom && __isPartyRom()));
+  const sb = $("startBtn"); sb.disabled = true; sb.textContent = "Loading…";
+  $("loadTitle").textContent = "Loading " + rom.title + "…";
+  $("loadOverlay").classList.add("show");
+  window.__loadT0 = Date.now();
+  window.__loadTimer = setInterval(() => {
+    const el = Math.round((Date.now() - window.__loadT0) / 1000);
+    $("loadSub").textContent = "Core + ROM loading (" + el + "s). First load can take 20-60s on a phone — keep this tab open.";
+  }, 1000);
   if (window.__gfxBeforeStart) __gfxBeforeStart();
   window.EJS_player = "#game";
   /* Pin the exact core (not system "n64"): Safari-mobile would otherwise
@@ -1086,7 +1128,21 @@ function startGame(){
     {urls:"turn:openrelay.metered.ca:80", username:"openrelayproject", credential:"openrelayproject"},
     {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"}
   ];
-  window.EJS_onGameStart = () => { applyNetplayName(); refreshOnline();
+  window.EJS_defaultControls = window.__hqDefaultControls;
+  if (window.__isPartyRom && __isPartyRom())
+    window.EJS_VirtualGamepadSettings = window.__hqPartyTouch;
+  window.EJS_onGameStart = () => {
+    clearInterval(window.__loadTimer);
+    $("loadOverlay").classList.remove("show");
+    const sb2 = $("startBtn"); sb2.textContent = "Playing — refresh page to switch ROM";
+    setMsg($("romMsg"), "Playing " + rom.title + ".", "ok");
+    /* EJS only shows the virtual gamepad when its own start button
+       was touch-tapped; our Start + startOnLoad bypasses that, so a
+       real phone would get no touch controls. Force it on touch. */
+    if (window.matchMedia && matchMedia("(pointer:coarse)").matches &&
+        window.EJS_emulator && EJS_emulator.toggleVirtualGamepad)
+      EJS_emulator.toggleVirtualGamepad(true);
+    applyNetplayName(); refreshOnline();
     if (window.__honBridgeStart) __honBridgeStart();
     if (window.__gfxConfirmCore){ let n = 0;
       const t = setInterval(() => { if (__gfxConfirmCore() || ++n > 20) clearInterval(t); }, 700); }
@@ -1099,6 +1155,50 @@ function startGame(){
   document.querySelector(".stage").scrollIntoView({behavior:"smooth"});
 }
 $("startBtn").onclick = startGame;
+
+/* ---------- v1.2 controls: documented map is the real map ----------
+   N64 ids: 0 A,1 B,3 Start,4-7 D-pad,10 L,11 R,12 Z,
+   16/17/18/19 stick R/L/D/U, 20/21/22/23 C R/L/D/U.
+   Keyboard: A=X B=Z Start=Enter Z=Shift L=Q R=E stick=Arrows
+   D-pad=WASD C=IJKL. Gamepad: A=BUTTON_1 (Xbox A), B=BUTTON_3
+   (Xbox X), Z=LEFT_BOTTOM_SHOULDER, L/R=top shoulders. */
+window.__hqDefaultControls = {0:{
+  0:{value:"x",value2:"BUTTON_1"}, 1:{value:"z",value2:"BUTTON_3"},
+  2:{value:"v",value2:"SELECT"}, 3:{value:"enter",value2:"START"},
+  4:{value:"w",value2:"DPAD_UP"}, 5:{value:"s",value2:"DPAD_DOWN"},
+  6:{value:"a",value2:"DPAD_LEFT"}, 7:{value:"d",value2:"DPAD_RIGHT"},
+  8:{value:"",value2:""}, 9:{value:"",value2:""},
+  10:{value:"q",value2:"LEFT_TOP_SHOULDER"},
+  11:{value:"e",value2:"RIGHT_TOP_SHOULDER"},
+  12:{value:"shift",value2:"LEFT_BOTTOM_SHOULDER"},
+  13:{value:"",value2:"RIGHT_BOTTOM_SHOULDER"},
+  14:{value:"",value2:"LEFT_STICK"}, 15:{value:"",value2:"RIGHT_STICK"},
+  16:{value:"right arrow",value2:"LEFT_STICK_X:+1"},
+  17:{value:"left arrow",value2:"LEFT_STICK_X:-1"},
+  18:{value:"down arrow",value2:"LEFT_STICK_Y:+1"},
+  19:{value:"up arrow",value2:"LEFT_STICK_Y:-1"},
+  20:{value:"l",value2:"RIGHT_STICK_X:+1"},
+  21:{value:"j",value2:"RIGHT_STICK_X:-1"},
+  22:{value:"k",value2:"RIGHT_STICK_Y:+1"},
+  23:{value:"i",value2:"RIGHT_STICK_Y:-1"},
+  24:{value:"1"}, 25:{value:"2"}, 26:{value:"3"}, 27:{}, 28:{}, 29:{}
+},1:{},2:{},3:{}};
+/* Party touch deck: stick left; Z/B/A thumb arc + R (Online) right;
+   Start center. No C buttons, no L, no Fast/Slow (netplay desync).
+   Custom settings replace the stock layout entirely in EJS, so the
+   Fast/Slow buttons EJS appends to defaults never appear. All
+   targets >=48px (A 64px) via CSS; portrait deck sits below game. */
+window.__hqPartyTouch = [
+  {type:"zone",id:"stick",location:"left",left:"50%",top:"50%",
+   joystickInput:true,inputValues:[16,17,18,19]},
+  {type:"button",text:"Z",id:"z",location:"right",left:-48,top:18,bold:true,input_value:12},
+  {type:"button",text:"R",id:"r",location:"right",left:62,top:-6,bold:true,input_value:11},
+  {type:"button",text:"B",id:"b",location:"right",left:-6,top:78,bold:true,input_value:1},
+  {type:"button",text:"A",id:"a",location:"right",left:52,top:62,bold:true,input_value:0},
+  {type:"button",text:"Start",id:"start",location:"center",left:28,top:-6,
+   fontSize:15,block:true,input_value:3}
+];
+
 
 /* ---------- HyperGFX: presets, per-game profiles, manifests ----------
    Core-option names/values verified against the bundled PSXForge
@@ -1176,14 +1276,14 @@ const GFX_169 = {"320x240":"640x360","640x480":"640x360","960x720":"960x540","12
    (libdragon): on web it runs cxd4 + angrylion at 320x240 (native
    framebuffer — same picture as 640x480, ~44% faster headless). */
 const GFX_BUILTIN = [
-  {id:"hyperqc-party-64", sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
+  {id:"hyperqc-party-64", sha256:"8dd6cbb94032636107ecff89014f1f322fee387c44b652c49046a5a577a6a875",
    titleMatch:/^HyperQc Party 64$/i,
-   manifest:{hyperqcManifest:1,id:"hyperqc-party-64",version:"1.1.0",online:true,
+   manifest:{hyperqcManifest:1,id:"hyperqc-party-64",version:"1.3.0",online:true,
      hyperonline:{protocol:1,gameId:"hyperqc-party-64",maxPlayers:4,
        settings:{board:0,turns:20,difficulty:1,language:0}},
      title:{en:"HyperQc Party 64",fr:"HyperQc Party 64"},
-     rom:{file:"HyperQc-Party-64-v1.0.0.z64",sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
-       sizeBytes:884736,internalTitle:"HyperQc Party 64",saveType:"eeprom4k"},
+     rom:{file:"HyperQc-Party-64-v1.3.0.z64",sha256:"5131313cd5163817e8ac293f5de9fc9c7d2a92e527a374fb6a8561eb3cd44bb8",
+       sizeBytes:2064384,internalTitle:"HyperQc Party 64",saveType:"eeprom4k"},
      expansionPak:true,homebrew:true,core:{rsp:"lle-cxd4",video:"angrylion"},
      graphics:{preset:"performance",internalResolution:"320x240",aspect:"4:3",textureFiltering:"bilinear",
        hiResTextures:false,texturePack:null,framebufferEffects:true},
@@ -1195,7 +1295,7 @@ let gfxManifest = null, gfxSource = "global", gfxCoreConfirmed = null;
 let gfxHostPin = null; /* {rsp,oc,exp} from invite link, if differs */
 const gfxT = k => (GFX_I18N[gfx.lang] || GFX_I18N.en)[k] || GFX_I18N.en[k] || k;
 
-const PARTY_SHA256 = "91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1";
+const PARTY_SHA256 = "8dd6cbb94032636107ecff89014f1f322fee387c44b652c49046a5a577a6a875";
 function isPartyRom(){
   return !!(rom && (rom.hash === PARTY_SHA256 ||
     /^HyperQc Party 64$/i.test(rom.title || "")));
@@ -1304,6 +1404,13 @@ function gfxRender(){
     " · overclock " + (p.overclock ? "ON" : "off") +
     " · Expansion Pak " + (p.expansionPak ? "ON" : "off") +
     (p.romSha256 ? " · ROM " + p.romSha256.slice(0,16) + "…" : "");
+  const partyLock = isPartyRom();
+  document.body.classList.toggle("party-mode", partyLock);
+  $("hypergfxPanel").classList.toggle("locked", partyLock);
+  $("gfxLock").classList.toggle("show", partyLock);
+  document.querySelectorAll("#gfxPresets button").forEach(b => b.disabled = partyLock);
+  ["gfxResolution","gfxAspect","gfxFiltering","gfxRsp","gfxHires","gfxFb",
+   "gfxExpansion","gfxOverclock"].forEach(id => { $(id).disabled = partyLock; });
   gfxProofRender();
 }
 function gfxPersistGlobal(){
@@ -1443,7 +1550,22 @@ window.__gfxBeforeStart = function(){
        (verified headless 2026-12-31). Core options still reach the
        core via getCoreSettings()/defaultOptions without it. Also
        repair storage poisoned by the old seed. */
-    if (!stored.controlSettings || !stored.controlSettings[0] ||
+    /* v1.2 controls migration (one-time): old stored maps carry the
+       wrong defaults (R=E documented as W, Z=Tab, B=S, stick=TFGH).
+       Replace once with the documented map; later remaps persist. */
+    if (!localStorage.getItem("hyperqc64_controls_v12")){
+      /* Stored controlSettings must carry NUMERIC keyCodes: EJS
+         loadSettings() swaps them in raw and keyChange compares
+         value === event.keyCode (setupKeys only converts the
+         defaultControllers copy). String values = dead keyboard. */
+      const KC = {x:88,z:90,v:86,enter:13,w:87,s:83,a:65,d:68,q:81,e:69,
+        shift:16,l:76,j:74,k:75,i:73,"right arrow":39,"left arrow":37,
+        "down arrow":40,"up arrow":38,"1":49,"2":50,"3":51,"":0};
+      const cs = JSON.parse(JSON.stringify(window.__hqDefaultControls));
+      for (const id in cs[0]) cs[0][id].value = KC[cs[0][id].value] ?? 0;
+      stored.controlSettings = cs;
+      localStorage.setItem("hyperqc64_controls_v12", "1");
+    } else if (!stored.controlSettings || !stored.controlSettings[0] ||
         !Object.keys(stored.controlSettings[0]).length)
       delete stored.controlSettings;
     if (!Array.isArray(stored.cheats)) stored.cheats = [];
@@ -1498,6 +1620,10 @@ gfxRender();
    and a HONLINE1 mailbox struct in RDRAM; the bridge below scans the
    core heap, executes mailbox commands against the directory, and
    writes rooms/lobby/status/inputs back into the struct.
+   Mailbox layout is the canonical ROM BE1024 (1024-byte big-endian,
+   sdk/hyperonline.h in the Party repo; codec in hyperonline-mailbox.js).
+   The old 544-byte little-endian bridge layout is dead — it never
+   matched a shipped ROM and this bridge no longer speaks it.
    RAM access, verified in this EmulatorJS build (2026-12-31):
    Module.HEAPU8 is exposed (RDRAM lives in the WASM heap) so scan +
    write-back are direct; _retro_get_memory_data is NOT exported and
@@ -1533,16 +1659,19 @@ let hon = {autoConnect:true, region:0, visibility:"public", code:"",
            delayMode:"auto", delayFrames:3, endpoint:""};
 try { Object.assign(hon, JSON.parse(localStorage.getItem("hyperqc64_hyperonline") || "{}")); } catch(e) {}
 const honS = {status:"offline", presence:0, rooms:[], room:null, slot:0xFF,
+  readyMine:false, startedAt:0, mbBusy:false, mbErrorCode:0, mbSeq:0,
   token:null, playerId:null, gameId:null, version:null, romHash:null,
   manifest:null, error:null, rngSeed:null, inputDelay:null, started:false,
-  mailbox:{found:false, base:-1, transform:null, lastCmdSeq:-1},
+  mailbox:{found:false, base:-1, transform:null},
   transport:{peers:{}, cpuMask:0, disconnectMask:0}};
+const HON_REGION_NAMES = ["auto","na-east","na-west","eu-west","eu-east",
+  "sa","asia","oceania","africa"];
 const HON_ERR = {directory_unreachable:1, rom_mismatch:2, settings_mismatch:3,
   room_full:4, room_not_found:5, bad_code:6, name_rejected:7,
   version_mismatch:8, not_host:9, not_ready:10, transport_failed:11,
   rate_limited:12, private_code_required:13};
 function honEndpoint(){ return (hon.endpoint || (API + "/api/hyperonline")).replace(/\/+$/,""); }
-function honName(){ return (me && me.username) || "Guest"; }
+function honName(){ return (me && me.username) || hon.playerName || "Guest"; }
 function honPersist(){ try { localStorage.setItem("hyperqc64_hyperonline", JSON.stringify(hon)); } catch(e) {} }
 function honProofRender(){
   const proof = {settings:hon, status:honS.status, gameId:honS.gameId,
@@ -1561,7 +1690,9 @@ function honRender(){
     el.textContent = honT(el.dataset.honI18n));
   document.querySelectorAll("#hyperonlinePanel [data-hon-opt]").forEach(el =>
     el.textContent = honT(el.dataset.honOpt));
-  $("honName").value = me && me.username ? me.username : honT("guestName");
+  if (document.activeElement !== $("honName"))
+    $("honName").value = me && me.username ? me.username : (hon.playerName || "");
+  $("honName").readOnly = !!(me && me.username);
   $("honRegion").value = String(hon.region); $("honVisibility").value = hon.visibility;
   $("honCode").value = hon.code; $("honDelayMode").value = hon.delayMode;
   $("honDelayFrames").value = String(hon.delayFrames);
@@ -1577,8 +1708,7 @@ function honRender(){
     honS.status === "error" ? honT("unreachable") :
     honT("online") + " · " + honName() + " · " + honT("lockstep") +
       (honS.inputDelay ? " · delay " + honS.inputDelay + "f" : "") +
-      (honS.mailbox.found ? " · " + honT("mailbox") + " HONLINE1 ✓"
-        : honS.mailbox.layout ? " · " + honT("mailbox") + " HONLINE1 (ROM layout, bridge off)" : "");
+      (honS.mailbox.found ? " · " + honT("mailbox") + " HONLINE1 ✓" : "");
   $("honCounts").innerHTML = honS.status === "offline" || honS.status === "error" ? "" :
     "<b>" + honS.presence + "</b> " + honT("playersOnline") + " · <b>" +
     honS.rooms.length + "</b> " + honT("roomsOpen") +
@@ -1623,7 +1753,8 @@ async function honConnect(manifest){
   try {
     const d = await honApi("/register", {method:"POST", body:JSON.stringify({
       name:honName(), game_id:honS.gameId, version:honS.version,
-      rom_hash:honS.romHash, region:Number(hon.region)})});
+      rom_hash:honS.romHash,
+      region:HON_REGION_NAMES[Number(hon.region)] || "auto"})});
     honS.token = d.token; honS.playerId = d.player_id;
     honS.presence = (d.presence && d.presence.count) || d.presence || 0;
     honS.status = "online";
@@ -1634,6 +1765,7 @@ async function honConnect(manifest){
       try { const h = await honApi("/heartbeat", {method:"POST", body:"{}"});
         honS.presence = (h.presence && h.presence.count) || h.presence || honS.presence;
         if (h.room !== undefined) honS.room = h.room;
+        honRoomSync();
         honRender(); honMailboxWriteback();
       } catch(e) { honS.status = "error"; honS.error = "directory_unreachable"; honRender(); }
     }, 10000));
@@ -1659,6 +1791,7 @@ async function honRefresh(){
   if (honS.room){
     const fresh = honS.rooms.find(x => x.room_id === honS.room.room_id);
     if (fresh) honS.room = Object.assign({}, honS.room, fresh);
+    honRoomSync();
   }
   honRender(); honMailboxWriteback();
 }
@@ -1666,7 +1799,8 @@ function honDisconnect(){
   honClearTimers(); honTransportClose();
   if (honS.ws) try { honS.ws.close(); } catch(e) {}
   honS.ws = null; honS.token = null; honS.room = null; honS.slot = 0xFF;
-  honS.status = "offline"; honS.started = false; honRender(); honMailboxWriteback();
+  honS.status = "offline"; honS.started = false; honS.startedAt = 0;
+  honS.readyMine = false; honRender(); honMailboxWriteback();
 }
 function honSettingsFromManifest(){
   const s = (honS.manifest && honS.manifest.hyperonline &&
@@ -1682,6 +1816,7 @@ async function honHost(settings, isPrivate, code){
       private: isPrivate ?? (hon.visibility === "private"),
       code: code || hon.code || undefined})});
     honS.room = d.room; honS.slot = 0; honS.status = "hosting";
+    honS.readyMine = false; honS.started = false; honS.startedAt = 0;
     if (d.room.private && d.room.code){ hon.code = d.room.code; honPersist(); }
     await honRefresh(); honRender(); honMailboxWriteback();
     return d.room;
@@ -1695,6 +1830,7 @@ async function honJoin(roomId, code){
       {method:"POST", body:JSON.stringify({rom_hash:honS.romHash,
         version:honS.version, code:code || undefined})});
     honS.room = d.room; honS.slot = d.slot; honS.status = "in_lobby";
+    honS.readyMine = false; honS.started = false; honS.startedAt = 0;
     honTransportConnectPeers();
     await honRefresh(); honRender(); honMailboxWriteback();
     return d.room;
@@ -1706,13 +1842,15 @@ async function honLeave(){
     {method:"POST", body:"{}"}); } catch(e) {}
   honTransportClose();
   honS.room = null; honS.slot = 0xFF; honS.started = false;
+  honS.startedAt = 0; honS.readyMine = false; honS.rngSeed = null;
   honS.status = honS.token ? "online" : "offline";
   honRender(); honMailboxWriteback(); honRefresh().catch(() => {});
 }
 async function honReady(ready){
   if (!honS.room) return;
+  honS.readyMine = ready ?? true;
   try { const d = await honApi("/rooms/" + honS.room.room_id + "/ready",
-    {method:"POST", body:JSON.stringify({ready: ready ?? true})});
+    {method:"POST", body:JSON.stringify({ready: honS.readyMine})});
     honS.room = d.room; honRender(); honMailboxWriteback();
   } catch(e){ honS.error = e.message; honRender(); honMailboxWriteback(); }
 }
@@ -1723,7 +1861,7 @@ async function honStart(){
       {method:"POST", body:"{}"});
     honS.room = d.room; honS.rngSeed = d.room.rng_seed;
     honS.inputDelay = honComputeDelay();
-    honS.started = true; honS.status = "in_game";
+    honS.started = true; honS.startedAt = Date.now(); honS.status = "in_game";
     honTransportConnectPeers();
     honTransportBroadcast({t:"start", rng_seed:honS.rngSeed,
       settings:d.room.settings, input_delay:honS.inputDelay});
@@ -1739,6 +1877,22 @@ function honComputeDelay(){
   return Math.min(8, Math.max(1, Math.ceil((Math.max(...rtts) / 2) / 16.67) + 1));
 }
 
+/* Room state sync shared by heartbeat / refresh / WS: guest start
+   transition (directory seed is authoritative even if the host's
+   transport "start" message lags) and disconnect -> CPU marking. */
+function honRoomSync(){
+  if (!honS.room) return;
+  for (const p of honS.room.players || [])
+    if (p.slot !== honS.slot && p.state === "disconnected" && honS.started)
+      honTransportMarkCpu(p.slot);
+  if (honS.room.started && !honS.started){
+    honS.rngSeed = honS.room.rng_seed;
+    honS.started = true; honS.startedAt = Date.now(); honS.status = "in_game";
+    if (!honS.inputDelay) honS.inputDelay = honComputeDelay();
+    honTransportConnectPeers();
+  }
+}
+
 /* --- directory WebSocket: room/presence pushes + signaling relay --- */
 function honWsConnect(){
   try {
@@ -1751,12 +1905,7 @@ function honWsConnect(){
       else if (m.type === "room" && m.room){
         if (honS.room && m.room.room_id === honS.room.room_id){
           honS.room = m.room;
-          if (m.room.started && !honS.started){
-            honS.rngSeed = m.room.rng_seed; honS.started = true;
-            honS.status = "in_game";
-            if (!honS.inputDelay) honS.inputDelay = honComputeDelay();
-            honTransportConnectPeers();
-          }
+          honRoomSync();
         }
         honRefresh().catch(() => {}); honRender(); honMailboxWriteback();
       }
@@ -1852,7 +2001,7 @@ function honTransportMessage(from, msg){
       honS.error = "settings_mismatch"; honRender(); honMailboxWriteback(); return;
     }
     honS.rngSeed = msg.rng_seed; honS.inputDelay = msg.input_delay;
-    honS.started = true; honS.status = "in_game";
+    honS.started = true; honS.startedAt = Date.now(); honS.status = "in_game";
     honRender(); honMailboxWriteback();
   }
   else if (msg.t === "input") honMailboxRemoteInput(msg.slot, msg.frame, msg.input);
@@ -1878,189 +2027,233 @@ function honTransportClose(){
   honS.transport.disconnectMask = 0;
 }
 
-/* --- HONLINE1 mailbox bridge over Module.HEAPU8 --- */
-const HON_MAGICS = [
-  {name:"plain", bytes:[0x48,0x4F,0x4E,0x4C,0x49,0x4E,0x45,0x31], tr:i=>i},
-  {name:"word-reversed", bytes:[0x4C,0x4E,0x4F,0x48,0x31,0x45,0x4E,0x49],
-   tr:i=>(i&~3)+(3-(i&3))},
-  {name:"16bit-swapped", bytes:[0x4F,0x48,0x4C,0x4E,0x4E,0x49,0x31,0x45], tr:i=>i^1}
-];
+/* --- HONLINE1 mailbox bridge over Module.HEAPU8 (canonical BE1024) ---
+   Codec: hyperonline-mailbox.js (window.HyperOnlineMailbox). The ROM
+   struct is 1024 bytes, all u32 big-endian; heap storage transform
+   (plain / word-reversed / 16bit-swapped) is detected at scan time and
+   every field is accessed through logical offsets. cmd is cleared to 0
+   when consumed (that is the ack); ready is a toggle; status=5
+   (starting) is held >= 3 s so the ROM's per-frame poll cannot miss it. */
+const HONMB = window.HyperOnlineMailbox;
 function honHeap(){
   const M = window.EJS_emulator && window.EJS_emulator.Module;
   return M && M.HEAPU8 ? M.HEAPU8 : null;
 }
 function honMailboxScan(){
-  const heap = honHeap(); if (!heap) return false;
+  const heap = honHeap(); if (!heap || !HONMB) return false;
   const t0 = performance.now();
-  for (const magic of HON_MAGICS){
-    let pos = 0;
-    while (pos < heap.length - 544){
-      const i = heap.indexOf(magic.bytes[0], pos);
-      if (i < 0 || i > heap.length - 544) break;
-      let ok = true;
-      for (let j = 1; j < 8; j++) if (heap[i+j] !== magic.bytes[j]){ ok = false; break; }
-      if (ok && heap[i + magic.tr(8)] === 1){
-        honS.mailbox = {found:true, base:i, transform:magic.name,
-                        lastCmdSeq:-1, scanMs:Math.round(performance.now() - t0)};
-        console.log("[HyperOnline] HONLINE1 mailbox at heap", i, magic.name);
-        honRender(); return true;
-      }
-      /* Party 64 v1.1.0 ROM mailbox is the older 1024-byte native
-         big-endian u32 struct (sdk/hyperonline.h in the Party repo),
-         not this bridge's 544-byte little-endian layout: version is a
-         BE u32 at +8, so its heap image is 01 00 00 00 (word-reversed)
-         or 00 00 00 01 (plain). Recognise it, report it, and never
-         write into it — in-game HyperOnline stays off for that ROM
-         until the bridge learns the BE1024 layout (netplay lobby
-         above still works). Verified in heap under the LLE core
-         2026-12-31: word-reversed magic + version + "PLAYER 1" /
-         "HYPERQC ROOM" at ROM offsets 68/904. */
-      if (ok && ((magic.name === "word-reversed" &&
-                  heap[i+8] === 1 && heap[i+9] === 0 &&
-                  heap[i+10] === 0 && heap[i+11] === 0) ||
-                 (magic.name === "plain" &&
-                  heap[i+8] === 0 && heap[i+9] === 0 &&
-                  heap[i+10] === 0 && heap[i+11] === 1))){
-        honS.mailbox = {found:false, base:i, transform:magic.name,
-          layout:"rom-be1024-incompatible", lastCmdSeq:-1,
-          scanMs:Math.round(performance.now() - t0)};
-        console.log("[HyperOnline] HONLINE1 mailbox at heap", i, magic.name,
-          "but ROM BE1024 layout != bridge LE544 layout — bridge off, no write-back");
-        honRender(); return false;
-      }
-      pos = i + 1;
-    }
+  const found = HONMB.scanMailbox(heap);
+  if (found){
+    honS.mailbox = {found:true, base:found.base, transform:found.transform,
+                    scanMs:Math.round(performance.now() - t0)};
+    console.log("[HyperOnline] HONLINE1 mailbox (BE1024) at heap", found.base,
+                found.transform);
+    honRender();
+    /* Mailbox present = online game, even if no manifest was applied
+       (ROM picked from file): auto-connect for the known Party ROM. */
+    if (hon.autoConnect && !honS.token && !honS.manifest &&
+        window.__isPartyRom && __isPartyRom())
+      honConnect({online:true, id:"hyperqc-party-64", version:"1.3.0",
+                  hyperonline:{gameId:"hyperqc-party-64", maxPlayers:4}});
+    return true;
   }
   honS.mailbox.found = false;
   console.log("[HyperOnline] no HONLINE1 mailbox in heap (game may not have booted / no mailbox)");
   honRender(); return false;
 }
-function honTr(){ return (HON_MAGICS.find(m => m.name === honS.mailbox.transform) || HON_MAGICS[0]).tr; }
-function honRd(off){ const h = honHeap(); return h[honS.mailbox.base + honTr()(off)]; }
-function honWr(off, v){ const h = honHeap(); h[honS.mailbox.base + honTr()(off)] = v & 0xFF; }
-function honRd32(off){ return (honRd(off) | honRd(off+1)<<8 | honRd(off+2)<<16 |
-  honRd(off+3)<<24) >>> 0; }
-function honWr32(off, v){ for (let i = 0; i < 4; i++) honWr(off+i, v >> (8*i)); }
-function honWrStr(off, len, str){
-  const s = String(str || "").slice(0, len - 1);
-  for (let i = 0; i < len; i++) honWr(off+i, i < s.length ? s.charCodeAt(i) : 0);
+function honMailboxView(){
+  const heap = honHeap();
+  if (!heap || !HONMB || !honS.mailbox.found) return null;
+  return new HONMB.MailboxView(heap, honS.mailbox.base, honS.mailbox.transform);
 }
-function honRdStr(off, len){
-  let s = ""; for (let i = 0; i < len; i++){ const c = honRd(off+i);
-    if (!c) break; s += String.fromCharCode(c); } return s;
+function honLobbySlots(){
+  const slots = [null, null, null, null];
+  for (const p of (honS.room && honS.room.players) || []){
+    if (p.slot < 0 || p.slot > 3) continue;
+    slots[p.slot] = {name:p.name || "", character:p.slot,
+      ready:!!p.ready,
+      connected:p.state !== "disconnected" &&
+        !(honS.transport.disconnectMask & (1 << p.slot))};
+  }
+  return slots;
 }
-const HON_STATUS = {offline:0, connecting:1, browsing:2, hosting:3,
-                    in_lobby:4, starting:5, in_game:6, error:7};
+function honMailboxStatus(){
+  if (honS.started)
+    return Date.now() - honS.startedAt < 3000 ? HONMB.ST.STARTING : HONMB.ST.INGAME;
+  if (honS.mbBusy) return HONMB.ST.CONNECTING;
+  if (honS.room) return honS.slot === 0 ? HONMB.ST.HOSTING : HONMB.ST.LOBBY;
+  if (honS.status === "error") return HONMB.ST.ERROR;
+  if (honS.status === "connecting") return HONMB.ST.CONNECTING;
+  if (honS.token) return HONMB.ST.LISTED;
+  return HONMB.ST.IDLE;
+}
 function honMailboxWriteback(){
-  if (!honS.mailbox.found || !honHeap()) return;
+  const mb = honMailboxView(); if (!mb) return;
   try {
-    const status = honS.status === "online" ? "browsing" : honS.status;
-    honWr(10, HON_STATUS[status] ?? 0);
-    honWr(11, honS.error ? (HON_ERR[honS.error] || 1) : 0);
-    honWr(12, honS.slot);
-    let flags = honRd(15) & 0x09; /* keep ROM private + auto_connect bits */
-    if (honS.room && honS.slot === 0) flags |= 2;
-    if (honS.started) flags |= 4;
-    honWr(15, flags);
-    if (honS.rngSeed != null) honWr32(16, honS.rngSeed >>> 0);
-    honWr(38, honS.inputDelay || 0);
-    if (honS.room) honWrStr(40, 8, honS.room.room_id);
-    if (hon.code) honWrStr(64, 8, hon.code);
-    honWr(72, honS.presence & 0xFF); honWr(73, (honS.presence >> 8) & 0xFF);
+    if (!mb.isValid()){ honS.mailbox.found = false; return; }
     const rtts = Object.values(honS.transport.peers).map(p => p.rtt).filter(x => x > 0);
-    const ping = rtts.length ? Math.max(...rtts) : 0xFFFF;
-    honWr(74, ping & 0xFF); honWr(75, (ping >> 8) & 0xFF);
-    const rooms = honS.rooms.slice(0, 8);
-    honWr(14, rooms.length);
-    rooms.forEach((r, i) => { const o = 80 + i*40, s = r.settings || {};
-      honWrStr(o, 8, r.room_id); honWrStr(o+8, 16, r.host_name || "");
-      honWr(o+24, (r.players || []).length); honWr(o+25, r.max_players || 4);
-      honWr(o+26, s.board || 0); honWr(o+27, s.turns || 20);
-      honWr(o+28, s.difficulty || 0); honWr(o+29, s.language || 0);
-      honWr(o+30, r.region || 0); honWr(o+31, 0xFF);
-      honWr(o+32, r.private ? 1 : 0); honWr(o+33, r.started ? 1 : 0);
-    });
-    for (let slot = 0; slot < 4; slot++){ const o = 400 + slot*24;
-      const p = honS.room && (honS.room.players || []).find(x => x.slot === slot);
-      if (p){ honWrStr(o, 16, p.name); honWr(o+16, p.ready ? 1 : 0);
-        honWr(o+17, honS.transport.cpuMask & (1<<slot) ? 2 : 1);
-        honWr(o+18, slot === 0 ? 1 : 0); honWr(o+19, 0xFF);
-      } else if (honS.started){ honWrStr(o, 16, "CPU"); honWr(o+16, 1);
-        honWr(o+17, 2); honWr(o+18, 0); honWr(o+19, 0xFF);
-      } else { honWrStr(o, 16, ""); honWr(o+16, 0); honWr(o+17, 0);
-        honWr(o+18, 0); honWr(o+19, 0xFF); }
+    const s = {
+      status: honMailboxStatus(),
+      errorCode: honS.mbErrorCode || 0,
+      playerSlot: honS.slot === 0xFF ? 0 : honS.slot,
+      lobby: honLobbySlots(),
+      hostFlag: !!honS.room && honS.slot === 0,
+      disconnectMask: honS.transport.disconnectMask,
+      cpuMask: honS.transport.cpuMask,
+      inputDelay: honS.inputDelay || 0,
+      presence: honS.presence || 0,
+      pingMs: rtts.length ? Math.max(...rtts) : 0,
+      privateCode: hon.code || "",
+      regionId: Number(hon.region) || 0,
+      flagsAddon: (honS.room && honS.room.private ? HONMB.FLAG_ROOM_PRIVATE : 0) |
+                  (honS.started ? HONMB.FLAG_STARTED : 0),
+      seq: ++honS.mbSeq,
+    };
+    if (!honS.started) s.rooms = honS.rooms;
+    if (honS.room){
+      s.roomId = honS.room.room_id;
+      if (honS.slot !== 0){
+        /* Guest: ROM lobby header shows room_name + settings. */
+        s.roomName = HONMB.roomDisplayName(honS.room);
+        if (honS.room.settings) s.settings = honS.room.settings;
+      } else if (honS.started && honS.room.settings){
+        s.settings = honS.room.settings; /* host ROM already owns these */
+      }
     }
-    honWr(536, honS.transport.disconnectMask);
-    honWr(537, honS.transport.cpuMask);
-    honWr32(20, (honRd32(20) + 1) >>> 0); /* seq++ per write-back */
+    if (honS.rngSeed != null) s.rngSeed = honS.rngSeed >>> 0;
+    mb.writeState(s);
   } catch(e) { console.log("[HyperOnline] mailbox write-back failed", e.message); }
 }
 function honMailboxRemoteInput(slot, frame, input){
-  if (!honS.mailbox.found || !honHeap() || slot < 0 || slot > 3) return;
-  const o = 504 + slot*8;
-  honWr32(o, input >>> 0); honWr32(o+4, frame >>> 0);
+  const mb = honMailboxView(); if (!mb) return;
+  mb.writeRemoteInput(slot, frame, input);
 }
-async function honMailboxExec(cmd){
-  const settings = {board:honRd(32), turns:honRd(33) || 20,
-    difficulty:honRd(34), language:honRd(35)};
-  if (cmd === 1){ /* host */
-    const priv = !!(honRd(15) & 1);
-    const code = honRdStr(64, 8) || hon.code || undefined;
-    await honHost(settings, priv || hon.visibility === "private", code);
-  } else if (cmd === 2){ /* list */
-    if (!honS.token) await honConnect();
-    await honRefresh().catch(() => {});
-    if (honS.status === "online") honS.status = "browsing";
-  } else if (cmd === 3){ /* join */
-    await honJoin(honRdStr(40, 8), honRdStr(64, 8) || hon.code || undefined);
-  } else if (cmd === 4) await honLeave();
-  else if (cmd === 5) await honReady(!!honRd(13));
-  else if (cmd === 6) await honStart();
-  honRender(); honMailboxWriteback();
+async function honMailboxExec(cmd, rom){
+  honS.mbBusy = true; honS.mbErrorCode = 0;
+  honMailboxWriteback(); /* status=connecting while the directory answers */
+  try {
+    if (cmd === HONMB.CMD.HOST){
+      const settings = {board:rom.settings.board,
+        turns:rom.settings.turns || 20,
+        difficulty:rom.settings.difficulty, language:rom.settings.language};
+      const priv = !!(rom.flags & HONMB.FLAG_WANT_PRIVATE) ||
+                   hon.visibility === "private";
+      const room = await honHost(settings, priv,
+                                 rom.privateCode || hon.code || undefined);
+      if (!room) honS.mbErrorCode = HON_ERR[honS.error] || 1;
+    } else if (cmd === HONMB.CMD.LIST){
+      if (!honS.token) await honConnect();
+      if (honS.token) await honRefresh().catch(() => {});
+      else honS.mbErrorCode = HON_ERR.directory_unreachable;
+    } else if (cmd === HONMB.CMD.JOIN){
+      const room = await honJoin(rom.roomId,
+                                 rom.privateCode || hon.code || undefined);
+      if (!room) honS.mbErrorCode = HON_ERR[honS.error] || 5;
+    } else if (cmd === HONMB.CMD.LEAVE) await honLeave();
+    else if (cmd === HONMB.CMD.READY){
+      /* ROM cmd 5 is a toggle; it passes no ready flag. */
+      await honReady(!honS.readyMine);
+    } else if (cmd === HONMB.CMD.START){
+      const room = await honStart();
+      if (!room) honS.mbErrorCode = HON_ERR[honS.error] || HON_ERR.not_ready;
+    }
+  } finally {
+    honS.mbBusy = false;
+    honRender(); honMailboxWriteback();
+  }
 }
 let honBridgeTimer = null, honInputTimer = null, honLastLocalFrame = -1;
 function honBridgeStart(){
-  if (honBridgeTimer) return;
-  let scans = 0;
+  if (honBridgeTimer || !HONMB) return;
+  /* Chunked scan: the core heap is ~1 GB, a full scan per poll would
+     starve the game + directory heartbeat. 16 MB per 100 ms tick. */
+  let scanner = null, scanDeadline = Date.now() + 180000;
   honBridgeTimer = setInterval(async () => {
     if (!started) return;
     if (!honS.mailbox.found){
-      if (scans++ < 12) honMailboxScan(); /* game may boot slowly */
-      if (!honS.mailbox.found) return;
-      honMailboxWriteback();
-    }
-    const heap = honHeap(); if (!heap) return;
-    /* magic gone (heap moved / new game): rescan */
-    const magic = HON_MAGICS.find(m => m.name === honS.mailbox.transform);
-    if (magic && heap[honS.mailbox.base] !== magic.bytes[0]){
-      honS.mailbox.found = false; scans = 0; return;
-    }
-    const cmdSeq = honRd32(24);
-    if (cmdSeq !== honS.mailbox.lastCmdSeq){
-      const cmd = honRd(9);
-      honS.mailbox.lastCmdSeq = cmdSeq;
-      if (cmd !== 0){
-        console.log("[HyperOnline] mailbox cmd", cmd, "seq", cmdSeq);
-        await honMailboxExec(cmd);
+      const heap = honHeap();
+      if (!heap) return;
+      if (!scanner || scanner.heap !== heap || scanner.done){
+        if (Date.now() > scanDeadline) return;
+        scanner = HONMB.createScanner(heap);
       }
-      honWr32(28, cmdSeq); /* ack_seq */
+      const found = scanner.next(16777216);
+      if (!found) return;
+      honS.mailbox = {found:true, base:found.base, transform:found.transform};
+      console.log("[HyperOnline] HONLINE1 mailbox (BE1024) at heap", found.base,
+                  found.transform);
+      honRender();
+      if (hon.autoConnect && !honS.token && !honS.manifest &&
+          window.__isPartyRom && __isPartyRom())
+        honConnect({online:true, id:"hyperqc-party-64", version:"1.3.0",
+                    hyperonline:{gameId:"hyperqc-party-64", maxPlayers:4}});
       honMailboxWriteback();
     }
-  }, 250);
+    const mb = honMailboxView(); if (!mb) return;
+    if (!mb.isValid()){ honS.mailbox.found = false;
+      scanDeadline = Date.now() + 180000; return; }
+    const rom = mb.readRom();
+    if (rom.cmd !== HONMB.CMD.NONE && !honS.mbBusy){
+      console.log("[HyperOnline] mailbox cmd", rom.cmd);
+      mb.clearCmd(); /* ack */
+      await honMailboxExec(rom.cmd, rom);
+    }
+  }, 100);
   honInputTimer = setInterval(() => {
-    if (!honS.started || !honS.mailbox.found || !honHeap()) return;
-    const frame = honRd32(500), input = honRd32(496);
-    if (frame !== honLastLocalFrame){
-      honLastLocalFrame = frame;
-      honMailboxRemoteInput(honS.slot, frame, input); /* own echo */
-      honTransportBroadcast({t:"input", slot:honS.slot, frame, input});
+    if (!honS.started || !honS.mailbox.found) return;
+    const mb = honMailboxView(); if (!mb) return;
+    const rom = mb.readRom();
+    if (rom.localFrame !== honLastLocalFrame){
+      honLastLocalFrame = rom.localFrame;
+      honMailboxRemoteInput(honS.slot, rom.localFrame, rom.localInput);
+      honTransportBroadcast({t:"input", slot:honS.slot,
+                             frame:rom.localFrame, input:rom.localInput});
     }
   }, 16);
 }
 window.__honConnect = honConnect; window.__honMailboxScan = honMailboxScan;
 window.__honBridgeStart = honBridgeStart;
+/* Debug/proof surface: decoded mailbox + bridge state (read-only). */
+window.__honMailboxDump = function(){
+  const mb = honMailboxView(); if (!mb) return null;
+  const rom = mb.readRom();
+  return {base:honS.mailbox.base, transform:honS.mailbox.transform,
+    cmd:rom.cmd, status:mb.rd32(HONMB.OFF.status),
+    errorCode:mb.rd32(HONMB.OFF.errorCode),
+    playerSlot:mb.rd32(HONMB.OFF.playerSlot),
+    rngSeed:mb.rd32(HONMB.OFF.rngSeed),
+    settings:rom.settings, roomId:rom.roomId, playerName:rom.playerName,
+    roomName:rom.roomName, hostFlag:rom.hostFlag,
+    roomCount:mb.rd32(HONMB.OFF.roomCount),
+    rooms:Array.from({length:mb.rd32(HONMB.OFF.roomCount)}, (_, i) => {
+      const o = HONMB.OFF.rooms + i * HONMB.ROOM_SIZE;
+      return {room_id:mb.rdStr(o, 16), room_name:mb.rdStr(o + 16, 24),
+        host_name:mb.rdStr(o + 40, 16), players:mb.rd32(o + 56),
+        max_players:mb.rd32(o + 60), board:mb.rd32(o + 64),
+        turns:mb.rd32(o + 68), ping_ms:mb.rd32(o + 72),
+        region:mb.rdStr(o + 76, 8), language:mb.rd32(o + 84)};
+    }),
+    lobby:[0,1,2,3].map(i => {
+      const o = HONMB.OFF.lobby + i * HONMB.SLOT_SIZE;
+      return {name:mb.rdStr(o, 16), character:mb.rd32(o + 16),
+        ready:mb.rd32(o + 20), connected:mb.rd32(o + 24)};
+    }),
+    disconnectMask:mb.rd32(HONMB.RES.disconnectMask),
+    cpuMask:mb.rd32(HONMB.RES.cpuMask),
+    addonCaps:mb.rd32(HONMB.RES.addonCaps), seq:mb.rd32(HONMB.RES.seq)};
+};
+window.__honState = function(){
+  return {status:honS.status, slot:honS.slot, started:honS.started,
+    readyMine:honS.readyMine, rngSeed:honS.rngSeed, error:honS.error,
+    mbErrorCode:honS.mbErrorCode, presence:honS.presence,
+    room:honS.room ? {room_id:honS.room.room_id, started:!!honS.room.started,
+      settings:honS.room.settings, rng_seed:honS.room.rng_seed,
+      players:honS.room.players} : null,
+    rooms:honS.rooms.map(r => r.room_id), mailbox:honS.mailbox};
+};
 
 /* --- panel wiring --- */
+$("honName").onchange = e => { hon.playerName = e.target.value.trim().slice(0, 15); honPersist(); };
 $("honRegion").onchange = e => { hon.region = Number(e.target.value); honPersist(); honRender(); };
 $("honVisibility").onchange = e => { hon.visibility = e.target.value; honPersist(); honRender(); };
 $("honCode").onchange = e => { hon.code = e.target.value.trim().toUpperCase(); honPersist(); honRender(); };
@@ -2203,9 +2396,9 @@ $("boardRefresh").onclick = renderBoard;
 
 /* ---------- game library: admin installs, users select ---------- */
 const LOCAL_LIBRARY = [
- {id:"hyperqc-party-64", title:"HyperQc Party 64 v1.1.0 (built-in homebrew)", name:"HyperQc-Party-64-v1.1.0.z64",
+ {id:"hyperqc-party-64", title:"HyperQc Party 64 v1.3.0 (built-in homebrew)", name:"HyperQc-Party-64-v1.3.0.z64",
   licence:"Original homebrew by yan — free to distribute · Playable on web now (LLE core: cxd4 + angrylion) and on Android (APK below)",
-  size:1359872, url:"games/hyperqc-party-64/HyperQc-Party-64-v1.1.0.z64", builtin:true},
+  size:2064384, url:"games/hyperqc-party-64/HyperQc-Party-64-v1.3.0.z64", builtin:true},
  {id:"test-rom", title:"Mupen64Plus Test ROM", name:"m64p_test_rom.v64",
   licence:"GPL-2.0 / CC-BY-SA-3.0", size:null, url:"test-rom/m64p_test_rom.v64", builtin:true}];
 let library = LOCAL_LIBRARY.slice(), selectedRomId = null, libraryShared = false; window.__hq64LibraryReady = true;

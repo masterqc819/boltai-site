@@ -158,11 +158,22 @@ cxd4+angrylion for any ROM; Auto/HLE keep hle+gliden64 for speed.
 Verified headless: Party title -> character select -> board, test ROM
 still renders. HyperOnline mailbox: the HONLINE1 struct IS in the heap
 under the new core (word-reversed, version + PLAYER 1/HYPERQC ROOM at
-ROM offsets 68/904), but Party v1.1.0 uses the older 1024-byte native
-BE u32 layout while the web bridge speaks the 544-byte LE layout — the
-scan now recognises and reports it and never writes into it (bridge
-off for that ROM; netplay lobby still works). Adapting the bridge to
-BE1024 is the follow-up; directory is not deployed yet either way.
+ROM offsets 68/904).
+
+## v1.2 Track A (2026-12-31): HyperOnline mailbox fixed (BE1024)
+The ROM layout is canonical: 1024-byte big-endian struct
+(sdk/hyperonline.h in the Party repo, docs/HYPERONLINE.md there). The
+web bridge's old 544-byte little-endian layout is dead; the bridge now
+speaks BE1024 through `hyperonline-mailbox.js` (single codec, golden-
+vector tests in `../tests/mailbox.test.mjs`), with a chunked heap scan
+(the ~1 GB core heap must never be full-scanned per poll — it starves
+the game and the directory heartbeat). cmd is cleared to 0 as the ack,
+ready is a toggle, status=5 (starting) is held >= 3 s, guest start
+syncs from directory heartbeat even if WS signaling lags, and
+disconnect clears lobby[i].connected + reserved masks (ROM CPU-fills).
+Directory is LIVE at /api/hyperonline. Android HyperOnline.java got
+the same BE1024 rewrite. Two-client headless proof:
+`../tests/proof-two-clients.cjs`, shots in `../shots-online/`.
 Also fixed: HyperGFX settings seeding no longer writes an empty
 controlSettings object (EJS loadSettings replaced its default
 keyboard/gamepad controls with it, silently killing keyboard input

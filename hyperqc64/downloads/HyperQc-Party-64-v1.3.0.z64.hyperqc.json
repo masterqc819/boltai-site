@@ -1,0 +1,56 @@
+{
+ "hyperqcManifest": 1,
+ "id": "hyperqc-party-64",
+ "version": "1.3.0",
+ "online": true,
+ "hyperonline": {
+  "protocol": 1,
+  "gameId": "hyperqc-party-64",
+  "maxPlayers": 4,
+  "settings": {
+   "board": 0,
+   "turns": 20,
+   "difficulty": 1,
+   "language": 0
+  }
+ },
+ "title": {
+  "en": "HyperQc Party 64",
+  "fr": "HyperQc Party 64"
+ },
+ "rom": {
+  "file": "HyperQc-Party-64-v1.3.0.z64",
+  "sha256": "5131313cd5163817e8ac293f5de9fc9c7d2a92e527a374fb6a8561eb3cd44bb8",
+  "sizeBytes": 2064384,
+  "internalTitle": "HyperQc Party 64",
+  "saveType": "eeprom4k"
+ },
+ "expansionPak": true,
+ "homebrew": true,
+ "core": {
+  "rsp": "lle-parallel",
+  "video": "gliden64"
+ },
+ "graphics": {
+  "preset": "balanced",
+  "internalResolution": "1280x960",
+  "aspect": "4:3",
+  "textureFiltering": "bilinear",
+  "hiResTextures": false,
+  "texturePack": null,
+  "framebufferEffects": true
+ },
+ "overclock": false,
+ "netplay": {
+  "mustMatch": [
+   "core.rsp",
+   "overclock",
+   "expansionPak",
+   "rom.sha256"
+  ]
+ },
+ "languages": [
+  "en",
+  "fr"
+ ]
+}

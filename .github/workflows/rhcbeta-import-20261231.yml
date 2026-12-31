@@ -1,0 +1,40 @@
+name: RHCBETA import 20261231
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rhcbeta-import-20261231.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -fsSL -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1204745972088287/xntjbut6wc52bulynlbvuvig/RHCBETA-coreclips.zip"
+          echo "40d0ed91a1bf623449cf7fe4b627f2b8b6055fe64101526d0a379e9ad9cf73c7  /tmp/pack.zip" | sha256sum -c -
+          python3 - << 'PY'
+          import zipfile, pathlib
+          z = zipfile.ZipFile("/tmp/pack.zip")
+          for n in z.namelist():
+              p = pathlib.PurePosixPath(n)
+              if p.is_absolute() or ".." in p.parts or not n.startswith("RHCBETA/"):
+                  raise SystemExit("unsafe " + n)
+              print(n)
+          z.extractall(".")
+          PY
+          test -f RHCBETA/index.html
+          test -f RHCBETA/version.json
+          git status --porcelain
+      - name: Commit only RHCBETA files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- RHCBETA
+          bad=$(git diff --cached --name-only | grep -v '^RHCBETA/' || true)
+          if [ -n "$bad" ]; then echo "refusing paths outside RHCBETA: $bad"; exit 1; fi
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "RHC Beta: iso-scene + HyperGlow clone at /RHCBETA (real-hypercity v7.6 untouched)"
+          git push origin HEAD:main

@@ -156,6 +156,18 @@ header .icon{animation:iconpulse 4.5s ease-in-out infinite}
 @keyframes codeglow{0%,100%{box-shadow:inset 0 0 34px #f59e0b14,0 0 0 #f59e0b00}50%{box-shadow:inset 0 0 44px #f59e0b26,0 0 34px #f59e0b2e}}
 .chip{transition:border-color .2s,box-shadow .2s}.chip:hover{border-color:#3d63a3;box-shadow:0 10px 30px #0009,0 0 26px #2563eb2e}
 footer{border-top:1px solid #16263f;padding-top:18px}
+.onlist,.loblist{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.onitem,.lobitem{display:flex;align-items:center;gap:11px;background:linear-gradient(180deg,#101f3e,#081226);border:1px solid var(--line);border-radius:15px;padding:11px 12px}
+.onitem .av{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:950;background:linear-gradient(135deg,#2563eb,#7c3aed);border:2px solid #38bdf866}
+.onitem .meta,.lobitem .meta{flex:1;min-width:0}.onitem b,.lobitem b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onitem span,.lobitem span{color:var(--mut);font-size:12px}
+.rank{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:950;letter-spacing:.6px;background:#1e3a5f;color:#9fd8ff;border:1px solid #2c4472;vertical-align:1px}
+.rank.admin{background:linear-gradient(135deg,#b45309,#db2777);color:#fff;border-color:#f59e0b}
+.presence-dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);flex:none}
+.lobitem button{flex:0 0 auto;width:auto;padding:10px 20px;min-height:45px}
+.lobitem.mine{border-color:var(--gold);box-shadow:0 0 0 2px #f59e0b33}
+.padstatus{display:flex;align-items:center;gap:11px;background:#050c1c;border:1px solid var(--line);border-radius:15px;padding:13px;font-size:13.5px;line-height:1.55}
+.padstatus .dot{flex:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -188,7 +200,7 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <div class="feat"><div class="n">Leaderboards</div><p>Supported games read score from memory and post it under your name.</p></div>
       <div class="feat"><div class="n">ROM Stays Local</div><p>Your dump never uploads. Admin library games are homebrew / freeware only.</p></div>
     </div>
-    <p class="kv" style="margin-top:12px">Tip: gamepad works automatically. Fullscreen, save states and netplay live in the emulator menu (bottom bar once a game starts).</p>
+    <p class="kv" style="margin-top:12px">Tip: controller works automatically — see Controller panel. Fullscreen, save states and netplay live in the emulator menu (bottom bar once a game starts).</p>
   </section>
 
   <aside>
@@ -250,16 +262,28 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <p class="sub hidden" id="adminOnlyNote" style="margin-top:10px">Installing ROMs is admin-only. You can select and play anything in the list above.</p>
     </div>
 
-    <div class="panel">
-      <h2><span class="step">4</span> Online lobby</h2>
-      <p class="sub">Everyone loads the <b>same ROM</b> (hash-checked below), then host creates the room in the emulator's Netplay menu with this code as room name.</p>
-      <div class="code" id="roomCode">------</div>
-      <div style="height:10px"></div>
-      <div class="row">
-        <button class="btn2" id="newCodeBtn">New code</button>
-        <button class="btn2" id="copyInviteBtn">Copy invite link</button>
+    <div class="panel" id="onlinePanel">
+      <h2><span class="step">4</span> Online players</h2>
+      <p class="sub">Live on HyperQc-64 right now — rank and the game they are playing. Log in to appear here.</p>
+      <div class="onlist" id="onlineList"><p class="kv">Checking who is online…</p></div>
+    </div>
+
+    <div class="panel" id="lobbyPanel">
+      <h2><span class="step">5</span> Lobbies — click Join, play together</h2>
+      <p class="sub">Create a lobby for your loaded game, or click <b>Join</b> on an open one: the game loads and netplay connects you automatically. Up to 4 players, same ROM hash-checked.</p>
+      <button class="btn" id="createLobbyBtn">Create lobby (my loaded game)</button>
+      <div class="loblist" id="lobbyList"><p class="kv">No open lobbies yet — create the first one.</p></div>
+      <div id="myLobbyBox" class="hidden">
+        <div style="height:10px"></div>
+        <div class="code" id="roomCode">------</div>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn2" id="readyBtn">Ready</button>
+          <button class="btn2" id="copyInviteBtn">Copy invite link</button>
+          <button class="btn2" id="leaveLobbyBtn">Leave</button>
+        </div>
       </div>
-      <label for="joinCode">Join with a code</label>
+      <label for="joinCode">Or join with a code</label>
       <div class="row">
         <input type="text" id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase">
         <button class="btn" id="joinBtn" style="flex:0 0 110px">Join</button>
@@ -267,15 +291,13 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <div class="msg" id="lobbyMsg"></div>
       <ol class="how">
         <li>Log in (step 1) — your username is your netplay name.</li>
-        <li>Load the same ROM as your friends, press <b>Start game</b>.</li>
-        <li>Host: emulator menu → <b>Netplay → Create room</b>, name it the code above.</li>
-        <li>Friends: open the invite link, load the same ROM, <b>Netplay → Join</b> that room. Up to 4 players.</li>
+        <li>Load a game (step 2 or 3), press <b>Create lobby</b> — friends see it above instantly.</li>
+        <li>Friends click <b>Join</b>: same game loads, netplay puts you together in-game automatically.</li>
       </ol>
     </div>
 
-
     <div class="panel" id="boardPanel">
-      <h2><span class="step">5</span> Leaderboard</h2>
+      <h2><span class="step">6</span> Leaderboard</h2>
       <p class="sub" id="boardProfile">Load a ROM — supported games read score straight from N64 memory and auto-update under your username.</p>
       <div id="liveScore" class="kv">No live score yet.</div>
       <label style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--txt)"><input type="checkbox" id="autoSubmit" checked> Auto-submit my score (logged in)</label>
@@ -290,8 +312,13 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <button class="btn2" id="boardRefresh">Refresh leaderboard</button>
     </div>
 
-    <div class="panel">
-      <h2>Controls</h2>
+    <div class="panel" id="controllerPanel">
+      <h2>Controller + controls</h2>
+      <p class="sub">Xbox, PlayStation, Switch Pro and most USB / Bluetooth pads work automatically — connect it, press any button, Player 1 is yours. Extra pads become Players 2-4 for local multiplayer.</p>
+      <div class="padstatus"><span class="dot" id="padDot"></span><span id="padStatus">No controller detected yet — plug in / pair one and press any button.</span></div>
+      <div class="kv" id="padTest" style="margin-top:9px"></div>
+      <div style="height:10px"></div>
+      <button class="btn2" id="padTestBtn">Test my controller</button>
       <div class="keys" style="margin-top:10px">
         <b>Stick</b><span>Arrow keys / gamepad left stick</span>
         <b>A / B</b><span>X / Z</span>
@@ -340,7 +367,8 @@ function applyNetplayName(){
   if (!me || !me.username) return;
   try {
     const emu = window.EJS_emulator;
-    if (emu && emu.netplay) emu.netplay.name = me.username;
+    if (emu && emu.netplay && typeof emu.netplay.openRoom === "function")
+      emu.netplay.name = me.username;
   } catch(e) {}
 }
 setInterval(applyNetplayName, 1500);
@@ -367,7 +395,7 @@ $("authSubmit").onclick = async () => {
     me = {username: data.account.username, token: data.token, role: data.account.role || "user"};
     localStorage.setItem("hyperqc64_me", JSON.stringify(me));
     $("password").value = "";
-    renderAccount();
+    renderAccount(); refreshOnline();
     setMsg($("authMsg"), "", "ok");
   } catch(e){ setMsg($("authMsg"), e.message || "Network error — server unreachable.", "err"); }
   $("authSubmit").disabled = false;
@@ -494,7 +522,7 @@ async function loadFile(file){
   if (!/\.(z64|v64|n64|zip)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64, .n64 or .zip ROM file.", "err"); return; }
   const got = await romFromFile(file);
   if (!got){ setMsg($("romMsg"), "No .z64/.v64/.n64 ROM found inside that .zip.", "err"); return; }
-  await setRom(got.name, got.buf, URL.createObjectURL(new Blob([got.buf])));
+  selectedRomId = null; await setRom(got.name, got.buf, URL.createObjectURL(new Blob([got.buf])));
   if (got.fromZip) setMsg($("romMsg"), "Extracted " + got.name + " from " + got.fromZip + ". Press Start game.", "ok");
 }
 $("drop").onclick = () => $("romFile").click();
@@ -506,31 +534,232 @@ $("romFile").onchange = e => loadFile(e.target.files[0]);
 async function loadTestRom(){
   setMsg($("romMsg"), "Loading test ROM…", "info");
   const buf = await (await fetch("test-rom/m64p_test_rom.v64")).arrayBuffer();
-  await setRom("m64p_test_rom.v64 (free test ROM)", buf, "test-rom/m64p_test_rom.v64");
+  selectedRomId = "test-rom"; await setRom("m64p_test_rom.v64 (free test ROM)", buf, "test-rom/m64p_test_rom.v64");
 }
 $("testRomBtn").onclick = loadTestRom;
 $("quickTest").onclick = async () => { await loadTestRom(); startGame(); };
 
-/* ---------- lobby ---------- */
-function newCode(){
-  const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  return Array.from(crypto.getRandomValues(new Uint8Array(6)), x => abc[x % abc.length]).join("");
+/* ---------- online presence + lobbies (auto netplay) ---------- */
+let room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6) || "";
+let myLobby = null, pendingJoin = null, onlineData = {online:[], lobbies:[]};
+function escHtml(t){ return String(t||"").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c])); }
+async function apiJson(path, opts){
+  const r = await fetch(API + path, opts);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.ok === false) throw new Error(d.error || ("server " + r.status));
+  return d;
 }
-let room = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6) || newCode();
-$("roomCode").textContent = room;
-if (params.get("room")) setMsg($("lobbyMsg"), "Invite loaded: room " + room + ". Log in, load the same ROM, Start, then Netplay → Join room " + room + ".", "info");
-$("newCodeBtn").onclick = () => { room = newCode(); $("roomCode").textContent = room; setMsg($("lobbyMsg"), "New room code: " + room, "info"); };
-$("joinBtn").onclick = () => {
-  const code = $("joinCode").value.trim().toUpperCase();
-  if (code.length < 4){ setMsg($("lobbyMsg"), "Enter the 6-letter room code from your friend.", "err"); return; }
-  room = code; $("roomCode").textContent = room;
-  setMsg($("lobbyMsg"), "Joining room " + room + ": load the same ROM, Start game, then emulator menu → Netplay → Join " + room + ".", "info");
+function authOpts(body){ return {method:"POST", headers:{"Content-Type":"application/json",
+  Authorization:"Bearer " + (me && me.token || "")}, body: JSON.stringify(body || {})}; }
+function renderOnline(){
+  const list = onlineData.online || [];
+  $("onlineList").innerHTML = list.length ? list.map(u =>
+    '<div class="onitem"><span class="presence-dot"></span><div class="av">' +
+    escHtml((u.username||"?").slice(0,1).toUpperCase()) + '</div><div class="meta"><b>' +
+    escHtml(u.username) + ' <span class="rank' + (u.role==="admin" ? " admin" : "") + '">' +
+    escHtml(u.rank || "Player") + '</span></b><span>' +
+    (u.state === "playing" ? "Playing: " : u.state === "lobby" ? "In lobby · " : "") +
+    escHtml(u.game || "In menu") + (u.lobby ? " · lobby " + escHtml(u.lobby) : "") +
+    '</span></div></div>').join("")
+    : '<p class="kv">Nobody online yet — log in and be first.</p>';
+  const lobs = onlineData.lobbies || [];
+  $("lobbyList").innerHTML = lobs.length ? lobs.map(l => {
+    const mine = myLobby && myLobby.code === l.code;
+    const inIt = me && l.players.some(x => x.username.toLowerCase() === me.username.toLowerCase());
+    return '<div class="lobitem' + (mine ? " mine" : "") + '"><div class="meta"><b>' +
+      escHtml(l.game) + '</b><span>Host ' + escHtml(l.host) + ' · ' + l.players.length + '/' + l.max +
+      ' · ' + l.players.map(x => escHtml(x.username) + (x.ready ? " ✓" : "")).join(", ") +
+      ' · code ' + escHtml(l.code) + '</span></div>' +
+      (inIt ? '<button class="btn2" disabled>In lobby</button>'
+            : '<button class="btn" data-join="' + escHtml(l.code) + '">Join</button>') + '</div>';
+  }).join("") : '<p class="kv">No open lobbies yet — create the first one.</p>';
+  $("lobbyList").querySelectorAll("[data-join]").forEach(b =>
+    b.onclick = () => joinLobbyByCode(b.dataset.join));
+  $("myLobbyBox").classList.toggle("hidden", !myLobby);
+  if (myLobby) $("roomCode").textContent = myLobby.code;
+}
+async function refreshOnline(){
+  try {
+    if (me && me.token){
+      onlineData = await apiJson("/api/hyperqc64/presence", authOpts({
+        game: rom ? rom.title : "In menu", hash: rom ? rom.hash.slice(0,16) : "",
+        lobby: myLobby ? myLobby.code : room,
+        state: started ? "playing" : myLobby ? "lobby" : "menu"}));
+    } else {
+      onlineData = await apiJson("/api/hyperqc64/online");
+    }
+    // Keep myLobby in sync with server truth (players/ready/host changes).
+    if (myLobby){
+      const fresh = (onlineData.lobbies || []).find(l => l.code === myLobby.code);
+      if (fresh) myLobby = fresh;
+    }
+    renderOnline();
+  } catch(e){ /* server hiccup: keep last list */ }
+}
+setInterval(refreshOnline, 15000);
+
+/* EmulatorJS netplay, driven programmatically: openRoom for the host,
+   getOpenRooms + joinRoom(sessionid, code) for guests, so clicking Join
+   puts everyone together in-game with no emulator-menu steps. */
+function waitFor(fn, timeoutMs){
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const tick = () => { let v = null; try { v = fn(); } catch(e) {}
+      if (v) resolve(v);
+      else if (Date.now() - t0 > timeoutMs) resolve(null);
+      else setTimeout(tick, 400); };
+    tick();
+  });
+}
+async function ensureNetplay(){
+  const emu = await waitFor(() => window.EJS_emulator &&
+    typeof window.EJS_emulator.openNetplayMenu === "function" && window.EJS_emulator, 60000);
+  if (!emu) return null;
+  if (emu.netplay && typeof emu.netplay.openRoom === "function"){
+    if (me) emu.netplay.name = me.username;
+    return emu;
+  }
+  // Stale name-only object would block defineNetplayFunctions: clear it,
+  // open the menu once to define functions, submit our username, hide it.
+  try { delete emu.netplay; } catch(e) { emu.netplay = undefined; }
+  emu.openNetplayMenu();
+  const menu = emu.netplayMenu;
+  const input = menu && menu.querySelector('input[type="text"]');
+  const submit = menu && menu.querySelector(".ejs_popup_submit");
+  if (input && submit && me){ input.value = me.username; submit.click(); }
+  else if (emu.netplay && me) emu.netplay.name = me.username;
+  if (menu) menu.style.display = "none";
+  try { emu.netplay.updateList.stop(); } catch(e) {}
+  return (emu.netplay && typeof emu.netplay.openRoom === "function") ? emu : null;
+}
+async function hostNetplay(code){
+  const emu = await ensureNetplay();
+  if (!emu){ setMsg($("lobbyMsg"), "Lobby created, but netplay did not initialise — use emulator menu → Netplay → Create room " + code + ".", "err"); return; }
+  if (window.EJS_emulator.isNetplay) return;
+  emu.netplay.openRoom(code, 4, "");
+  setMsg($("lobbyMsg"), "Lobby " + code + " is live in-game. Friends click Join and land in your game automatically.", "ok");
+}
+async function guestNetplay(code){
+  const emu = await ensureNetplay();
+  if (!emu){ setMsg($("lobbyMsg"), "Netplay did not initialise — use emulator menu → Netplay → Join " + code + ".", "err"); return; }
+  if (window.EJS_emulator.isNetplay) return;
+  setMsg($("lobbyMsg"), "Connecting to lobby " + code + " in-game…", "info");
+  const t0 = Date.now();
+  while (Date.now() - t0 < 45000){
+    try {
+      const rooms = await emu.netplay.getOpenRooms();
+      for (const sid in rooms){
+        if (rooms[sid].room_name === code){
+          emu.netplay.joinRoom(sid, code);
+          setMsg($("lobbyMsg"), "Joined lobby " + code + " — you are in-game together. Player slot assigned by netplay.", "ok");
+          return;
+        }
+      }
+    } catch(e) {}
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  setMsg($("lobbyMsg"), "Host room " + code + " not visible yet — host must create the lobby with the game running. Retrying from the Join button works.", "err");
+}
+function needLoginGame(){
+  if (!me || !me.username){ setMsg($("lobbyMsg"), "Log in first (step 1) — lobbies use your username in-game.", "err");
+    $("accountPanel").scrollIntoView({behavior:"smooth"}); return false; }
+  return true;
+}
+$("createLobbyBtn").onclick = async () => {
+  if (!needLoginGame()) return;
+  if (!rom){ setMsg($("lobbyMsg"), "Load a game first (step 2 or 3), then create the lobby.", "err"); return; }
+  $("createLobbyBtn").disabled = true;
+  try {
+    const d = await apiJson("/api/hyperqc64/lobbies", authOpts({
+      game: rom.title, hash: rom.hash.slice(0,16), romId: selectedRomId || ""}));
+    myLobby = d.lobby; room = myLobby.code;
+    setMsg($("lobbyMsg"), "Lobby " + room + " created for " + rom.title + ". Starting game…", "info");
+    renderOnline(); refreshOnline();
+    if (!started) startGame();
+    hostNetplay(room);
+  } catch(e){ setMsg($("lobbyMsg"), "Could not create lobby: " + e.message, "err"); }
+  $("createLobbyBtn").disabled = false;
+};
+async function joinLobbyByCode(code){
+  if (!needLoginGame()) return;
+  code = String(code || "").toUpperCase().trim();
+  if (code.length < 4){ setMsg($("lobbyMsg"), "Enter the lobby code from your friend.", "err"); return; }
+  try {
+    const d = await apiJson("/api/hyperqc64/lobbies/" + code + "/join", authOpts({}));
+    myLobby = d.lobby; room = code; pendingJoin = d.lobby;
+    renderOnline(); refreshOnline();
+    // Auto-load the same game when it is in the library / test ROM.
+    if ((!rom || (d.lobby.hash && rom.hash.slice(0,16) !== d.lobby.hash)) && d.lobby.romId){
+      setMsg($("lobbyMsg"), "Joined lobby " + code + " — loading " + d.lobby.game + "…", "info");
+      await selectLibraryRom(d.lobby.romId);
+    }
+    if (!rom || (d.lobby.hash && rom.hash.slice(0,16) !== d.lobby.hash)){
+      setMsg($("lobbyMsg"), "Joined lobby " + code + ". Load the exact same ROM as the host (" +
+        d.lobby.game + (d.lobby.hash ? ", hash " + d.lobby.hash + "…" : "") +
+        "), press Start game — netplay connects you automatically.", "info");
+      return;
+    }
+    pendingJoin = null;
+    if (!started) startGame();
+    guestNetplay(code);
+  } catch(e){
+    setMsg($("lobbyMsg"), e.message === "lobby_full" ? "That lobby is full (4 players)."
+      : e.message === "lobby_not_found" ? "Lobby " + code + " not found — it may have closed."
+      : "Could not join: " + e.message, "err");
+  }
+}
+$("joinBtn").onclick = () => joinLobbyByCode($("joinCode").value);
+$("readyBtn").onclick = async () => {
+  if (!myLobby) return;
+  const meP = myLobby.players.find(x => me && x.username.toLowerCase() === me.username.toLowerCase());
+  try {
+    const d = await apiJson("/api/hyperqc64/lobbies/" + myLobby.code + "/ready",
+      authOpts({ready: !(meP && meP.ready)}));
+    myLobby = d.lobby; renderOnline(); refreshOnline();
+  } catch(e){ setMsg($("lobbyMsg"), "Ready failed: " + e.message, "err"); }
+};
+$("leaveLobbyBtn").onclick = async () => {
+  if (!myLobby) return;
+  try { await apiJson("/api/hyperqc64/lobbies/" + myLobby.code + "/leave", authOpts({})); } catch(e) {}
+  try { const emu = window.EJS_emulator;
+    if (emu && emu.netplay && emu.netplay.leaveRoom) emu.netplay.leaveRoom(); } catch(e) {}
+  myLobby = null; pendingJoin = null; renderOnline(); refreshOnline();
+  setMsg($("lobbyMsg"), "Left the lobby.", "info");
 };
 $("copyInviteBtn").onclick = async () => {
-  const link = location.origin + location.pathname + "?room=" + room + (rom ? "&game=" + rom.hash.slice(0,16) : "");
+  const code = myLobby ? myLobby.code : room;
+  const link = location.origin + location.pathname + "?room=" + code + (rom ? "&game=" + rom.hash.slice(0,16) : "");
   try { await navigator.clipboard.writeText(link); setMsg($("lobbyMsg"), "Invite link copied: " + link, "ok"); }
   catch(e){ setMsg($("lobbyMsg"), "Copy this invite link: " + link, "info"); }
 };
+if (room) setMsg($("lobbyMsg"), "Invite loaded: lobby " + room + ". Log in, then click Join on that lobby above — game and netplay connect automatically.", "info");
+
+/* ---------- controller ---------- */
+const PAD_BUTTONS = ["A","B","X","Y","L","R","LT","RT","Select","Start","L3","R3","D-Up","D-Down","D-Left","D-Right","Home"];
+function renderPads(){
+  const pads = (navigator.getGamepads ? [...navigator.getGamepads()] : []).filter(Boolean);
+  $("padDot").className = "dot" + (pads.length ? " on" : "");
+  $("padStatus").innerHTML = pads.length
+    ? pads.map((g,i) => "<b>Player " + (i+1) + ":</b> " + escHtml(g.id.slice(0,64))).join("<br>") +
+      "<br>Ready in-game: stick = N64 stick, A/B = A/B, Start = Start, triggers = Z/L/R."
+    : "No controller detected yet — plug in / pair one and press any button.";
+  return pads;
+}
+window.addEventListener("gamepadconnected", () => { renderPads();
+  setMsg($("lobbyMsg"), "Controller connected — it controls Player 1 in-game automatically.", "ok"); });
+window.addEventListener("gamepaddisconnected", renderPads);
+let padTestUntil = 0;
+$("padTestBtn").onclick = () => { padTestUntil = Date.now() + 15000; renderPads();
+  $("padTest").textContent = "Press buttons / move sticks — live readout for 15s…"; };
+setInterval(() => {
+  const pads = renderPads();
+  if (Date.now() < padTestUntil && pads.length){
+    const g = pads[0];
+    const pressed = g.buttons.map((b,i) => b.pressed ? (PAD_BUTTONS[i] || ("B"+i)) : null).filter(Boolean);
+    const ax = g.axes.slice(0,4).map(v => v.toFixed(2)).join(", ");
+    $("padTest").innerHTML = "Pressed: <b>" + (pressed.join(" + ") || "—") + "</b> · sticks: " + ax;
+  }
+}, 700);
 
 /* ---------- emulator ---------- */
 let started = false;
@@ -555,7 +784,10 @@ function startGame(){
     {urls:"turn:openrelay.metered.ca:80", username:"openrelayproject", credential:"openrelayproject"},
     {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"}
   ];
-  window.EJS_onGameStart = () => applyNetplayName();
+  window.EJS_onGameStart = () => { applyNetplayName(); refreshOnline();
+    if (pendingJoin && rom && (!pendingJoin.hash || rom.hash.slice(0,16) === pendingJoin.hash)){
+      const code = pendingJoin.code; pendingJoin = null; guestNetplay(code);
+    } };
   const s = document.createElement("script");
   s.src = "data/loader.js";
   document.body.appendChild(s);
@@ -760,7 +992,7 @@ $("adminInstallBtn").onclick = async () => {
 };
 fetchLibrary();
 
-renderAccount(); renderBoard();
+renderAccount(); renderBoard(); refreshOnline(); renderPads();
 if (params.get("demo") === "test") loadTestRom().then(startGame);
 </script>
 </body>

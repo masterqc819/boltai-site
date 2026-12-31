@@ -137,3 +137,33 @@ lockstep input delivery via relay, rom_mismatch blocked, CPU mask;
 mailbox cmd=list/host against a struct in real core RDRAM). WebRTC data
 channel itself could not open in the headless VM (ICE stays "new" even
 for loopback) — needs live-device test once the directory is deployed.
+
+## Webfix 2026-12-31: Party playable on web (PSXForge LLE core)
+The bundled mupen64plus_next core is now the PSXForge libdragon LLE
+build (unmodified, md5 2b2b53fee043fb802e0042db44b575c9, 1,530,988 B;
+core GPLv2 / bundled RetroArch GPLv3 — see data/cores/NOTICE-psxforge.txt
++ README-psxforge.txt, source tarball linked in the page footer).
+All four EJS core-variant filenames (-wasm / -legacy-wasm /
+-thread-wasm / -thread-legacy-wasm) hold that same file, and the page
+pins retroarch_core=mupen64plus_next, ejs_threads=disabled,
+webgl2Enabled=enabled (EJS_threads=false) before every start, so EJS
+can never pick an HLE/parallel/CDN-fallback core. reports
+buildStart bumped to bust the IndexedDB core cache.
+Party 64 (built-in, or own ROM matching hash/title) is forced to
+rsp-plugin=cxd4 + rdp-plugin=angrylion (GLideN64+cxd4 asserts in
+libdragon rdpq_init), EnableLegacyBlending=False, 320x240 (native
+framebuffer, same picture as 640x480, ~44% faster headless), aspect
+4:3, audio_sync=false. HyperGFX RSP "LLE" now really selects
+cxd4+angrylion for any ROM; Auto/HLE keep hle+gliden64 for speed.
+Verified headless: Party title -> character select -> board, test ROM
+still renders. HyperOnline mailbox: the HONLINE1 struct IS in the heap
+under the new core (word-reversed, version + PLAYER 1/HYPERQC ROOM at
+ROM offsets 68/904), but Party v1.1.0 uses the older 1024-byte native
+BE u32 layout while the web bridge speaks the 544-byte LE layout — the
+scan now recognises and reports it and never writes into it (bridge
+off for that ROM; netplay lobby still works). Adapting the bridge to
+BE1024 is the follow-up; directory is not deployed yet either way.
+Also fixed: HyperGFX settings seeding no longer writes an empty
+controlSettings object (EJS loadSettings replaced its default
+keyboard/gamepad controls with it, silently killing keyboard input
+for first-time players; poisoned storage is repaired on start).

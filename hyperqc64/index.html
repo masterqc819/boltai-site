@@ -426,7 +426,7 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
       <h2><span class="step">DL</span> Downloads — Android + Party ROM</h2>
       <p class="sub"><b>HyperQc-64 Android v2.1.0</b> — HyperGFX + HyperOnline, Party 64 playable on Android today (LLE core). <b>Uninstall v2.0.2 first</b> (its signing key was lost; v2.1.0 cannot install over it — app data from v2.0.2 will be removed). Future builds install over v2.1.0 normally.</p>
       <p><a class="btn" href="downloads/HyperQc-64-v2.1.0.apk" download>Download HyperQc-64 v2.1.0 APK (31.5 MB)</a></p>
-      <p class="sub" style="margin-top:12px"><b>HyperQc Party 64 v1.1.0 ROM</b> — original homebrew, free to distribute. Also built into the Game library above (select it there). Honest web status: this web core is <b>HLE-only</b>, so Party gameplay on web waits for the LLE core build — use the Android app to play Party today.</p>
+      <p class="sub" style="margin-top:12px"><b>HyperQc Party 64 v1.1.0 ROM</b> — original homebrew, free to distribute. Also built into the Game library above (select it there). Party is <b>playable on web now</b>: select it in the Game library above and press Start (LLE core, cxd4 + angrylion — software RDP, so a strong device/browser helps). Also playable on Android (APK above).</p>
       <p><a class="btn2" href="downloads/HyperQc-Party-64-v1.1.0.z64" download>Download Party 64 v1.1.0 ROM (1.3 MB)</a>
       <a class="btn2" href="games/hyperqc-party-64/hyperqc.json" download>HyperGFX/HyperOnline manifest</a></p>
       <p class="kv">APK SHA-256 aecf663d…a4507 · ROM SHA-256 91bea81b…9f1 · HyperOnline directory: production /api/hyperonline</p>
@@ -523,7 +523,9 @@ aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(-
 <footer>
   HyperQc-64 · made in quebec by yan · Built-in: original homebrew HyperQc Party 64 + free test ROM. No copyrighted ROMs — bring your own dump for everything else.
   Emulation: <a href="https://github.com/EmulatorJS/EmulatorJS" rel="noopener">EmulatorJS</a> (GPL-3.0) running the
-  mupen64plus_next core (GPL) in WebAssembly. Test ROM: m64p_test_rom by Marshallh (GPL-2.0 / CC-BY-SA-3.0).
+  PSXForge libdragon LLE build of the mupen64plus_next core (core GPLv2, bundled RetroArch GPLv3) in WebAssembly.
+  Complete corresponding source: <a href="https://www.psxforge.com/assets/licenses/mupen64plus-next/mupen64plus-next-psxforge-source.tar.xz" rel="noopener">mupen64plus-next-psxforge-source.tar.xz</a>
+  · <a href="data/cores/README-psxforge.txt">PSXForge README</a> · <a href="data/cores/NOTICE-psxforge.txt">core NOTICE (md5)</a>. Test ROM: m64p_test_rom by Marshallh (GPL-2.0 / CC-BY-SA-3.0).
   Party phase model inspired by <a href="https://github.com/FuzzynessUK/MarioPartyUltimate" rel="noopener">Mario Party Ultimate</a> (GPL-3.0) — original HyperQc-64 implementation, no code, assets or ROMs from it; bring your own dumps. Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
 </footer>
 
@@ -1063,7 +1065,13 @@ function startGame(){
   $("placeholder").style.display = "none";
   if (window.__gfxBeforeStart) __gfxBeforeStart();
   window.EJS_player = "#game";
-  window.EJS_core = "n64";
+  /* Pin the exact core (not system "n64"): Safari-mobile would otherwise
+     default to parallel_n64, and a stored retroarch_core could override.
+     __gfxBeforeStart also seeds retroarch_core/ejs_threads/webgl2Enabled
+     into stored settings, so EJS can only pick the LLE core file below. */
+  window.EJS_core = "mupen64plus_next";
+  window.EJS_threads = false;
+  window.EJS_forceLegacyCores = false;
   window.EJS_gameUrl = rom.url;
   window.EJS_gameName = rom.title;
   window.EJS_gameID = rom.gameId;
@@ -1093,10 +1101,12 @@ function startGame(){
 $("startBtn").onclick = startGame;
 
 /* ---------- HyperGFX: presets, per-game profiles, manifests ----------
-   Core-option names/values verified against the bundled mupen64plus_next
-   WASM core via gameManager.getCoreOptions() (2026-12-31):
-   - rdp-plugin: ONLY "gliden64" compiled in (no parallel/angrylion)
-   - rsp-plugin: ONLY "hle" (no rspmode option, no LLE in web core)
+   Core-option names/values verified against the bundled PSXForge
+   libdragon LLE mupen64plus_next WASM core via
+   gameManager.getCoreOptions() (2026-12-31):
+   - rdp-plugin: "angrylion" | "gliden64" (GLideN64+cxd4 asserts in
+     libdragon rdpq_init — LLE homebrew MUST use angrylion)
+   - rsp-plugin: "cxd4" (LLE) | "hle"
    - aspect: 4:3 | 16:9 | 16:9 adjusted (no "stretch" core value)
    - Expansion Pak = mupen64plus-ForceDisableExtraMem (inverse)
    - Overclock = mupen64plus-CountPerOp (0 auto, 1 overclock)
@@ -1121,7 +1131,7 @@ const GFX_I18N = {
     saveGame:"Save for this game", reset:"Reset", loadManifest:"Load manifest sidecar (.hyperqc.json)",
     proof:"Core options proof (what the core receives)",
     warnOc:"Overclock ON: every netplay player must use the same overclock or the game desyncs.",
-    warnLle:"LLE requested, but the bundled web core is HLE-only (rsp-plugin: hle). Homebrew that needs LLE may not boot here — use the PC bundle with LLE plugins (rsp-z64 + video-z64/glide64mk2).",
+    warnLle:"LLE is real in this web core: rsp-plugin cxd4 + rdp-plugin angrylion (software RDP — slower, strongest on desktop Chrome). Applies on next game start. Party 64 always runs LLE.",
     warnStretch:"Stretch is not a core value in this build; mapped to aspect “16:9 adjusted”.",
     warnHires:"Hi-res textures flag is on, but no texture pack is loaded (web build cannot inject packs yet).",
     pin:"Netplay must-match pin", restart:"Saved. Resolution / RSP / aspect apply on next game start (refresh to switch).",
@@ -1142,7 +1152,7 @@ const GFX_I18N = {
     saveGame:"Enregistrer pour ce jeu", reset:"Réinitialiser", loadManifest:"Charger un manifeste (.hyperqc.json)",
     proof:"Preuve des options du cœur (ce que le cœur reçoit)",
     warnOc:"Overclock ACTIVÉ : tous les joueurs netplay doivent utiliser le même overclock, sinon désynchronisation.",
-    warnLle:"LLE demandé, mais le cœur web inclus est HLE seulement (rsp-plugin : hle). Le homebrew qui exige LLE peut ne pas démarrer ici — utilise le bundle PC avec les plugins LLE (rsp-z64 + video-z64/glide64mk2).",
+    warnLle:"LLE est réel dans ce cœur web : rsp-plugin cxd4 + rdp-plugin angrylion (RDP logiciel — plus lent, meilleur sur Chrome bureau). S'applique au prochain démarrage. Party 64 roule toujours en LLE.",
     warnStretch:"« Étirer » n'existe pas dans ce cœur; converti en format « 16:9 adjusted ».",
     warnHires:"Le drapeau haute résolution est activé, mais aucun pack de textures n'est chargé (le web ne peut pas encore injecter de packs).",
     pin:"Épinglage netplay obligatoire", restart:"Enregistré. Résolution / RSP / format s'appliquent au prochain démarrage (rafraîchis pour changer).",
@@ -1162,8 +1172,9 @@ const GFX_DEFAULTS = {preset:"balanced",resolution:"1280x960",aspect:"4:3",filte
 /* 4:3 internal size -> closest valid 16:9 core size (verified lists). */
 const GFX_169 = {"320x240":"640x360","640x480":"640x360","960x720":"960x540","1280x960":"1280x720",
   "1600x1200":"1920x1080","1920x1440":"1920x1080","2560x1920":"2560x1440","3840x2880":"3840x2160"};
-/* Built-in profiles (original homebrew only). Party 64 needs LLE on PC;
-   on web the HLE-only core is used with an honest warning. */
+/* Built-in profiles (original homebrew only). Party 64 needs LLE
+   (libdragon): on web it runs cxd4 + angrylion at 320x240 (native
+   framebuffer — same picture as 640x480, ~44% faster headless). */
 const GFX_BUILTIN = [
   {id:"hyperqc-party-64", sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
    titleMatch:/^HyperQc Party 64$/i,
@@ -1173,8 +1184,8 @@ const GFX_BUILTIN = [
      title:{en:"HyperQc Party 64",fr:"HyperQc Party 64"},
      rom:{file:"HyperQc-Party-64-v1.0.0.z64",sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
        sizeBytes:884736,internalTitle:"HyperQc Party 64",saveType:"eeprom4k"},
-     expansionPak:true,homebrew:true,core:{rsp:"lle-parallel",video:"gliden64"},
-     graphics:{preset:"balanced",internalResolution:"1280x960",aspect:"4:3",textureFiltering:"bilinear",
+     expansionPak:true,homebrew:true,core:{rsp:"lle-cxd4",video:"angrylion"},
+     graphics:{preset:"performance",internalResolution:"320x240",aspect:"4:3",textureFiltering:"bilinear",
        hiResTextures:false,texturePack:null,framebufferEffects:true},
      overclock:false,netplay:{mustMatch:["core.rsp","overclock","expansionPak","rom.sha256"]},languages:["en","fr"]}}
 ];
@@ -1184,7 +1195,34 @@ let gfxManifest = null, gfxSource = "global", gfxCoreConfirmed = null;
 let gfxHostPin = null; /* {rsp,oc,exp} from invite link, if differs */
 const gfxT = k => (GFX_I18N[gfx.lang] || GFX_I18N.en)[k] || GFX_I18N.en[k] || k;
 
+const PARTY_SHA256 = "91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1";
+function isPartyRom(){
+  return !!(rom && (rom.hash === PARTY_SHA256 ||
+    /^HyperQc Party 64$/i.test(rom.title || "")));
+}
+window.__isPartyRom = isPartyRom;
 function gfxCoreOptions(){
+  const party = isPartyRom();
+  const lle = party || gfx.rsp === "lle";
+  if (lle){
+    /* LLE homebrew (libdragon): cxd4 RSP + angrylion RDP is the only
+       working pair — GLideN64+cxd4 asserts in rdpq_init. Party is
+       forced to the proven config (320x240 native framebuffer, 4:3,
+       legacy blending off, audio_sync off) whatever the panel says;
+       other ROMs keep the user's resolution/aspect under LLE. */
+    return {
+      "mupen64plus-rdp-plugin":"angrylion",
+      "mupen64plus-rsp-plugin":"cxd4",
+      "mupen64plus-EnableLegacyBlending":"False",
+      "mupen64plus-43screensize": party ? "320x240" : gfx.resolution,
+      "mupen64plus-169screensize": party ? "640x360" : (GFX_169[gfx.resolution] || "1280x720"),
+      "mupen64plus-aspect": party ? "4:3"
+        : gfx.aspect === "4:3" ? "4:3" : gfx.aspect === "16:9" ? "16:9" : "16:9 adjusted",
+      "mupen64plus-ForceDisableExtraMem": party ? "False" : (gfx.expansion ? "False" : "True"),
+      "mupen64plus-CountPerOp": party ? "0" : (gfx.overclock ? "1" : "0"),
+      "audio_sync":"false"
+    };
+  }
   const wide = gfx.aspect !== "4:3";
   const size43 = gfx.resolution, size169 = GFX_169[gfx.resolution] || "1280x720";
   return {
@@ -1220,7 +1258,8 @@ function gfxWarnings(){
   return w;
 }
 function gfxProofRender(){
-  const proof = {source:gfxSource, state:Object.assign({}, gfx),
+  const proof = {source:gfxSource, party:isPartyRom(),
+    lle:isPartyRom() || gfx.rsp === "lle", state:Object.assign({}, gfx),
     coreOptions:gfxCoreOptions(), netplayPin:gfxPin(),
     manifest: gfxManifest ? {id:gfxManifest.id || null, saveType:(gfxManifest.rom||{}).saveType || null} : null,
     coreConfirmed: gfxCoreConfirmed, warnings:gfxWarnings()};
@@ -1380,13 +1419,33 @@ window.__gfxOnRom = function(manifestFromZip){
    settings cannot silently override HyperGFX (see header note). */
 window.__gfxBeforeStart = function(){
   const opts = gfxCoreOptions();
-  window.EJS_defaultOptions = opts;
+  /* Core-selection pins. EJS picks the core file as
+     <core>[-thread][-legacy]-wasm.data from stored settings
+     (retroarch_core / ejs_threads / webgl2Enabled) before config, and
+     a missing file falls back to the EmulatorJS CDN HLE core — so pin
+     all three here AND in defaultOptions (preGetSetting fallback).
+     Every variant file in data/cores/ is the same PSXForge LLE build
+     as a second line of defence. */
+  const pins = {retroarch_core:"mupen64plus_next",
+                ejs_threads:"disabled", webgl2Enabled:"enabled"};
+  window.EJS_defaultOptions = Object.assign({}, opts, pins);
   try {
     const key = "ejs-" + rom.gameId + "-n64-" + rom.title + "-settings";
     let stored = {};
     try { stored = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e) {}
-    stored.settings = Object.assign({}, stored.settings || {}, opts);
-    if (!stored.controlSettings) stored.controlSettings = {};
+    const prev = stored.settings || {};
+    for (const k in prev)
+      if (k.startsWith("mupen64plus-") && !(k in opts)) delete prev[k];
+    stored.settings = Object.assign({}, prev, opts, pins);
+    /* Never seed an empty controlSettings: EJS loadSettings() replaces
+       its default keyboard/gamepad controls with whatever is stored,
+       so {} silently kills all keyboard input for first-time players
+       (verified headless 2026-12-31). Core options still reach the
+       core via getCoreSettings()/defaultOptions without it. Also
+       repair storage poisoned by the old seed. */
+    if (!stored.controlSettings || !stored.controlSettings[0] ||
+        !Object.keys(stored.controlSettings[0]).length)
+      delete stored.controlSettings;
     if (!Array.isArray(stored.cheats)) stored.cheats = [];
     localStorage.setItem(key, JSON.stringify(stored));
   } catch(e) {}
@@ -1413,7 +1472,7 @@ function gfxConfirmCore(){
       } else unsupported.push(k + "=" + opts[k]);
     }
     gfxCoreConfirmed = {confirmed, unsupported,
-      note:"rsp-plugin exposes only 'hle' and rdp-plugin only 'gliden64' in this web core build"};
+      note:"PSXForge LLE core: rsp-plugin cxd4|hle, rdp-plugin angrylion|gliden64 (Party/LLE = cxd4+angrylion)"};
     gfxProofRender();
     console.log("[HyperGFX] core-confirmed:", JSON.stringify(gfxCoreConfirmed));
     return true;
@@ -1518,7 +1577,8 @@ function honRender(){
     honS.status === "error" ? honT("unreachable") :
     honT("online") + " · " + honName() + " · " + honT("lockstep") +
       (honS.inputDelay ? " · delay " + honS.inputDelay + "f" : "") +
-      (honS.mailbox.found ? " · " + honT("mailbox") + " HONLINE1 ✓" : "");
+      (honS.mailbox.found ? " · " + honT("mailbox") + " HONLINE1 ✓"
+        : honS.mailbox.layout ? " · " + honT("mailbox") + " HONLINE1 (ROM layout, bridge off)" : "");
   $("honCounts").innerHTML = honS.status === "offline" || honS.status === "error" ? "" :
     "<b>" + honS.presence + "</b> " + honT("playersOnline") + " · <b>" +
     honS.rooms.length + "</b> " + honT("roomsOpen") +
@@ -1845,6 +1905,29 @@ function honMailboxScan(){
         console.log("[HyperOnline] HONLINE1 mailbox at heap", i, magic.name);
         honRender(); return true;
       }
+      /* Party 64 v1.1.0 ROM mailbox is the older 1024-byte native
+         big-endian u32 struct (sdk/hyperonline.h in the Party repo),
+         not this bridge's 544-byte little-endian layout: version is a
+         BE u32 at +8, so its heap image is 01 00 00 00 (word-reversed)
+         or 00 00 00 01 (plain). Recognise it, report it, and never
+         write into it — in-game HyperOnline stays off for that ROM
+         until the bridge learns the BE1024 layout (netplay lobby
+         above still works). Verified in heap under the LLE core
+         2026-12-31: word-reversed magic + version + "PLAYER 1" /
+         "HYPERQC ROOM" at ROM offsets 68/904. */
+      if (ok && ((magic.name === "word-reversed" &&
+                  heap[i+8] === 1 && heap[i+9] === 0 &&
+                  heap[i+10] === 0 && heap[i+11] === 0) ||
+                 (magic.name === "plain" &&
+                  heap[i+8] === 0 && heap[i+9] === 0 &&
+                  heap[i+10] === 0 && heap[i+11] === 1))){
+        honS.mailbox = {found:false, base:i, transform:magic.name,
+          layout:"rom-be1024-incompatible", lastCmdSeq:-1,
+          scanMs:Math.round(performance.now() - t0)};
+        console.log("[HyperOnline] HONLINE1 mailbox at heap", i, magic.name,
+          "but ROM BE1024 layout != bridge LE544 layout — bridge off, no write-back");
+        honRender(); return false;
+      }
       pos = i + 1;
     }
   }
@@ -2121,7 +2204,7 @@ $("boardRefresh").onclick = renderBoard;
 /* ---------- game library: admin installs, users select ---------- */
 const LOCAL_LIBRARY = [
  {id:"hyperqc-party-64", title:"HyperQc Party 64 v1.1.0 (built-in homebrew)", name:"HyperQc-Party-64-v1.1.0.z64",
-  licence:"Original homebrew by yan — free to distribute · Web core is HLE-only: Party gameplay on web waits for the LLE core; playable today on Android (APK below)",
+  licence:"Original homebrew by yan — free to distribute · Playable on web now (LLE core: cxd4 + angrylion) and on Android (APK below)",
   size:1359872, url:"games/hyperqc-party-64/HyperQc-Party-64-v1.1.0.z64", builtin:true},
  {id:"test-rom", title:"Mupen64Plus Test ROM", name:"m64p_test_rom.v64",
   licence:"GPL-2.0 / CC-BY-SA-3.0", size:null, url:"test-rom/m64p_test_rom.v64", builtin:true}];

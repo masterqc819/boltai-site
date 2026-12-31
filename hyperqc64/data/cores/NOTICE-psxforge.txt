@@ -1,0 +1,37 @@
+HyperQc-64 web — N64 core notice (PSXForge libdragon LLE build)
+================================================================
+
+The mupen64plus_next WebAssembly core shipped in this folder is the
+PSXForge libdragon LLE build, used unmodified:
+
+  mupen64plus_next-wasm.data
+  mupen64plus_next-legacy-wasm.data          (same file, see below)
+  mupen64plus_next-thread-wasm.data          (same file, see below)
+  mupen64plus_next-thread-legacy-wasm.data   (same file, see below)
+
+  size  1,530,988 bytes each
+  md5   2b2b53fee043fb802e0042db44b575c9
+
+EmulatorJS picks one of those four filenames from browser settings
+(threaded / legacy-WebGL variants). All four are byte-identical copies
+of the single-thread PSXForge file so the LLE core (cxd4 RSP +
+angrylion RDP) is the only core this site can ever load — a missing
+variant would fall back to the EmulatorJS CDN HLE core, which cannot
+boot libdragon homebrew such as HyperQc Party 64. The page also pins
+retroarch_core / ejs_threads / webgl2Enabled before every start.
+
+Licences
+--------
+  Mupen64Plus-Next core (mupen64plus-libretro-nx)   GNU GPL v2
+  RetroArch (EmulatorJS fork, bundled in the core)  GNU GPL v3
+  Combined work distributed under GPLv3 terms. The GPLv2 text
+  (license.txt) is inside each .data core package.
+
+Complete corresponding source (PSXForge's libdragon changes included):
+  https://www.psxforge.com/assets/licenses/mupen64plus-next/mupen64plus-next-psxforge-source.tar.xz
+
+PSXForge's own README for this core is shipped next to this notice as
+README-psxforge.txt. Questions: https://psxforge.com/open-source-licenses
+
+Credit: PSXForge (psxforge.com) for the libdragon LLE core build;
+EmulatorJS for the web frontend; mupen64plus / RetroArch upstream.

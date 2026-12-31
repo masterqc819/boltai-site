@@ -1,0 +1,26 @@
+name: HyperQc-64 party import 20261230
+on:
+  push:
+    paths:
+      - .github/workflows/hyperqc64-party-import-20261230.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          curl -fL "https://muse.ai/files/1498128833390443/1534448995259813/em19o7lpniv9cqnzp1kuv4ms/HyperQc-64-web-coreclips.zip" -o /tmp/h.zip
+          echo "cc13b801f5ee2f4088d5c68b12f2106e8e480b923a95e3a546c53e4cc5e82ac5  /tmp/h.zip" | sha256sum -c -
+          rm -rf hyperqc64 && mkdir -p hyperqc64
+          unzip -q /tmp/h.zip -d hyperqc64
+          find hyperqc64 -maxdepth 2 -type f | head -50
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add hyperqc64
+          git commit -m 'HyperQc-64: Party netplay' || echo 'No changes'
+          git push

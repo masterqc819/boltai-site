@@ -1,0 +1,26 @@
+name: musemodhx-import-20261231
+on:
+  push:
+    paths: ['.github/workflows/musemodhx-import-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -L -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1204782275844240/d6jcy03suiy3369oojo4jucl/musemodhx-site.zip"
+          echo "a1c86d4688ca3beab19f8400cceeb984093e76430f2c3f673f781b7a59d3ce86  /tmp/pack.zip" | sha256sum -c -
+          rm -rf musemodhx
+          unzip -o /tmp/pack.zip -d .
+          test -f musemodhx/index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add musemodhx
+          git commit -m "Publish MuseModHx storefront /musemodhx"
+          git push

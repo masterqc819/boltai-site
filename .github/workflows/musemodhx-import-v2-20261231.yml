@@ -1,0 +1,27 @@
+name: musemodhx-import-v2-20261231
+on:
+  push:
+    paths: ['.github/workflows/musemodhx-import-v2-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -L -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1935648971901983/0wd2ydoqqfld6focqvra8h6c/musemodhx-site.zip"
+          echo "91834206b0bce2531b362c2aa26f75a3e2b00defc43cfb2aacf345c40fd59dd6  /tmp/pack.zip" | sha256sum -c -
+          rm -rf musemodhx
+          unzip -o /tmp/pack.zip -d .
+          test -f musemodhx/index.html
+          test -f musemodhx/assets/teammuse/trailer.mp4
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add musemodhx
+          git commit -m "Publish MuseModHx TeamMuseGpt Pass update /musemodhx"
+          git push

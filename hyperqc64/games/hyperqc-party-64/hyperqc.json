@@ -1,0 +1,68 @@
+{
+  "hyperqcManifest": 1,
+  "id": "hyperqc-party-64",
+  "version": "1.1.0",
+  "online": true,
+  "hyperonline": {
+    "protocol": 1,
+    "gameId": "hyperqc-party-64",
+    "maxPlayers": 4,
+    "directory": "https://real-hypercity-server.yannicklaflamme25.workers.dev/api/hyperonline",
+    "settings": {
+      "board": 0,
+      "turns": 20,
+      "difficulty": 1,
+      "language": 0
+    }
+  },
+  "title": {
+    "en": "HyperQc Party 64",
+    "fr": "HyperQc Party 64"
+  },
+  "rom": {
+    "file": "HyperQc-Party-64-v1.1.0.z64",
+    "sha256": "91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
+    "sizeBytes": 1359872,
+    "internalTitle": "HyperQc Party 64",
+    "saveType": "eeprom4k"
+  },
+  "expansionPak": true,
+  "homebrew": true,
+  "core": {
+    "rsp": "lle-parallel",
+    "video": "gliden64"
+  },
+  "graphics": {
+    "preset": "balanced",
+    "internalResolution": "1280x960",
+    "aspect": "4:3",
+    "textureFiltering": "bilinear",
+    "hiResTextures": false,
+    "texturePack": null,
+    "framebufferEffects": true
+  },
+  "overclock": false,
+  "netplay": {
+    "mustMatch": [
+      "core.rsp",
+      "overclock",
+      "expansionPak",
+      "rom.sha256"
+    ]
+  },
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "web": {
+    "core": "hle-only",
+    "partyGameplay": "waits-lle-core",
+    "note": "Party gameplay on web waits for the LLE core build; playable today on Android (HyperQc-64 v2.1.0 APK). Do not claim web Party gameplay works."
+  },
+  "android": {
+    "apk": "downloads/HyperQc-64-v2.1.0.apk",
+    "version": "2.1.0",
+    "sha256": "aecf663da41c00a704caf85b17cfcc8c8b797ba0dff6e588a80604e5fb5a4507",
+    "note": "Uninstall v2.0.2 first (lost signing key); future builds install over v2.1.0."
+  }
+}

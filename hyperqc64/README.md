@@ -84,3 +84,56 @@ code/assets/ROMs from that GPL-3.0 native recomp (see
 ../PARTY-MODE-AUDIT-2026-12-30.md). Host flips phase via
 POST /lobbies/:code/ready {phase}; lobby carries phase+turns, players
 carry character slot; presence carries mode+slot. Server tests updated.
+
+## HyperGFX + HyperOnline (2026-12-31, local build — NOT uploaded)
+Screenshot approval BEFORE upload (Yannick rule). Pack zip in your_files.
+
+### HyperGFX panel (EN/FR, glass UI, next to Load ROM)
+Presets Performance 640x480 / Balanced 1280x960 / Ultra-4K 3840x2880 /
+Custom; internal resolution, aspect 4:3/16:9/stretch, texture filtering
+(bilinear / nearest-3point / enhanced HQ2X), hi-res textures flag,
+framebuffer effects, Expansion Pak, RSP Auto/HLE/LLE, overclock
+(CountPerOp, netplay-desync warning), manifest auto-apply toggle,
+per-game profile save/reset. Persisted in localStorage (global + per-game
+by ROM hash; manifest/per-game applies do not pollute the global profile).
+Manifest: shared spec — `hyperqc.json`/`*.hyperqc.json` inside the ROM
+.zip, sidecar picker / drag-drop, or built-in profile (HyperQc Party 64).
+Big-ROM loader: header magic check, 64 MiB cartridge ceiling, clear errors.
+Netplay must-match pin (RSP/overclock/Expansion Pak/ROM sha) shown in the
+panel, sent with lobby creation, carried in invite links (`&gfx=rsp.oc.exp`)
+with one-tap apply-host-pin warning; overclock join warning in lobby flow.
+Options reach the core via `EJS_defaultOptions` (loader config.defaultOptions
+-> core settings file) AND seeded EJS per-game settings storage (stored
+settings otherwise override defaults), then re-applied live via
+`gameManager.setVariable`. Proof panel shows state + core options +
+core-confirmed intersection read back from `getCoreOptions()`.
+Verified against the bundled core (2026-12-31, headless Chrome):
+rdp-plugin exposes ONLY gliden64, rsp-plugin ONLY hle (no LLE, no
+parallel/angrylion, no rspmode, no stretch value -> "16:9 adjusted",
+no parallel-rdp-upscaling). LLE homebrew (Party 64) therefore warns and
+does not boot on web (WASM crash observed) — PC bundle LLE plugins are
+the route. Hi-res toggle sets the core flag only; texture packs cannot
+be injected in the web build yet.
+
+### HyperOnline panel (EN/FR, next to HyperGFX)
+In-game worldwide rooms per protocol v1
+(~/workspace/hyperqc64-hyperonline/docs/HYPERONLINE-PROTOCOL.md).
+Auto-connect toggle (default on): ROM load with manifest `"online": true`
+registers with the directory (endpoint configurable, default Hyper-Core
+API `/api/hyperonline` — NOT deployed yet, panel says so honestly),
+presence + rooms-open count shown before the in-game menu. Player name =
+Hyper-Core account, region, public/private+code, input delay auto/manual,
+connection status pill, host/join/ready/start/leave, rooms list.
+Transport: WebRTC data-channel LOCKSTEP (adaptive delay
+clamp(ceil(rtt/2/16.67)+1,1,8), host settings+rng_seed, mismatch join
+blocked, disconnect -> CPU mask), directory-WS relay fallback. No
+rollback claims. Mailbox bridge: scans `Module.HEAPU8` (verified exposed;
+`_retro_get_memory_data` is not) for HONLINE1 (plain/word-reversed/
+16-bit-swapped), executes host/list/join/leave/ready/start commands,
+writes status/rooms/lobby/presence/ping/seed/inputs back into RDRAM.
+Verified locally vs a protocol mock directory (two browser pages:
+auto-connect, presence, host/join/ready/start, identical rng_seed,
+lockstep input delivery via relay, rom_mismatch blocked, CPU mask;
+mailbox cmd=list/host against a struct in real core RDRAM). WebRTC data
+channel itself could not open in the headless VM (ICE stays "new" even
+for loopback) — needs live-device test once the directory is deployed.

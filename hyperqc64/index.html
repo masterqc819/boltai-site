@@ -173,6 +173,37 @@ footer{border-top:1px solid #16263f;padding-top:18px}
 .partyhead b{font-size:15px}
 .phasepill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:950;letter-spacing:.6px;background:#123524;color:#6ee7b7;border:1px solid #1f6b4a}
 .phasepill.mini{background:#3b1d5e;color:#d8b4fe;border-color:#6d28d9}
+/* ===== HyperGFX panel ===== */
+aside .panel.gfxpanel::before{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold))}
+.gfxpanel .step{width:auto;padding:0 10px;border-radius:999px;background:linear-gradient(135deg,#0891b2,var(--violet) 60%,#d97706);letter-spacing:1px}
+.gfxhead{display:flex;align-items:center;gap:11px}.gfxhead h2{flex:1}
+.langtog{display:flex;background:#050c1c;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langtog button{background:transparent;color:var(--mut);min-height:34px;padding:5px 13px;border-radius:999px;font-size:12.5px}
+.langtog button.sel{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.presets button{background:linear-gradient(180deg,#18294c,#101e3a);color:var(--mut);border:1px solid #2c4472;padding:11px 4px;min-height:52px;font-size:12.5px;line-height:1.25}
+.presets button b{display:block;font-size:13.5px;color:var(--txt)}
+.presets button.sel{border-color:var(--cyan);color:#dbeafe;box-shadow:0 0 0 2px #22d3ee40,0 10px 26px #0891b233;background:linear-gradient(180deg,#12325e,#0d1f42)}
+@media(max-width:420px){.presets{grid-template-columns:repeat(2,1fr)}}
+.gfxgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.gfxgrid{grid-template-columns:1fr}}
+.switchrow{display:flex;align-items:center;gap:11px;background:#050c1c;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:10px;cursor:pointer}
+.switchrow .meta{flex:1;min-width:0}.switchrow b{display:block;font-size:13.5px}
+.switchrow span{color:var(--mut);font-size:11.5px;line-height:1.45;display:block;margin-top:2px}
+.switch{position:relative;flex:none;width:50px;height:28px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#1e2c4a;border:1px solid #2c4472;transition:.18s;pointer-events:none}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#94a9cc;transition:.18s}
+.switch input:checked + i{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:var(--cyan)}
+.switch input:checked + i::after{left:25px;background:#fff;box-shadow:0 2px 10px #0009}
+.switch input:focus-visible + i{outline:3px solid var(--cyan);outline-offset:2px}
+.gfxwarn{border:1px solid #8a5f14;background:linear-gradient(180deg,#241a07,#171106);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.55;color:#fde68a;margin-top:11px;display:none}
+.gfxwarn.show{display:block}
+.gfxpin{font-size:12px;color:var(--mut);line-height:1.6;background:#050c1c;border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-top:11px;word-break:break-word}
+.gfxpin b{color:var(--gold)}
+.gfxproof{margin-top:11px}
+.gfxproof summary{cursor:pointer;color:var(--cyan);font-size:12.5px;font-weight:800}
+.gfxproof pre{background:#030711;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:10.5px;line-height:1.5;overflow:auto;max-height:260px;color:#a5f3fc;white-space:pre-wrap;word-break:break-word}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -234,7 +265,7 @@ footer{border-top:1px solid #16263f;padding-top:18px}
 
     <div class="panel">
       <h2><span class="step">2</span> Load your ROM</h2>
-      <p class="sub">.z64 / .v64 / .n64 — or a <b>.zip</b> containing one — from your own cartridge dump. Local only, never sent anywhere.</p>
+      <p class="sub">.z64 / .v64 / .n64 — or a <b>.zip</b> containing one (plus optional <b>hyperqc.json</b> HyperGFX manifest) — from your own cartridge dump. Local only, never sent anywhere.</p>
       <div class="drop" id="drop"><b>Drop ROM here</b><br>or tap to pick a file</div>
       <input type="file" id="romFile" accept=".z64,.v64,.n64,.zip" class="hidden">
       <div style="height:10px"></div>
@@ -244,6 +275,129 @@ footer{border-top:1px solid #16263f;padding-top:18px}
       <div class="msg" id="romMsg"></div>
     </div>
 
+
+
+    <div class="panel gfxpanel" id="hypergfxPanel">
+      <div class="gfxhead">
+        <h2><span class="step">GFX</span> <span data-i18n="title">HyperGFX graphics</span></h2>
+        <div class="langtog" role="group" aria-label="HyperGFX language">
+          <button id="gfxLangEn" type="button">EN</button><button id="gfxLangFr" type="button">FR</button>
+        </div>
+      </div>
+      <p class="sub" data-i18n="sub">Presets + per-game profiles for the mupen64plus_next core. Applied before the game starts; some changes need a restart.</p>
+      <label data-i18n="preset">Preset</label>
+      <div class="presets" id="gfxPresets">
+        <button type="button" data-preset="performance"><b>Performance</b><span>640×480</span></button>
+        <button type="button" data-preset="balanced"><b>Balanced</b><span>1280×960</span></button>
+        <button type="button" data-preset="ultra4k"><b>Ultra-4K</b><span>3840×2880</span></button>
+        <button type="button" data-preset="custom"><b>Custom</b><span data-i18n="customSub">your mix</span></button>
+      </div>
+      <div class="gfxgrid">
+        <div><label for="gfxResolution" data-i18n="resolution">Internal resolution</label>
+          <select id="gfxResolution">
+            <option>320x240</option><option>640x480</option><option>960x720</option>
+            <option>1280x960</option><option>1600x1200</option><option>1920x1440</option>
+            <option>2560x1920</option><option>3840x2880</option>
+          </select></div>
+        <div><label for="gfxAspect" data-i18n="aspect">Aspect</label>
+          <select id="gfxAspect">
+            <option value="4:3">4:3</option>
+            <option value="16:9" data-i18n-opt="wide">16:9 widescreen</option>
+            <option value="stretch" data-i18n-opt="stretch">Stretch</option>
+          </select></div>
+        <div><label for="gfxFiltering" data-i18n="filtering">Texture filtering</label>
+          <select id="gfxFiltering">
+            <option value="bilinear" data-i18n-opt="bilinear">Bilinear (smooth)</option>
+            <option value="nearest" data-i18n-opt="nearest">Nearest / 3-point (sharp)</option>
+            <option value="enhanced" data-i18n-opt="enhanced">Enhanced (HQ2X)</option>
+          </select></div>
+        <div><label for="gfxRsp" data-i18n="rsp">RSP mode</label>
+          <select id="gfxRsp">
+            <option value="auto" data-i18n-opt="rspAuto">Auto</option>
+            <option value="hle">HLE</option>
+            <option value="lle" data-i18n-opt="rspLle">LLE (homebrew)</option>
+          </select></div>
+      </div>
+      <label class="switchrow"><span class="meta"><b data-i18n="hires">Hi-res textures</b><span data-i18n="hiresSub">Core flag only — texture packs cannot be loaded in the web build yet.</span></span>
+        <span class="switch"><input type="checkbox" id="gfxHires"><i></i></span></label>
+      <label class="switchrow"><span class="meta"><b data-i18n="fb">Framebuffer effects</b><span data-i18n="fbSub">FB emulation + copy colour to RDRAM. Off = faster, some effects break.</span></span>
+        <span class="switch"><input type="checkbox" id="gfxFb"><i></i></span></label>
+      <label class="switchrow"><span class="meta"><b data-i18n="expansion">Expansion Pak (8 MB)</b><span data-i18n="expansionSub">Must match in netplay.</span></span>
+        <span class="switch"><input type="checkbox" id="gfxExpansion"><i></i></span></label>
+      <label class="switchrow"><span class="meta"><b data-i18n="overclock">Overclock CPU</b><span data-i18n="overclockSub">CountPerOp 1. Smoother in some games.</span></span>
+        <span class="switch"><input type="checkbox" id="gfxOverclock"><i></i></span></label>
+      <label class="switchrow"><span class="meta"><b data-i18n="manifestAuto">Auto-apply game manifest</b><span data-i18n="manifestAutoSub">hyperqc.json in the .zip, a sidecar file, or a built-in profile.</span></span>
+        <span class="switch"><input type="checkbox" id="gfxManifestAuto"><i></i></span></label>
+      <div class="gfxwarn" id="gfxWarn"></div>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="btn2" id="gfxSaveGame" type="button" data-i18n="saveGame">Save for this game</button>
+        <button class="btn2" id="gfxReset" type="button" data-i18n="reset">Reset</button>
+      </div>
+      <div style="height:10px"></div>
+      <button class="btn2" id="gfxManifestBtn" type="button" data-i18n="loadManifest">Load manifest sidecar (.hyperqc.json)</button>
+      <input type="file" id="gfxManifestFile" accept=".json,application/json" class="hidden">
+      <p class="gfxpin" id="gfxPin"></p>
+      <div class="msg" id="gfxMsg"></div>
+      <details class="gfxproof"><summary data-i18n="proof">Core options proof (what the core receives)</summary>
+        <pre id="gfxProof">…</pre></details>
+    </div>
+
+
+    <div class="panel gfxpanel" id="hyperonlinePanel">
+      <div class="gfxhead">
+        <h2><span class="step">NET</span> <span data-hon-i18n="title">HyperOnline rooms</span></h2>
+        <span class="phasepill" id="honStatusPill">OFFLINE</span>
+      </div>
+      <p class="sub" data-hon-i18n="sub">Worldwide rooms inside online games (manifest “online”: true). Auto-connects on ROM load — no IP or port to type. WebRTC lockstep transport (adaptive input delay), not rollback.</p>
+      <div class="padstatus"><span class="dot" id="honDot"></span><span id="honStatus">Offline — load an online game or press Connect.</span></div>
+      <div class="gfxgrid">
+        <div><label data-hon-i18n="playerName">Player name (Hyper-Core)</label>
+          <input type="text" id="honName" readonly value="Guest"></div>
+        <div><label for="honRegion" data-hon-i18n="region">Region</label>
+          <select id="honRegion">
+            <option value="0">Auto</option><option value="1">NA-East</option><option value="2">NA-West</option>
+            <option value="3">EU-West</option><option value="4">EU-East</option><option value="5">SA</option>
+            <option value="6">Asia</option><option value="7">Oceania</option><option value="8">Africa</option>
+          </select></div>
+        <div><label for="honVisibility" data-hon-i18n="visibility">Room visibility</label>
+          <select id="honVisibility">
+            <option value="public" data-hon-opt="public">Public</option>
+            <option value="private" data-hon-opt="private">Private + code</option>
+          </select></div>
+        <div><label for="honCode" data-hon-i18n="code">Private code</label>
+          <input type="text" id="honCode" maxlength="8" placeholder="—" style="text-transform:uppercase"></div>
+        <div><label for="honDelayMode" data-hon-i18n="delay">Input delay (lockstep)</label>
+          <select id="honDelayMode">
+            <option value="auto" data-hon-opt="delayAuto">Auto (from ping)</option>
+            <option value="manual" data-hon-opt="delayManual">Manual</option>
+          </select></div>
+        <div><label for="honDelayFrames" data-hon-i18n="delayFrames">Manual delay (frames)</label>
+          <select id="honDelayFrames">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select></div>
+      </div>
+      <label class="switchrow"><span class="meta"><b data-hon-i18n="autoConnect">Auto-connect online games</b><span data-hon-i18n="autoConnectSub">Connect to the room directory as soon as an online ROM loads, before the in-game menu.</span></span>
+        <span class="switch"><input type="checkbox" id="honAutoConnect"><i></i></span></label>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="btn" id="honConnectBtn" type="button" data-hon-i18n="connect">Connect</button>
+        <button class="btn2" id="honHostBtn" type="button" data-hon-i18n="host">Host room</button>
+      </div>
+      <div class="row hidden" id="honRoomBtns" style="margin-top:10px">
+        <button class="btn2" id="honReadyBtn" type="button" data-hon-i18n="ready">Ready</button>
+        <button class="btn2" id="honStartBtn" type="button" data-hon-i18n="start">Start (host)</button>
+        <button class="btn2" id="honLeaveBtn" type="button" data-hon-i18n="leave">Leave</button>
+      </div>
+      <p class="kv" id="honCounts" style="margin-top:11px"></p>
+      <div class="loblist" id="honRooms"></div>
+      <label for="honEndpoint" data-hon-i18n="endpoint">Directory endpoint (advanced)</label>
+      <input type="text" id="honEndpoint" spellcheck="false">
+      <div class="msg" id="honMsg"></div>
+      <details class="gfxproof"><summary data-hon-i18n="proof">HyperOnline state proof</summary>
+        <pre id="honProof">…</pre></details>
+    </div>
 
     <div class="panel" id="libraryPanel">
       <h2><span class="step">3</span> Game library</h2>
@@ -266,6 +420,16 @@ footer{border-top:1px solid #16263f;padding-top:18px}
         <div class="msg" id="adminMsg"></div>
       </div>
       <p class="sub hidden" id="adminOnlyNote" style="margin-top:10px">Installing ROMs is admin-only. You can select and play anything in the list above.</p>
+    </div>
+
+        <div class="panel" id="downloadsPanel">
+      <h2><span class="step">DL</span> Downloads — Android + Party ROM</h2>
+      <p class="sub"><b>HyperQc-64 Android v2.1.0</b> — HyperGFX + HyperOnline, Party 64 playable on Android today (LLE core). <b>Uninstall v2.0.2 first</b> (its signing key was lost; v2.1.0 cannot install over it — app data from v2.0.2 will be removed). Future builds install over v2.1.0 normally.</p>
+      <p><a class="btn" href="downloads/HyperQc-64-v2.1.0.apk" download>Download HyperQc-64 v2.1.0 APK (31.5 MB)</a></p>
+      <p class="sub" style="margin-top:12px"><b>HyperQc Party 64 v1.1.0 ROM</b> — original homebrew, free to distribute. Also built into the Game library above (select it there). Honest web status: this web core is <b>HLE-only</b>, so Party gameplay on web waits for the LLE core build — use the Android app to play Party today.</p>
+      <p><a class="btn2" href="downloads/HyperQc-Party-64-v1.1.0.z64" download>Download Party 64 v1.1.0 ROM (1.3 MB)</a>
+      <a class="btn2" href="games/hyperqc-party-64/hyperqc.json" download>HyperGFX/HyperOnline manifest</a></p>
+      <p class="kv">APK SHA-256 aecf663d…a4507 · ROM SHA-256 91bea81b…9f1 · HyperOnline directory: production /api/hyperonline</p>
     </div>
 
     <div class="panel" id="onlinePanel">
@@ -357,7 +521,7 @@ footer{border-top:1px solid #16263f;padding-top:18px}
 </main>
 
 <footer>
-  HyperQc-64 · made in quebec by yan · No ROMs included or linked — bring your own dump.
+  HyperQc-64 · made in quebec by yan · Built-in: original homebrew HyperQc Party 64 + free test ROM. No copyrighted ROMs — bring your own dump for everything else.
   Emulation: <a href="https://github.com/EmulatorJS/EmulatorJS" rel="noopener">EmulatorJS</a> (GPL-3.0) running the
   mupen64plus_next core (GPL) in WebAssembly. Test ROM: m64p_test_rom by Marshallh (GPL-2.0 / CC-BY-SA-3.0).
   Party phase model inspired by <a href="https://github.com/FuzzynessUK/MarioPartyUltimate" rel="noopener">Mario Party Ultimate</a> (GPL-3.0) — original HyperQc-64 implementation, no code, assets or ROMs from it; bring your own dumps. Accounts: Hyper-Core server. Netplay signaling: netplay.emulatorjs.org + WebRTC (STUN/TURN relay fallback).
@@ -385,6 +549,7 @@ function renderAccount(){
   if (logged) $("playerTagName").textContent = me.username;
   applyNetplayName();
   if (window.renderLibrary) renderLibrary();
+  if (window.__honConnect) honRender();
 }
 function applyNetplayName(){
   if (!me || !me.username) return;
@@ -474,10 +639,34 @@ async function setRom(name, buf, url){
     setMsg($("romMsg"), "Heads up: this ROM hash doesn't match your invite link — netplay needs the exact same ROM as the host.", "err");
   else setMsg($("romMsg"), "Ready. Press Start game.", "ok");
   if (window.renderBoard) renderBoard();
+  if (window.__gfxOnRom) __gfxOnRom(window.__pendingManifest || null);
+  window.__pendingManifest = null;
 }
 /* ---------- .zip ROM extraction (admin install + own ROM) ---------- */
-// Accepts a .zip containing a .z64/.v64/.n64: stored + deflate entries,
-// largest ROM inside wins, extracted cap 32 MiB. Returns {name, buf}.
+// Accepts a .zip containing a .z64/.v64/.n64 (largest wins, cap 64 MiB —
+// the biggest real N64 cartridge) plus an optional hyperqc.json /
+// *.hyperqc.json HyperGFX manifest. Stored + deflate entries.
+// Returns {name, buf, manifest}.
+async function zipEntryBytes(bytes, dv, entry, cap){
+  const lo = entry.localOff;
+  if (lo + 30 > bytes.length || dv.getUint32(lo, true) !== 0x04034b50) return null;
+  const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+  const comp = bytes.subarray(start, start + entry.compSize);
+  if (comp.length !== entry.compSize) return null;
+  let out;
+  if (entry.method === 0) out = comp.slice();
+  else {
+    const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const reader = stream.getReader(); const parts = []; let total = 0;
+    for (;;){ const r = await reader.read(); if (r.done) break;
+      total += r.value.length;
+      if (total > cap){ try { await reader.cancel(); } catch(e){} return null; }
+      parts.push(r.value); }
+    out = new Uint8Array(total); let off = 0;
+    for (const part of parts){ out.set(part, off); off += part.length; }
+  }
+  return out.length === entry.rawSize && out.length ? out : null;
+}
 async function extractRomFromZip(buf){
   try {
     const bytes = new Uint8Array(buf);
@@ -491,62 +680,83 @@ async function extractRomFromZip(buf){
     const count = dv.getUint16(eocd + 10, true);
     let cd = dv.getUint32(eocd + 16, true);
     if (count === 0xffff || cd === 0xffffffff) return null;
-    const dec = new TextDecoder(); let best = null;
+    const dec = new TextDecoder(); let best = null, manifestEntry = null;
     for (let n = 0; n < count; n++){
       if (cd + 46 > bytes.length || dv.getUint32(cd, true) !== 0x02014b50) return null;
-      const method = dv.getUint16(cd + 10, true);
-      const compSize = dv.getUint32(cd + 20, true);
-      const rawSize = dv.getUint32(cd + 24, true);
+      const entry = {method: dv.getUint16(cd + 10, true),
+        compSize: dv.getUint32(cd + 20, true), rawSize: dv.getUint32(cd + 24, true),
+        localOff: dv.getUint32(cd + 42, true)};
       const nameLen = dv.getUint16(cd + 28, true);
       const extraLen = dv.getUint16(cd + 30, true);
       const commentLen = dv.getUint16(cd + 32, true);
-      const localOff = dv.getUint32(cd + 42, true);
       const name = dec.decode(bytes.subarray(cd + 46, cd + 46 + nameLen));
       cd += 46 + nameLen + extraLen + commentLen;
       const base = name.split(/[\\/]/).pop() || "";
+      if (entry.method !== 0 && entry.method !== 8) continue;
+      if (entry.compSize === 0xffffffff) continue;
+      if (/^(hyperqc\.json|.+\.hyperqc\.json)$/i.test(base) && entry.rawSize > 0 && entry.rawSize <= 262144)
+        manifestEntry = entry;
       if (!/\.(z64|v64|n64)$/i.test(base)) continue;
-      if (!rawSize || rawSize > 32*1024*1024 || compSize === 0xffffffff) continue;
-      if (method !== 0 && method !== 8) continue;
-      if (!best || rawSize > best.rawSize) best = {name: base, method, compSize, rawSize, localOff};
+      if (!entry.rawSize || entry.rawSize > 64*1024*1024) continue;
+      if (!best || entry.rawSize > best.rawSize) best = Object.assign({name: base}, entry);
     }
     if (!best) return null;
-    const lo = best.localOff;
-    if (lo + 30 > bytes.length || dv.getUint32(lo, true) !== 0x04034b50) return null;
-    const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
-    const comp = bytes.subarray(start, start + best.compSize);
-    if (comp.length !== best.compSize) return null;
-    let out;
-    if (best.method === 0) out = comp.slice();
-    else {
-      const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      const reader = stream.getReader(); const parts = []; let total = 0;
-      for (;;){ const r = await reader.read(); if (r.done) break;
-        total += r.value.length;
-        if (total > 32*1024*1024){ try { await reader.cancel(); } catch(e){} return null; }
-        parts.push(r.value); }
-      out = new Uint8Array(total); let off = 0;
-      for (const part of parts){ out.set(part, off); off += part.length; }
+    const out = await zipEntryBytes(bytes, dv, best, 64*1024*1024);
+    if (!out) return null;
+    let manifest = null;
+    if (manifestEntry){
+      const mb = await zipEntryBytes(bytes, dv, manifestEntry, 262144);
+      if (mb) try { manifest = JSON.parse(new TextDecoder().decode(mb)); } catch(e) {}
     }
-    if (out.length !== best.rawSize || !out.length) return null;
-    return {name: best.name, buf: out.buffer};
+    return {name: best.name, buf: out.buffer, manifest};
   } catch(e){ return null; }
 }
 // Normalizes a picked file: plain ROM passes through, .zip extracts.
+// Clear big-ROM errors: wrong magic, over the 64 MiB cartridge ceiling.
+const ROM_MAGIC = {0x80371240:"z64", 0x37804012:"v64", 0x40123780:"n64"};
+function romValidate(name, buf){
+  if (buf.byteLength > 64*1024*1024)
+    return "That ROM is " + (buf.byteLength/1048576).toFixed(1) + " MB — bigger than any N64 cartridge (64 MB max). Wrong file, or a bundle that needs unzipping first?";
+  if (buf.byteLength < 4096)
+    return "That file is only " + buf.byteLength + " bytes — too small to be an N64 ROM (truncated download?).";
+  const b = new Uint8Array(buf);
+  const magic = (b[0]<<24 | b[1]<<16 | b[2]<<8 | b[3]) >>> 0;
+  if (!ROM_MAGIC[magic])
+    return "Header check failed: " + name + " does not start with an N64 ROM header (.z64/.v64/.n64). It will not boot in the core.";
+  return null;
+}
 async function romFromFile(file){
+  if (file.size > 128*1024*1024) return {error: "File is " + (file.size/1048576).toFixed(0) +
+    " MB — too big for an N64 ROM or ROM .zip (128 MB limit here)."};
   const buf = await file.arrayBuffer();
   if (/\.zip$/i.test(file.name)){
     const ex = await extractRomFromZip(buf);
-    return ex ? {name: ex.name, buf: ex.buf, fromZip: file.name} : null;
+    if (!ex) return {error: "No usable .z64/.v64/.n64 ROM (max 64 MB) found inside that .zip."};
+    const bad = romValidate(ex.name, ex.buf);
+    return bad ? {error: bad} : {name: ex.name, buf: ex.buf, fromZip: file.name, manifest: ex.manifest};
   }
-  return {name: file.name, buf, fromZip: null};
+  const bad = romValidate(file.name, buf);
+  return bad ? {error: bad} : {name: file.name, buf, fromZip: null, manifest: null};
 }
 async function loadFile(file){
   if (!file) return;
-  if (!/\.(z64|v64|n64|zip)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64, .n64 or .zip ROM file.", "err"); return; }
+  if (/\.json$/i.test(file.name)){ /* dropped HyperGFX manifest sidecar */
+    try {
+      const m = JSON.parse(await file.text());
+      if (window.__gfxApplyManifest && __gfxApplyManifest(m, "sidecar")) return;
+    } catch(e) {}
+    setMsg($("romMsg"), "That .json is not a valid hyperqc manifest (hyperqcManifest: 1).", "err");
+    return;
+  }
+  if (!/\.(z64|v64|n64|zip)$/i.test(file.name)){ setMsg($("romMsg"), "Pick a .z64, .v64, .n64 or .zip ROM file (or drop a .hyperqc.json manifest).", "err"); return; }
+  setMsg($("romMsg"), "Loading " + file.name + " (" + (file.size/1048576).toFixed(1) + " MB)…", "info");
   const got = await romFromFile(file);
-  if (!got){ setMsg($("romMsg"), "No .z64/.v64/.n64 ROM found inside that .zip.", "err"); return; }
-  selectedRomId = null; await setRom(got.name, got.buf, URL.createObjectURL(new Blob([got.buf])));
-  if (got.fromZip) setMsg($("romMsg"), "Extracted " + got.name + " from " + got.fromZip + ". Press Start game.", "ok");
+  if (!got || got.error){ setMsg($("romMsg"), (got && got.error) || "Could not read that file.", "err"); return; }
+  selectedRomId = null;
+  window.__pendingManifest = got.manifest || null;
+  await setRom(got.name, got.buf, URL.createObjectURL(new Blob([got.buf])));
+  if (got.fromZip) setMsg($("romMsg"), "Extracted " + got.name + " from " + got.fromZip +
+    (got.manifest ? " + hyperqc.json manifest" : "") + ". Press Start game.", "ok");
 }
 $("drop").onclick = () => $("romFile").click();
 $("romFile").onchange = e => loadFile(e.target.files[0]);
@@ -743,7 +953,8 @@ $("createLobbyBtn").onclick = async () => {
   try {
     const d = await apiJson("/api/hyperqc64/lobbies", authOpts({
       game: rom.title, hash: rom.hash.slice(0,16), romId: selectedRomId || "",
-      phase: partyMode, turns: Number($("partyTurns").value), slot: Number($("charSlot").value)}));
+      phase: partyMode, turns: Number($("partyTurns").value), slot: Number($("charSlot").value),
+      hypergfx: window.__gfxPin ? __gfxPin() : null}));
     myLobby = d.lobby; room = myLobby.code;
     setMsg($("lobbyMsg"), "Lobby " + room + " created for " + rom.title + ". Starting game…", "info");
     renderOnline(); refreshOnline();
@@ -772,6 +983,8 @@ async function joinLobbyByCode(code){
       return;
     }
     pendingJoin = null;
+    if (window.__gfxPin && __gfxPin().overclock)
+      setMsg($("lobbyMsg"), "Warning: your HyperGFX overclock is ON — the host must use the same overclock or netplay desyncs. Check the HyperGFX pin matches.", "err");
     if (!started) startGame();
     guestNetplay(code);
   } catch(e){
@@ -800,7 +1013,7 @@ $("leaveLobbyBtn").onclick = async () => {
 };
 $("copyInviteBtn").onclick = async () => {
   const code = myLobby ? myLobby.code : room;
-  const link = location.origin + location.pathname + "?room=" + code + "&mode=" + partyMode + (rom ? "&game=" + rom.hash.slice(0,16) : "");
+  const link = location.origin + location.pathname + "?room=" + code + "&mode=" + partyMode + (rom ? "&game=" + rom.hash.slice(0,16) : "") + (window.__gfxPinParam ? "&gfx=" + __gfxPinParam() : "");
   try { await navigator.clipboard.writeText(link); setMsg($("lobbyMsg"), "Invite link copied: " + link, "ok"); }
   catch(e){ setMsg($("lobbyMsg"), "Copy this invite link: " + link, "info"); }
 };
@@ -848,6 +1061,7 @@ function startGame(){
   if (started){ setMsg($("romMsg"), "Game already running — refresh the page to switch ROMs.", "info"); return; }
   started = true;
   $("placeholder").style.display = "none";
+  if (window.__gfxBeforeStart) __gfxBeforeStart();
   window.EJS_player = "#game";
   window.EJS_core = "n64";
   window.EJS_gameUrl = rom.url;
@@ -865,6 +1079,9 @@ function startGame(){
     {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"}
   ];
   window.EJS_onGameStart = () => { applyNetplayName(); refreshOnline();
+    if (window.__honBridgeStart) __honBridgeStart();
+    if (window.__gfxConfirmCore){ let n = 0;
+      const t = setInterval(() => { if (__gfxConfirmCore() || ++n > 20) clearInterval(t); }, 700); }
     if (pendingJoin && rom && (!pendingJoin.hash || rom.hash.slice(0,16) === pendingJoin.hash)){
       const code = pendingJoin.code; pendingJoin = null; guestNetplay(code);
     } };
@@ -874,6 +1091,909 @@ function startGame(){
   document.querySelector(".stage").scrollIntoView({behavior:"smooth"});
 }
 $("startBtn").onclick = startGame;
+
+/* ---------- HyperGFX: presets, per-game profiles, manifests ----------
+   Core-option names/values verified against the bundled mupen64plus_next
+   WASM core via gameManager.getCoreOptions() (2026-12-31):
+   - rdp-plugin: ONLY "gliden64" compiled in (no parallel/angrylion)
+   - rsp-plugin: ONLY "hle" (no rspmode option, no LLE in web core)
+   - aspect: 4:3 | 16:9 | 16:9 adjusted (no "stretch" core value)
+   - Expansion Pak = mupen64plus-ForceDisableExtraMem (inverse)
+   - Overclock = mupen64plus-CountPerOp (0 auto, 1 overclock)
+   Options reach the core two ways, both real in this EmulatorJS build:
+   1) EJS_defaultOptions -> loader config.defaultOptions -> core settings
+      file written before boot (setupCoreSettingFile/getCoreSettings).
+   2) Seeded into EJS per-game localStorage settings, because stored
+      settings otherwise override defaultOptions in getCoreSettings().
+   After start, values are re-applied live via gameManager.setVariable()
+   for every option the core actually exposes, and the proof panel shows
+   core-confirmed vs unsupported. */
+const GFX_I18N = {
+  en: {title:"HyperGFX graphics", sub:"Presets + per-game profiles for the mupen64plus_next core. Applied before the game starts; some changes need a restart.",
+    preset:"Preset", customSub:"your mix", resolution:"Internal resolution", aspect:"Aspect", wide:"16:9 widescreen", stretch:"Stretch",
+    filtering:"Texture filtering", bilinear:"Bilinear (smooth)", nearest:"Nearest / 3-point (sharp)", enhanced:"Enhanced (HQ2X)",
+    rsp:"RSP mode", rspAuto:"Auto", rspLle:"LLE (homebrew)",
+    hires:"Hi-res textures", hiresSub:"Core flag only — texture packs cannot be loaded in the web build yet.",
+    fb:"Framebuffer effects", fbSub:"FB emulation + copy colour to RDRAM. Off = faster, some effects break.",
+    expansion:"Expansion Pak (8 MB)", expansionSub:"Must match in netplay.",
+    overclock:"Overclock CPU", overclockSub:"CountPerOp 1. Smoother in some games.",
+    manifestAuto:"Auto-apply game manifest", manifestAutoSub:"hyperqc.json in the .zip, a sidecar file, or a built-in profile.",
+    saveGame:"Save for this game", reset:"Reset", loadManifest:"Load manifest sidecar (.hyperqc.json)",
+    proof:"Core options proof (what the core receives)",
+    warnOc:"Overclock ON: every netplay player must use the same overclock or the game desyncs.",
+    warnLle:"LLE requested, but the bundled web core is HLE-only (rsp-plugin: hle). Homebrew that needs LLE may not boot here — use the PC bundle with LLE plugins (rsp-z64 + video-z64/glide64mk2).",
+    warnStretch:"Stretch is not a core value in this build; mapped to aspect “16:9 adjusted”.",
+    warnHires:"Hi-res textures flag is on, but no texture pack is loaded (web build cannot inject packs yet).",
+    pin:"Netplay must-match pin", restart:"Saved. Resolution / RSP / aspect apply on next game start (refresh to switch).",
+    appliedManifest:"Manifest applied", appliedBuiltin:"Built-in profile applied", appliedGame:"Per-game profile applied",
+    savedGame:"Profile saved for this game.", resetDone:"HyperGFX reset to Balanced defaults.",
+    noRomSave:"Load a ROM first, then save its profile.", manifestBad:"That file is not a valid hyperqc manifest (hyperqcManifest: 1).",
+    manifestSha:"Manifest ROM hash does not match the loaded ROM — profile applied anyway, check you picked the right sidecar.",
+    hostPin:"Host HyperGFX pin differs from yours", applyHost:"Apply host pin"},
+  fr: {title:"Graphiques HyperGFX", sub:"Préréglages + profils par jeu pour le cœur mupen64plus_next. Appliqués avant le démarrage; certains changements exigent un redémarrage.",
+    preset:"Préréglage", customSub:"ton mélange", resolution:"Résolution interne", aspect:"Format d'image", wide:"16:9 plein écran", stretch:"Étirer",
+    filtering:"Filtrage des textures", bilinear:"Bilinéaire (doux)", nearest:"Nearest / 3 points (net)", enhanced:"Amélioré (HQ2X)",
+    rsp:"Mode RSP", rspAuto:"Auto", rspLle:"LLE (homebrew)",
+    hires:"Textures haute résolution", hiresSub:"Drapeau du cœur seulement — les packs de textures ne se chargent pas encore sur le web.",
+    fb:"Effets framebuffer", fbSub:"Émulation FB + copie couleur vers RDRAM. Désactivé = plus rapide, certains effets cassent.",
+    expansion:"Expansion Pak (8 Mo)", expansionSub:"Doit correspondre en netplay.",
+    overclock:"Overclocker le CPU", overclockSub:"CountPerOp 1. Plus fluide dans certains jeux.",
+    manifestAuto:"Appliquer le manifeste du jeu", manifestAutoSub:"hyperqc.json dans le .zip, un fichier sidecar, ou un profil intégré.",
+    saveGame:"Enregistrer pour ce jeu", reset:"Réinitialiser", loadManifest:"Charger un manifeste (.hyperqc.json)",
+    proof:"Preuve des options du cœur (ce que le cœur reçoit)",
+    warnOc:"Overclock ACTIVÉ : tous les joueurs netplay doivent utiliser le même overclock, sinon désynchronisation.",
+    warnLle:"LLE demandé, mais le cœur web inclus est HLE seulement (rsp-plugin : hle). Le homebrew qui exige LLE peut ne pas démarrer ici — utilise le bundle PC avec les plugins LLE (rsp-z64 + video-z64/glide64mk2).",
+    warnStretch:"« Étirer » n'existe pas dans ce cœur; converti en format « 16:9 adjusted ».",
+    warnHires:"Le drapeau haute résolution est activé, mais aucun pack de textures n'est chargé (le web ne peut pas encore injecter de packs).",
+    pin:"Épinglage netplay obligatoire", restart:"Enregistré. Résolution / RSP / format s'appliquent au prochain démarrage (rafraîchis pour changer).",
+    appliedManifest:"Manifeste appliqué", appliedBuiltin:"Profil intégré appliqué", appliedGame:"Profil du jeu appliqué",
+    savedGame:"Profil enregistré pour ce jeu.", resetDone:"HyperGFX réinitialisé (Balanced).",
+    noRomSave:"Charge d'abord une ROM, puis enregistre son profil.", manifestBad:"Ce fichier n'est pas un manifeste hyperqc valide (hyperqcManifest : 1).",
+    manifestSha:"Le hash ROM du manifeste ne correspond pas à la ROM chargée — profil appliqué quand même, vérifie le sidecar choisi.",
+    hostPin:"L'épinglage HyperGFX de l'hôte diffère du tien", applyHost:"Appliquer l'épinglage de l'hôte"}
+};
+const GFX_PRESETS = {
+  performance:{preset:"performance",resolution:"640x480",filtering:"bilinear",hires:false,fb:false},
+  balanced:{preset:"balanced",resolution:"1280x960",filtering:"bilinear",hires:false,fb:true},
+  ultra4k:{preset:"ultra4k",resolution:"3840x2880",filtering:"enhanced",hires:true,fb:true}
+};
+const GFX_DEFAULTS = {preset:"balanced",resolution:"1280x960",aspect:"4:3",filtering:"bilinear",
+  hires:false,fb:true,expansion:true,rsp:"auto",overclock:false,manifestAuto:true,lang:"en"};
+/* 4:3 internal size -> closest valid 16:9 core size (verified lists). */
+const GFX_169 = {"320x240":"640x360","640x480":"640x360","960x720":"960x540","1280x960":"1280x720",
+  "1600x1200":"1920x1080","1920x1440":"1920x1080","2560x1920":"2560x1440","3840x2880":"3840x2160"};
+/* Built-in profiles (original homebrew only). Party 64 needs LLE on PC;
+   on web the HLE-only core is used with an honest warning. */
+const GFX_BUILTIN = [
+  {id:"hyperqc-party-64", sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
+   titleMatch:/^HyperQc Party 64$/i,
+   manifest:{hyperqcManifest:1,id:"hyperqc-party-64",version:"1.1.0",online:true,
+     hyperonline:{protocol:1,gameId:"hyperqc-party-64",maxPlayers:4,
+       settings:{board:0,turns:20,difficulty:1,language:0}},
+     title:{en:"HyperQc Party 64",fr:"HyperQc Party 64"},
+     rom:{file:"HyperQc-Party-64-v1.0.0.z64",sha256:"91bea81bd24823d963f5b8244ee91774900e5e0de9d76b6acfece0c7f44039f1",
+       sizeBytes:884736,internalTitle:"HyperQc Party 64",saveType:"eeprom4k"},
+     expansionPak:true,homebrew:true,core:{rsp:"lle-parallel",video:"gliden64"},
+     graphics:{preset:"balanced",internalResolution:"1280x960",aspect:"4:3",textureFiltering:"bilinear",
+       hiResTextures:false,texturePack:null,framebufferEffects:true},
+     overclock:false,netplay:{mustMatch:["core.rsp","overclock","expansionPak","rom.sha256"]},languages:["en","fr"]}}
+];
+let gfx = Object.assign({}, GFX_DEFAULTS);
+try { Object.assign(gfx, JSON.parse(localStorage.getItem("hyperqc64_hypergfx_global") || "{}")); } catch(e) {}
+let gfxManifest = null, gfxSource = "global", gfxCoreConfirmed = null;
+let gfxHostPin = null; /* {rsp,oc,exp} from invite link, if differs */
+const gfxT = k => (GFX_I18N[gfx.lang] || GFX_I18N.en)[k] || GFX_I18N.en[k] || k;
+
+function gfxCoreOptions(){
+  const wide = gfx.aspect !== "4:3";
+  const size43 = gfx.resolution, size169 = GFX_169[gfx.resolution] || "1280x720";
+  return {
+    "mupen64plus-rdp-plugin":"gliden64",
+    "mupen64plus-43screensize": wide ? "1280x960" : size43,
+    "mupen64plus-169screensize": wide ? size169 : "1280x720",
+    "mupen64plus-aspect": gfx.aspect === "4:3" ? "4:3" : gfx.aspect === "16:9" ? "16:9" : "16:9 adjusted",
+    "mupen64plus-rsp-plugin":"hle",
+    "mupen64plus-BilinearMode": gfx.filtering === "nearest" ? "3point" : "standard",
+    "mupen64plus-txEnhancementMode": gfx.filtering === "enhanced" ? "HQ2X" : "None",
+    "mupen64plus-txFilterMode": gfx.filtering === "enhanced" ? "Smooth filtering 2" : "None",
+    "mupen64plus-txHiresEnable": gfx.hires ? "True" : "False",
+    "mupen64plus-EnableFBEmulation": gfx.fb ? "True" : "False",
+    "mupen64plus-EnableCopyColorToRDRAM": gfx.fb ? "Async" : "Off",
+    "mupen64plus-ForceDisableExtraMem": gfx.expansion ? "False" : "True",
+    "mupen64plus-CountPerOp": gfx.overclock ? "1" : "0"
+  };
+}
+function gfxPin(){ /* netplay must-match fingerprint */
+  return {rsp:gfx.rsp, overclock:!!gfx.overclock, expansionPak:!!gfx.expansion,
+          romSha256: rom ? rom.hash : null};
+}
+function gfxPinParam(){ const p = gfxPin();
+  return [p.rsp, p.overclock ? 1 : 0, p.expansionPak ? 1 : 0].join("."); }
+window.__gfxPin = gfxPin; window.__gfxPinParam = gfxPinParam;
+
+function gfxWarnings(){
+  const w = [];
+  if (gfx.overclock) w.push(gfxT("warnOc"));
+  if (gfx.rsp === "lle") w.push(gfxT("warnLle"));
+  if (gfx.aspect === "stretch") w.push(gfxT("warnStretch"));
+  if (gfx.hires) w.push(gfxT("warnHires"));
+  return w;
+}
+function gfxProofRender(){
+  const proof = {source:gfxSource, state:Object.assign({}, gfx),
+    coreOptions:gfxCoreOptions(), netplayPin:gfxPin(),
+    manifest: gfxManifest ? {id:gfxManifest.id || null, saveType:(gfxManifest.rom||{}).saveType || null} : null,
+    coreConfirmed: gfxCoreConfirmed, warnings:gfxWarnings()};
+  $("gfxProof").textContent = JSON.stringify(proof, null, 1);
+  window.__hypergfxProof = proof;
+  return proof;
+}
+function gfxRender(){
+  document.querySelectorAll("#gfxPresets button").forEach(b =>
+    b.classList.toggle("sel", b.dataset.preset === gfx.preset));
+  $("gfxResolution").value = gfx.resolution; $("gfxAspect").value = gfx.aspect;
+  $("gfxFiltering").value = gfx.filtering; $("gfxRsp").value = gfx.rsp;
+  $("gfxHires").checked = !!gfx.hires; $("gfxFb").checked = !!gfx.fb;
+  $("gfxExpansion").checked = !!gfx.expansion; $("gfxOverclock").checked = !!gfx.overclock;
+  $("gfxManifestAuto").checked = !!gfx.manifestAuto;
+  $("gfxLangEn").classList.toggle("sel", gfx.lang === "en");
+  $("gfxLangFr").classList.toggle("sel", gfx.lang === "fr");
+  document.querySelectorAll("#hypergfxPanel [data-i18n]").forEach(el =>
+    el.textContent = gfxT(el.dataset.i18n));
+  document.querySelectorAll("#hypergfxPanel [data-i18n-opt]").forEach(el =>
+    el.textContent = gfxT(el.dataset.i18nOpt));
+  const w = gfxWarnings(), box = $("gfxWarn");
+  box.innerHTML = "";
+  if (w.length){ const sp = document.createElement("span");
+    sp.textContent = w.join(" "); box.appendChild(sp); }
+  if (gfxHostPin){
+    const sp = document.createElement("span");
+    sp.textContent = (w.length ? " " : "") + gfxT("hostPin") + ": RSP " + gfxHostPin.rsp +
+      " · overclock " + (gfxHostPin.oc ? "ON" : "off") +
+      " · Expansion Pak " + (gfxHostPin.exp ? "ON" : "off") + ". ";
+    const btn = document.createElement("button");
+    btn.className = "btn2"; btn.style.cssText = "width:auto;padding:7px 14px;min-height:36px;margin-top:7px";
+    btn.textContent = gfxT("applyHost");
+    btn.onclick = () => { gfx.rsp = gfxHostPin.rsp; gfx.overclock = gfxHostPin.oc;
+      gfx.expansion = gfxHostPin.exp; gfx.preset = "custom"; gfxHostPin = null;
+      gfxChanged("host-pin"); };
+    box.append(sp, btn);
+  }
+  box.classList.toggle("show", w.length > 0 || !!gfxHostPin);
+  const p = gfxPin();
+  $("gfxPin").innerHTML = "<b>" + gfxT("pin") + ":</b> RSP " + p.rsp +
+    " · overclock " + (p.overclock ? "ON" : "off") +
+    " · Expansion Pak " + (p.expansionPak ? "ON" : "off") +
+    (p.romSha256 ? " · ROM " + p.romSha256.slice(0,16) + "…" : "");
+  gfxProofRender();
+}
+function gfxPersistGlobal(){
+  try { localStorage.setItem("hyperqc64_hypergfx_global", JSON.stringify(gfx)); } catch(e) {}
+}
+function gfxApplyLive(){
+  /* Re-apply to a running core where the option exists; resolution/RSP/
+     aspect are boot-time in this core, so they take effect next start. */
+  try {
+    const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+    if (!gm || !gm.setVariable) return;
+    const opts = gfxCoreOptions();
+    for (const k in opts) gm.setVariable(k, opts[k]);
+    gfxConfirmCore();
+  } catch(e) {}
+}
+function gfxChanged(source){
+  if (source) gfxSource = source;
+  /* Per-game/manifest applies must not pollute the saved global profile. */
+  if (!source || ["custom","reset"].includes(source) ||
+      source.startsWith("preset:")) gfxPersistGlobal();
+  gfxRender(); gfxApplyLive();
+  if (window.__honConnect) honRender();
+  console.log("[HyperGFX]", JSON.stringify(gfxProofRender()));
+  if (started) setMsg($("gfxMsg"), gfxT("restart"), "info");
+}
+document.querySelectorAll("#gfxPresets button").forEach(b => b.onclick = () => {
+  if (b.dataset.preset === "custom"){ gfx.preset = "custom"; }
+  else Object.assign(gfx, GFX_PRESETS[b.dataset.preset]);
+  gfxChanged("preset:" + gfx.preset);
+});
+function gfxManual(key, value){ gfx[key] = value; gfx.preset = "custom"; gfxChanged("custom"); }
+$("gfxResolution").onchange = e => gfxManual("resolution", e.target.value);
+$("gfxAspect").onchange = e => gfxManual("aspect", e.target.value);
+$("gfxFiltering").onchange = e => gfxManual("filtering", e.target.value);
+$("gfxRsp").onchange = e => gfxManual("rsp", e.target.value);
+$("gfxHires").onchange = e => gfxManual("hires", e.target.checked);
+$("gfxFb").onchange = e => gfxManual("fb", e.target.checked);
+$("gfxExpansion").onchange = e => gfxManual("expansion", e.target.checked);
+$("gfxOverclock").onchange = e => gfxManual("overclock", e.target.checked);
+$("gfxManifestAuto").onchange = e => { gfx.manifestAuto = e.target.checked; gfxChanged(); };
+$("gfxLangEn").onclick = () => { gfx.lang = "en"; gfxChanged(); };
+$("gfxLangFr").onclick = () => { gfx.lang = "fr"; gfxChanged(); };
+$("gfxSaveGame").onclick = () => {
+  if (!rom){ setMsg($("gfxMsg"), gfxT("noRomSave"), "err"); return; }
+  try { localStorage.setItem("hyperqc64_hypergfx_game_" + rom.hash.slice(0,16), JSON.stringify(gfx)); } catch(e) {}
+  gfxSource = "per-game"; gfxRender();
+  setMsg($("gfxMsg"), gfxT("savedGame") + " (" + rom.title + ")", "ok");
+};
+$("gfxReset").onclick = () => {
+  const lang = gfx.lang;
+  gfx = Object.assign({}, GFX_DEFAULTS, {lang});
+  if (rom) try { localStorage.removeItem("hyperqc64_hypergfx_game_" + rom.hash.slice(0,16)); } catch(e) {}
+  gfxChanged("reset"); setMsg($("gfxMsg"), gfxT("resetDone"), "ok");
+};
+
+/* Manifest (shared spec): map onto gfx state. Returns true if valid. */
+function gfxApplyManifest(m, source){
+  if (!m || m.hyperqcManifest !== 1) return false;
+  const g = m.graphics || {}, core = m.core || {};
+  if (g.preset && GFX_PRESETS[g.preset]) Object.assign(gfx, GFX_PRESETS[g.preset]);
+  if (g.internalResolution && GFX_169[g.internalResolution]) gfx.resolution = g.internalResolution;
+  if (["4:3","16:9","stretch"].includes(g.aspect)) gfx.aspect = g.aspect;
+  if (["bilinear","nearest","enhanced"].includes(g.textureFiltering)) gfx.filtering = g.textureFiltering;
+  if (typeof g.hiResTextures === "boolean") gfx.hires = g.hiResTextures;
+  if (typeof g.framebufferEffects === "boolean") gfx.fb = g.framebufferEffects;
+  if (typeof m.expansionPak === "boolean") gfx.expansion = m.expansionPak;
+  if (typeof m.overclock === "boolean") gfx.overclock = m.overclock;
+  if (core.rsp) gfx.rsp = String(core.rsp).startsWith("lle") ? "lle"
+    : core.rsp === "hle" ? "hle" : "auto";
+  if (!g.preset) gfx.preset = "custom";
+  gfxManifest = m;
+  gfxChanged(source || "manifest");
+  if (m.online && window.__honConnect){
+    honS.manifest = m;
+    if (hon.autoConnect) honConnect(m);
+    else { honS.status = "offline"; honRender(); }
+  }
+  const want = m.rom && m.rom.sha256;
+  if (want && rom && want.toLowerCase() !== rom.hash)
+    setMsg($("gfxMsg"), gfxT("manifestSha"), "err");
+  else setMsg($("gfxMsg"), (source === "builtin" ? gfxT("appliedBuiltin") : gfxT("appliedManifest")) +
+    ": " + ((m.title && (m.title[gfx.lang] || m.title.en)) || m.id || "hyperqc.json"), "ok");
+  return true;
+}
+window.__gfxApplyManifest = gfxApplyManifest;
+$("gfxManifestBtn").onclick = () => $("gfxManifestFile").click();
+$("gfxManifestFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const m = JSON.parse(await f.text());
+    if (!gfxApplyManifest(m, "sidecar")) setMsg($("gfxMsg"), gfxT("manifestBad"), "err");
+  } catch(err){ setMsg($("gfxMsg"), gfxT("manifestBad"), "err"); }
+};
+
+/* ROM-load hook: per-game profile > manifest (zip/sidecar) > built-in. */
+window.__gfxOnRom = function(manifestFromZip){
+  gfxCoreConfirmed = null;
+  let perGame = null;
+  try { perGame = JSON.parse(localStorage.getItem(
+    "hyperqc64_hypergfx_game_" + rom.hash.slice(0,16)) || "null"); } catch(e) {}
+  if (perGame){ Object.assign(gfx, perGame); gfxChanged("per-game");
+    setMsg($("gfxMsg"), gfxT("appliedGame") + ": " + rom.title, "ok"); return; }
+  if (gfx.manifestAuto && manifestFromZip && gfxApplyManifest(manifestFromZip, "zip-manifest")) return;
+  if (gfx.manifestAuto){
+    const b = GFX_BUILTIN.find(x => x.sha256 === rom.hash || x.titleMatch.test(rom.title));
+    if (b && gfxApplyManifest(b.manifest, "builtin")) return;
+  }
+  gfxChanged("global");
+};
+
+/* Before EJS boots: defaultOptions + seed EJS settings storage so stored
+   settings cannot silently override HyperGFX (see header note). */
+window.__gfxBeforeStart = function(){
+  const opts = gfxCoreOptions();
+  window.EJS_defaultOptions = opts;
+  try {
+    const key = "ejs-" + rom.gameId + "-n64-" + rom.title + "-settings";
+    let stored = {};
+    try { stored = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e) {}
+    stored.settings = Object.assign({}, stored.settings || {}, opts);
+    if (!stored.controlSettings) stored.controlSettings = {};
+    if (!Array.isArray(stored.cheats)) stored.cheats = [];
+    localStorage.setItem(key, JSON.stringify(stored));
+  } catch(e) {}
+  console.log("[HyperGFX] core options for start:", JSON.stringify(opts));
+  gfxProofRender();
+};
+/* After boot: confirm which options the core really exposes + apply live. */
+function gfxConfirmCore(){
+  try {
+    const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+    if (!gm || !gm.getCoreOptions) return false;
+    const raw = gm.getCoreOptions(); if (!raw) return false;
+    const exposed = {};
+    raw.split("\n").forEach(line => {
+      const head = line.split(";")[0], parts = head.split("|");
+      exposed[parts[0]] = {current: parts[1] || null,
+        values: (line.split(";")[1] || "").trim().split("|")};
+    });
+    const opts = gfxCoreOptions(), confirmed = {}, unsupported = [];
+    for (const k in opts){
+      if (exposed[k] && exposed[k].values.includes(opts[k])){
+        confirmed[k] = opts[k];
+        if (gm.setVariable) gm.setVariable(k, opts[k]);
+      } else unsupported.push(k + "=" + opts[k]);
+    }
+    gfxCoreConfirmed = {confirmed, unsupported,
+      note:"rsp-plugin exposes only 'hle' and rdp-plugin only 'gliden64' in this web core build"};
+    gfxProofRender();
+    console.log("[HyperGFX] core-confirmed:", JSON.stringify(gfxCoreConfirmed));
+    return true;
+  } catch(e){ return false; }
+}
+window.__gfxConfirmCore = gfxConfirmCore;
+
+/* Host pin from invite link (?gfx=rsp.oc.exp): warn + one-tap apply. */
+(function gfxHostPinInit(){
+  const raw = params.get("gfx"); if (!raw) return;
+  const [rsp, oc, exp] = raw.split(".");
+  const mine = gfxPin();
+  if (rsp === mine.rsp && (oc === "1") === mine.overclock && (exp === "1") === mine.expansionPak) return;
+  gfxHostPin = {rsp: ["auto","hle","lle"].includes(rsp) ? rsp : "auto",
+                oc: oc === "1", exp: exp === "1"};
+})();
+gfxRender();
+
+/* ---------- HyperOnline: in-game worldwide rooms (protocol v1) ----------
+   Directory = rooms/presence/signaling only; gameplay inputs go P2P over
+   WebRTC data channels, LOCKSTEP with adaptive input delay (no rollback
+   is implemented or claimed). Games opt in via manifest "online": true
+   and a HONLINE1 mailbox struct in RDRAM; the bridge below scans the
+   core heap, executes mailbox commands against the directory, and
+   writes rooms/lobby/status/inputs back into the struct.
+   RAM access, verified in this EmulatorJS build (2026-12-31):
+   Module.HEAPU8 is exposed (RDRAM lives in the WASM heap) so scan +
+   write-back are direct; _retro_get_memory_data is NOT exported and
+   gameManager.getState() is a read-only save-state snapshot. */
+const HON_I18N = {
+  en:{title:"HyperOnline rooms",sub:"Worldwide rooms inside online games (manifest “online”: true). Auto-connects on ROM load — no IP or port to type. WebRTC lockstep transport (adaptive input delay), not rollback.",
+    playerName:"Player name (Hyper-Core)",region:"Region",visibility:"Room visibility",public:"Public",private:"Private + code",
+    code:"Private code",delay:"Input delay (lockstep)",delayAuto:"Auto (from ping)",delayManual:"Manual",delayFrames:"Manual delay (frames)",
+    autoConnect:"Auto-connect online games",autoConnectSub:"Connect to the room directory as soon as an online ROM loads, before the in-game menu.",
+    connect:"Connect",disconnect:"Disconnect",host:"Host room",ready:"Ready",start:"Start (host)",leave:"Leave",join:"Join",
+    endpoint:"Directory endpoint (advanced)",proof:"HyperOnline state proof",
+    offline:"Offline — load an online game or press Connect.",connecting:"Connecting to room directory…",
+    online:"Online",playersOnline:"players online in this game",roomsOpen:"rooms open",
+    unreachable:"Directory unreachable — HyperOnline directory is not deployed yet (or endpoint is wrong). Rooms will appear here once it is live; local test endpoint can be set below.",
+    needGame:"Load an online game first (manifest “online”: true), then Connect.",
+    guestName:"Guest — log in (step 1) to use your Hyper-Core name",
+    inRoom:"In room",hostIs:"host",lockstep:"lockstep",mailbox:"mailbox"},
+  fr:{title:"Salons HyperOnline",sub:"Salons mondiaux dans les jeux en ligne (manifeste « online » : true). Connexion auto au chargement de la ROM — aucun IP ni port à taper. Transport WebRTC lockstep (délai d'entrée adaptatif), pas de rollback.",
+    playerName:"Nom du joueur (Hyper-Core)",region:"Région",visibility:"Visibilité du salon",public:"Public",private:"Privé + code",
+    code:"Code privé",delay:"Délai d'entrée (lockstep)",delayAuto:"Auto (selon le ping)",delayManual:"Manuel",delayFrames:"Délai manuel (images)",
+    autoConnect:"Connecter les jeux en ligne auto",autoConnectSub:"Se connecter au répertoire de salons dès qu'une ROM en ligne charge, avant le menu du jeu.",
+    connect:"Connecter",disconnect:"Déconnecter",host:"Créer un salon",ready:"Prêt",start:"Démarrer (hôte)",leave:"Quitter",join:"Rejoindre",
+    endpoint:"Point de terminaison du répertoire (avancé)",proof:"Preuve de l'état HyperOnline",
+    offline:"Hors ligne — charge un jeu en ligne ou appuie sur Connecter.",connecting:"Connexion au répertoire de salons…",
+    online:"En ligne",playersOnline:"joueurs en ligne dans ce jeu",roomsOpen:"salons ouverts",
+    unreachable:"Répertoire injoignable — le répertoire HyperOnline n'est pas encore déployé (ou le point de terminaison est faux). Les salons apparaîtront ici une fois en ligne; un point de test local peut être réglé ci-dessous.",
+    needGame:"Charge d'abord un jeu en ligne (manifeste « online » : true), puis Connecter.",
+    guestName:"Invité — connecte-toi (étape 1) pour ton nom Hyper-Core",
+    inRoom:"Dans le salon",hostIs:"hôte",lockstep:"lockstep",mailbox:"mailbox"}
+};
+const honT = k => (HON_I18N[gfx.lang] || HON_I18N.en)[k] || HON_I18N.en[k] || k;
+let hon = {autoConnect:true, region:0, visibility:"public", code:"",
+           delayMode:"auto", delayFrames:3, endpoint:""};
+try { Object.assign(hon, JSON.parse(localStorage.getItem("hyperqc64_hyperonline") || "{}")); } catch(e) {}
+const honS = {status:"offline", presence:0, rooms:[], room:null, slot:0xFF,
+  token:null, playerId:null, gameId:null, version:null, romHash:null,
+  manifest:null, error:null, rngSeed:null, inputDelay:null, started:false,
+  mailbox:{found:false, base:-1, transform:null, lastCmdSeq:-1},
+  transport:{peers:{}, cpuMask:0, disconnectMask:0}};
+const HON_ERR = {directory_unreachable:1, rom_mismatch:2, settings_mismatch:3,
+  room_full:4, room_not_found:5, bad_code:6, name_rejected:7,
+  version_mismatch:8, not_host:9, not_ready:10, transport_failed:11,
+  rate_limited:12, private_code_required:13};
+function honEndpoint(){ return (hon.endpoint || (API + "/api/hyperonline")).replace(/\/+$/,""); }
+function honName(){ return (me && me.username) || "Guest"; }
+function honPersist(){ try { localStorage.setItem("hyperqc64_hyperonline", JSON.stringify(hon)); } catch(e) {} }
+function honProofRender(){
+  const proof = {settings:hon, status:honS.status, gameId:honS.gameId,
+    version:honS.version, presence:honS.presence, rooms:honS.rooms.length,
+    room:honS.room ? honS.room.room_id : null, slot:honS.slot,
+    inputDelay:honS.inputDelay, rngSeed:honS.rngSeed, error:honS.error,
+    mailbox:honS.mailbox, cpuMask:honS.transport.cpuMask,
+    peers:Object.keys(honS.transport.peers),
+    transport:"webrtc-datachannel-lockstep (relay fallback via directory WS)"};
+  $("honProof").textContent = JSON.stringify(proof, null, 1);
+  window.__hyperonlineProof = proof;
+  return proof;
+}
+function honRender(){
+  document.querySelectorAll("#hyperonlinePanel [data-hon-i18n]").forEach(el =>
+    el.textContent = honT(el.dataset.honI18n));
+  document.querySelectorAll("#hyperonlinePanel [data-hon-opt]").forEach(el =>
+    el.textContent = honT(el.dataset.honOpt));
+  $("honName").value = me && me.username ? me.username : honT("guestName");
+  $("honRegion").value = String(hon.region); $("honVisibility").value = hon.visibility;
+  $("honCode").value = hon.code; $("honDelayMode").value = hon.delayMode;
+  $("honDelayFrames").value = String(hon.delayFrames);
+  $("honAutoConnect").checked = !!hon.autoConnect;
+  if (document.activeElement !== $("honEndpoint")) $("honEndpoint").value = honEndpoint();
+  const pill = $("honStatusPill");
+  pill.textContent = honS.status.toUpperCase() + (honS.room ? " · " + honS.room.room_id : "");
+  pill.className = "phasepill" + (honS.status === "error" ? " mini" : "");
+  $("honDot").className = "dot" + (["online","hosting","in_lobby","in_game"].includes(honS.status) ? " on" : "");
+  $("honStatus").textContent =
+    honS.status === "offline" ? honT("offline") :
+    honS.status === "connecting" ? honT("connecting") :
+    honS.status === "error" ? honT("unreachable") :
+    honT("online") + " · " + honName() + " · " + honT("lockstep") +
+      (honS.inputDelay ? " · delay " + honS.inputDelay + "f" : "") +
+      (honS.mailbox.found ? " · " + honT("mailbox") + " HONLINE1 ✓" : "");
+  $("honCounts").innerHTML = honS.status === "offline" || honS.status === "error" ? "" :
+    "<b>" + honS.presence + "</b> " + honT("playersOnline") + " · <b>" +
+    honS.rooms.length + "</b> " + honT("roomsOpen") +
+    (honS.room ? " · " + honT("inRoom") + " <b>" + escHtml(honS.room.room_id) +
+      "</b> (" + (honS.room.players || []).length + "/" + (honS.room.max_players || 4) + ")" : "");
+  $("honConnectBtn").textContent = honS.token ? honT("disconnect") : honT("connect");
+  $("honRoomBtns").classList.toggle("hidden", !honS.room);
+  $("honRooms").innerHTML = honS.rooms.map(r =>
+    '<div class="lobitem"><div class="meta"><b>' + escHtml(r.room_id) +
+    (r.private ? ' <span class="rank">PRIVATE</span>' : "") + '</b><span>' +
+    honT("hostIs") + " " + escHtml(r.host_name || "?") + " · " +
+    (r.players || []).length + "/" + (r.max_players || 4) +
+    (r.settings ? " · " + (r.settings.turns || 20) + " turns" : "") +
+    (r.started ? " · started" : "") + "</span></div>" +
+    (honS.room && honS.room.room_id === r.room_id
+      ? '<button class="btn2" disabled>' + honT("inRoom") + "</button>"
+      : '<button class="btn" data-hon-join="' + escHtml(r.room_id) + '">' + honT("join") + "</button>") +
+    "</div>").join("");
+  $("honRooms").querySelectorAll("[data-hon-join]").forEach(b =>
+    b.onclick = () => honJoin(b.dataset.honJoin, hon.code || undefined));
+  honProofRender();
+}
+async function honApi(path, opts){
+  const r = await fetch(honEndpoint() + path, Object.assign({}, opts, {
+    headers:Object.assign({"Content-Type":"application/json"},
+      honS.token ? {Authorization:"Bearer " + honS.token} : {},
+      (opts && opts.headers) || {})}));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.ok === false) throw new Error(d.error || ("directory " + r.status));
+  return d;
+}
+let honTimers = [];
+function honClearTimers(){ honTimers.forEach(clearInterval); honTimers = []; }
+async function honConnect(manifest){
+  if (manifest) honS.manifest = manifest;
+  const m = honS.manifest;
+  if (!m || !m.online){ setMsg($("honMsg"), honT("needGame"), "err"); return false; }
+  honS.gameId = (m.hyperonline && m.hyperonline.gameId) || m.id || "unknown";
+  honS.version = m.version || "1.0.0";
+  honS.romHash = rom ? rom.hash : ((m.rom || {}).sha256 || "");
+  honS.status = "connecting"; honS.error = null; honRender();
+  try {
+    const d = await honApi("/register", {method:"POST", body:JSON.stringify({
+      name:honName(), game_id:honS.gameId, version:honS.version,
+      rom_hash:honS.romHash, region:Number(hon.region)})});
+    honS.token = d.token; honS.playerId = d.player_id;
+    honS.presence = (d.presence && d.presence.count) || d.presence || 0;
+    honS.status = "online";
+    honWsConnect();
+    await honRefresh();
+    honClearTimers();
+    honTimers.push(setInterval(async () => {
+      try { const h = await honApi("/heartbeat", {method:"POST", body:"{}"});
+        honS.presence = (h.presence && h.presence.count) || h.presence || honS.presence;
+        if (h.room !== undefined) honS.room = h.room;
+        honRender(); honMailboxWriteback();
+      } catch(e) { honS.status = "error"; honS.error = "directory_unreachable"; honRender(); }
+    }, 10000));
+    honTimers.push(setInterval(() => honRefresh().catch(() => {}), 8000));
+    setMsg($("honMsg"), honT("online") + " — " + honS.presence + " " + honT("playersOnline") + ".", "ok");
+    console.log("[HyperOnline] connected", honS.gameId, "presence", honS.presence);
+  } catch(e) {
+    honS.status = "error"; honS.error = "directory_unreachable"; honS.token = null;
+    setMsg($("honMsg"), honT("unreachable"), "err");
+    console.log("[HyperOnline] directory unreachable:", e.message);
+  }
+  honRender(); honMailboxWriteback();
+  return honS.status === "online";
+}
+async function honRefresh(){
+  if (!honS.token) return;
+  const [p, r] = await Promise.all([
+    honApi("/presence?game_id=" + encodeURIComponent(honS.gameId)),
+    honApi("/rooms?game_id=" + encodeURIComponent(honS.gameId) +
+           "&version=" + encodeURIComponent(honS.version))]);
+  honS.presence = p.count ?? (p.players || []).length;
+  honS.rooms = r.rooms || [];
+  if (honS.room){
+    const fresh = honS.rooms.find(x => x.room_id === honS.room.room_id);
+    if (fresh) honS.room = Object.assign({}, honS.room, fresh);
+  }
+  honRender(); honMailboxWriteback();
+}
+function honDisconnect(){
+  honClearTimers(); honTransportClose();
+  if (honS.ws) try { honS.ws.close(); } catch(e) {}
+  honS.ws = null; honS.token = null; honS.room = null; honS.slot = 0xFF;
+  honS.status = "offline"; honS.started = false; honRender(); honMailboxWriteback();
+}
+function honSettingsFromManifest(){
+  const s = (honS.manifest && honS.manifest.hyperonline &&
+             honS.manifest.hyperonline.settings) || {};
+  return {board:s.board ?? 0, turns:s.turns ?? 20, difficulty:s.difficulty ?? 1,
+          language: gfx.lang === "fr" ? 1 : (s.language ?? 0)};
+}
+async function honHost(settings, isPrivate, code){
+  if (!honS.token && !(await honConnect())) return null;
+  try {
+    const d = await honApi("/rooms", {method:"POST", body:JSON.stringify({
+      settings: settings || honSettingsFromManifest(),
+      private: isPrivate ?? (hon.visibility === "private"),
+      code: code || hon.code || undefined})});
+    honS.room = d.room; honS.slot = 0; honS.status = "hosting";
+    if (d.room.private && d.room.code){ hon.code = d.room.code; honPersist(); }
+    await honRefresh(); honRender(); honMailboxWriteback();
+    return d.room;
+  } catch(e){ honS.error = e.message; setMsg($("honMsg"), e.message, "err");
+    honRender(); honMailboxWriteback(); return null; }
+}
+async function honJoin(roomId, code){
+  if (!honS.token && !(await honConnect())) return null;
+  try {
+    const d = await honApi("/rooms/" + encodeURIComponent(roomId) + "/join",
+      {method:"POST", body:JSON.stringify({rom_hash:honS.romHash,
+        version:honS.version, code:code || undefined})});
+    honS.room = d.room; honS.slot = d.slot; honS.status = "in_lobby";
+    honTransportConnectPeers();
+    await honRefresh(); honRender(); honMailboxWriteback();
+    return d.room;
+  } catch(e){ honS.error = e.message; setMsg($("honMsg"), e.message, "err");
+    honRender(); honMailboxWriteback(); return null; }
+}
+async function honLeave(){
+  if (honS.room) try { await honApi("/rooms/" + honS.room.room_id + "/leave",
+    {method:"POST", body:"{}"}); } catch(e) {}
+  honTransportClose();
+  honS.room = null; honS.slot = 0xFF; honS.started = false;
+  honS.status = honS.token ? "online" : "offline";
+  honRender(); honMailboxWriteback(); honRefresh().catch(() => {});
+}
+async function honReady(ready){
+  if (!honS.room) return;
+  try { const d = await honApi("/rooms/" + honS.room.room_id + "/ready",
+    {method:"POST", body:JSON.stringify({ready: ready ?? true})});
+    honS.room = d.room; honRender(); honMailboxWriteback();
+  } catch(e){ honS.error = e.message; honRender(); honMailboxWriteback(); }
+}
+async function honStart(){
+  if (!honS.room) return null;
+  try {
+    const d = await honApi("/rooms/" + honS.room.room_id + "/start",
+      {method:"POST", body:"{}"});
+    honS.room = d.room; honS.rngSeed = d.room.rng_seed;
+    honS.inputDelay = honComputeDelay();
+    honS.started = true; honS.status = "in_game";
+    honTransportConnectPeers();
+    honTransportBroadcast({t:"start", rng_seed:honS.rngSeed,
+      settings:d.room.settings, input_delay:honS.inputDelay});
+    honRender(); honMailboxWriteback();
+    return d.room;
+  } catch(e){ honS.error = e.message; setMsg($("honMsg"), e.message, "err");
+    honRender(); honMailboxWriteback(); return null; }
+}
+function honComputeDelay(){
+  if (hon.delayMode === "manual") return Math.min(8, Math.max(1, Number(hon.delayFrames) || 3));
+  const rtts = Object.values(honS.transport.peers).map(p => p.rtt).filter(x => x > 0);
+  if (!rtts.length) return 3;
+  return Math.min(8, Math.max(1, Math.ceil((Math.max(...rtts) / 2) / 16.67) + 1));
+}
+
+/* --- directory WebSocket: room/presence pushes + signaling relay --- */
+function honWsConnect(){
+  try {
+    const url = honEndpoint().replace(/^http/, "ws") + "/ws?token=" +
+      encodeURIComponent(honS.token);
+    const ws = new WebSocket(url); honS.ws = ws;
+    ws.onmessage = ev => {
+      let m; try { m = JSON.parse(ev.data); } catch(e) { return; }
+      if (m.type === "presence"){ honS.presence = m.count; honRender(); honMailboxWriteback(); }
+      else if (m.type === "room" && m.room){
+        if (honS.room && m.room.room_id === honS.room.room_id){
+          honS.room = m.room;
+          if (m.room.started && !honS.started){
+            honS.rngSeed = m.room.rng_seed; honS.started = true;
+            honS.status = "in_game";
+            if (!honS.inputDelay) honS.inputDelay = honComputeDelay();
+            honTransportConnectPeers();
+          }
+        }
+        honRefresh().catch(() => {}); honRender(); honMailboxWriteback();
+      }
+      else if (m.type === "signal") honTransportSignal(m.from, m.data);
+    };
+    ws.onclose = () => { if (honS.token) console.log("[HyperOnline] directory WS closed (REST heartbeat continues)"); };
+  } catch(e) { console.log("[HyperOnline] WS unavailable, REST only:", e.message); }
+}
+function honSignal(to, data){
+  if (honS.ws && honS.ws.readyState === 1)
+    honS.ws.send(JSON.stringify({type:"signal", to, data}));
+}
+
+/* --- WebRTC data-channel lockstep transport (relay fallback) --- */
+function honTransportConnectPeers(){
+  if (!honS.room) return;
+  for (const p of honS.room.players || []){
+    if (p.slot === honS.slot || honS.transport.peers[p.slot]) continue;
+    honTransportPeer(p.slot, honS.slot < p.slot); /* lower slot offers */
+  }
+}
+function honTransportPeer(slot, offerer){
+  const pc = new RTCPeerConnection({iceServers: hon.iceServers || [
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"turn:openrelay.metered.ca:80", username:"openrelayproject",
+     credential:"openrelayproject"}]});
+  const peer = {pc, dc:null, rtt:0, slot};
+  honS.transport.peers[slot] = peer;
+  pc.onicecandidate = e => { if (e.candidate)
+    honSignal(slot, {kind:"ice", candidate:e.candidate}); };
+  pc.onconnectionstatechange = () => {
+    if (["failed","disconnected","closed"].includes(pc.connectionState))
+      honTransportPeerGone(slot);
+  };
+  const wire = dc => { peer.dc = dc;
+    dc.onopen = () => { honTransportSend(slot, {t:"hello", slot:honS.slot, name:honName()});
+      honTransportPing(slot); honRender(); };
+    dc.onmessage = ev => { try { honTransportMessage(slot, JSON.parse(ev.data)); } catch(e) {} };
+    dc.onclose = () => honTransportPeerGone(slot);
+  };
+  if (offerer){
+    wire(pc.createDataChannel("hyperonline", {ordered:true}));
+    pc.createOffer().then(o => pc.setLocalDescription(o))
+      .then(() => honSignal(slot, {kind:"offer", sdp:pc.localDescription}))
+      .catch(e => console.log("[HyperOnline] offer failed", e.message));
+  } else pc.ondatachannel = e => wire(e.channel);
+  return peer;
+}
+async function honTransportSignal(from, data){
+  if (!data) return;
+  if (data.kind === "relay"){ honTransportMessage(from, data.msg); return; }
+  let peer = honS.transport.peers[from];
+  if (data.kind === "offer"){
+    if (!peer) peer = honTransportPeer(from, false);
+    await peer.pc.setRemoteDescription(data.sdp);
+    const ans = await peer.pc.createAnswer();
+    await peer.pc.setLocalDescription(ans);
+    honSignal(from, {kind:"answer", sdp:peer.pc.localDescription});
+  } else if (data.kind === "answer" && peer){
+    await peer.pc.setRemoteDescription(data.sdp);
+  } else if (data.kind === "ice" && peer){
+    try { await peer.pc.addIceCandidate(data.candidate); } catch(e) {}
+  }
+}
+function honTransportSend(slot, msg){
+  const peer = honS.transport.peers[slot];
+  if (peer && peer.dc && peer.dc.readyState === "open"){
+    peer.dc.send(JSON.stringify(msg)); return "webrtc";
+  }
+  honSignal(slot, {kind:"relay", msg}); return "relay";
+}
+function honTransportBroadcast(msg){
+  if (!honS.room) return;
+  for (const p of honS.room.players || [])
+    if (p.slot !== honS.slot) honTransportSend(p.slot, msg);
+}
+function honTransportPing(slot){
+  honTransportSend(slot, {t:"ping", ts:Date.now()});
+}
+function honTransportMessage(from, msg){
+  if (!msg) return;
+  if (msg.t === "ping") honTransportSend(from, {t:"pong", ts:msg.ts});
+  else if (msg.t === "pong"){
+    const peer = honS.transport.peers[from];
+    if (peer) peer.rtt = Date.now() - msg.ts;
+    if (!honS.started) honS.inputDelay = honComputeDelay();
+    honRender();
+  }
+  else if (msg.t === "start"){
+    /* Guest: host settings + seed are directory truth; mismatch blocks. */
+    if (honS.room && honS.room.settings &&
+        JSON.stringify(msg.settings) !== JSON.stringify(honS.room.settings)){
+      honS.error = "settings_mismatch"; honRender(); honMailboxWriteback(); return;
+    }
+    honS.rngSeed = msg.rng_seed; honS.inputDelay = msg.input_delay;
+    honS.started = true; honS.status = "in_game";
+    honRender(); honMailboxWriteback();
+  }
+  else if (msg.t === "input") honMailboxRemoteInput(msg.slot, msg.frame, msg.input);
+  else if (msg.t === "cpu") honTransportMarkCpu(msg.slot);
+  else if (msg.t === "bye") honTransportPeerGone(from);
+}
+function honTransportMarkCpu(slot){
+  honS.transport.cpuMask |= (1 << slot);
+  honS.transport.disconnectMask |= (1 << slot);
+  honMailboxWriteback(); honRender();
+}
+function honTransportPeerGone(slot){
+  if (honS.started) honTransportMarkCpu(slot);
+  const peer = honS.transport.peers[slot];
+  if (peer){ try { peer.pc.close(); } catch(e) {} delete honS.transport.peers[slot]; }
+  honRender();
+}
+function honTransportClose(){
+  honTransportBroadcast({t:"bye", slot:honS.slot, reason:"leave"});
+  for (const slot in honS.transport.peers)
+    try { honS.transport.peers[slot].pc.close(); } catch(e) {}
+  honS.transport.peers = {}; honS.transport.cpuMask = 0;
+  honS.transport.disconnectMask = 0;
+}
+
+/* --- HONLINE1 mailbox bridge over Module.HEAPU8 --- */
+const HON_MAGICS = [
+  {name:"plain", bytes:[0x48,0x4F,0x4E,0x4C,0x49,0x4E,0x45,0x31], tr:i=>i},
+  {name:"word-reversed", bytes:[0x4C,0x4E,0x4F,0x48,0x31,0x45,0x4E,0x49],
+   tr:i=>(i&~3)+(3-(i&3))},
+  {name:"16bit-swapped", bytes:[0x4F,0x48,0x4C,0x4E,0x4E,0x49,0x31,0x45], tr:i=>i^1}
+];
+function honHeap(){
+  const M = window.EJS_emulator && window.EJS_emulator.Module;
+  return M && M.HEAPU8 ? M.HEAPU8 : null;
+}
+function honMailboxScan(){
+  const heap = honHeap(); if (!heap) return false;
+  const t0 = performance.now();
+  for (const magic of HON_MAGICS){
+    let pos = 0;
+    while (pos < heap.length - 544){
+      const i = heap.indexOf(magic.bytes[0], pos);
+      if (i < 0 || i > heap.length - 544) break;
+      let ok = true;
+      for (let j = 1; j < 8; j++) if (heap[i+j] !== magic.bytes[j]){ ok = false; break; }
+      if (ok && heap[i + magic.tr(8)] === 1){
+        honS.mailbox = {found:true, base:i, transform:magic.name,
+                        lastCmdSeq:-1, scanMs:Math.round(performance.now() - t0)};
+        console.log("[HyperOnline] HONLINE1 mailbox at heap", i, magic.name);
+        honRender(); return true;
+      }
+      pos = i + 1;
+    }
+  }
+  honS.mailbox.found = false;
+  console.log("[HyperOnline] no HONLINE1 mailbox in heap (game may not have booted / no mailbox)");
+  honRender(); return false;
+}
+function honTr(){ return (HON_MAGICS.find(m => m.name === honS.mailbox.transform) || HON_MAGICS[0]).tr; }
+function honRd(off){ const h = honHeap(); return h[honS.mailbox.base + honTr()(off)]; }
+function honWr(off, v){ const h = honHeap(); h[honS.mailbox.base + honTr()(off)] = v & 0xFF; }
+function honRd32(off){ return (honRd(off) | honRd(off+1)<<8 | honRd(off+2)<<16 |
+  honRd(off+3)<<24) >>> 0; }
+function honWr32(off, v){ for (let i = 0; i < 4; i++) honWr(off+i, v >> (8*i)); }
+function honWrStr(off, len, str){
+  const s = String(str || "").slice(0, len - 1);
+  for (let i = 0; i < len; i++) honWr(off+i, i < s.length ? s.charCodeAt(i) : 0);
+}
+function honRdStr(off, len){
+  let s = ""; for (let i = 0; i < len; i++){ const c = honRd(off+i);
+    if (!c) break; s += String.fromCharCode(c); } return s;
+}
+const HON_STATUS = {offline:0, connecting:1, browsing:2, hosting:3,
+                    in_lobby:4, starting:5, in_game:6, error:7};
+function honMailboxWriteback(){
+  if (!honS.mailbox.found || !honHeap()) return;
+  try {
+    const status = honS.status === "online" ? "browsing" : honS.status;
+    honWr(10, HON_STATUS[status] ?? 0);
+    honWr(11, honS.error ? (HON_ERR[honS.error] || 1) : 0);
+    honWr(12, honS.slot);
+    let flags = honRd(15) & 0x09; /* keep ROM private + auto_connect bits */
+    if (honS.room && honS.slot === 0) flags |= 2;
+    if (honS.started) flags |= 4;
+    honWr(15, flags);
+    if (honS.rngSeed != null) honWr32(16, honS.rngSeed >>> 0);
+    honWr(38, honS.inputDelay || 0);
+    if (honS.room) honWrStr(40, 8, honS.room.room_id);
+    if (hon.code) honWrStr(64, 8, hon.code);
+    honWr(72, honS.presence & 0xFF); honWr(73, (honS.presence >> 8) & 0xFF);
+    const rtts = Object.values(honS.transport.peers).map(p => p.rtt).filter(x => x > 0);
+    const ping = rtts.length ? Math.max(...rtts) : 0xFFFF;
+    honWr(74, ping & 0xFF); honWr(75, (ping >> 8) & 0xFF);
+    const rooms = honS.rooms.slice(0, 8);
+    honWr(14, rooms.length);
+    rooms.forEach((r, i) => { const o = 80 + i*40, s = r.settings || {};
+      honWrStr(o, 8, r.room_id); honWrStr(o+8, 16, r.host_name || "");
+      honWr(o+24, (r.players || []).length); honWr(o+25, r.max_players || 4);
+      honWr(o+26, s.board || 0); honWr(o+27, s.turns || 20);
+      honWr(o+28, s.difficulty || 0); honWr(o+29, s.language || 0);
+      honWr(o+30, r.region || 0); honWr(o+31, 0xFF);
+      honWr(o+32, r.private ? 1 : 0); honWr(o+33, r.started ? 1 : 0);
+    });
+    for (let slot = 0; slot < 4; slot++){ const o = 400 + slot*24;
+      const p = honS.room && (honS.room.players || []).find(x => x.slot === slot);
+      if (p){ honWrStr(o, 16, p.name); honWr(o+16, p.ready ? 1 : 0);
+        honWr(o+17, honS.transport.cpuMask & (1<<slot) ? 2 : 1);
+        honWr(o+18, slot === 0 ? 1 : 0); honWr(o+19, 0xFF);
+      } else if (honS.started){ honWrStr(o, 16, "CPU"); honWr(o+16, 1);
+        honWr(o+17, 2); honWr(o+18, 0); honWr(o+19, 0xFF);
+      } else { honWrStr(o, 16, ""); honWr(o+16, 0); honWr(o+17, 0);
+        honWr(o+18, 0); honWr(o+19, 0xFF); }
+    }
+    honWr(536, honS.transport.disconnectMask);
+    honWr(537, honS.transport.cpuMask);
+    honWr32(20, (honRd32(20) + 1) >>> 0); /* seq++ per write-back */
+  } catch(e) { console.log("[HyperOnline] mailbox write-back failed", e.message); }
+}
+function honMailboxRemoteInput(slot, frame, input){
+  if (!honS.mailbox.found || !honHeap() || slot < 0 || slot > 3) return;
+  const o = 504 + slot*8;
+  honWr32(o, input >>> 0); honWr32(o+4, frame >>> 0);
+}
+async function honMailboxExec(cmd){
+  const settings = {board:honRd(32), turns:honRd(33) || 20,
+    difficulty:honRd(34), language:honRd(35)};
+  if (cmd === 1){ /* host */
+    const priv = !!(honRd(15) & 1);
+    const code = honRdStr(64, 8) || hon.code || undefined;
+    await honHost(settings, priv || hon.visibility === "private", code);
+  } else if (cmd === 2){ /* list */
+    if (!honS.token) await honConnect();
+    await honRefresh().catch(() => {});
+    if (honS.status === "online") honS.status = "browsing";
+  } else if (cmd === 3){ /* join */
+    await honJoin(honRdStr(40, 8), honRdStr(64, 8) || hon.code || undefined);
+  } else if (cmd === 4) await honLeave();
+  else if (cmd === 5) await honReady(!!honRd(13));
+  else if (cmd === 6) await honStart();
+  honRender(); honMailboxWriteback();
+}
+let honBridgeTimer = null, honInputTimer = null, honLastLocalFrame = -1;
+function honBridgeStart(){
+  if (honBridgeTimer) return;
+  let scans = 0;
+  honBridgeTimer = setInterval(async () => {
+    if (!started) return;
+    if (!honS.mailbox.found){
+      if (scans++ < 12) honMailboxScan(); /* game may boot slowly */
+      if (!honS.mailbox.found) return;
+      honMailboxWriteback();
+    }
+    const heap = honHeap(); if (!heap) return;
+    /* magic gone (heap moved / new game): rescan */
+    const magic = HON_MAGICS.find(m => m.name === honS.mailbox.transform);
+    if (magic && heap[honS.mailbox.base] !== magic.bytes[0]){
+      honS.mailbox.found = false; scans = 0; return;
+    }
+    const cmdSeq = honRd32(24);
+    if (cmdSeq !== honS.mailbox.lastCmdSeq){
+      const cmd = honRd(9);
+      honS.mailbox.lastCmdSeq = cmdSeq;
+      if (cmd !== 0){
+        console.log("[HyperOnline] mailbox cmd", cmd, "seq", cmdSeq);
+        await honMailboxExec(cmd);
+      }
+      honWr32(28, cmdSeq); /* ack_seq */
+      honMailboxWriteback();
+    }
+  }, 250);
+  honInputTimer = setInterval(() => {
+    if (!honS.started || !honS.mailbox.found || !honHeap()) return;
+    const frame = honRd32(500), input = honRd32(496);
+    if (frame !== honLastLocalFrame){
+      honLastLocalFrame = frame;
+      honMailboxRemoteInput(honS.slot, frame, input); /* own echo */
+      honTransportBroadcast({t:"input", slot:honS.slot, frame, input});
+    }
+  }, 16);
+}
+window.__honConnect = honConnect; window.__honMailboxScan = honMailboxScan;
+window.__honBridgeStart = honBridgeStart;
+
+/* --- panel wiring --- */
+$("honRegion").onchange = e => { hon.region = Number(e.target.value); honPersist(); honRender(); };
+$("honVisibility").onchange = e => { hon.visibility = e.target.value; honPersist(); honRender(); };
+$("honCode").onchange = e => { hon.code = e.target.value.trim().toUpperCase(); honPersist(); honRender(); };
+$("honDelayMode").onchange = e => { hon.delayMode = e.target.value;
+  honS.inputDelay = honComputeDelay(); honPersist(); honRender(); };
+$("honDelayFrames").onchange = e => { hon.delayFrames = Number(e.target.value);
+  honS.inputDelay = honComputeDelay(); honPersist(); honRender(); };
+$("honAutoConnect").onchange = e => { hon.autoConnect = e.target.checked; honPersist(); honRender(); };
+$("honEndpoint").onchange = e => { hon.endpoint = e.target.value.trim();
+  honPersist(); honDisconnect(); honRender(); };
+$("honConnectBtn").onclick = () => honS.token ? honDisconnect() : honConnect();
+$("honHostBtn").onclick = () => honHost();
+$("honReadyBtn").onclick = () => honReady(true);
+$("honStartBtn").onclick = () => honStart();
+$("honLeaveBtn").onclick = () => honLeave();
+honRender();
 
 /* ---------- leaderboard: memory profiles + auto/manual scores ---------- */
 // RAM offsets from published GameShark/memory-map references (NTSC):
@@ -999,7 +2119,11 @@ $("boardRefresh").onclick = renderBoard;
 
 
 /* ---------- game library: admin installs, users select ---------- */
-const LOCAL_LIBRARY = [{id:"test-rom", title:"Mupen64Plus Test ROM", name:"m64p_test_rom.v64",
+const LOCAL_LIBRARY = [
+ {id:"hyperqc-party-64", title:"HyperQc Party 64 v1.1.0 (built-in homebrew)", name:"HyperQc-Party-64-v1.1.0.z64",
+  licence:"Original homebrew by yan — free to distribute · Web core is HLE-only: Party gameplay on web waits for the LLE core; playable today on Android (APK below)",
+  size:1359872, url:"games/hyperqc-party-64/HyperQc-Party-64-v1.1.0.z64", builtin:true},
+ {id:"test-rom", title:"Mupen64Plus Test ROM", name:"m64p_test_rom.v64",
   licence:"GPL-2.0 / CC-BY-SA-3.0", size:null, url:"test-rom/m64p_test_rom.v64", builtin:true}];
 let library = LOCAL_LIBRARY.slice(), selectedRomId = null, libraryShared = false; window.__hq64LibraryReady = true;
 const esc = t => String(t||"").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
@@ -1051,7 +2175,7 @@ $("adminInstallBtn").onclick = async () => {
   setMsg($("adminMsg"), "Installing " + file.name + "…", "info");
   try {
     const got = await romFromFile(file);
-    if (!got) throw new Error("No .z64/.v64/.n64 ROM found inside that .zip.");
+    if (!got || got.error) throw new Error((got && got.error) || "No .z64/.v64/.n64 ROM found inside that .zip.");
     if (got.fromZip) setMsg($("adminMsg"), "Extracted " + got.name + " from " + got.fromZip + " — installing…", "info");
     const buf = got.buf;
     const fd = new FormData();

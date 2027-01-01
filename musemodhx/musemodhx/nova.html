@@ -164,11 +164,11 @@ pre{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 <div id="app">
 <header>
  <button class="iconbtn" id="burger" aria-label="Sessions">☰</button>
- <a class="logo" href="index.html" title="Back to MuseModHx"><img class="coreimg" src="assets/nova/core.webp" alt="NOVA core" width="38" height="38">NOVA <span>/</span> <span id="sessTitle" style="color:#fff">SESSION 04</span></a>
+ <a class="logo" href="index.html" title="Back to MuseModHx"><img class="coreimg" src="assets/nova/core.webp" alt="NOVA core" width="38" height="38">NOVA <span>/</span> <span id="sessTitle" style="color:#fff">SESSION 01</span></a>
  <span class="pill"><span id="modelPill">BOLTAI · QWEN3.5-4B</span> <span class="dot" id="statusDot"></span> <span id="statusTxt">OFFLINE</span></span>
  <div class="spacer"></div>
  <div class="hc"><span class="coin">H</span><span><small>HYPERCOINS</small><b><span id="hcBal">1,000</span> HC</b></span><button class="add" onclick="topUp()">+ ADD</button></div>
- <button class="iconbtn hideM" onclick="openTools()" aria-label="Profile">◎</button>
+ <button class="iconbtn hideM" id="acctBtn" onclick="openTools()" aria-label="Account" title="Account" style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:6px 11px">LOGIN</button>
  <button class="iconbtn hideM" aria-label="Notifications">♡</button>
  <button class="iconbtn hideM" onclick="document.getElementById('input').focus()" aria-label="Search">⌕</button>
  <button class="iconbtn hideM" onclick="openTools()" aria-label="Help">?</button>
@@ -221,16 +221,39 @@ pre{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
    <p class="note" id="meterNote">Real usage when your endpoint returns it, labelled estimate otherwise. Balance is local until server sync/payment is wired.</p>
   </div>
   <div id="paneTools" hidden>
-   <div class="field"><label id="epLabel">BOLTAI ENDPOINT (Magnitude PC)</label><input id="ep" placeholder="https://your-pc-tunnel…/inference/v1"></div>
-   <div class="field"><label>MODEL ID</label><input id="model" placeholder="auto-filled by Test"></div>
-   <div class="field"><label>API KEY (session only)</label><input id="key" type="password" autocomplete="off"></div>
-   <div class="field"><label>TEMPERATURE</label><input id="temp" type="number" step="0.1" min="0" max="2" value="0.7"></div>
-   <div class="field"><label>MAX TOKENS</label><input id="maxtok" type="number" step="64" min="64" max="8192" value="1024"></div>
-   <button class="wide" onclick="saveCfg(true)">Save connection</button>
-   <button class="wide" onclick="testConn()">Test connection</button>
-   <button class="wide" onclick="stopChat()">Stop generation</button>
-   <button class="wide" onclick="clearSession()">Clear this session</button>
-   <p class="note" id="connMsg">Connect BoltAi (Magnitude on PC) or CoreAi (BoltLM on Android). HTTPS page needs an HTTPS tunnel for LAN devices.</p>
+   <div id="apiLocked">
+    <div class="card" style="text-align:center;padding:18px 14px">
+     <div style="font-size:26px">🔒</div>
+     <label style="margin:8px 0 4px">API SETTINGS</label>
+     <p class="note" style="margin:0 0 12px">Log in with your MuseModHx account to add your BoltAi (PC) and CoreAi (Android) APIs.</p>
+     <div class="field" style="text-align:left"><label>EMAIL</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@email.com"></div>
+     <div class="field" style="text-align:left"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+     <button class="wide" id="loginBtn" onclick="novaLogin()" style="background:linear-gradient(135deg,rgba(44,229,244,.25),rgba(155,92,255,.2));border-color:var(--line2);font-weight:700">Log in</button>
+     <a class="wide" style="display:block;text-align:center;text-decoration:none" href="https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE" target="_blank" rel="noopener">Create account / open my account ↗</a>
+     <p class="note" id="loginMsg"></p>
+    </div>
+   </div>
+   <div id="apiSettings" hidden>
+    <div class="card" style="padding:10px 12px"><label>LOGGED IN</label><div class="val" style="font-size:12px"><span id="acctEmail" style="overflow:hidden;text-overflow:ellipsis">—</span><button class="act" onclick="novaLogout()">LOGOUT</button></div></div>
+    <label class="mono" style="font-size:10px;letter-spacing:1.2px;color:var(--cyan)">⚡ BOLTAI — PC (Magnitude · Qwen3.5-4B)</label>
+    <div class="field" style="margin-top:8px"><label>ENDPOINT URL</label><input id="ep-bolt" placeholder="https://your-pc-tunnel…/inference/v1"></div>
+    <div class="field"><label>MODEL ID</label><input id="model-bolt" placeholder="auto-filled by Test"></div>
+    <div class="field"><label>API KEY (this tab session only)</label><input id="key-bolt" type="password" autocomplete="off"></div>
+    <button class="wide" onclick="testBrain('bolt')">Test BoltAi connection</button>
+    <p class="note" id="conn-bolt"></p>
+    <label class="mono" style="font-size:10px;letter-spacing:1.2px;color:#C9A6FF">📱 COREAI — ANDROID (BoltLM · Gemma 4 E2B)</label>
+    <div class="field" style="margin-top:8px"><label>ENDPOINT URL</label><input id="ep-core" placeholder="https://your-android-tunnel…/v1"></div>
+    <div class="field"><label>MODEL ID</label><input id="model-core" placeholder="auto-filled by Test"></div>
+    <div class="field"><label>API KEY (this tab session only)</label><input id="key-core" type="password" autocomplete="off"></div>
+    <button class="wide" onclick="testBrain('core')">Test CoreAi connection</button>
+    <p class="note" id="conn-core"></p>
+    <div class="field"><label>TEMPERATURE</label><input id="temp" type="number" step="0.1" min="0" max="2" value="0.7"></div>
+    <div class="field"><label>MAX TOKENS</label><input id="maxtok" type="number" step="64" min="64" max="8192" value="1024"></div>
+    <button class="wide" onclick="saveCfg(true)" style="background:linear-gradient(135deg,#D6FF5C,var(--lime));color:#16240A;font-weight:800;border:0">Save both APIs</button>
+    <button class="wide" onclick="stopChat()">Stop generation</button>
+    <button class="wide" onclick="clearSession()">Clear this session</button>
+    <p class="note" id="connMsg">Endpoints + models saved on this device. Keys stay in this tab session only. HTTPS page needs an HTTPS tunnel for PC/Android.</p>
+   </div>
   </div>
   <div class="toolsbar">
    <button onclick="setTab('tools')" aria-label="API">▣</button>
@@ -258,11 +281,12 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function fmt(n){return Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
 function fmtTok(n){return n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n)}
 /* sessions */
-var seed=[{id:'s4',n:4,title:'Payload Analysis',msgs:[{role:'user',content:'Analyze latency bottlenecks in the Session 04 payload stream'},{role:'assistant',content:"I've analyzed the Session 04 telemetry logs. Here are the main latency bottlenecks identified:\n- **Serialization Overhead:** Event loop blocking during large batch JSON parsing (Avg: 142ms).\n- **Connection Pooling:** Idle connection timeouts causing handshake renegotiations (Avg: 88ms).\n\n**Recommended Optimization (Payload Pipeline):**\n```js\n// Optimize stream throughput\nconst pipeline = new StreamPipeline({\n  batchSize: 1024,\n  keepAlive: true,\n  compress: 'lz4'\n});\npipeline.process(sessionData);\n```",meta:'Demo session — connect BoltAi or CoreAi in Tools to chat for real'}]},
-{id:'s3',n:3,title:'API Refactor',msgs:[]},{id:'s2',n:2,title:'Model Fine-Tuning',msgs:[]},{id:'s1',n:1,title:'System Architecture',msgs:[]}];
-var sessions;try{sessions=JSON.parse(localStorage.getItem('nova_sessions')||'null')||seed}catch(e){sessions=seed}
-var activeId=localStorage.getItem('nova_active')||'s4';
-if(!sessions.find(function(s){return s.id===activeId}))activeId=sessions[0].id;
+/* clean like new: one fresh empty session, demo clutter removed (one-time wipe) */
+if(!localStorage.getItem('nova_clean_v1')){localStorage.removeItem('nova_sessions');localStorage.removeItem('nova_active');localStorage.setItem('nova_clean_v1','1')}
+var sessions;try{sessions=JSON.parse(localStorage.getItem('nova_sessions')||'null')}catch(e){sessions=null}
+if(!sessions||!sessions.length)sessions=[{id:'s'+Date.now(),n:1,title:'New chat',msgs:[]}];
+var activeId=localStorage.getItem('nova_active')||sessions[0].id;
+if(!sessions.find(function(x){return x.id===activeId}))activeId=sessions[0].id;
 function sess(){return sessions.find(function(s){return s.id===activeId})}
 function persist(){localStorage.setItem('nova_sessions',JSON.stringify(sessions));localStorage.setItem('nova_active',activeId)}
 function countTokens(t){if(!t)return 0;var n=0,parts=t.match(/[A-Za-zÀ-ÿ]+|[0-9]+|[^\sA-Za-zÀ-ÿ0-9]|\n/g)||[];parts.forEach(function(p){if(/^[A-Za-zÀ-ÿ]+$/.test(p))n+=Math.max(1,Math.ceil(p.length/4));else if(/^[0-9]+$/.test(p))n+=Math.ceil(p.length/3);else n+=1});return n}
@@ -286,7 +310,7 @@ function md(t){
  return out}
 function render(){
  var msgs=sess().msgs,html='';
- if(!msgs.length)html='<div class="turn"><span class="tag">NOVA AI</span><div class="ai">New session. Connect <b>'+brains[cur].name+'</b> in Tools, Test connection, then ask anything.</div></div>';
+ if(!msgs.length)html='<div class="turn" style="text-align:center;padding:34px 22px"><span class="tag">NOVA AI</span><div class="ai" style="font-size:18px;font-weight:600">Clean workspace. Ready when you are.</div><p class="note" style="margin:10px auto 0;max-width:420px">Pick BoltAi (PC) or CoreAi (Android), log in to add your APIs in Settings, then ask anything below.</p></div>';
  for(var i=0;i<msgs.length;i++){var m=msgs[i];
   if(m.role==='user'){var ai=msgs[i+1]&&msgs[i+1].role==='assistant'?msgs[i+1]:null;
    html+='<div class="turn"><div class="uhead"><div class="uprompt"><span>// message:</span><br>'+esc(m.content)+'</div><div class="acts"><button class="act" onclick="copyMsg('+(i+1)+')">▣ COPY</button><button class="act" onclick="rework()">↻ REWORK</button><button class="act" onclick="speakMsg('+(i+1)+')">♪ SPEAK</button></div></div>';
@@ -310,27 +334,32 @@ function telemetry(){
 }
 window.topUp=function(){var v=prompt('Top up HyperCoins (local demo until payment/server sync):','1000');if(v&&+v>0){bal+=+v;localStorage.setItem('hc_balance',bal);telemetry()}};
 /* connection — same keys as storefront chatbox */
-function cfg(){try{return JSON.parse(localStorage.getItem('chat_cfg_'+cur)||'{}')}catch(e){return{}}}
-function loadCfg(){var c=cfg();$('ep').value=c.ep||'';$('ep').placeholder=brains[cur].ph;$('model').value=c.model||'';$('key').value=sessionStorage.getItem('chat_key_'+cur)||'';$('temp').value=c.temp||0.7;$('maxtok').value=c.maxtok||1024;$('epLabel').textContent=brains[cur].label}
-window.saveCfg=function(msg){localStorage.setItem('chat_cfg_'+cur,JSON.stringify({ep:$('ep').value.trim(),model:$('model').value.trim(),temp:$('temp').value,maxtok:$('maxtok').value}));sessionStorage.setItem('chat_key_'+cur,$('key').value);if(msg)$('connMsg').textContent='Saved '+brains[cur].name+'. Key kept in this tab session only.'};
-window.setBrain=function(b){saveCfg(false);cur=b;localStorage.setItem('nova_brain',b);online=false;
+function cfg(b){try{return JSON.parse(localStorage.getItem('chat_cfg_'+(b||cur))||'{}')}catch(e){return{}}}
+function loadCfg(){['bolt','core'].forEach(function(b){var c=cfg(b);$('ep-'+b).value=c.ep||'';$('model-'+b).value=c.model||'';$('key-'+b).value=sessionStorage.getItem('chat_key_'+b)||''});
+ var c=cfg();$('temp').value=c.temp||0.7;$('maxtok').value=c.maxtok||1024}
+window.saveCfg=function(msg){['bolt','core'].forEach(function(b){localStorage.setItem('chat_cfg_'+b,JSON.stringify({ep:$('ep-'+b).value.trim(),model:$('model-'+b).value.trim(),temp:$('temp').value,maxtok:$('maxtok').value}));sessionStorage.setItem('chat_key_'+b,$('key-'+b).value)});
+ if(msg){$('connMsg').textContent='Saved BoltAi + CoreAi. Keys kept in this tab session only.';if(window.toast)toast('Both APIs saved')}};
+window.setBrain=function(b){cur=b;localStorage.setItem('nova_brain',b);online=false;
  $('brain-bolt').classList.toggle('on',b==='bolt');$('brain-core').classList.toggle('on',b==='core');
  $('modelPill').textContent=brains[b].name.toUpperCase()+' · '+brains[b].sub;loadCfg();render()};
-function base(){return $('ep').value.trim().replace(/\/$/,'')}
-function headers(){var h={'Content-Type':'application/json'};if($('key').value)h.Authorization='Bearer '+$('key').value;return h}
-window.testConn=async function(){saveCfg(false);if(!base()){$('connMsg').textContent='Enter endpoint first.';setTab('tools');openTelemetry();return}
- $('connMsg').textContent='Testing '+brains[cur].name+'…';var t0=performance.now();
- try{var r=await fetch(base()+'/models',{headers:headers()});lastLatency=performance.now()-t0;latHist.push(lastLatency);latHist=latHist.slice(-24);
+function base(b){b=b||cur;return $('ep-'+b).value.trim().replace(/\/$/,'')}
+function headers(b){b=b||cur;var h={'Content-Type':'application/json'};if($('key-'+b).value)h.Authorization='Bearer '+$('key-'+b).value;return h}
+window.testBrain=async function(b){saveCfg(false);var msg=$('conn-'+b);
+ if(!base(b)){msg.textContent='Enter the '+brains[b].name+' endpoint first.';return}
+ msg.textContent='Testing '+brains[b].name+'…';var t0=performance.now();
+ try{var r=await fetch(base(b)+'/models',{headers:headers(b)});lastLatency=performance.now()-t0;latHist.push(lastLatency);latHist=latHist.slice(-24);
   var j=await r.json().catch(function(){return{}});var ids=(j.data||[]).map(function(x){return x.id});
-  online=r.ok;$('connMsg').textContent=r.ok?('Connected in '+Math.round(lastLatency)+'ms. Models: '+(ids.join(', ')||'none listed')):('HTTP '+r.status);
-  if(r.ok&&ids.length&&!$('model').value){$('model').value=ids[0];saveCfg(false)}}
- catch(e){online=false;$('connMsg').textContent='Cannot reach endpoint: '+e.message+' (tunnel, CORS, http/https)'}
+  if(b===cur)online=r.ok;
+  msg.textContent=r.ok?('✓ Connected in '+Math.round(lastLatency)+'ms. Models: '+(ids.join(', ')||'none listed')):('HTTP '+r.status);
+  if(r.ok&&ids.length&&!$('model-'+b).value){$('model-'+b).value=ids[0];saveCfg(false)}}
+ catch(e){if(b===cur)online=false;msg.textContent='Cannot reach endpoint: '+e.message+' (tunnel, CORS, http/https)'}
  telemetry()};
+window.testConn=function(){return testBrain(cur)};
 window.stopChat=function(){if(ctrl)ctrl.abort()};
 window.rework=function(){var msgs=sess().msgs;for(var i=msgs.length-1;i>=0;i--){if(msgs[i].role==='user'){var text=msgs[i].content;sess().msgs=msgs.slice(0,i);persist();render();$('input').value=text;send();return}}};
 window.send=async function(){
  var text=$('input').value.trim();if(!text)return;
- if(!base()||!$('model').value){setTab('tools');openTelemetry();$('connMsg').textContent='Endpoint + model required — Test connection first.';return}
+ if(!base()||!$('model-'+cur).value){setTab('tools');openTelemetry();var cm=$('connMsg');if(cm)cm.textContent=brains[cur].name+' endpoint + model required — log in and add it in API Settings.';if(window.toast)toast('Add '+brains[cur].name+' in API Settings');return}
  if(bal<=0){alert('No HyperCoins left. Top up to continue.');return}
  saveCfg(false);
  if(!sess().msgs.length)sess().title=text.slice(0,34);
@@ -340,7 +369,7 @@ window.send=async function(){
  var usage=null,got='',t0=performance.now(),firstTok=null;
  var hist=sess().msgs.slice(0,-1).map(function(m){return{role:m.role,content:m.content}});
  var estIn=hist.reduce(function(a,m){return a+countTokens(m.content)+4},0);
- try{var r=await fetch(base()+'/chat/completions',{method:'POST',headers:headers(),signal:ctrl.signal,body:JSON.stringify({model:$('model').value,messages:hist,temperature:+$('temp').value,max_tokens:+$('maxtok').value,stream:true,stream_options:{include_usage:true}})});
+ try{var r=await fetch(base()+'/chat/completions',{method:'POST',headers:headers(),signal:ctrl.signal,body:JSON.stringify({model:$('model-'+cur).value,messages:hist,temperature:+$('temp').value,max_tokens:+$('maxtok').value,stream:true,stream_options:{include_usage:true}})});
   if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,200));
   online=true;var reader=r.body.getReader(),dec=new TextDecoder(),buf='';
   while(true){var chunk=await reader.read();if(chunk.done)break;buf+=dec.decode(chunk.value,{stream:true});
@@ -357,6 +386,38 @@ window.send=async function(){
 $('input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 $('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;f.text().then(function(t){$('input').value+=($('input').value?'\n':'')+'[file: '+f.name+']\n'+t.slice(0,12000);$('input').focus()})});
 $('mic').addEventListener('click',function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice input not supported in this browser.');return}var r=new SR();r.onresult=function(e){$('input').value+=e.results[0][0].transcript};r.start()});
+
+/* ---- Accounts login gate for API Settings (MuseModHx Accounts Space) ---- */
+var MHX={apiBase:'https://musemodhx-accounts-proxy.yannicklaflamme25.workers.dev/actions',pk:'mhx_pk_dfef0241fb45a91adf1dcf3b3e015fa5a95292e229d0719f'};
+function acctUI(email){var logged=!!email;$('apiLocked').hidden=logged;$('apiSettings').hidden=!logged;
+ if(logged)$('acctEmail').textContent=email;
+ var b=$('acctBtn');if(b)b.textContent=logged?email.split('@')[0].slice(0,10).toUpperCase():'LOGIN'}
+async function mhxCall(action,args){args=args||{};if(action!=='apiLogout')args.apiKey=MHX.pk;
+ var r=await fetch(MHX.apiBase,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:action,args:args})});
+ var raw=await r.json().catch(function(){return{}});var j=(raw&&raw.result&&typeof raw.result==='object')?raw.result:raw;
+ var err=(j&&j.error)||(raw&&raw.error);var code=null;
+ if(typeof err==='string'){var m=err.match(/^([a-z_]+)\s*:/);code=m?m[1]:null}else if(err&&err.code)code=err.code;
+ if(!r.ok||code||(j&&j.ok===false)){var e=new Error(code||'login_failed');e.code=code;throw e}return j}
+function acctEmailOf(j){var d=(j&&j.data)||j||{};return (d.user&&d.user.email)||d.email||localStorage.getItem('nova_acct_email')||'member'}
+window.novaLogin=async function(){var email=$('loginEmail').value.trim(),pass=$('loginPass').value,msg=$('loginMsg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!pass){msg.textContent='Enter your account email + password.';return}
+ $('loginBtn').disabled=true;msg.textContent='Logging in…';
+ try{var j=await mhxCall('apiLogin',{email:email,password:pass});
+  if(j.sessionToken)sessionStorage.setItem('mhx_portal_token',j.sessionToken);
+  localStorage.setItem('nova_acct_email',email);acctUI(email);loadCfg();msg.textContent='';toast('Logged in — API Settings unlocked')}
+ catch(e){msg.textContent=e.code==='invalid_credentials'?'Email or password not recognized.':
+   'Could not reach the account service from this page (browser cross-origin block). Open your account with the button above — direct login unlocks once the accounts proxy is deployed.'}
+ $('loginBtn').disabled=false};
+window.novaLogout=async function(){var tok=sessionStorage.getItem('mhx_portal_token');
+ try{if(tok)await mhxCall('apiLogout',{sessionToken:tok})}catch(e){}
+ sessionStorage.removeItem('mhx_portal_token');localStorage.removeItem('nova_acct_email');acctUI(null);toast('Logged out')};
+(function(){var tok=sessionStorage.getItem('mhx_portal_token'),em=localStorage.getItem('nova_acct_email');
+ if(tok&&em){acctUI(em);
+  mhxCall('apiFetchUser',{sessionToken:tok}).then(function(j){var e2=acctEmailOf(j);localStorage.setItem('nova_acct_email',e2);acctUI(e2)})
+  .catch(function(e){if(e.code==='invalid_session'||e.code==='invalid_credentials'){sessionStorage.removeItem('mhx_portal_token');localStorage.removeItem('nova_acct_email');acctUI(null)}})}
+ else acctUI(null);
+ var lp=$('loginPass');if(lp)lp.addEventListener('keydown',function(e){if(e.key==='Enter')novaLogin()})})();
+
 /* panels */
 window.setTab=function(t){$('tabStats').classList.toggle('on',t==='stats');$('tabTools').classList.toggle('on',t==='tools');$('paneStats').hidden=t!=='stats';$('paneTools').hidden=t!=='tools'};
 window.openSessions=function(){$('sessions').classList.add('open');$('drawerbg').classList.add('open')};
@@ -535,6 +596,7 @@ pre{font-size:11.5px;line-height:1.5;padding:10px 0;border-radius:8px}pre .ln{wi
  #sessions{width:min(248px,86vw)}
  #inputwrap{gap:2px;padding:6px 8px}#inputwrap .iconbtn{min-width:32px;padding:4px}
 }
+#sessions.open,#telemetry.open{z-index:80}
 </style>
 <script>if(matchMedia('(max-width:720px)').matches)document.getElementById('input').placeholder='// Ask Nova anything...';</script>
 </body></html>

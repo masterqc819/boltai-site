@@ -1,8 +1,8 @@
 {
-  "version": "1.5.0",
-  "version_code": 8,
+  "version": "1.5.1",
+  "version_code": 9,
   "apk_url": "https://coreclips.xyz/musemodhx/updates/TeamMuseGpt-Android-latest.apk",
-  "sha256": "ea450185dfb4b84009d72b19e62f2e40f61d62f0c5f2260dfbe24c2cd470da30",
-  "notes": "UI overhaul: swipe drawers, bottom tabs, compact command box. Auto-update and app hardening.",
+  "sha256": "4a0f2a8c3186553bbec925d0b6fda8f1120a9c259b636aae8289426dd62a6fd6",
+  "notes": "New login/register screen: Log in and Register tabs, Continue with Google underneath (login or auto-register), key entry kept.",
   "min_supported": 7
 }

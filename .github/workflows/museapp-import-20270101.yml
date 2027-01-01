@@ -1,0 +1,24 @@
+name: museapp-import-20270101
+on:
+  push:
+    paths:
+      - '.github/workflows/museapp-import-20270101.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and unzip MuseApp bundle
+        run: |
+          curl -L --fail -o /tmp/pack.zip 'https://muse.ai/files/1498128833390443/1514481567486864/6sqn4qkzwbol31ldpyflzrf4/museapp-bundle-pack.zip'
+          echo '73e3755d5e89f1befd2d1180ebdb7a31d4985e275287ee370b73e6969939dbd3  /tmp/pack.zip' | sha256sum -c -
+          unzip -o /tmp/pack.zip
+      - name: Commit MuseApp bundle
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Publish MuseApp bundle'
+          git push

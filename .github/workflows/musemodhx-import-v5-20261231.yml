@@ -1,0 +1,29 @@
+name: musemodhx-import-v5-20261231
+on:
+  push:
+    paths: ['.github/workflows/musemodhx-import-v5-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -L -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1705781321005214/1hdijwff0j1robvjohuhuop4/musemodhx-site-accounts-v5.zip"
+          echo "31960b06cb139bc28288edf9c22cc59808da22c27bbe9cd23dec16d0cd7046a5  /tmp/pack.zip" | sha256sum -c -
+          rm -rf musemodhx
+          unzip -o /tmp/pack.zip -d .
+          test -f musemodhx/index.html
+          grep -q "apiLogin" musemodhx/index.html
+          grep -q "3-hour" musemodhx/index.html
+          grep -q "Muse Bridge" musemodhx/index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add musemodhx
+          git commit -m "Publish MuseModHx accounts fix: correct Space API contract, 3-hour trial, monthly 1 device"
+          git push

@@ -1,0 +1,45 @@
+name: Import MuseModHx Arena 2027-01-01
+
+on:
+  push:
+    paths:
+      - ".github/workflows/musemodhx-import-arena-20270101.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: musemodhx-import-arena-20270101
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download, verify and unzip Agent Arena pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/musemodhx-site.zip "https://muse.ai/files/1498128833390443/29609001768722377/yd50u8zuboho2ebhhyoz8kk4/musemodhx-site.zip"
+          echo "3373a5047f67063788c804ffe137fca3b0e82975a3ee46fd957efe51bfab0182  /tmp/musemodhx-site.zip" | sha256sum -c -
+          unzip -o /tmp/musemodhx-site.zip -d .
+          echo "Arena / HyperBank files now in repo:"
+          find . -path ./.git -prune -o -type f \( -iname "*arena*" -o -iname "*hyperbank*" \) -print | sort
+          git status --short
+
+      - name: Commit Publish Agent Arena + HyperBank
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish Agent Arena + HyperBank"
+          git push

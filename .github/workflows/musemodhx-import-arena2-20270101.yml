@@ -1,0 +1,27 @@
+name: Import MuseModHX Arena v2 20270101
+on:
+  push:
+    paths:
+      - '.github/workflows/musemodhx-import-arena2-20270101.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: musemodhx-import-arena2-20270101
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and unpack Arena v2 pack
+        run: |
+          curl -fL 'https://muse.ai/files/1498128833390443/1911595213308055/x82m6hf88n8fg4nulousclcj/musemodhx-site.zip' -o /tmp/musemodhx-site.zip
+          echo '857f0891982997a9ab802656683203b5abb4dcd095748904682cad047047af4c  /tmp/musemodhx-site.zip' | sha256sum -c -
+          unzip -o /tmp/musemodhx-site.zip
+      - name: Commit Arena v2 upgrade
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || { git commit -m 'Upgrade Agent Arena v2'; git push; }

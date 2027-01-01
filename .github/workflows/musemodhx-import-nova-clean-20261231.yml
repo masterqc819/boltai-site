@@ -1,0 +1,26 @@
+name: musemodhx-import-nova-clean-20261231
+on:
+  push:
+    paths:
+      - '.github/workflows/musemodhx-import-nova-clean-20261231.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and publish site
+        run: |
+          curl -L --fail -o /tmp/site.zip "https://muse.ai/files/1498128833390443/1796738484732228/crgoof8nai3zeln8mnf31afp/musemodhx-site.zip"
+          echo "bd09f34dae8611ac658f792982c3d11bdc5c753c84111a884bae7b6a3f38c257  /tmp/site.zip" | sha256sum -c -
+          rm -rf musemodhx
+          mkdir -p musemodhx
+          unzip -o /tmp/site.zip -d musemodhx
+          find musemodhx -maxdepth 2 -type f | head -n 100
+          grep -Rie "proxy" musemodhx
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add musemodhx
+          git diff --cached --quiet || git commit -m "Publish NOVA clean + accounts proxy login"
+          git push

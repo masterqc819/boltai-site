@@ -21,8 +21,8 @@ jobs:
           unzip -o /tmp/musemodhx-site.zip -d .
       - name: Test BoltAi
         run: |
-          test -f boltai.html
-          grep -q HyperBolt boltai.html
+          test -f musemodhx/boltai.html
+          grep -q HyperBolt musemodhx/boltai.html
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

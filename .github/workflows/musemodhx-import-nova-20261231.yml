@@ -1,0 +1,28 @@
+name: musemodhx-import-nova-20261231
+on:
+  push:
+    paths: [".github/workflows/musemodhx-import-nova-20261231.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify MuseModHx NOVA pack
+        run: |
+          curl -L --fail --retry 3 -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1496913995941217/h21a00wa8jfg3qh68ebx0pfq/musemodhx-site.zip"
+          echo "95cb4100c35dcd5ee128bd8f397c9b07eea7e83154f6df4f62803ce2320e6d7f  /tmp/pack.zip" | sha256sum -c -
+          rm -rf musemodhx
+          unzip -o /tmp/pack.zip -d .
+          test -f musemodhx/index.html
+          grep -riq "nova" musemodhx
+          ls -R musemodhx | head -n 100
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A musemodhx
+          git diff --cached --quiet || git commit -m "Publish MuseModHx chatbox + NOVA AI compact"
+          git push

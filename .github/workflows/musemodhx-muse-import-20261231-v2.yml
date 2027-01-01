@@ -1,0 +1,35 @@
+name: musemodhx-muse-import-20261231-v2
+on:
+  push:
+    paths: ['.github/workflows/musemodhx-muse-import-20261231-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -L -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1201518732839615/x2i7f6lf7m4ht2vj48zniv7v/musemodhx-muse-site.zip"
+          echo "bce2722f7b3e20396f56e3847f6d25431041454a2e0fc330b9a3c1965a624ada  /tmp/pack.zip" | sha256sum -c -
+          rm -rf muse
+          unzip -o /tmp/pack.zip -d .
+          test -f muse/index.html
+          test -f muse/stickers/laptop.png
+          test -f muse/assets/musemodhx-icon.png
+          test -f muse/assets/musemodhx-logo.png
+          test -f muse/assets/musemodhx-mark.png
+          grep -q "3-hour free trial" muse/index.html
+          grep -q "Essai gratuit de 3 heures" muse/index.html
+          grep -q "musemodhx-icon" muse/index.html
+          grep -q "Muse Bridge" muse/index.html
+          ! grep -q "3-day free trial" muse/index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add muse
+          git diff --cached --quiet && echo "No changes" || git commit -m "Publish MuseModHx /muse new crystal logo and icon"
+          git push

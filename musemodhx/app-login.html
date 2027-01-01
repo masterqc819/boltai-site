@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in to your MuseModHx app</title>
+<style>
+  :root{--bg:#070b14;--panel:#0d1424;--panel2:#111a30;--line:#1e2b47;--text:#e8eefc;
+        --muted:#93a4c4;--cyan:#38bdf8;--violet:#a78bfa;--mint:#34d399;--red:#fb7185}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+       background:radial-gradient(900px 480px at 15% -10%,#13294d 0,transparent 60%),
+       radial-gradient(800px 480px at 95% -10%,#2a1b52 0,transparent 55%),var(--bg);
+       color:var(--text);font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif}
+  .card{width:min(460px,100%);background:linear-gradient(180deg,var(--panel2),var(--panel));
+        border:1px solid var(--line);border-radius:22px;padding:30px 28px;
+        box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  h1{margin:0;font-size:23px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 18px}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:26px;font-weight:800;
+        letter-spacing:.18em;text-align:center;padding:14px;background:#0a1120;
+        border:1.5px dashed var(--line);border-radius:14px;margin:0 0 18px}
+  label{display:block;font-size:12px;color:var(--muted);font-weight:700;
+        letter-spacing:.06em;text-transform:uppercase;margin:12px 0 7px}
+  input{width:100%;background:#0a1120;border:1.5px solid var(--line);color:var(--text);
+        border-radius:14px;padding:13px 16px;font-size:15px;outline:none}
+  input:focus{border-color:var(--cyan)}
+  button{width:100%;margin-top:14px;background:linear-gradient(135deg,#0ea5e9,#6366f1);
+         border:0;color:#fff;font-weight:800;font-size:15.5px;padding:14px;
+         border-radius:14px;cursor:pointer}
+  button:hover{filter:brightness(1.12)} button:disabled{opacity:.45;cursor:not-allowed}
+  button.ghost{background:#16223c;border:1px solid var(--line);color:var(--text)}
+  .status{font-size:13.5px;margin-top:13px;min-height:20px;line-height:1.5}
+  .status.err{color:var(--red)} .status.ok{color:var(--mint)}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.6}
+  a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Sign in to your MuseModHx app</h1>
+  <p class="sub">Your app is asking to sign in with your MuseModHx account
+  (Cloudflare). Confirm the code matches the one shown in the app, then
+  approve. Only approve a code you just started yourself.</p>
+  <div class="code" id="code">····-····</div>
+
+  <div id="signed-in" hidden>
+    <p class="sub" id="who"></p>
+    <button id="approve">Approve sign-in</button>
+  </div>
+
+  <div id="signed-out" hidden>
+    <button id="google">Continue with Google</button>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Your MuseModHx password">
+    <button id="login" class="ghost">Log in with email</button>
+  </div>
+
+  <div class="status" id="status"></div>
+  <p class="foot">No account or no key yet? <a href="/musemodhx/">coreclips.xyz/musemodhx</a>
+  — Made in Canada By MuseModHx.</p>
+</main>
+<script>
+const API = "https://api.coreclips.xyz";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let userCode = (params.get("code") || "").toUpperCase();
+if (!userCode) userCode = sessionStorage.getItem("mhx_app_login_code") || "";
+if (userCode) sessionStorage.setItem("mhx_app_login_code", userCode);
+$("code").textContent = userCode || "NO CODE";
+
+function setStatus(msg, cls) { const s = $("status"); s.className = "status " + (cls || ""); s.textContent = msg; }
+
+async function refresh() {
+  if (!userCode) { setStatus("No sign-in code in this link. Start sign-in again from the app.", "err"); return; }
+  try {
+    const r = await fetch(API + "/api/auth/me", { credentials: "include" });
+    if (r.ok) {
+      const data = await r.json();
+      $("who").textContent = "Signed in as " + data.user.email + ".";
+      $("signed-in").hidden = false; $("signed-out").hidden = true;
+    } else {
+      $("signed-in").hidden = true; $("signed-out").hidden = false;
+    }
+  } catch (e) {
+    setStatus("Could not reach api.coreclips.xyz. Check your connection and reload.", "err");
+  }
+}
+
+$("google").onclick = () => {
+  location.href = API + "/api/auth/google/start?return_to=" +
+    encodeURIComponent("/musemodhx/app-login.html");
+};
+
+$("login").onclick = async () => {
+  $("login").disabled = true; setStatus("Logging in…");
+  try {
+    const r = await fetch(API + "/api/auth/login", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.message || "Login failed — check email and password.");
+    setStatus("Logged in. Now approve the sign-in.", "ok");
+    refresh();
+  } catch (e) { setStatus(e.message, "err"); }
+  finally { $("login").disabled = false; }
+};
+
+$("approve").onclick = async () => {
+  $("approve").disabled = true; setStatus("Approving…");
+  try {
+    const r = await fetch(API + "/api/auth/app/approve", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_code: userCode })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(
+      data.error === "expired" ? "This code expired (10 minutes). Start sign-in again from the app." :
+      data.error === "already_used" ? "This code was already used. Start sign-in again from the app." :
+      "Approval failed (" + (data.error || r.status) + ").");
+    sessionStorage.removeItem("mhx_app_login_code");
+    setStatus("Approved — go back to your app, it will sign in by itself. You can close this tab.", "ok");
+  } catch (e) { setStatus(e.message, "err"); $("approve").disabled = false; }
+};
+
+refresh();
+</script>
+</body>
+</html>

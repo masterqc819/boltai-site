@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MuseModHx Key Forge — Admin</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.coreclips.xyz; form-action 'self'; base-uri 'self'; object-src 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05070D;color:#E2E8F0;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0 6px;color:#F8FAFC}
+h2{font-size:22px;margin:0 0 14px;color:#F8FAFC}
+.muted{color:#94A3B8;line-height:1.6}.pill{display:inline-block;border:1px solid rgba(56,189,248,.5);
+color:#7DD3FC;border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:1.5px}
+.card{background:rgba(15,22,35,.92);border:1px solid rgba(255,255,255,.1);
+border-radius:20px;padding:24px;margin-top:20px;backdrop-filter:blur(12px)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
+background:#fff;color:#1F2937;border:1px solid #D1D5DB;border-radius:13px;
+padding:13px 16px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.gbtn:hover{background:#F3F4F6}.gbtn svg{width:20px;height:20px;flex:none}
+.btn{background:linear-gradient(90deg,#2563EB,#7C3AED);color:#fff;border:0;
+border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:#0B1220;border:1px solid rgba(255,255,255,.16);color:#E2E8F0}
+.btn.small{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.danger{background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.55);color:#FDA4AF}
+.btn:disabled{opacity:.55;cursor:wait}
+label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
+input,select{width:100%;background:#070B14;border:1px solid rgba(255,255,255,.16);
+color:#fff;border-radius:12px;padding:12px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.msg{min-height:22px;margin:12px 0 0;color:#FCA5A5;line-height:1.5}.msg.ok{color:#7DD3FC}
+.keyreveal{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.45);
+border-radius:14px;padding:16px;margin-top:18px}
+.keyreveal code{font-size:22px;letter-spacing:1px;color:#fff;word-break:break-all}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{text-align:left;color:#64748B;font-size:12px;letter-spacing:.6px;padding:10px 8px;
+border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;
+background:rgba(56,189,248,.14);color:#7DD3FC}
+.badge.revoked,.badge.expired{background:rgba(244,63,94,.16);color:#FDA4AF}
+.badge.trial{background:rgba(155,92,255,.2);color:#C4B5FD}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style></head><body><main class="wrap">
+<span class="pill">MUSEMODHX · ADMIN ONLY</span>
+<h1>Key Forge</h1>
+<p class="muted">Forge, revoke and extend MuseModHx keys. Members only ever see
+their own key hint, plan and devices — full keys are shown once here and
+stored hash-only.</p>
+
+<section class="card" id="gate">
+<h2>Admin sign-in</h2>
+<p class="muted" id="gateMsg">Checking your session…</p>
+<button type="button" class="gbtn" id="googleBtn" onclick="googleLogin()" hidden>
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+Continue with Google</button>
+<p class="note muted" style="font-size:13px">Only Google accounts on the admin
+list get in. Email/password accounts are always members.</p>
+</section>
+
+<div id="adminBox" hidden>
+<section class="card">
+<div class="head"><h2 style="margin:0">Forge a key</h2>
+<span class="muted" id="whoami"></span></div>
+<form id="forgeForm">
+<div class="grid">
+<div><label for="fLabel">Label</label>
+<input id="fLabel" required maxlength="120" placeholder="e.g. Corey test month"></div>
+<div><label for="fPlan">Plan / app</label>
+<select id="fPlan">
+<option value="pass-monthly">Pass monthly — 1 device, 30 days</option>
+<option value="pass-yearly">Pass yearly — 2 devices, 365 days</option>
+<option value="pass">Pass forged — 2 devices, custom days</option>
+<option value="teammuse">TeamMuseGpt only</option>
+<option value="boltlm">BoltLM only</option>
+<option value="bolt-android">Bolt AI Android only</option>
+<option value="bolt-windows">Bolt AI Windows only</option>
+<option value="boltai-router">BoltAi Router only</option>
+<option value="muse-bridge">Muse Bridge only</option>
+<option value="muse-skill-forge">Muse Skill Forge only</option>
+</select></div>
+<div><label for="fEmail">Member email (optional)</label>
+<input id="fEmail" type="email" placeholder="member@example.com"></div>
+<div><label for="fDays">Days valid (optional)</label>
+<input id="fDays" type="number" min="1" max="3650" placeholder="plan default"></div>
+<div><label for="fDevices">Device limit (optional)</label>
+<input id="fDevices" type="number" min="1" max="10" placeholder="plan default"></div>
+</div>
+<button class="btn" id="forgeBtn" type="submit" style="margin-top:18px;width:100%">Forge key</button>
+</form>
+<p class="msg" id="forgeMsg" role="status"></p>
+<div id="forgeReveal" class="keyreveal" hidden>
+<p style="margin:0 0 8px"><b>New key — copy it now, shown once:</b></p>
+<code id="forgeKey"></code>
+<p class="muted" id="forgeMeta" style="margin:10px 0 0"></p>
+<button class="btn ghost small" style="margin-top:12px" onclick="copyKey(this)">Copy key</button>
+</div>
+</section>
+
+<section class="card">
+<div class="head"><h2 style="margin:0">Keys</h2>
+<button class="btn ghost small" onclick="loadAll()">Refresh</button></div>
+<p class="msg" id="keysMsg" role="status"></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Label / member</th><th>Plan</th><th>Status</th>
+<th>Expires</th><th>Devices</th><th>Actions</th></tr></thead>
+<tbody id="keysBody"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>Members</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Member</th><th>Role</th><th>Plan</th><th>Trial</th>
+<th>Devices</th><th>Joined</th></tr></thead>
+<tbody id="membersBody"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+</table></div>
+<p style="margin-top:18px"><button class="btn ghost" onclick="logout()">Log out</button>
+<a class="btn ghost" href="/musemodhx/" style="text-decoration:none;display:inline-block">Back to store</a></p>
+</section>
+</div>
+<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:18px;color:#64748B;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><span>MuseModHx · Made in Canada By MuseModHx</span><span><a href="privacy.html" style="color:#94A3B8">Privacy</a> · <a href="terms.html" style="color:#94A3B8">Terms</a> · <a href="mailto:unknownai@muse.ai" style="color:#94A3B8">Support</a></span></footer>
+</main>
+<script>
+const LICENSE_API='https://api.coreclips.xyz';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts){const r=await fetch(LICENSE_API+path,{credentials:'include',
+ headers:{'content-type':'application/json'},...opts});
+ const j=await r.json().catch(()=>({}));return{r,j};}
+function googleLogin(){location.href=LICENSE_API+
+ '/api/auth/google/start?return_to='+encodeURIComponent('/musemodhx/admin.html');}
+function fmtDate(ms){return ms?new Date(ms).toLocaleDateString():'never';}
+function msg(id,t,ok){const m=$(id);m.textContent=t||'';m.classList.toggle('ok',!!ok);}
+async function gate(){
+ const q=new URLSearchParams(location.search);
+ try{
+  const{r,j}=await api('/api/auth/me');
+  if(!r.ok||!j.user){
+   $('gateMsg').textContent=q.get('auth_error')
+    ?'Google sign-in failed — try again with an admin Google account.'
+    :'Sign in with your admin Google account to open Key Forge.';
+   $('googleBtn').hidden=false;return;}
+  if(j.user.role!=='admin'){
+   $('gateMsg').textContent='Signed in as '+j.user.email+
+    ' — this account is a member, not admin. Sign in with an admin Google account.';
+   $('googleBtn').hidden=false;return;}
+  $('gate').hidden=true;$('adminBox').hidden=false;
+  $('whoami').textContent=j.user.email+' · admin';
+  loadAll();
+ }catch(e){
+  $('gateMsg').textContent='Account service unreachable right now — check your connection and reload.';
+  $('googleBtn').hidden=false;}
+}
+async function loadAll(){
+ try{
+  const k=await api('/api/admin/keys');
+  if(k.r.ok)renderKeys(k.j.keys||[]);
+  else msg('keysMsg','Could not load keys ('+(k.j.error||k.r.status)+').');
+  const m=await api('/api/admin/members');
+  if(m.r.ok)renderMembers(m.j.members||[]);
+ }catch(e){msg('keysMsg','Account service unreachable right now.');}
+}
+function renderKeys(keys){
+ $('keysBody').innerHTML=keys.length?keys.map(k=>{
+  const st=k.status==='revoked'?'revoked':k.subscription_status;
+  return '<tr><td><code>····-'+esc(k.key_hint)+'</code></td>'+
+  '<td>'+esc(k.label||'—')+'<br><span class="muted">'+esc(k.email||'key-only')+'</span></td>'+
+  '<td>'+esc(k.plan==='pass'?('Pass '+(k.interval||'')):k.app_id)+'</td>'+
+  '<td><span class="badge '+esc(st)+'">'+esc(st)+'</span></td>'+
+  '<td>'+esc(fmtDate(k.expires_at))+'</td>'+
+  '<td>'+k.devices.length+' / '+k.max_devices+'</td>'+
+  '<td><div class="actions">'+
+  (k.status!=='revoked'
+   ?'<button class="btn small danger" onclick="keyAction(\''+k.id+'\',\'revoke\')">Revoke</button>'+
+    '<button class="btn small ghost" onclick="extendKey(\''+k.id+'\')">+30 days</button>'
+   :'')+
+  '<button class="btn small ghost" onclick="keyAction(\''+k.id+'\',\'reset-devices\')">Reset devices</button>'+
+  '</div></td></tr>';}).join('')
+ :'<tr><td colspan="7" class="muted">No keys yet — forge the first one above.</td></tr>';
+}
+function renderMembers(members){
+ $('membersBody').innerHTML=members.length?members.map(m=>
+  '<tr><td>'+esc(m.display_name||'—')+'<br><span class="muted">'+esc(m.email)+
+  (m.google_linked?' · Google':'')+'</span></td>'+
+  '<td>'+esc(m.role)+'</td>'+
+  '<td>'+esc(m.plan?(m.plan+' · '+m.pass_status):'no Pass')+'</td>'+
+  '<td>'+(m.trial_used_at?'used':'available')+'</td>'+
+  '<td>'+m.devices+'</td><td>'+esc(fmtDate(m.created_at))+'</td></tr>').join('')
+ :'<tr><td colspan="6" class="muted">No members yet.</td></tr>';
+}
+async function keyAction(id,action){
+ msg('keysMsg','');
+ try{const{r,j}=await api('/api/admin/keys/'+encodeURIComponent(id)+'/'+action,
+   {method:'POST',body:'{}'});
+  if(!r.ok){msg('keysMsg','Action failed ('+(j.error||r.status)+').');return;}
+  msg('keysMsg',action==='revoke'?'Key revoked — apps lock on next verify.'
+   :'Devices reset.',true);loadAll();
+ }catch(e){msg('keysMsg','Account service unreachable right now.');}
+}
+async function extendKey(id){
+ msg('keysMsg','');
+ try{const{r,j}=await api('/api/admin/keys/'+encodeURIComponent(id)+'/extend',
+   {method:'POST',body:JSON.stringify({days:30})});
+  if(!r.ok){msg('keysMsg','Extend failed ('+(j.error||r.status)+').');return;}
+  msg('keysMsg','Extended to '+fmtDate(j.expires_at)+'.',true);loadAll();
+ }catch(e){msg('keysMsg','Account service unreachable right now.');}
+}
+$('forgeForm').addEventListener('submit',async e=>{
+ e.preventDefault();msg('forgeMsg','');$('forgeReveal').hidden=true;
+ const plan=$('fPlan').value;
+ const body={label:$('fLabel').value.trim()};
+ if(plan.startsWith('pass'))body.plan=plan;else body.app_id=plan;
+ const email=$('fEmail').value.trim();if(email)body.email=email;
+ const days=$('fDays').value;if(days)body.days=Number(days);
+ const dev=$('fDevices').value;if(dev)body.device_limit=Number(dev);
+ $('forgeBtn').disabled=true;
+ try{const{r,j}=await api('/api/admin/keys',{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok){msg('forgeMsg',j.message||('Forge failed ('+(j.error||r.status)+').'));return;}
+  $('forgeKey').textContent=j.key;
+  $('forgeMeta').textContent=j.label+' · '+(j.plan==='pass'?('Pass '+(j.interval||'')):j.app_id)+
+   ' · '+j.max_devices+' device(s) · expires '+fmtDate(j.expires_at)+
+   (j.email?' · '+j.email:' · key-only');
+  $('forgeReveal').hidden=false;
+  msg('forgeMsg','Key forged. It activates immediately.',true);
+  loadAll();
+ }catch(err){msg('forgeMsg','Account service unreachable right now — key NOT forged.');}
+ finally{$('forgeBtn').disabled=false;}
+});
+async function copyKey(btn){try{await navigator.clipboard.writeText($('forgeKey').textContent);
+ btn.textContent='Copied';}catch(e){btn.textContent='Select & copy';}}
+async function logout(){try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(e){}
+ location.reload();}
+gate();
+</script></body></html>

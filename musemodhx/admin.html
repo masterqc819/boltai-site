@@ -1,74 +1,178 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>MuseModHx Key Forge — Admin</title>
+<title>MuseModHx Admin — Accounts, Subscriptions, Key Forge</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.coreclips.xyz; form-action 'self'; base-uri 'self'; object-src 'none'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05070D;color:#E2E8F0;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(720px 420px at 12% -6%,rgba(37,99,235,.20),transparent 60%),
+radial-gradient(720px 420px at 92% 0%,rgba(124,58,237,.18),transparent 60%)}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding:26px 18px 64px}
 h1{font-size:clamp(28px,5vw,42px);margin:8px 0 6px;color:#F8FAFC}
-h2{font-size:22px;margin:0 0 14px;color:#F8FAFC}
-.muted{color:#94A3B8;line-height:1.6}.pill{display:inline-block;border:1px solid rgba(56,189,248,.5);
-color:#7DD3FC;border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:1.5px}
+h2{font-size:21px;margin:0 0 12px;color:#F8FAFC}h3{font-size:16px;color:#F8FAFC;margin:18px 0 8px}
+.muted{color:#94A3B8;line-height:1.55}.small{font-size:13px}
+.pill{display:inline-block;border:1px solid rgba(56,189,248,.5);color:#7DD3FC;
+border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:1.5px}
 .card{background:rgba(15,22,35,.92);border:1px solid rgba(255,255,255,.1);
-border-radius:20px;padding:24px;margin-top:20px;backdrop-filter:blur(12px)}
+border-radius:20px;padding:22px;margin-top:18px;backdrop-filter:blur(12px)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
 background:#fff;color:#1F2937;border:1px solid #D1D5DB;border-radius:13px;
 padding:13px 16px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .gbtn:hover{background:#F3F4F6}.gbtn svg{width:20px;height:20px;flex:none}
 .btn{background:linear-gradient(90deg,#2563EB,#7C3AED);color:#fff;border:0;
-border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+border-radius:12px;padding:11px 17px;font:inherit;font-weight:600;cursor:pointer}
 .btn.ghost{background:#0B1220;border:1px solid rgba(255,255,255,.16);color:#E2E8F0}
-.btn.small{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:9px}
 .btn.danger{background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.55);color:#FDA4AF}
 .btn:disabled{opacity:.55;cursor:wait}
-label{display:block;color:#94A3B8;font-size:13px;margin:14px 0 6px}
+label{display:block;color:#94A3B8;font-size:13px;margin:12px 0 6px}
 input,select{width:100%;background:#070B14;border:1px solid rgba(255,255,255,.16);
-color:#fff;border-radius:12px;padding:12px;font:inherit}
+color:#fff;border-radius:12px;padding:11px 12px;font:inherit}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-.msg{min-height:22px;margin:12px 0 0;color:#FCA5A5;line-height:1.5}.msg.ok{color:#7DD3FC}
+.msg{min-height:22px;margin:10px 0 0;color:#FCA5A5;line-height:1.5}.msg.ok{color:#7DD3FC}
 .keyreveal{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.45);
-border-radius:14px;padding:16px;margin-top:18px}
+border-radius:14px;padding:16px;margin-top:16px}
 .keyreveal code{font-size:22px;letter-spacing:1px;color:#fff;word-break:break-all}
 .tablewrap{overflow-x:auto;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:780px}
 th{text-align:left;color:#64748B;font-size:12px;letter-spacing:.6px;padding:10px 8px;
-border-bottom:1px solid rgba(255,255,255,.12)}
-td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
-.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;
+border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(56,189,248,.05)}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap;
 background:rgba(56,189,248,.14);color:#7DD3FC}
-.badge.revoked,.badge.expired{background:rgba(244,63,94,.16);color:#FDA4AF}
-.badge.trial{background:rgba(155,92,255,.2);color:#C4B5FD}
+.badge.revoked,.badge.expired,.badge.refunded{background:rgba(244,63,94,.16);color:#FDA4AF}
+.badge.trial,.badge.past_due,.badge.pending_payment,.badge.pending_etransfer{background:rgba(245,158,11,.16);color:#FCD34D}
+.badge.active,.badge.fulfilled{background:rgba(52,211,153,.14);color:#6EE7B7}
+.badge.cancelled{background:rgba(148,163,184,.16);color:#CBD5E1}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
-.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tab{background:#0B1220;border:1px solid rgba(255,255,255,.14);color:#CBD5E1;
+border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:linear-gradient(90deg,#2563EB,#7C3AED);color:#fff;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.stat{background:rgba(15,22,35,.92);border:1px solid rgba(255,255,255,.1);
+border-radius:18px;padding:18px}
+.stat .n{font-size:30px;font-weight:700;color:#F8FAFC;line-height:1.1}
+.stat .l{color:#94A3B8;font-size:13px;margin-top:4px}
+.stat .s{color:#7DD3FC;font-size:13px;margin-top:6px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:6px 0 4px}
+.avatar{width:34px;height:34px;border-radius:50%;flex:none;display:inline-flex;
+align-items:center;justify-content:center;font-weight:700;color:#fff;
+background:linear-gradient(135deg,#2563EB,#7C3AED);overflow:hidden;vertical-align:middle}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who{display:flex;gap:10px;align-items:center;min-width:0}
+.drawer{position:fixed;inset:0;background:rgba(2,6,16,.72);z-index:40;
+display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.panel{background:#0B1220;border-left:1px solid rgba(255,255,255,.14);
+width:min(560px,100%);height:100%;overflow-y:auto;padding:24px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+.kv>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+border-radius:12px;padding:10px 12px}
+.kv .k{color:#64748B;font-size:12px}.kv .v{color:#F8FAFC;font-weight:600;margin-top:2px;word-break:break-word}
+footer{border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:18px;
+color:#64748B;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#94A3B8}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:16px}
+.filters{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat .n{font-size:24px}.panel{padding:18px}}
 </style></head><body><main class="wrap">
-<span class="pill">MUSEMODHX · ADMIN ONLY</span>
-<h1>Key Forge</h1>
-<p class="muted">Forge, revoke and extend MuseModHx keys. Members only ever see
-their own key hint, plan and devices — full keys are shown once here and
-stored hash-only.</p>
+<div class="head"><span class="pill">MUSEMODHX · ADMIN ONLY</span>
+<button class="btn ghost small" id="langBtn" onclick="toggleLang()">FR</button></div>
+<h1 data-i18n="title">Admin console</h1>
+<p class="muted" data-i18n="subtitle">Accounts, subscriptions, orders and Key Forge in one place. Members only ever see their own key hint, plan and devices — full keys are shown once here and stored hash-only.</p>
 
 <section class="card" id="gate">
-<h2>Admin sign-in</h2>
+<h2 data-i18n="signin">Admin sign-in</h2>
 <p class="muted" id="gateMsg">Checking your session…</p>
 <button type="button" class="gbtn" id="googleBtn" onclick="googleLogin()" hidden>
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-Continue with Google</button>
-<p class="note muted" style="font-size:13px">Only Google accounts on the admin
-list get in. Email/password accounts are always members.</p>
+<span data-i18n="google">Continue with Google</span></button>
+<p class="muted small" data-i18n="gateNote">Only Google accounts on the admin list get in. Email/password accounts are always members.</p>
 </section>
 
 <div id="adminBox" hidden>
+<div class="head" style="margin-top:18px">
+<span class="muted" id="whoami"></span>
+<span class="actions">
+<button class="btn ghost small" onclick="loadAll()" data-i18n="refresh">Refresh</button>
+<a class="btn ghost small" href="/musemodhx/" style="text-decoration:none" data-i18n="store">Back to store</a>
+<button class="btn ghost small" onclick="logout()" data-i18n="logout">Log out</button>
+</span></div>
+<nav class="tabs" id="tabs">
+<button class="tab on" data-tab="overview" onclick="showTab('overview')" data-i18n="tabOverview">Overview</button>
+<button class="tab" data-tab="members" onclick="showTab('members')" data-i18n="tabMembers">Members</button>
+<button class="tab" data-tab="subs" onclick="showTab('subs')" data-i18n="tabSubs">Subscriptions</button>
+<button class="tab" data-tab="keys" onclick="showTab('keys')" data-i18n="tabKeys">Keys · Key Forge</button>
+<button class="tab" data-tab="orders" onclick="showTab('orders')" data-i18n="tabOrders">Orders</button>
+</nav>
+<p class="msg" id="topMsg" role="status"></p>
+
+<section id="tab-overview">
+<div class="stats" id="statCards"></div>
+<section class="card"><h2 data-i18n="signups">Signups — last 14 days</h2>
+<div id="chart"></div>
+<p class="muted small" id="overviewNote"></p></section>
+</section>
+
+<section id="tab-members" hidden>
 <section class="card">
-<div class="head"><h2 style="margin:0">Forge a key</h2>
-<span class="muted" id="whoami"></span></div>
-<form id="forgeForm">
-<div class="grid">
-<div><label for="fLabel">Label</label>
+<div class="head"><h2 style="margin:0" data-i18n="tabMembers">Members</h2>
+<span class="muted small" id="membersCount"></span></div>
+<div class="filters">
+<input id="memberSearch" type="search" oninput="renderMembers()" placeholder="Search name or email…">
+<select id="memberPlan" onchange="renderMembers()">
+<option value="" data-i18n="allPlans">All plans</option>
+<option value="monthly">Pass monthly</option><option value="yearly">Pass yearly</option>
+<option value="trial">Trial</option><option value="none" data-i18n="noPass">No Pass</option></select>
+<select id="memberProvider" onchange="renderMembers()">
+<option value="" data-i18n="allProviders">Google + email</option>
+<option value="google">Google</option><option value="email" data-i18n="emailOnly">Email/password</option></select>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="thMember">Member</th><th data-i18n="thPlan">Plan</th>
+<th data-i18n="thStatus">Status</th><th data-i18n="thExpiry">Expiry</th>
+<th data-i18n="thDevices">Devices</th><th data-i18n="thKey">Key</th>
+<th data-i18n="thJoined">Joined</th><th data-i18n="thLastLogin">Last login</th></tr></thead>
+<tbody id="membersBody"></tbody></table></div>
+</section></section>
+
+<section id="tab-subs" hidden>
+<section class="card">
+<div class="head"><h2 style="margin:0" data-i18n="tabSubs">Subscriptions</h2>
+<span class="muted small" id="subsCount"></span></div>
+<div class="filters">
+<input id="subSearch" type="search" oninput="renderSubs()" placeholder="Search email or label…">
+<select id="subStatus" onchange="renderSubs()">
+<option value="" data-i18n="allStatuses">All statuses</option>
+<option value="active">Active</option><option value="trial">Trial</option>
+<option value="past_due">Past due</option><option value="cancelled">Cancelled</option>
+<option value="expired">Expired</option><option value="revoked">Revoked</option></select>
+<select id="subInterval" onchange="renderSubs()">
+<option value="" data-i18n="allIntervals">Monthly + yearly</option>
+<option value="monthly">Monthly</option><option value="yearly">Yearly</option>
+<option value="trial">Trial</option></select>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="thMember">Member</th><th data-i18n="thPlan">Plan</th>
+<th data-i18n="thStatus">Status</th><th data-i18n="thPeriodEnd">Period end</th>
+<th data-i18n="thAutoRenew">Auto-renew</th><th data-i18n="thDevices">Devices</th>
+<th data-i18n="thKey">Key</th><th data-i18n="thActions">Actions</th></tr></thead>
+<tbody id="subsBody"></tbody></table></div>
+</section></section>
+
+<section id="tab-keys" hidden>
+<section class="card">
+<h2 data-i18n="forge">Forge a key</h2>
+<form id="forgeForm"><div class="grid">
+<div><label for="fLabel" data-i18n="fLabel">Label</label>
 <input id="fLabel" required maxlength="120" placeholder="e.g. Corey test month"></div>
-<div><label for="fPlan">Plan / app</label>
+<div><label for="fPlan" data-i18n="fPlan">Plan / app</label>
 <select id="fPlan">
 <option value="pass-monthly">Pass monthly — 1 device, 30 days</option>
 <option value="pass-yearly">Pass yearly — 2 devices, 365 days</option>
@@ -81,132 +185,467 @@ list get in. Email/password accounts are always members.</p>
 <option value="muse-bridge">Muse Bridge only</option>
 <option value="muse-skill-forge">Muse Skill Forge only</option>
 </select></div>
-<div><label for="fEmail">Member email (optional)</label>
+<div><label for="fEmail" data-i18n="fEmail">Member email (optional)</label>
 <input id="fEmail" type="email" placeholder="member@example.com"></div>
-<div><label for="fDays">Days valid (optional)</label>
+<div><label for="fDays" data-i18n="fDays">Days valid (optional)</label>
 <input id="fDays" type="number" min="1" max="3650" placeholder="plan default"></div>
-<div><label for="fDevices">Device limit (optional)</label>
+<div><label for="fDevices" data-i18n="fDevices">Device limit (optional)</label>
 <input id="fDevices" type="number" min="1" max="10" placeholder="plan default"></div>
 </div>
-<button class="btn" id="forgeBtn" type="submit" style="margin-top:18px;width:100%">Forge key</button>
+<button class="btn" id="forgeBtn" type="submit" style="margin-top:16px;width:100%" data-i18n="forgeBtn">Forge key</button>
 </form>
 <p class="msg" id="forgeMsg" role="status"></p>
 <div id="forgeReveal" class="keyreveal" hidden>
-<p style="margin:0 0 8px"><b>New key — copy it now, shown once:</b></p>
+<p style="margin:0 0 8px"><b data-i18n="newKey">New key — copy it now, shown once:</b></p>
 <code id="forgeKey"></code>
 <p class="muted" id="forgeMeta" style="margin:10px 0 0"></p>
-<button class="btn ghost small" style="margin-top:12px" onclick="copyKey(this)">Copy key</button>
-</div>
-</section>
+<button class="btn ghost small" style="margin-top:12px" onclick="copyKey(this)" data-i18n="copyKey">Copy key</button>
+</div></section>
 
 <section class="card">
-<div class="head"><h2 style="margin:0">Keys</h2>
-<button class="btn ghost small" onclick="loadAll()">Refresh</button></div>
-<p class="msg" id="keysMsg" role="status"></p>
-<div class="tablewrap"><table>
-<thead><tr><th>Key</th><th>Label / member</th><th>Plan</th><th>Status</th>
-<th>Expires</th><th>Devices</th><th>Actions</th></tr></thead>
-<tbody id="keysBody"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
-</table></div>
-</section>
-
-<section class="card">
-<h2>Members</h2>
-<div class="tablewrap"><table>
-<thead><tr><th>Member</th><th>Role</th><th>Plan</th><th>Trial</th>
-<th>Devices</th><th>Joined</th></tr></thead>
-<tbody id="membersBody"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
-</table></div>
-<p style="margin-top:18px"><button class="btn ghost" onclick="logout()">Log out</button>
-<a class="btn ghost" href="/musemodhx/" style="text-decoration:none;display:inline-block">Back to store</a></p>
-</section>
+<div class="head"><h2 style="margin:0" data-i18n="keys">Keys</h2>
+<span class="muted small" id="keysCount"></span></div>
+<div class="filters">
+<input id="keySearch" type="search" oninput="renderKeys()" placeholder="Search label, email, hint…">
+<select id="keyStatus" onchange="renderKeys()">
+<option value="" data-i18n="allStatuses">All statuses</option>
+<option value="active">Active</option><option value="trial">Trial</option>
+<option value="expired">Expired</option><option value="revoked">Revoked</option></select>
+<select id="keyPlan" onchange="renderKeys()">
+<option value="" data-i18n="allPlans">All plans</option>
+<option value="pass">Pass</option><option value="one-time">One-time</option></select>
 </div>
-<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:18px;color:#64748B;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><span>MuseModHx · Made in Canada By MuseModHx</span><span><a href="privacy.html" style="color:#94A3B8">Privacy</a> · <a href="terms.html" style="color:#94A3B8">Terms</a> · <a href="mailto:unknownai@muse.ai" style="color:#94A3B8">Support</a></span></footer>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="thKey">Key</th><th data-i18n="thLabelMember">Label / member</th>
+<th data-i18n="thPlan">Plan</th><th data-i18n="thStatus">Status</th>
+<th data-i18n="thExpiry">Expiry</th><th data-i18n="thDevices">Devices</th>
+<th data-i18n="thActions">Actions</th></tr></thead>
+<tbody id="keysBody"></tbody></table></div>
+</section></section>
+
+<section id="tab-orders" hidden>
+<section class="card">
+<div class="head"><h2 style="margin:0" data-i18n="tabOrders">Orders</h2>
+<span class="muted small" id="ordersCount"></span></div>
+<div class="filters">
+<input id="orderSearch" type="search" oninput="renderOrders()" placeholder="Search email or order id…">
+<select id="orderStatus" onchange="renderOrders()">
+<option value="" data-i18n="allStatuses">All statuses</option>
+<option value="fulfilled">Fulfilled</option>
+<option value="pending_payment">Pending payment</option>
+<option value="pending_etransfer">Pending e-Transfer</option>
+<option value="refunded">Refunded</option></select>
+<select id="orderMethod" onchange="renderOrders()">
+<option value="" data-i18n="allMethods">All methods</option>
+<option value="lemon">Lemon Squeezy</option>
+<option value="etransfer">Interac e-Transfer</option>
+<option value="manual">Manual</option></select>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="thOrder">Order</th><th data-i18n="thMember">Member</th>
+<th data-i18n="thItems">Items</th><th data-i18n="thAmount">Amount</th>
+<th data-i18n="thMethod">Method</th><th data-i18n="thStatus">Status</th>
+<th data-i18n="thDate">Date</th></tr></thead>
+<tbody id="ordersBody"></tbody></table></div>
+</section></section>
+</div>
+
+<div class="drawer" id="drawer" hidden onclick="if(event.target===this)closeDrawer()">
+<div class="panel" role="dialog" aria-modal="true">
+<div class="head"><h2 style="margin:0" data-i18n="memberDetail">Member detail</h2>
+<button class="btn ghost small" onclick="closeDrawer()" data-i18n="close">Close</button></div>
+<div id="drawerBody"><p class="muted">Loading…</p></div>
+</div></div>
+
+<footer><span>MuseModHx · Made in Canada By MuseModHx</span>
+<span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+<a href="mailto:unknownai@muse.ai">Support</a></span></footer>
 </main>
 <script>
 const LICENSE_API='https://api.coreclips.xyz';
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(path,opts){const r=await fetch(LICENSE_API+path,{credentials:'include',
- headers:{'content-type':'application/json'},...opts});
+/* Demo seed for local screenshots only: ?demo=1 works ONLY on
+   localhost / file:// — never on the live site. */
+const DEMO=new URLSearchParams(location.search).get('demo')==='1'
+ &&(['localhost','127.0.0.1',''].includes(location.hostname));
+const I18N={
+ en:{title:'Admin console',subtitle:'Accounts, subscriptions, orders and Key Forge in one place. Members only ever see their own key hint, plan and devices — full keys are shown once here and stored hash-only.',
+ signin:'Admin sign-in',google:'Continue with Google',
+ gateNote:'Only Google accounts on the admin list get in. Email/password accounts are always members.',
+ refresh:'Refresh',store:'Back to store',logout:'Log out',
+ tabOverview:'Overview',tabMembers:'Members',tabSubs:'Subscriptions',
+ tabKeys:'Keys · Key Forge',tabOrders:'Orders',
+ signups:'Signups — last 14 days',allPlans:'All plans',noPass:'No Pass',
+ allProviders:'Google + email',emailOnly:'Email/password',
+ allStatuses:'All statuses',allIntervals:'Monthly + yearly',allMethods:'All methods',
+ thMember:'Member',thPlan:'Plan',thStatus:'Status',thExpiry:'Expiry',
+ thDevices:'Devices',thKey:'Key',thJoined:'Joined',thLastLogin:'Last login',
+ thPeriodEnd:'Period end',thAutoRenew:'Auto-renew',thActions:'Actions',
+ thLabelMember:'Label / member',thOrder:'Order',thItems:'Items',
+ thAmount:'Amount',thMethod:'Method',thDate:'Date',
+ forge:'Forge a key',fLabel:'Label',fPlan:'Plan / app',
+ fEmail:'Member email (optional)',fDays:'Days valid (optional)',
+ fDevices:'Device limit (optional)',forgeBtn:'Forge key',
+ newKey:'New key — copy it now, shown once:',copyKey:'Copy key',keys:'Keys',
+ memberDetail:'Member detail',close:'Close',
+ stMembers:'Members',stSubs:'Active Pass',stTrials:'Trials active',
+ stRevenue:'Revenue (paid orders)',stMrr:'MRR estimate',stKeys:'Keys active',
+ stDevices:'Devices activated',stOrders:'Orders',
+ never:'never',yes:'Yes',no:'No',revoke:'Revoke',extend30:'+30 days',
+ resetDevices:'Reset devices',grantMonthly:'Grant Pass monthly',
+ grantYearly:'Grant Pass yearly',resetTrial:'Reset trial',
+ trialAvailable:'trial available',trialUsed:'trial used',
+ noMembers:'No members match.',noSubs:'No subscriptions match.',
+ noKeys:'No keys match — forge the first one above.',noOrders:'No orders yet.',
+ loading:'Loading…',unreachable:'Account service unreachable right now.',
+ checking:'Checking your session…',
+ signInAdmin:'Sign in with your admin Google account to open the console.',
+ notAdmin:'this account is a member, not admin. Sign in with an admin Google account.',
+ authFailed:'Google sign-in failed — try again with an admin Google account.',
+ confirmRevoke:'Revoke this key? Apps lock on next verify.',
+ revokedOk:'Key revoked — apps lock on next verify.',
+ devicesReset:'Devices reset.',extendedTo:'Extended to ',
+ grantOk:'Pass granted — copy the key now, shown once:',
+ grantExtended:'Pass extended to ',trialResetOk:'Trial eligibility reset.',
+ actionFailed:'Action failed',forgeOk:'Key forged. It activates immediately.',
+ forgeFail:'Forge failed',copied:'Copied',selectCopy:'Select & copy',
+ licenses:'Licenses',orders:'Orders',provider:'Provider',role:'Role',
+ joined:'Joined',lastLogin:'Last login',trial:'Trial',devices:'Devices',
+ keyHint:'Key hint',autoRenew:'Auto-renew',plan:'Plan',status:'Status',
+ expiry:'Expiry',label:'Label',method:'Method',amount:'Amount',
+ signups7:'signups 7d',signups30:'signups 30d',monthly:'monthly',
+ yearly:'yearly',pastDue:'past due',pending:'pending',paid:'paid',
+ revoked:'revoked',expired:'expired',of:'of',shown:'shown'},
+ fr:{title:'Console admin',subtitle:'Comptes, abonnements, commandes et Key Forge au même endroit. Les membres voient seulement leur indice de clé, leur forfait et leurs appareils — les clés complètes sont montrées une fois ici et stockées hachées.',
+ signin:'Connexion admin',google:'Continuer avec Google',
+ gateNote:'Seuls les comptes Google sur la liste admin entrent. Les comptes courriel/mot de passe sont toujours membres.',
+ refresh:'Actualiser',store:'Retour à la boutique',logout:'Déconnexion',
+ tabOverview:'Aperçu',tabMembers:'Membres',tabSubs:'Abonnements',
+ tabKeys:'Clés · Key Forge',tabOrders:'Commandes',
+ signups:'Inscriptions — 14 derniers jours',allPlans:'Tous les forfaits',noPass:'Sans Pass',
+ allProviders:'Google + courriel',emailOnly:'Courriel/mot de passe',
+ allStatuses:'Tous les statuts',allIntervals:'Mensuel + annuel',allMethods:'Toutes les méthodes',
+ thMember:'Membre',thPlan:'Forfait',thStatus:'Statut',thExpiry:'Expiration',
+ thDevices:'Appareils',thKey:'Clé',thJoined:'Inscrit',thLastLogin:'Dernière connexion',
+ thPeriodEnd:'Fin de période',thAutoRenew:'Renouvellement auto',thActions:'Actions',
+ thLabelMember:'Étiquette / membre',thOrder:'Commande',thItems:'Articles',
+ thAmount:'Montant',thMethod:'Méthode',thDate:'Date',
+ forge:'Forger une clé',fLabel:'Étiquette',fPlan:'Forfait / app',
+ fEmail:'Courriel du membre (optionnel)',fDays:'Jours valides (optionnel)',
+ fDevices:"Limite d'appareils (optionnel)",forgeBtn:'Forger la clé',
+ newKey:'Nouvelle clé — copie-la maintenant, montrée une fois :',copyKey:'Copier la clé',keys:'Clés',
+ memberDetail:'Détail du membre',close:'Fermer',
+ stMembers:'Membres',stSubs:'Pass actifs',stTrials:'Essais actifs',
+ stRevenue:'Revenus (commandes payées)',stMrr:'MRR estimé',stKeys:'Clés actives',
+ stDevices:'Appareils activés',stOrders:'Commandes',
+ never:'jamais',yes:'Oui',no:'Non',revoke:'Révoquer',extend30:'+30 jours',
+ resetDevices:'Réinitialiser les appareils',grantMonthly:'Donner Pass mensuel',
+ grantYearly:'Donner Pass annuel',resetTrial:"Réinitialiser l'essai",
+ trialAvailable:'essai disponible',trialUsed:'essai utilisé',
+ noMembers:'Aucun membre ne correspond.',noSubs:'Aucun abonnement ne correspond.',
+ noKeys:'Aucune clé ne correspond — forge la première ci-dessus.',noOrders:'Aucune commande pour le moment.',
+ loading:'Chargement…',unreachable:'Service de compte injoignable pour le moment.',
+ checking:'Vérification de ta session…',
+ signInAdmin:'Connecte-toi avec ton compte Google admin pour ouvrir la console.',
+ notAdmin:"ce compte est membre, pas admin. Connecte-toi avec un compte Google admin.",
+ authFailed:'Échec de la connexion Google — réessaie avec un compte Google admin.',
+ confirmRevoke:'Révoquer cette clé ? Les apps se verrouillent à la prochaine vérification.',
+ revokedOk:'Clé révoquée — les apps se verrouillent à la prochaine vérification.',
+ devicesReset:'Appareils réinitialisés.',extendedTo:'Prolongé jusqu\'au ',
+ grantOk:'Pass donné — copie la clé maintenant, montrée une fois :',
+ grantExtended:'Pass prolongé jusqu\'au ',trialResetOk:"Éligibilité à l'essai réinitialisée.",
+ actionFailed:'Action échouée',forgeOk:'Clé forgée. Elle s\'active immédiatement.',
+ forgeFail:'Forge échouée',copied:'Copié',selectCopy:'Sélectionne et copie',
+ licenses:'Licences',orders:'Commandes',provider:'Fournisseur',role:'Rôle',
+ joined:'Inscrit',lastLogin:'Dernière connexion',trial:'Essai',devices:'Appareils',
+ keyHint:'Indice de clé',autoRenew:'Renouvellement auto',plan:'Forfait',status:'Statut',
+ expiry:'Expiration',label:'Étiquette',method:'Méthode',amount:'Montant',
+ signups7:'inscriptions 7j',signups30:'inscriptions 30j',monthly:'mensuel',
+ yearly:'annuel',pastDue:'en retard',pending:'en attente',paid:'payées',
+ revoked:'révoquées',expired:'expirées',of:'sur',shown:'affichés'}};
+let lang=localStorage.getItem('mhx_admin_lang')||'en';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+function applyLang(){document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ $('langBtn').textContent=lang==='en'?'FR':'EN';
+ $('memberSearch').placeholder=lang==='fr'?'Chercher nom ou courriel…':'Search name or email…';
+ $('subSearch').placeholder=lang==='fr'?'Chercher courriel ou étiquette…':'Search email or label…';
+ $('keySearch').placeholder=lang==='fr'?'Chercher étiquette, courriel, indice…':'Search label, email, hint…';
+ $('orderSearch').placeholder=lang==='fr'?'Chercher courriel ou commande…':'Search email or order id…';
+ if(state.overview)renderOverview();renderMembers();renderSubs();renderKeys();renderOrders();}
+function toggleLang(){lang=lang==='en'?'fr':'en';
+ localStorage.setItem('mhx_admin_lang',lang);applyLang();}
+const state={overview:null,members:[],subs:[],keys:[],orders:[],detail:null};
+function fmtDate(ms){return ms?new Date(ms).toLocaleDateString(lang==='fr'?'fr-CA':'en-CA'):t('never');}
+function fmtMoney(n){return '$'+Number(n||0).toFixed(2);}
+function badge(st){return '<span class="badge '+esc(st||'')+'">'+esc(st||'—')+'</span>';}
+function msg(id,txt,ok){const m=$(id);if(!m)return;m.textContent=txt||'';m.classList.toggle('ok',!!ok);}
+function avatar(name,url){const initial=esc((name||'?').trim().charAt(0).toUpperCase()||'?');
+ return '<span class="avatar">'+(url?'<img src="'+esc(url)+'" alt="">':initial)+'</span>';}
+async function api(path,opts){
+ if(DEMO)return demoApi(path,opts);
+ const r=await fetch(LICENSE_API+path,{credentials:'include',
+  headers:{'content-type':'application/json'},...opts});
  const j=await r.json().catch(()=>({}));return{r,j};}
 function googleLogin(){location.href=LICENSE_API+
  '/api/auth/google/start?return_to='+encodeURIComponent('/musemodhx/admin.html');}
-function fmtDate(ms){return ms?new Date(ms).toLocaleDateString():'never';}
-function msg(id,t,ok){const m=$(id);m.textContent=t||'';m.classList.toggle('ok',!!ok);}
+async function logout(){if(!DEMO){try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(e){}}
+ location.reload();}
+function showTab(name){document.querySelectorAll('#tabs .tab').forEach(b=>
+  b.classList.toggle('on',b.dataset.tab===name));
+ for(const n of['overview','members','subs','keys','orders'])
+  $('tab-'+n).hidden=n!==name;}
 async function gate(){
+ applyLang();
  const q=new URLSearchParams(location.search);
+ if(DEMO){$('gate').hidden=true;$('adminBox').hidden=false;
+  $('whoami').textContent='demo@musemodhx.local · admin (demo)';
+  await loadAll();
+  const tab=q.get('tab');
+  if(['overview','members','subs','keys','orders'].includes(tab))showTab(tab);
+  if(q.get('member'))openMember(q.get('member'));
+  return;}
+ $('gateMsg').textContent=t('checking');
  try{
   const{r,j}=await api('/api/auth/me');
   if(!r.ok||!j.user){
-   $('gateMsg').textContent=q.get('auth_error')
-    ?'Google sign-in failed — try again with an admin Google account.'
-    :'Sign in with your admin Google account to open Key Forge.';
+   $('gateMsg').textContent=q.get('auth_error')?t('authFailed'):t('signInAdmin');
    $('googleBtn').hidden=false;return;}
   if(j.user.role!=='admin'){
-   $('gateMsg').textContent='Signed in as '+j.user.email+
-    ' — this account is a member, not admin. Sign in with an admin Google account.';
+   $('gateMsg').textContent=j.user.email+' — '+t('notAdmin');
    $('googleBtn').hidden=false;return;}
   $('gate').hidden=true;$('adminBox').hidden=false;
   $('whoami').textContent=j.user.email+' · admin';
   loadAll();
- }catch(e){
-  $('gateMsg').textContent='Account service unreachable right now — check your connection and reload.';
-  $('googleBtn').hidden=false;}
+ }catch(e){$('gateMsg').textContent=t('unreachable');$('googleBtn').hidden=false;}
 }
 async function loadAll(){
+ msg('topMsg','');
  try{
-  const k=await api('/api/admin/keys');
-  if(k.r.ok)renderKeys(k.j.keys||[]);
-  else msg('keysMsg','Could not load keys ('+(k.j.error||k.r.status)+').');
-  const m=await api('/api/admin/members');
-  if(m.r.ok)renderMembers(m.j.members||[]);
- }catch(e){msg('keysMsg','Account service unreachable right now.');}
+  const[ov,m,s,k,o]=await Promise.all([
+   api('/api/admin/overview'),api('/api/admin/members'),
+   api('/api/admin/subscriptions'),api('/api/admin/keys'),api('/api/admin/orders')]);
+  if(ov.r.ok){state.overview=ov.j;renderOverview();}
+  if(m.r.ok){state.members=m.j.members||[];renderMembers();}
+  if(s.r.ok){state.subs=s.j.subscriptions||[];renderSubs();}
+  if(k.r.ok){state.keys=k.j.keys||[];renderKeys();}
+  if(o.r.ok){state.orders=o.j.orders||[];renderOrders();}
+  const bad=[ov,m,s,k,o].find(x=>!x.r.ok);
+  if(bad)msg('topMsg',t('actionFailed')+' ('+(bad.j.error||bad.r.status)+').');
+ }catch(e){msg('topMsg',t('unreachable'));}
 }
-function renderKeys(keys){
- $('keysBody').innerHTML=keys.length?keys.map(k=>{
-  const st=k.status==='revoked'?'revoked':k.subscription_status;
-  return '<tr><td><code>····-'+esc(k.key_hint)+'</code></td>'+
-  '<td>'+esc(k.label||'—')+'<br><span class="muted">'+esc(k.email||'key-only')+'</span></td>'+
-  '<td>'+esc(k.plan==='pass'?('Pass '+(k.interval||'')):k.app_id)+'</td>'+
-  '<td><span class="badge '+esc(st)+'">'+esc(st)+'</span></td>'+
-  '<td>'+esc(fmtDate(k.expires_at))+'</td>'+
-  '<td>'+k.devices.length+' / '+k.max_devices+'</td>'+
-  '<td><div class="actions">'+
-  (k.status!=='revoked'
-   ?'<button class="btn small danger" onclick="keyAction(\''+k.id+'\',\'revoke\')">Revoke</button>'+
-    '<button class="btn small ghost" onclick="extendKey(\''+k.id+'\')">+30 days</button>'
-   :'')+
-  '<button class="btn small ghost" onclick="keyAction(\''+k.id+'\',\'reset-devices\')">Reset devices</button>'+
-  '</div></td></tr>';}).join('')
- :'<tr><td colspan="7" class="muted">No keys yet — forge the first one above.</td></tr>';
+function renderOverview(){
+ const o=state.overview;if(!o)return;
+ const cards=[
+  [o.members.total,t('stMembers'),o.members.signups_7d+' '+t('signups7')+' · '+o.members.signups_30d+' '+t('signups30')],
+  [o.subscriptions.active,t('stSubs'),o.subscriptions.monthly+' '+t('monthly')+' · '+o.subscriptions.yearly+' '+t('yearly')],
+  [o.subscriptions.trials_active,t('stTrials'),o.subscriptions.past_due+' '+t('pastDue')],
+  [fmtMoney(o.orders.revenue_usd),t('stRevenue'),o.orders.paid+' '+t('paid')+' · '+o.orders.pending+' '+t('pending')],
+  [fmtMoney(o.subscriptions.mrr_usd),t('stMrr'),'Pass $16.99 / $129'],
+  [o.keys.active,t('stKeys'),o.keys.revoked+' '+t('revoked')+' · '+o.keys.expired+' '+t('expired')],
+  [o.devices.activated,t('stDevices'),''],
+  [o.orders.total,t('stOrders'),o.orders.pending+' '+t('pending')]];
+ $('statCards').innerHTML=cards.map(c=>'<div class="stat"><div class="n">'+esc(c[0])+
+  '</div><div class="l">'+esc(c[1])+'</div>'+(c[2]?'<div class="s">'+esc(c[2])+'</div>':'')+'</div>').join('');
+ const days=o.members.signups_per_day||[];
+ const max=Math.max(1,...days.map(d=>d.count));
+ const W=840,H=170,bw=W/Math.max(1,days.length);
+ $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="signups">'
+  +days.map((d,i)=>{const h=Math.max(3,(H-46)*d.count/max);
+    const x=i*bw+bw*0.18,y=H-28-h;
+    return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.64).toFixed(1)
+     +'" height="'+h.toFixed(1)+'" rx="5" fill="url(#g)"/>'
+     +'<text x="'+(x+bw*0.32).toFixed(1)+'" y="'+(y-6).toFixed(1)
+     +'" fill="#E2E8F0" font-size="12" text-anchor="middle">'+d.count+'</text>'
+     +'<text x="'+(x+bw*0.32).toFixed(1)+'" y="'+(H-8)
+     +'" fill="#64748B" font-size="10.5" text-anchor="middle">'+esc(d.date.slice(5))+'</text>';}).join('')
+  +'<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0">'
+  +'<stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs></svg>';
+ $('overviewNote').textContent='Worker v'+(o.version||'?')+' · '+new Date(o.generated_at).toLocaleString();
 }
-function renderMembers(members){
- $('membersBody').innerHTML=members.length?members.map(m=>
-  '<tr><td>'+esc(m.display_name||'—')+'<br><span class="muted">'+esc(m.email)+
-  (m.google_linked?' · Google':'')+'</span></td>'+
-  '<td>'+esc(m.role)+'</td>'+
-  '<td>'+esc(m.plan?(m.plan+' · '+m.pass_status):'no Pass')+'</td>'+
-  '<td>'+(m.trial_used_at?'used':'available')+'</td>'+
-  '<td>'+m.devices+'</td><td>'+esc(fmtDate(m.created_at))+'</td></tr>').join('')
- :'<tr><td colspan="6" class="muted">No members yet.</td></tr>';
+function planLabel(x){
+ if(!x)return '—';
+ if(x.plan==='pass'||x.app_id==='pass')
+  return 'Pass'+(x.interval?' '+x.interval:'');
+ if(x.plan&&x.plan!=='one-time')return x.plan;
+ return x.app_id||x.plan||'—';}
+function licActions(k){
+ return '<div class="actions">'
+ +(k.status!=='revoked'
+  ?'<button class="btn small danger" onclick="keyAction(\''+k.id+'\',\'revoke\')">'+t('revoke')+'</button>'
+   +'<button class="btn small ghost" onclick="extendKey(\''+k.id+'\')">'+t('extend30')+'</button>':'')
+ +'<button class="btn small ghost" onclick="keyAction(\''+k.id+'\',\'reset-devices\')">'+t('resetDevices')+'</button>'
+ +'</div>';}
+function renderMembers(){
+ const q=($('memberSearch').value||'').toLowerCase();
+ const plan=$('memberPlan').value,prov=$('memberProvider').value;
+ const rows=state.members.filter(m=>{
+  if(q&&!((m.display_name||'')+' '+m.email).toLowerCase().includes(q))return false;
+  if(prov&&m.provider!==prov)return false;
+  if(plan==='none'&&m.plan)return false;
+  if(plan&&plan!=='none'&&m.plan!==plan)return false;
+  return true;});
+ $('membersCount').textContent=rows.length+' '+t('of')+' '+state.members.length+' '+t('shown');
+ $('membersBody').innerHTML=rows.length?rows.map(m=>
+  '<tr class="clickable" onclick="openMember(\''+m.id+'\')"><td><div class="who">'
+  +avatar(m.display_name||m.email,m.avatar_url)+'<span>'+esc(m.display_name||'—')
+  +'<br><span class="muted small">'+esc(m.email)+' · '+esc(m.provider)
+  +(m.role==='admin'?' · admin':'')+'</span></span></div></td>'
+  +'<td>'+esc(m.plan?('Pass '+m.plan):'—')+'<br><span class="muted small">'
+  +(m.trial_used_at?t('trialUsed'):t('trialAvailable'))+'</span></td>'
+  +'<td>'+(m.pass_status?badge(m.pass_status):'—')+'</td>'
+  +'<td>'+esc(fmtDate(m.pass_expires_at))+'</td>'
+  +'<td>'+m.devices_used+' / '+m.devices_max+'</td>'
+  +'<td>'+(m.key_hint?'<code>····-'+esc(m.key_hint)+'</code>':'—')+'</td>'
+  +'<td>'+esc(fmtDate(m.created_at))+'</td>'
+  +'<td>'+esc(fmtDate(m.last_login_at))+'</td></tr>').join('')
+ :'<tr><td colspan="8" class="muted">'+t('noMembers')+'</td></tr>';
+}
+function renderSubs(){
+ const q=($('subSearch').value||'').toLowerCase();
+ const st=$('subStatus').value,iv=$('subInterval').value;
+ const rows=state.subs.filter(s=>{
+  if(q&&!((s.email||'')+' '+(s.label||'')).toLowerCase().includes(q))return false;
+  if(st&&s.subscription_status!==st)return false;
+  if(iv&&s.interval!==iv)return false;return true;});
+ $('subsCount').textContent=rows.length+' '+t('of')+' '+state.subs.length+' '+t('shown');
+ $('subsBody').innerHTML=rows.length?rows.map(s=>
+  '<tr><td>'+esc(s.email||'key-only')
+  +(s.label?'<br><span class="muted small">'+esc(s.label)+'</span>':'')+'</td>'
+  +'<td>'+esc(planLabel(s))+'</td><td>'+badge(s.subscription_status)+'</td>'
+  +'<td>'+esc(fmtDate(s.current_period_end))+'</td>'
+  +'<td>'+(s.auto_renew?t('yes'):t('no'))+'</td>'
+  +'<td>'+s.devices_used+' / '+s.max_devices+'</td>'
+  +'<td><code>····-'+esc(s.key_hint)+'</code></td>'
+  +'<td>'+licActions(s)+'</td></tr>').join('')
+ :'<tr><td colspan="8" class="muted">'+t('noSubs')+'</td></tr>';
+}
+function renderKeys(){
+ const q=($('keySearch').value||'').toLowerCase();
+ const st=$('keyStatus').value,pl=$('keyPlan').value;
+ const rows=state.keys.filter(k=>{
+  if(q&&!((k.label||'')+' '+(k.email||'')+' '+k.key_hint).toLowerCase().includes(q))return false;
+  if(st&&k.subscription_status!==st)return false;
+  if(pl&&k.plan!==pl)return false;return true;});
+ $('keysCount').textContent=rows.length+' '+t('of')+' '+state.keys.length+' '+t('shown');
+ $('keysBody').innerHTML=rows.length?rows.map(k=>
+  '<tr><td><code>····-'+esc(k.key_hint)+'</code></td>'
+  +'<td>'+esc(k.label||'—')+'<br><span class="muted small">'+esc(k.email||'key-only')+'</span></td>'
+  +'<td>'+esc(planLabel(k))+'</td><td>'+badge(k.subscription_status)+'</td>'
+  +'<td>'+esc(fmtDate(k.expires_at))+'</td>'
+  +'<td>'+k.devices_used+' / '+k.max_devices+'</td>'
+  +'<td>'+licActions(k)+'</td></tr>').join('')
+ :'<tr><td colspan="7" class="muted">'+t('noKeys')+'</td></tr>';
+}
+function renderOrders(){
+ const q=($('orderSearch').value||'').toLowerCase();
+ const st=$('orderStatus').value,me=$('orderMethod').value;
+ const rows=state.orders.filter(o=>{
+  if(q&&!(o.email+' '+o.id).toLowerCase().includes(q))return false;
+  if(st&&o.status!==st)return false;
+  if(me&&o.method!==me)return false;return true;});
+ $('ordersCount').textContent=rows.length+' '+t('of')+' '+state.orders.length+' '+t('shown');
+ $('ordersBody').innerHTML=rows.length?rows.map(o=>
+  '<tr><td><code>'+esc(o.id)+'</code></td><td>'+esc(o.email)+'</td>'
+  +'<td>'+esc((Array.isArray(o.items)?o.items:[o.items]).join(', '))+'</td>'
+  +'<td>'+fmtMoney(o.total_usd)+'</td><td>'+esc(o.method||'manual')+'</td>'
+  +'<td>'+badge(o.status)+'</td><td>'+esc(fmtDate(o.created_at))+'</td></tr>').join('')
+ :'<tr><td colspan="7" class="muted">'+t('noOrders')+'</td></tr>';
 }
 async function keyAction(id,action){
- msg('keysMsg','');
+ if(action==='revoke'&&!confirm(t('confirmRevoke')))return;
+ msg('topMsg','');
  try{const{r,j}=await api('/api/admin/keys/'+encodeURIComponent(id)+'/'+action,
    {method:'POST',body:'{}'});
-  if(!r.ok){msg('keysMsg','Action failed ('+(j.error||r.status)+').');return;}
-  msg('keysMsg',action==='revoke'?'Key revoked — apps lock on next verify.'
-   :'Devices reset.',true);loadAll();
- }catch(e){msg('keysMsg','Account service unreachable right now.');}
+  if(!r.ok){msg('topMsg',t('actionFailed')+' ('+(j.error||r.status)+').');return;}
+  msg('topMsg',action==='revoke'?t('revokedOk'):t('devicesReset'),true);
+  loadAll();if(state.detail)openMember(state.detail.member.id,true);
+ }catch(e){msg('topMsg',t('unreachable'));}
 }
 async function extendKey(id){
- msg('keysMsg','');
+ msg('topMsg','');
  try{const{r,j}=await api('/api/admin/keys/'+encodeURIComponent(id)+'/extend',
    {method:'POST',body:JSON.stringify({days:30})});
-  if(!r.ok){msg('keysMsg','Extend failed ('+(j.error||r.status)+').');return;}
-  msg('keysMsg','Extended to '+fmtDate(j.expires_at)+'.',true);loadAll();
- }catch(e){msg('keysMsg','Account service unreachable right now.');}
+  if(!r.ok){msg('topMsg',t('actionFailed')+' ('+(j.error||r.status)+').');return;}
+  msg('topMsg',t('extendedTo')+fmtDate(j.expires_at)+'.',true);
+  loadAll();if(state.detail)openMember(state.detail.member.id,true);
+ }catch(e){msg('topMsg',t('unreachable'));}
+}
+function closeDrawer(){$('drawer').hidden=true;state.detail=null;}
+async function openMember(id,keep){
+ $('drawer').hidden=false;
+ if(!keep)$('drawerBody').innerHTML='<p class="muted">'+t('loading')+'</p>';
+ try{const{r,j}=await api('/api/admin/members/'+encodeURIComponent(id));
+  if(!r.ok){$('drawerBody').innerHTML='<p class="msg">'+t('actionFailed')
+   +' ('+esc(j.error||r.status)+').</p>';return;}
+  state.detail=j;renderDetail();
+ }catch(e){$('drawerBody').innerHTML='<p class="msg">'+t('unreachable')+'</p>';}
+}
+function renderDetail(){
+ const d=state.detail,m=d.member;
+ const kv=[[t('provider'),m.provider],[t('role'),m.role],
+  [t('plan'),m.plan?('Pass '+m.plan):'—'],[t('status'),m.pass_status||'—'],
+  [t('expiry'),fmtDate(m.pass_expires_at)],[t('autoRenew'),m.auto_renew?t('yes'):t('no')],
+  [t('devices'),m.devices_used+' / '+m.devices_max],
+  [t('keyHint'),m.key_hint?'····-'+m.key_hint:'—'],
+  [t('trial'),m.trial_used_at?t('trialUsed'):t('trialAvailable')],
+  [t('joined'),fmtDate(m.created_at)],[t('lastLogin'),fmtDate(m.last_login_at)]];
+ $('drawerBody').innerHTML=
+  '<div class="who" style="margin-top:14px">'+avatar(m.display_name||m.email,m.avatar_url)
+  +'<span><b style="color:#F8FAFC">'+esc(m.display_name||'—')+'</b><br>'
+  +'<span class="muted small">'+esc(m.email)+'</span></span></div>'
+  +'<div class="kv">'+kv.map(x=>'<div><div class="k">'+esc(x[0])
+   +'</div><div class="v">'+esc(x[1])+'</div></div>').join('')+'</div>'
+  +'<div class="actions" style="margin-top:16px">'
+  +'<button class="btn small" onclick="grantPass(\''+m.id+'\',\'monthly\')">'+t('grantMonthly')+'</button>'
+  +'<button class="btn small" onclick="grantPass(\''+m.id+'\',\'yearly\')">'+t('grantYearly')+'</button>'
+  +'<button class="btn small ghost" onclick="resetTrial(\''+m.id+'\')">'+t('resetTrial')+'</button></div>'
+  +'<p class="msg" id="drawerMsg" role="status"></p>'
+  +'<div id="grantReveal"></div>'
+  +'<h3>'+t('licenses')+' ('+d.licenses.length+')</h3>'
+  +(d.licenses.length?d.licenses.map(k=>
+    '<div class="card" style="margin-top:10px;padding:14px">'
+    +'<div class="head"><span><b style="color:#F8FAFC">'+esc(planLabel(k))+'</b> '
+    +badge(k.subscription_status)+'</span><code>····-'+esc(k.key_hint)+'</code></div>'
+    +'<p class="muted small" style="margin:8px 0">'
+    +(k.label?esc(k.label)+' · ':'')+t('expiry')+' '+esc(fmtDate(k.expires_at))
+    +' · '+t('devices')+' '+k.devices_used+' / '+k.max_devices
+    +' · '+t('autoRenew')+' '+(k.auto_renew?t('yes'):t('no'))
+    +(k.method?' · '+esc(k.method):'')+'</p>'
+    +(k.devices&&k.devices.length
+      ?'<p class="muted small" style="margin:0 0 8px">'
+       +k.devices.map(x=>esc(x.device_id)+' ('+esc(fmtDate(x.created_at))+')').join('<br>')+'</p>':'')
+    +licActions(k)+'</div>').join('')
+   :'<p class="muted">'+t('noKeys')+'</p>')
+  +'<h3>'+t('orders')+' ('+d.orders.length+')</h3>'
+  +(d.orders.length?'<div class="tablewrap"><table style="min-width:480px"><thead><tr><th>'
+    +t('thOrder')+'</th><th>'+t('thItems')+'</th><th>'+t('thAmount')+'</th><th>'
+    +t('thStatus')+'</th><th>'+t('thDate')+'</th></tr></thead><tbody>'
+    +d.orders.map(o=>'<tr><td><code>'+esc(o.id)+'</code></td><td>'
+      +esc((Array.isArray(o.items)?o.items:(()=>{try{return JSON.parse(o.items)}catch(e){return[o.items]}})()).join(', '))
+      +'</td><td>'+fmtMoney(o.total_usd)+'</td><td>'+badge(o.status)+'</td><td>'
+      +esc(fmtDate(o.created_at))+'</td></tr>').join('')
+    +'</tbody></table></div>'
+   :'<p class="muted">'+t('noOrders')+'</p>');
+}
+async function grantPass(id,interval){
+ msg('drawerMsg','');
+ try{const{r,j}=await api('/api/admin/members/'+encodeURIComponent(id)+'/grant-pass',
+   {method:'POST',body:JSON.stringify({interval})});
+  if(!r.ok){msg('drawerMsg',t('actionFailed')+' ('+(j.error||r.status)+').');return;}
+  if(j.key)$('grantReveal').innerHTML='<div class="keyreveal"><p style="margin:0 0 8px"><b>'
+   +t('grantOk')+'</b></p><code>'+esc(j.key)+'</code></div>';
+  msg('drawerMsg',j.extended?t('grantExtended')+fmtDate(j.expires_at)+'.':t('forgeOk'),true);
+  loadAll();
+ }catch(e){msg('drawerMsg',t('unreachable'));}
+}
+async function resetTrial(id){
+ try{const{r,j}=await api('/api/admin/members/'+encodeURIComponent(id)+'/reset-trial',
+   {method:'POST',body:'{}'});
+  if(!r.ok){msg('drawerMsg',t('actionFailed')+' ('+(j.error||r.status)+').');return;}
+  msg('drawerMsg',t('trialResetOk'),true);loadAll();openMember(id,true);
+ }catch(e){msg('drawerMsg',t('unreachable'));}
 }
 $('forgeForm').addEventListener('submit',async e=>{
  e.preventDefault();msg('forgeMsg','');$('forgeReveal').hidden=true;
@@ -218,20 +657,75 @@ $('forgeForm').addEventListener('submit',async e=>{
  const dev=$('fDevices').value;if(dev)body.device_limit=Number(dev);
  $('forgeBtn').disabled=true;
  try{const{r,j}=await api('/api/admin/keys',{method:'POST',body:JSON.stringify(body)});
-  if(!r.ok){msg('forgeMsg',j.message||('Forge failed ('+(j.error||r.status)+').'));return;}
+  if(!r.ok){msg('forgeMsg',j.message||(t('forgeFail')+' ('+(j.error||r.status)+').'));return;}
   $('forgeKey').textContent=j.key;
-  $('forgeMeta').textContent=j.label+' · '+(j.plan==='pass'?('Pass '+(j.interval||'')):j.app_id)+
-   ' · '+j.max_devices+' device(s) · expires '+fmtDate(j.expires_at)+
-   (j.email?' · '+j.email:' · key-only');
-  $('forgeReveal').hidden=false;
-  msg('forgeMsg','Key forged. It activates immediately.',true);
-  loadAll();
- }catch(err){msg('forgeMsg','Account service unreachable right now — key NOT forged.');}
+  $('forgeMeta').textContent=j.label+' · '+planLabel(j)
+   +' · '+j.max_devices+' device(s) · '+t('expiry')+' '+fmtDate(j.expires_at)
+   +(j.email?' · '+j.email:' · key-only');
+  $('forgeReveal').hidden=false;msg('forgeMsg',t('forgeOk'),true);loadAll();
+ }catch(err){msg('forgeMsg',t('unreachable'));}
  finally{$('forgeBtn').disabled=false;}
 });
 async function copyKey(btn){try{await navigator.clipboard.writeText($('forgeKey').textContent);
- btn.textContent='Copied';}catch(e){btn.textContent='Select & copy';}}
-async function logout(){try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(e){}
- location.reload();}
+ btn.textContent=t('copied');}catch(e){btn.textContent=t('selectCopy');}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+/* ---- Local demo data (localhost/file only, see DEMO flag) ---- */
+const D=86400000,NOW=Date.now();
+const demoMembers=[
+ {id:'u1',email:'yan.admin@example.com',display_name:'Yan Admin',avatar_url:null,role:'admin',provider:'google',google_linked:true,trial_used_at:NOW-40*D,plan:'yearly',pass_status:'active',pass_expires_at:NOW+320*D,auto_renew:true,key_hint:'A3F9',devices_used:2,devices_max:2,licenses:1,created_at:NOW-45*D,last_login_at:NOW-3600000},
+ {id:'u2',email:'corey@example.com',display_name:'Corey',avatar_url:null,role:'member',provider:'google',google_linked:true,trial_used_at:NOW-20*D,plan:'monthly',pass_status:'active',pass_expires_at:NOW+12*D,auto_renew:true,key_hint:'K7Q2',devices_used:1,devices_max:1,licenses:1,created_at:NOW-21*D,last_login_at:NOW-2*3600000},
+ {id:'u3',email:'marie@example.com',display_name:'Marie',avatar_url:null,role:'member',provider:'email',google_linked:false,trial_used_at:NOW-3600000,plan:'trial',pass_status:'trial',pass_expires_at:NOW+2*3600000,auto_renew:false,key_hint:'M4XD',devices_used:1,devices_max:1,licenses:1,created_at:NOW-D,last_login_at:NOW-3600000},
+ {id:'u4',email:'sam@example.com',display_name:'Sam',avatar_url:null,role:'member',provider:'email',google_linked:false,trial_used_at:NOW-9*D,plan:'monthly',pass_status:'past_due',pass_expires_at:NOW-D,auto_renew:true,key_hint:'P8RT',devices_used:1,devices_max:1,licenses:1,created_at:NOW-10*D,last_login_at:NOW-3*D},
+ {id:'u5',email:'lea@example.com',display_name:'Léa',avatar_url:null,role:'member',provider:'google',google_linked:true,trial_used_at:null,plan:null,pass_status:null,pass_expires_at:null,auto_renew:false,key_hint:null,devices_used:0,devices_max:0,licenses:0,created_at:NOW-2*D,last_login_at:NOW-5*3600000},
+ {id:'u6',email:'old@example.com',display_name:'Old Timer',avatar_url:null,role:'member',provider:'email',google_linked:false,trial_used_at:NOW-60*D,plan:'monthly',pass_status:'expired',pass_expires_at:NOW-30*D,auto_renew:false,key_hint:'Z2WN',devices_used:0,devices_max:1,licenses:1,created_at:NOW-61*D,last_login_at:NOW-31*D}];
+const demoKeys=[
+ {id:'l1',key_hint:'A3F9',label:'Admin yearly',email:'yan.admin@example.com',user_id:'u1',app_id:'pass',product_id:'pass-yearly',plan:'pass',interval:'yearly',status:'active',subscription_status:'active',expires_at:NOW+320*D,current_period_end:NOW+320*D,auto_renew:true,method:'lemon',max_devices:2,devices_used:2,devices:[{device_id:'galaxy-s25',created_at:NOW-40*D},{device_id:'pc-salon',created_at:NOW-39*D}],created_at:NOW-45*D},
+ {id:'l2',key_hint:'K7Q2',label:'Corey monthly',email:'corey@example.com',user_id:'u2',app_id:'pass',product_id:'pass-monthly',plan:'pass',interval:'monthly',status:'active',subscription_status:'active',expires_at:NOW+12*D,current_period_end:NOW+12*D,auto_renew:true,method:'lemon',max_devices:1,devices_used:1,devices:[{device_id:'corey-pc',created_at:NOW-18*D}],created_at:NOW-21*D},
+ {id:'l3',key_hint:'M4XD',label:'3-hour trial',email:'marie@example.com',user_id:'u3',app_id:'pass',product_id:'pass-trial',plan:'pass',interval:'trial',status:'active',subscription_status:'trial',expires_at:NOW+2*3600000,current_period_end:NOW+2*3600000,auto_renew:false,method:'trial',max_devices:1,devices_used:1,devices:[{device_id:'marie-phone',created_at:NOW-3600000}],created_at:NOW-3600000},
+ {id:'l4',key_hint:'P8RT',label:'Sam monthly',email:'sam@example.com',user_id:'u4',app_id:'pass',product_id:'pass-monthly',plan:'pass',interval:'monthly',status:'active',subscription_status:'past_due',expires_at:NOW+2*D,current_period_end:NOW-D,auto_renew:true,method:'lemon',max_devices:1,devices_used:1,devices:[{device_id:'sam-laptop',created_at:NOW-9*D}],created_at:NOW-10*D},
+ {id:'l5',key_hint:'T5GH',label:'TeamMuseGpt gift',email:null,user_id:null,app_id:'teammuse',product_id:'teammuse',plan:'one-time',interval:null,status:'active',subscription_status:'active',expires_at:NOW+80*D,current_period_end:null,auto_renew:false,method:'forge',max_devices:2,devices_used:1,devices:[{device_id:'gift-pc',created_at:NOW-5*D}],created_at:NOW-6*D},
+ {id:'l6',key_hint:'Z2WN',label:'Old monthly',email:'old@example.com',user_id:'u6',app_id:'pass',product_id:'pass-monthly',plan:'pass',interval:'monthly',status:'active',subscription_status:'expired',expires_at:NOW-30*D,current_period_end:NOW-30*D,auto_renew:false,method:'etransfer',max_devices:1,devices_used:0,devices:[],created_at:NOW-61*D},
+ {id:'l7',key_hint:'R9VB',label:'Leaked screenshot key',email:null,user_id:null,app_id:'pass',product_id:'pass-forged',plan:'pass',interval:null,status:'revoked',subscription_status:'revoked',expires_at:NOW+20*D,current_period_end:NOW+20*D,auto_renew:false,method:'forge',max_devices:2,devices_used:0,devices:[],created_at:NOW-3*D}];
+const demoOrders=[
+ {id:'MHX-DEMO0001',email:'yan.admin@example.com',items:['pass-yearly'],total_usd:129,status:'fulfilled',method:'lemon',created_at:NOW-45*D},
+ {id:'MHX-DEMO0002',email:'corey@example.com',items:['pass-monthly'],total_usd:16.99,status:'fulfilled',method:'lemon',created_at:NOW-21*D},
+ {id:'MHX-DEMO0003',email:'sam@example.com',items:['pass-monthly'],total_usd:16.99,status:'fulfilled',method:'lemon',created_at:NOW-10*D},
+ {id:'MHX-DEMO0004',email:'lea@example.com',items:['boltlm'],total_usd:17,status:'pending_etransfer',method:'etransfer',created_at:NOW-D},
+ {id:'MHX-DEMO0005',email:'marie@example.com',items:['teammuse'],total_usd:29,status:'pending_payment',method:'lemon',created_at:NOW-2*3600000}];
+function demoOverview(){
+ const perDay=[0,1,0,2,1,0,1,3,1,2,0,1,2,1].map((count,i)=>{
+  const d=new Date(NOW-(13-i)*D);return{date:d.toISOString().slice(0,10),count};});
+ return{generated_at:NOW,version:'1.4.0-demo',
+  members:{total:demoMembers.length,google:3,email:3,admins:1,signups_7d:3,signups_30d:5,signups_per_day:perDay},
+  subscriptions:{active:3,monthly:2,yearly:1,forged:0,past_due:1,cancelled:0,expired:1,trials_active:1,mrr_usd:44.73},
+  keys:{total:demoKeys.length,active:5,revoked:1,expired:1},
+  devices:{activated:6},
+  orders:{total:demoOrders.length,paid:3,pending:2,revenue_usd:162.98}};}
+async function demoApi(path,opts){
+ const ok=(j,s=200)=>({r:{ok:s<300,status:s},j});
+ if(path==='/api/admin/overview')return ok(demoOverview());
+ if(path==='/api/admin/members')return ok({members:demoMembers});
+ if(path==='/api/admin/subscriptions')
+  return ok({subscriptions:demoKeys.filter(k=>k.plan==='pass')});
+ if(path==='/api/admin/keys'&&(!opts||!opts.method))
+  return ok({keys:demoKeys});
+ if(path==='/api/admin/orders')return ok({orders:demoOrders,
+  pending:demoOrders.filter(o=>o.status.startsWith('pending'))});
+ const md=path.match(/^\/api\/admin\/members\/([^/]+)$/);
+ if(md){const m=demoMembers.find(x=>x.id===md[1]);
+  return ok({member:m,licenses:demoKeys.filter(k=>k.user_id===m.id),
+   orders:demoOrders.filter(o=>o.email===m.email)});}
+ if(path.includes('/grant-pass'))return ok({ok:true,extended:true,
+  expires_at:NOW+365*D});
+ if(path.includes('/reset-trial'))return ok({ok:true,trial_eligible:true});
+ const ka=path.match(/^\/api\/admin\/keys\/([^/]+)\/(revoke|extend|reset-devices)$/);
+ if(ka){const k=demoKeys.find(x=>x.id===ka[1]);
+  if(k&&ka[2]==='revoke'){k.status='revoked';k.subscription_status='revoked';}
+  if(k&&ka[2]==='reset-devices'){k.devices=[];k.devices_used=0;}
+  return ok({ok:true,expires_at:NOW+42*D});}
+ if(path==='/api/admin/keys')return ok({ok:true,key:'DEMO-KEYX-2027',
+  label:'Demo key',plan:'pass',interval:'monthly',app_id:'pass',
+  max_devices:1,expires_at:NOW+30*D,email:null},201);
+ return ok({ok:true});}
 gate();
 </script></body></html>

@@ -1,0 +1,747 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HyperBank — MuseModHx</title><meta name="description" content="HyperBank: TokenBank, RAMBank and AgentEscrow. Sell spare API tokens, lend spare RAM, escrow agent jobs — settled in HyperCoins, 1,000 HC = $1.">
+<link rel="icon" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="assets/hyperbank/hc-coin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;background:#060A12;color:#E8EEF6;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+:root{--bg:#060A12;--panel:rgba(16,23,38,.82);--panel2:rgba(11,17,29,.9);--line:rgba(148,178,214,.16);--cyan:#2CE5F4;--violet:#9B5CFF;--gold:#F5B921;--mut:#93A5BB;--bad:#FF7A7A}
+a{color:var(--cyan);text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;min-width:0}
+.glow{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;opacity:.5}
+.g1{width:520px;height:520px;background:rgba(44,229,244,.16);top:-220px;left:-160px}.g2{width:560px;height:560px;background:rgba(155,92,255,.15);top:320px;right:-240px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,10,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:18px;height:60px;min-width:0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.logo img{width:32px;height:32px;border-radius:8px}.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:16px;margin-left:auto;align-items:center;min-width:0}
+.navlinks a{color:#C4D2E2;font-size:14px;font-weight:500;white-space:nowrap}.navlinks a:hover{color:#fff}
+.navlinks a.on{color:var(--gold)}
+main{position:relative;z-index:1;padding-bottom:70px}
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:22px;align-items:stretch}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,185,33,.4);background:rgba(245,185,33,.08);color:#FFD97A;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:1.4px}
+h1{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(38px,6vw,62px);line-height:1.02;margin:16px 0 12px;letter-spacing:-.5px}
+h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:26px;margin:0 0 6px;letter-spacing:-.2px}h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:17px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:16px;max-width:640px;margin:0}
+.rate{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.coin{width:64px;height:64px;flex:none;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(245,185,33,.45))}.hccoin-sm{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-right:7px;filter:drop-shadow(0 3px 8px rgba(245,185,33,.4))}.herocoin{align-self:center;width:min(272px,72%);height:auto;margin:2px 0 8px;filter:drop-shadow(0 26px 44px rgba(245,185,33,.42));animation:coinfloat 5.5s ease-in-out infinite}@keyframes coinfloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}@media(prefers-reduced-motion:reduce){.herocoin{animation:none}}
+.rate b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:22px}.rate small{display:block;color:var(--mut);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);min-width:0;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+/* HyperCoin vault card */
+.card.heroimg{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0;border-color:rgba(245,185,33,.28);background:radial-gradient(420px 300px at 50% 34%,rgba(245,185,33,.16),transparent 62%),radial-gradient(500px 340px at 85% -10%,rgba(44,229,244,.12),transparent 60%),linear-gradient(180deg,#0D1524,#070C16 72%)}
+.card.heroimg:before{content:"";position:absolute;inset:10px;border:1px solid rgba(245,185,33,.14);border-radius:13px;pointer-events:none}
+.vault-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 0}
+.vault-brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:2.6px;font-size:11px;color:#FFD97A}
+.vault-brand small{display:block;letter-spacing:1.6px;font-size:9px;color:#8FA3B8;margin-top:3px;font-weight:600}
+.vault-top .pill{padding:4px 10px;font-size:9.5px;letter-spacing:1.2px;white-space:nowrap;flex:none}.vault-brand{min-width:0}.vault-brand small{white-space:nowrap}
+.coin-stage{position:relative;display:grid;place-items:center;padding:34px 20px 4px}
+.coin-stage:before,.coin-stage:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.coin-stage:before{width:290px;height:290px;border:1px solid rgba(245,185,33,.22);box-shadow:inset 0 0 60px rgba(245,185,33,.06)}
+.coin-stage:after{width:326px;height:326px;border:1px dashed rgba(148,178,214,.18);animation:ringspin 46s linear infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.herocoin{position:relative;z-index:1;width:min(248px,68%);margin:0;filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)) drop-shadow(0 8px 26px rgba(245,185,33,.35))}
+.coin-floor{position:relative;width:62%;height:18px;margin:2px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(245,185,33,.34),transparent 68%);filter:blur(3px)}
+.vault-price{position:relative;text-align:center;padding:10px 20px 0}
+.vault-price b{font-family:"Space Grotesk",Inter,sans-serif;font-size:27px;letter-spacing:-.3px}
+.vault-price b span{color:var(--gold)}
+.vault-price small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.vault-rows{position:relative;margin:16px 20px 0;border-top:1px solid rgba(148,178,214,.14)}
+.vault-rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(148,178,214,.1);font-size:12.5px;color:#B9C9DA}
+.vault-rows b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-size:12.5px;white-space:nowrap}
+.vault-rows .gold{color:#FFD97A}
+.vault-foot{position:relative;margin-top:auto;padding:14px 20px 18px;color:#8FA3B8;font-size:11.5px;line-height:1.5;text-align:center}
+@media(max-width:560px){.vault-top{padding:16px 16px 0}.vault-brand{letter-spacing:2px}.vault-brand small{font-size:8px;letter-spacing:1.1px}.vault-top .pill{font-size:8.5px;padding:4px 8px;letter-spacing:.9px}.coin-stage{padding-top:24px}.coin-stage:before{width:252px;height:252px}.coin-stage:after{width:286px;height:286px}.herocoin{width:min(214px,66%)}.vault-price b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.coin-stage:after{animation:none}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pillar{padding:16px}.pillar .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+.pillar svg{width:21px;height:21px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.cy{background:rgba(44,229,244,.12);color:var(--cyan)}.ic.vi{background:rgba(155,92,255,.14);color:#C4A1FF}.ic.go{background:rgba(245,185,33,.13);color:var(--gold)}
+.pillar p,.mut{color:var(--mut);font-size:13.5px;margin:0}
+section.blk{margin-top:34px;scroll-margin-top:76px}.blkhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.grid32{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.4px;color:#B9C9DA;margin:12px 0 5px}
+input,select,textarea{width:100%;background:rgba(6,11,20,.75);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(44,229,244,.15)}
+textarea{resize:vertical;min-height:74px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:rgba(22,34,52,.9);color:#E8EEF6;border-radius:11px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:rgba(44,229,244,.55)}.btn:disabled{opacity:.5;cursor:wait}
+.btn.primary{background:linear-gradient(90deg,#0E9DB5,#7C3AED);border:0;color:#fff;box-shadow:0 10px 26px rgba(124,58,237,.3)}
+.btn.gold{background:linear-gradient(90deg,#D99A0B,#F5B921);border:0;color:#3A2700}
+.btn.wide{width:100%;margin-top:16px}.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.msg{font-size:13px;color:var(--mut);margin-top:10px;min-height:18px;overflow-wrap:anywhere}.msg.err{color:var(--bad)}.msg.ok{color:#7DE8C3}
+.dot{width:8px;height:8px;border-radius:50%;background:#5B6B7A;flex:none;display:inline-block}.dot.on{background:#2CE5F4;box-shadow:0 0 9px #2CE5F4}.dot.bad{background:#FF5A5A;box-shadow:0 0 9px rgba(255,90,90,.7)}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.stat small{display:block;color:var(--mut);font-size:10.5px;font-weight:700;letter-spacing:1.2px}.stat b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:21px;display:block;margin-top:3px;overflow-wrap:anywhere}
+.bal{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:40px;line-height:1.05}.bal span{color:var(--gold);font-size:19px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(148,178,214,.1);vertical-align:top}
+th{color:var(--mut);font-size:11px;letter-spacing:1px}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;color:#C4D2E2;white-space:nowrap}
+.tag.cy{color:var(--cyan);border-color:rgba(44,229,244,.45)}.tag.go{color:#FFD97A;border-color:rgba(245,185,33,.45)}.tag.vi{color:#C4A1FF;border-color:rgba(155,92,255,.5)}
+.empty{padding:18px;color:var(--mut);font-size:13.5px;text-align:center}
+input[type=range]{padding:0;accent-color:#9B5CFF;height:28px}
+.sliderval{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:20px;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.tier{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.tier.hot{border-color:rgba(155,92,255,.6);box-shadow:0 0 0 1px rgba(155,92,255,.3)}
+.tier b{font-family:"Space Grotesk",Inter,system-ui,sans-serif}.tier .big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:24px;margin:4px 0}
+.note{border:1px solid rgba(245,185,33,.4);background:rgba(245,185,33,.07);border-radius:13px;padding:13px 15px;font-size:13.5px;color:#F3DFA8}
+.note b{color:#FFD97A}.chatout{background:rgba(6,11,20,.75);border:1px solid var(--line);border-radius:13px;padding:14px;min-height:86px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.escrowitem{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;background:var(--panel2)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:13px;position:relative;z-index:1}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero,.grid2,.grid32{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.statgrid{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr 1fr}.card.heroimg{min-height:220px}}
+@media(max-width:560px){.wrap{padding:0 14px}.navlinks{gap:11px}.navlinks a.hideS{display:none}.logo{font-size:16px}.hero{padding-top:28px}.row{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.bal{font-size:33px}}
+</style></head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<nav class="top"><div class="wrap navin">
+<a class="logo" href="index.html"><img src="assets/icon.png" alt="MuseModHx icon"><span>Muse<span class="grad">ModHx</span></span></a>
+<div class="navlinks">
+<a href="index.html">Store</a><a href="boltai.html">BoltAi</a><a href="arena.html">Arena</a>
+<a class="hideS" href="#tokenbank">TokenBank</a><a class="hideS" href="#rambank">RAMBank</a><a class="hideS" href="#escrow">Escrow</a>
+<a class="on" href="#wallet" id="navAcct">HyperBank</a>
+</div></div></nav>
+<main class="wrap">
+
+<header class="hero">
+<div>
+<span class="pill">HYPERBANK · HYPERCOINS</span>
+<h1>Your spare compute<br>is <span class="grad">money.</span></h1>
+<p class="sub">HyperBank is the MuseModHx exchange: <b style="color:#fff">TokenBank</b> sells your unused API tokens, <b style="color:#fff">RAMBank</b> registers spare-RAM nodes for bigger models, and <b style="color:#fff">AgentEscrow</b> locks HyperCoins until an agent job is proven done. One balance across BoltAi and the store.</p>
+<div class="rate"><img class="coin" src="assets/hyperbank/hc-coin.webp" alt="HyperCoin — HC gold coin" width="64" height="64"><div><b>1,000 HC = $1 USD</b><small>Fixed reference rate · seller keeps 80%, HyperBank fee 20%</small></div>
+<a class="btn primary" href="#wallet">Open my wallet</a></div>
+<div class="pillars">
+<div class="card pillar"><div class="ic cy"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2.4"/></svg></div><h3>TokenBank</h3><p>List a provider key + model at your HC price per 1K tokens. Buyers chat through the server — your key never reaches them.</p></div>
+<div class="card pillar"><div class="ic vi"><svg viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="7" width="18" height="9" rx="2"/><path d="M7 16v3M12 16v3M17 16v3M7 10.5h.01M12 10.5h.01M17 10.5h.01"/></svg></div><h3>RAMBank</h3><p>Lend spare RAM from your phone or PC as a node. Heartbeats register your tier and track hours — RAM payouts are not wired yet, and the page says so.</p></div>
+<div class="card pillar"><div class="ic go"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>AgentEscrow</h3><p>Lock HC for an agent job. The seller submits proof, you release: seller keeps 85%, HyperBank fee 15%. Refund is open only before proof.</p></div>
+</div>
+</div>
+<div class="card heroimg" aria-label="HyperCoin">
+<div class="vault-top"><div class="vault-brand">HYPERCOIN<small>HC · MUSEMODHX EXCHANGE</small></div>
+<span class="pill"><span class="dot" id="heroDot"></span>&nbsp;<span id="heroStatus">CHECKING…</span></span></div>
+<div class="coin-stage"><img class="herocoin" src="assets/hyperbank/hc-coin.webp" alt="HyperCoin — HC gold coin, In Socks We Trust, 1990" width="512" height="512"></div>
+<div class="coin-floor"></div>
+<div class="vault-price"><b><span>1,000 HC</span> = $1 USD</b><small>Fixed reference rate · one balance across BoltAi + store</small></div>
+<div class="vault-rows">
+<div><span>TokenBank seller keeps</span><b class="gold">80%</b></div>
+<div><span>AgentEscrow seller keeps</span><b class="gold">85%</b></div>
+<div><span>Cashout</span><b>Setup pending</b></div>
+</div>
+<p class="vault-foot">Live exchange, honest numbers — every figure comes from the HyperBank server. Backend offline? This page says so. No demo balances, no fake listings.</p>
+</div>
+</header>
+
+<section class="blk" id="status">
+<div class="blkhead"><div><h2>Live status</h2><p class="mut">From <span style="color:#C4D2E2">api.coreclips.xyz/api/hyperbank/status</span> · refreshed on load</p></div>
+<button class="btn sm" onclick="loadStatus(true)">Refresh</button></div>
+<div class="statgrid">
+<div class="stat"><small>BACKEND</small><b id="stBackend">—</b></div>
+<div class="stat"><small>TOKEN LISTINGS</small><b id="stListings">—</b></div>
+<div class="stat"><small>RAM NODES ONLINE</small><b id="stNodes">—</b></div>
+<div class="stat"><small>OPEN ESCROWS</small><b id="stEscrows">—</b></div>
+</div>
+<p class="msg" id="statusMsg">Checking…</p>
+</section>
+
+<section class="blk" id="wallet">
+<div class="blkhead"><div><h2>Wallet</h2><p class="mut">Same MuseModHx account as the store and BoltAi.</p></div></div>
+<div class="grid32">
+<div class="card">
+<h3><img class="hccoin-sm" src="assets/hyperbank/hc-coin.webp" alt="" width="26" height="26">HyperCoin balance</h3>
+<div class="bal" id="balVal">— <span>HC</span></div>
+<p class="mut" id="balUsd" style="margin-top:6px">Log in to load your real balance.</p>
+<div class="row" style="margin-top:14px">
+<div class="stat"><small>AVAILABLE</small><b id="balAvail">—</b></div>
+<div class="stat"><small>HELD (ESCROW + HOLDS)</small><b id="balLocked">—</b></div>
+</div>
+<button class="btn sm" style="margin-top:14px" onclick="loadWallet(true)">Refresh balance</button>
+<p class="msg" id="walletMsg"></p>
+<h3 style="margin-top:18px">Top up HC</h3>
+<p class="mut">Payment setup is pending: this files a top-up request and order only — <b style="color:#fff">nothing is charged and no HC is credited</b> until payment rails are live and the order is paid/confirmed.</p>
+<label for="topupAmount">Amount (HC, 100–1,000,000)</label>
+<input id="topupAmount" type="number" min="100" max="1000000" step="100" value="5000">
+<p class="mut" style="margin-top:8px" id="topupMath">5,000 HC = $5.00 USD.</p>
+<button class="btn gold wide" id="topupBtn" onclick="topup()">File top-up request</button>
+<p class="msg" id="topupMsg"></p>
+<h3 style="margin-top:18px">Recent ledger</h3>
+<div id="ledgerList"><p class="empty">Log in to load your ledger.</p></div>
+</div>
+<div class="card" id="authCard">
+<div id="loginPanel">
+<h3>Log in</h3><p class="mut">Required to sell tokens, lend RAM, escrow jobs or cash out.</p>
+<a class="btn primary wide" href="https://api.coreclips.xyz/api/auth/google/start?return_to=/musemodhx/hyperbank.html"><span style="background:#fff;color:#111;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-weight:700;font-size:12px">G</span> Continue with Google</a>
+<label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Your MuseModHx password">
+<button class="btn wide" id="loginBtn" onclick="hbLogin()">Log in with email</button>
+<p class="msg" id="loginMsg">No account? <a href="index.html#portal">Register free in the store</a> — 3-hour trial included.</p>
+</div>
+<div id="accountPanel" hidden>
+<h3 id="acctEmail">—</h3><p class="mut"><span class="tag cy" id="acctRole">MEMBER</span> &nbsp;Signed in to HyperBank.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<a class="btn sm" href="boltai.html">Spend HC in BoltAi</a><a class="btn sm" href="index.html#pricing">Get the Pass</a>
+<button class="btn sm" onclick="hbLogout()">Log out</button></div>
+<p class="msg" id="acctMsg"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="blk" id="tokenbank">
+<div class="blkhead"><div><h2>TokenBank</h2><p class="mut">Sell spare API quota. Buyers pay HC per 1K tokens; you keep 80%.</p></div><span class="tag cy">SELLER 80 / BANK 20</span></div>
+<div class="grid2">
+<div class="card">
+<h3>Sell tokens</h3>
+<p class="mut">Your key is sent once over HTTPS to the HyperBank server and stored server-side only. It is <b style="color:#fff">never saved in this browser</b> (no localStorage, cleared from the form after submit) and never shown to buyers.</p>
+<label for="tbProvider">Provider</label>
+<select id="tbProvider"><option value="openai">OpenAI-compatible</option><option value="anthropic">Anthropic</option><option value="google">Google Gemini</option><option value="openrouter">OpenRouter</option><option value="groq">Groq</option><option value="together">Together</option><option value="custom">Custom endpoint</option></select>
+<label for="tbModel">Model</label><input id="tbModel" placeholder="e.g. gpt-4o-mini" autocomplete="off">
+<label for="tbEndpoint">Endpoint URL (required, public HTTPS, ends in /v1)</label><input id="tbEndpoint" placeholder="https://api.example.com/v1" autocomplete="off" inputmode="url">
+<label for="tbKey">API key (optional, server-side only)</label><input id="tbKey" type="password" placeholder="Paste key if your endpoint needs one — never stored on this device" autocomplete="off">
+<div class="row">
+<div><label for="tbPrice">Price (integer HC / 1K tokens)</label><input id="tbPrice" type="number" min="1" step="1" value="5"></div>
+<div><label for="tbCap">Total cap (HC, min 100)</label><input id="tbCap" type="number" min="100" step="1" value="500"></div>
+</div>
+<p class="mut" style="margin-top:10px" id="tbMath">At 5 HC/1K you earn 4 HC per 1K sold (80%). The total cap is your lifetime exposure on this listing — it stops selling when spent reaches the cap.</p>
+<button class="btn primary wide" id="tbSellBtn" onclick="sellTokens()">List on TokenBank</button>
+<p class="msg" id="tbSellMsg"></p>
+</div>
+<div class="card">
+<h3>Buy — live listings</h3>
+<p class="mut">Real listings from the server, cheapest first. Chat is routed by model — the cheapest active listing with cap left wins. HC is held up front, settled on real usage, unused hold refunded.</p>
+<div class="tblwrap"><table><thead><tr><th>Model</th><th>Provider</th><th>HC / 1K</th><th>Cap left</th></tr></thead>
+<tbody id="tbListings"><tr><td colspan="5" class="empty">Loading listings…</td></tr></tbody></table></div>
+<label for="tbBuySelect">Model for chat test (cheapest listing wins)</label><select id="tbBuySelect"><option value="">No model selected</option></select>
+<label for="tbPrompt">Test prompt</label><textarea id="tbPrompt" placeholder="Say hello and name your model in one line."></textarea>
+<button class="btn gold wide" id="tbBuyBtn" onclick="buyChat()">Run paid chat test</button>
+<div class="chatout" id="tbOut">Reply, token usage and exact HC billing (held / charged / refunded) will appear here.</div>
+<p class="msg" id="tbBuyMsg"></p>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Your listings</h3>
+<button class="btn sm" onclick="loadMyListings(true)">Refresh mine</button></div>
+<p class="mut">Only you see these, including endpoint and whether a key is stored. Buyers never see either.</p>
+<div id="myListings"><p class="empty">Log in to load your listings.</p></div>
+<p class="msg" id="myListingsMsg"></p>
+</div>
+</section>
+
+<section class="blk" id="rambank">
+<div class="blkhead"><div><h2>RAMBank</h2><p class="mut">Register a spare-RAM node by heartbeat. Hours are tracked — RAM payouts are not wired yet.</p></div><span class="tag vi">PAYOUT PENDING</span></div>
+<div class="card">
+<div class="grid2">
+<div>
+<label for="ramGb">RAM to lend — <span class="sliderval" id="ramGbVal">4 GB</span></label>
+<input id="ramGb" type="range" min="1" max="16" step="1" value="4">
+<div class="row" style="margin-top:8px">
+<div class="stat"><small>TIER AT THIS SIZE</small><b id="ramTier">—</b></div>
+<div class="stat"><small>NODES ONLINE (5 MIN)</small><b id="ramNodes">—</b></div>
+</div>
+<p class="mut" style="margin-top:10px" id="ramNote">No HC rate is published for RAM yet, so no earnings estimate is shown. Heartbeats record your node, tier and hours only.</p>
+</div>
+<div>
+<h3>Register this device as a node</h3>
+<p class="mut">One heartbeat registers (or refreshes) the node on your account. A node counts as online for 5 minutes after its last heartbeat — send again to stay listed.</p>
+<label for="nodeName">Device id</label><input id="nodeName" placeholder="e.g. galaxy-s25 / home-pc" autocomplete="off">
+<button class="btn primary wide" id="nodeBtn" onclick="heartbeat()">Send heartbeat (register node)</button>
+<p class="msg" id="nodeMsg">No heartbeat sent in this tab yet.</p>
+</div>
+</div>
+<div class="tiers" id="ramTiers"><p class="empty">Loading tiers…</p></div>
+<p class="mut" style="margin-top:10px" id="ramTiersNote">Tiers load live from the server.</p>
+</div>
+</section>
+
+<section class="blk" id="escrow">
+<div class="blkhead"><div><h2>AgentEscrow</h2><p class="mut">Lock HC for a job. Seller submits proof, buyer releases (seller 85% / bank 15%) or refunds in full before any proof.</p></div><span class="tag go">SELLER 85 / BANK 15</span></div>
+<div class="grid2">
+<div class="card">
+<h3>Create escrow</h3>
+<label for="esTitle">Job title</label><input id="esTitle" placeholder="e.g. Build landing page hero" autocomplete="off">
+<label for="esWorker">Seller email (required, cannot be yourself)</label><input id="esWorker" type="email" placeholder="seller@example.com" autocomplete="off">
+<label for="esAmount">Amount (integer HC, held from your balance now)</label><input id="esAmount" type="number" min="1" step="1" value="1000">
+<p class="mut" style="margin-top:8px" id="esMath">On release the seller gets 850 HC, HyperBank fee 150 HC.</p>
+<label for="esDesc">Description — what counts as proof?</label><textarea id="esDesc" placeholder="e.g. Live URL + screenshot matching the brief."></textarea>
+<p class="mut" style="margin-top:8px">The seller needs a MuseModHx account with that exact email before release can pay them.</p>
+<button class="btn primary wide" id="esCreateBtn" onclick="createEscrow()">Lock HC in escrow</button>
+<p class="msg" id="esCreateMsg"></p>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Your escrows</h3>
+<button class="btn sm" onclick="loadEscrows(true)">Refresh</button></div>
+<div id="esList"><p class="empty">Log in to load your escrows.</p></div>
+<p class="msg" id="esMsg"></p>
+</div>
+</div>
+</section>
+
+<section class="blk" id="cashout">
+<div class="blkhead"><div><h2>Cash out</h2><p class="mut">Convert earned HC back to real money at 1,000 HC = $1.</p></div></div>
+<div class="card">
+<div class="note"><b>Payment setup pending — no real cashout yet.</b> PayPal / crypto / Interac payout wiring is not live. Filing queues a request only: <b>nothing is deducted and no money moves</b>, and no date is promised. Your HC stays in your wallet until payouts open.</div>
+<div class="row">
+<div><label for="coAmount">Amount (integer HC, min 5,000 = $5)</label><input id="coAmount" type="number" min="5000" step="100" value="5000"></div>
+<div><label for="coMethod">Method (when payouts open)</label>
+<select id="coMethod"><option value="paypal">PayPal</option><option value="crypto">Crypto</option><option value="interac">Interac e-Transfer (Canada)</option></select></div>
+</div>
+<label for="coDest">Destination (PayPal email / wallet / e-Transfer email)</label><input id="coDest" placeholder="Where it should go once payouts open" autocomplete="off">
+<p class="mut" style="margin-top:10px" id="coMath">5,000 HC = $5.00 USD reference value.</p>
+<button class="btn gold wide" id="coBtn" onclick="cashout()">File cashout request</button>
+<p class="msg" id="coMsg"></p>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<b style="color:#fff">HyperBank</b> · TokenBank + RAMBank + AgentEscrow · 1,000 HC = $1 USD reference rate.<br>
+<a href="index.html">Store</a> · <a href="boltai.html">BoltAi</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a><br>
+Made in Canada By MuseModHx. Only list API keys you own and are allowed to resell under your provider's terms; the total cap is your protection — set it.
+</div></footer>
+
+<script>
+var API='https://api.coreclips.xyz';
+var me=null,ramTiers=null; /* tiers from GET /api/hyperbank/ram/tiers */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function setMsg(id,text,kind){var el=$(id);el.textContent=text||'';el.className='msg'+(kind?' '+kind:'')}
+function intVal(id){var n=Number($(id).value);return Number.isInteger(n)?n:null}
+/* CSRF (worker.js csrfOk): there is NO token and NO custom header.
+   Cookie-authenticated POSTs are accepted only when the browser-sent
+   Origin is exactly https://coreclips.xyz (or http://localhost[:port] /
+   127.0.0.1 for dev); a missing Origin or a Bearer call is exempt.
+   Origin is a forbidden header — JS cannot set it; the browser sends it
+   automatically on fetch POSTs, so this page must be served from
+   coreclips.xyz for cookie POSTs to pass. Do NOT add an x-csrf-style
+   header: worker CORS allow-headers is only 'content-type,authorization',
+   so any extra header fails preflight. Same pattern as boltai.html. */
+async function api(path,opts){
+ opts=opts||{};var init={method:opts.method||'GET',credentials:'include',headers:{}};
+ if(opts.body!==undefined){init.headers['content-type']='application/json';init.body=JSON.stringify(opts.body)}
+ var r=await fetch(API+path,init);
+ var j=await r.json().catch(function(){return{}});
+ if(!r.ok){var e=new Error(j.message||j.error||('HTTP '+r.status));e.status=r.status;e.body=j;throw e}
+ return j;
+}
+function offlineText(e,what){
+ if(e&&e.body&&e.body.error==='csrf_rejected')
+  return 'Rejected by CSRF guard (HTTP 403): cookie POSTs are only accepted from https://coreclips.xyz. Open this page there, not from a mirror or file. '+what;
+ if(e&&e.body&&e.body.error==='hyperbank_not_migrated')
+  return 'HyperBank tables are not migrated on the server yet (HTTP 501). '+what;
+ if(e&&e.status===404)return 'HyperBank backend is not live yet (HTTP 404) — '+what;
+ if(e&&e.status===401)return 'Log in first — your session is missing or expired.';
+ if(e&&e.message&&e.status)return e.message+' (HTTP '+e.status+') '+what;
+ return 'Could not reach the HyperBank server — '+what;
+}
+function requireLogin(msgId){if(me)return true;setMsg(msgId,'Log in first — use Google or email in the Wallet section above.','err');
+ document.getElementById('wallet').scrollIntoView({behavior:'smooth'});return false}
+
+/* ---- GET /api/hyperbank/status ----
+   {ok,service,rate:{hc_per_usd,usd_per_hc,label},cashout_enabled,
+    payment_setup,min_listing_cap_hc,min_cashout_hc,
+    splits:{token_seller_pct,token_platform_pct,escrow_seller_pct,
+    escrow_platform_pct},migrated,stats:{wallets,circulating_hc,
+    active_listings,ram_nodes_online,escrows_open}} */
+async function loadStatus(manual){
+ try{
+  var j=await api('/api/hyperbank/status');
+  var st=j.stats||{};
+  if(j.migrated===false){
+   $('stBackend').textContent='NOT MIGRATED';
+   $('heroDot').className='dot bad';$('heroStatus').textContent='BACKEND NOT MIGRATED YET';
+  }else{
+   $('stBackend').textContent=j.ok===false?'DEGRADED':'ONLINE';
+   $('heroDot').className='dot on';$('heroStatus').textContent='HYPERBANK ONLINE';
+  }
+  $('stListings').textContent=st.active_listings==null?'—':fmt(st.active_listings);
+  $('stNodes').textContent=st.ram_nodes_online==null?'—':fmt(st.ram_nodes_online);
+  $('stEscrows').textContent=st.escrows_open==null?'—':fmt(st.escrows_open);
+  if(j.min_cashout_hc)$('coAmount').min=j.min_cashout_hc;
+  if(j.min_listing_cap_hc)$('tbCap').min=j.min_listing_cap_hc;
+  var extra=[];
+  if(st.circulating_hc!=null)extra.push(fmt(st.circulating_hc)+' HC in circulation');
+  if(st.wallets!=null)extra.push(fmt(st.wallets)+' wallets');
+  if(j.rate&&j.rate.label)extra.push(j.rate.label);
+  if(j.payment_setup)extra.push('payment setup: '+j.payment_setup);
+  extra.push('cashout '+(j.cashout_enabled?'enabled':'not enabled yet'));
+  setMsg('statusMsg',(j.migrated===false
+   ?'Server answers, but HyperBank tables are not migrated yet — figures are zero and member routes will 501 until migration-008 is applied. '
+   :'Live. ')+extra.join(' · ')+'.',j.migrated===false?'err':'ok');
+ }catch(e){
+  $('stBackend').textContent='OFFLINE';
+  $('heroDot').className='dot bad';$('heroStatus').textContent='BACKEND NOT LIVE YET';
+  ['stListings','stNodes','stEscrows'].forEach(function(id){$(id).textContent='—'});
+  setMsg('statusMsg',e.status===404
+   ?'HyperBank backend is not deployed yet (status endpoint returned HTTP 404). Forms below are wired to the real API and will work the moment it goes live — until then they report this honestly instead of faking success.'
+   :'Could not reach the HyperBank server. Figures stay blank rather than invented.','err');
+ }
+ if(manual){loadListings();loadTiers()}
+}
+
+/* ---- account + GET /api/hyperbank/wallet ----
+   {wallet:{user_id,balance_hc,held_hc,available_hc,balance_usd,rate,
+    cashout_enabled,min_cashout_hc},ledger:[{id,kind,amount_hc,
+    held_delta_hc,balance_after_hc,ref_type,ref_id,note,created_at}]} */
+function acctUI(){
+ $('loginPanel').hidden=!!me;$('accountPanel').hidden=!me;
+ if(me){$('acctEmail').textContent=me.email||'Signed in';
+  $('acctRole').textContent=(me.role==='admin'?'ADMIN':'MEMBER');
+  $('navAcct').textContent=(me.email||'HyperBank').split('@')[0].slice(0,12).toUpperCase()}
+ else $('navAcct').textContent='HyperBank';
+}
+async function initAccount(){
+ var err=new URLSearchParams(location.search).get('auth_error');
+ if(err)setMsg('loginMsg','Google login did not finish ('+err.replace(/_/g,' ')+'). Try again or use email + password.','err');
+ try{var j=await api('/api/auth/me');me=j.user||null}catch(e){me=null}
+ acctUI();loadWallet();loadEscrows();loadMyListings();
+}
+window.hbLogin=async function(){
+ var email=$('loginEmail').value.trim(),pass=$('loginPass').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!pass){setMsg('loginMsg','Enter your account email + password.','err');return}
+ $('loginBtn').disabled=true;setMsg('loginMsg','Logging in…');
+ try{
+  var j=await api('/api/auth/login',{method:'POST',body:{email:email,password:pass}});
+  me=j.user;$('loginPass').value='';setMsg('loginMsg','');acctUI();
+  loadWallet();loadEscrows();loadListings();loadMyListings();
+ }catch(e){setMsg('loginMsg',e.status===401?'Email or password not recognized.':offlineText(e,'login did not complete.'),'err')}
+ $('loginBtn').disabled=false;
+};
+window.hbLogout=async function(){
+ try{await api('/api/auth/logout',{method:'POST',body:{}})}catch(e){}
+ me=null;acctUI();loadWallet();loadEscrows();loadMyListings();
+};
+function renderLedger(rows){
+ var box=$('ledgerList');
+ if(!rows||!rows.length){box.innerHTML='<p class="empty">No ledger entries yet.</p>';return}
+ box.innerHTML=rows.slice(0,8).map(function(x){
+  var d=x.created_at?new Date(x.created_at).toLocaleString():'';
+  return '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(148,178,214,.1)">'+
+   '<span><b>'+esc(x.kind||'entry')+'</b> <span class="mut">'+esc(d)+'</span>'+
+   (x.note?'<br><span class="mut">'+esc(x.note)+'</span>':'')+'</span>'+
+   '<span style="white-space:nowrap">'+(x.amount_hc>0?'+':'')+fmt(x.amount_hc)+' HC'+
+   (x.held_delta_hc?' <span class="mut">(held '+(x.held_delta_hc>0?'+':'')+fmt(x.held_delta_hc)+')</span>':'')+'</span></div>'}).join('');
+}
+async function loadWallet(manual){
+ if(!me){$('balVal').innerHTML='— <span>HC</span>';$('balUsd').textContent='Log in to load your real balance.';
+  $('balAvail').textContent='—';$('balLocked').textContent='—';
+  $('ledgerList').innerHTML='<p class="empty">Log in to load your ledger.</p>';
+  if(manual)setMsg('walletMsg','Log in first.','err');return}
+ try{
+  var j=await api('/api/hyperbank/wallet');var w=j.wallet||{};
+  $('balVal').innerHTML=fmt(w.balance_hc)+' <span>HC</span>';
+  $('balUsd').textContent='≈ $'+Number(w.balance_usd||0).toFixed(2)+' USD at '+
+   ((w.rate&&w.rate.label)||'1000 HC = $1')+'. Cashout '+(w.cashout_enabled?'enabled.':'not enabled yet (min '+fmt(w.min_cashout_hc)+' HC when it opens).');
+  $('balAvail').textContent=fmt(w.available_hc)+' HC';
+  $('balLocked').textContent=fmt(w.held_hc)+' HC';
+  renderLedger(j.ledger);
+  setMsg('walletMsg','Balance loaded from server.','ok');
+ }catch(e){
+  $('balVal').innerHTML='— <span>HC</span>';$('balAvail').textContent='—';$('balLocked').textContent='—';
+  $('balUsd').textContent='Balance unavailable until the HyperBank backend is live.';
+  $('ledgerList').innerHTML='<p class="empty">Ledger unavailable.</p>';
+  setMsg('walletMsg',offlineText(e,'No balance was invented.'),'err');
+ }
+}
+/* POST /api/hyperbank/wallet/topup-request {amount_hc int 100–1000000}
+   -> 201 {ok,request_id,order_id,amount_hc,amount_usd,
+      status:'payment_setup_pending',message} — no charge, no credit. */
+function topupMath(){var a=intVal('topupAmount');
+ $('topupMath').textContent=a==null?'Enter a whole HC amount.':fmt(a)+' HC = $'+(a/1000).toFixed(2)+' USD.'}
+$('topupAmount').addEventListener('input',topupMath);topupMath();
+window.topup=async function(){
+ if(!requireLogin('topupMsg'))return;
+ var amount=intVal('topupAmount');
+ if(amount===null||amount<100||amount>1000000){setMsg('topupMsg','Amount must be a whole number of HC, 100–1,000,000.','err');return}
+ $('topupBtn').disabled=true;setMsg('topupMsg','Filing top-up request…');
+ try{
+  var j=await api('/api/hyperbank/wallet/topup-request',{method:'POST',body:{amount_hc:amount}});
+  setMsg('topupMsg',(j.message||'Request saved.')+' Order '+(j.order_id||'—')+' · '+fmt(j.amount_hc)+' HC ($'+Number(j.amount_usd||0).toFixed(2)+') · status '+(j.status||'payment_setup_pending')+'.','ok');
+  loadWallet();
+ }catch(e){setMsg('topupMsg',offlineText(e,'Your top-up request was NOT recorded; nothing was charged or credited.'),'err')}
+ $('topupBtn').disabled=false;
+};
+
+/* ---- TokenBank ----
+   POST /api/hyperbank/token-listings {provider,model,endpoint (required
+   public HTTPS …/v1),api_key (optional),price_hc_per_1k int>=1,
+   cap_hc int>=100} -> 201 {ok,listing:{id,provider,model,
+   price_hc_per_1k,cap_hc,spent_hc,remaining_cap_hc,status,created_at,
+   endpoint,has_key}}
+   GET  /api/hyperbank/token-listings        -> {listings:[public],rate}
+   GET  /api/hyperbank/token-listings?mine=1 -> {listings:[+endpoint,has_key]}
+   POST /api/hyperbank/token/chat {model,messages:[{role,content}],
+   max_tokens,temperature} -> {ok,model,provider,listing_id,choices,
+   usage,billing:{price_hc_per_1k,held_hc,cost_hc,refunded_hc,seller_hc,
+   platform_hc},wallet} — routed to cheapest listing for the model. */
+function tbMath(){var p=intVal('tbPrice')||0;
+ $('tbMath').textContent='At '+fmt(p)+' HC/1K you earn '+fmt(Math.floor(p*0.8))+' HC per 1K sold (80%, floored). The total cap is your lifetime exposure on this listing — it stops selling when spent reaches the cap.'}
+$('tbPrice').addEventListener('input',tbMath);tbMath();
+window.sellTokens=async function(){
+ if(!requireLogin('tbSellMsg'))return;
+ var model=$('tbModel').value.trim(),ep=$('tbEndpoint').value.trim(),key=$('tbKey').value.trim();
+ var price=intVal('tbPrice'),cap=intVal('tbCap');
+ if(!model){setMsg('tbSellMsg','Model is required.','err');return}
+ if(!/^https:\/\/.+\/v1\/?$/.test(ep)){setMsg('tbSellMsg','Endpoint is required and must be a public HTTPS base ending in /v1 (e.g. https://api.example.com/v1).','err');return}
+ if(price===null||price<1){setMsg('tbSellMsg','Price must be a whole number of HC per 1K tokens, at least 1.','err');return}
+ if(cap===null||cap<100){setMsg('tbSellMsg','Total cap must be a whole number of HC, at least 100.','err');return}
+ $('tbSellBtn').disabled=true;setMsg('tbSellMsg','Listing…');
+ try{
+  var body={provider:$('tbProvider').value,model:model,endpoint:ep,
+   price_hc_per_1k:price,cap_hc:cap};
+  if(key)body.api_key=key;
+  var j=await api('/api/hyperbank/token-listings',{method:'POST',body:body});
+  var l=j.listing||{};
+  setMsg('tbSellMsg','Listed: '+esc(l.model||model)+' at '+fmt(l.price_hc_per_1k)+' HC/1K, cap '+fmt(l.cap_hc)+' HC'+
+   (l.has_key?', key stored server-side only (buyers never see it)':', no key stored')+'.','ok');
+  loadListings();loadMyListings();loadStatus();
+ }catch(e){setMsg('tbSellMsg',offlineText(e,'Your listing was not created and your key was not stored anywhere.'),'err')}
+ $('tbKey').value=''; /* key never kept client-side, success or failure */
+ $('tbSellBtn').disabled=false;
+};
+async function loadListings(){
+ var tb=$('tbListings'),sel=$('tbBuySelect');
+ try{
+  var j=await api('/api/hyperbank/token-listings');
+  var rows=j.listings||[];
+  if(!rows.length){tb.innerHTML='<tr><td colspan="4" class="empty">No listings yet — be the first seller.</td></tr>';
+   sel.innerHTML='<option value="">No models available</option>';return}
+  tb.innerHTML=rows.map(function(l){
+   return '<tr><td><b>'+esc(l.model||'—')+'</b></td><td>'+esc(l.provider||'—')+'</td><td style="color:#FFD97A">'+
+    fmt(l.price_hc_per_1k)+' HC</td><td>'+fmt(l.remaining_cap_hc)+' / '+fmt(l.cap_hc)+' HC</td></tr>'}).join('');
+  var seen={},opts=[];
+  rows.forEach(function(l){var m=String(l.model||'');if(m&&!seen[m.toLowerCase()]){
+   seen[m.toLowerCase()]=1;
+   opts.push('<option value="'+esc(m)+'">'+esc(m)+' — from '+fmt(l.price_hc_per_1k)+' HC/1K</option>')}});
+  sel.innerHTML=opts.join('')||'<option value="">No models available</option>';
+ }catch(e){
+  tb.innerHTML='<tr><td colspan="4" class="empty">'+(e.status===404
+   ?'Listings unavailable — HyperBank backend not live yet. No fake listings shown.'
+   :e.status===501?'Listings unavailable — HyperBank tables not migrated yet. No fake listings shown.'
+   :'Could not load listings.')+'</td></tr>';
+  sel.innerHTML='<option value="">No models available</option>';
+ }
+}
+async function loadMyListings(manual){
+ var box=$('myListings');
+ if(!me){box.innerHTML='<p class="empty">Log in to load your listings.</p>';return}
+ try{
+  var j=await api('/api/hyperbank/token-listings?mine=1');
+  var rows=j.listings||[];
+  if(!rows.length){box.innerHTML='<p class="empty">You have no listings yet. Create one above.</p>';return}
+  box.innerHTML='<div class="tblwrap"><table><thead><tr><th>Model</th><th>Provider</th><th>HC / 1K</th><th>Spent / cap</th><th>Endpoint</th><th>Key</th><th>Status</th></tr></thead><tbody>'+
+   rows.map(function(l){
+    return '<tr><td><b>'+esc(l.model||'—')+'</b></td><td>'+esc(l.provider||'—')+'</td><td style="color:#FFD97A">'+
+     fmt(l.price_hc_per_1k)+' HC</td><td>'+fmt(l.spent_hc)+' / '+fmt(l.cap_hc)+' HC</td><td style="overflow-wrap:anywhere">'+
+     esc(l.endpoint||'—')+'</td><td>'+(l.has_key?'stored':'none')+'</td><td><span class="tag '+
+     ((l.status||'active')==='active'?'cy':'')+'">'+esc(l.status||'active')+'</span></td></tr>'}).join('')+
+   '</tbody></table></div>';
+  if(manual)setMsg('myListingsMsg','Your listings refreshed.','ok');
+ }catch(e){
+  box.innerHTML='<p class="empty">'+(e.status===404?'Your listings unavailable — HyperBank backend not live yet.'
+   :e.status===501?'Your listings unavailable — HyperBank tables not migrated yet.'
+   :'Could not load your listings.')+'</p>';
+  if(manual)setMsg('myListingsMsg',offlineText(e,''),'err');
+ }
+}
+window.buyChat=async function(){
+ if(!requireLogin('tbBuyMsg'))return;
+ var model=$('tbBuySelect').value,prompt=$('tbPrompt').value.trim();
+ if(!model){setMsg('tbBuyMsg','Pick a live model first — none are available right now.','err');return}
+ if(!prompt){setMsg('tbBuyMsg','Write a test prompt first.','err');return}
+ $('tbBuyBtn').disabled=true;setMsg('tbBuyMsg','Sending through TokenBank (cheapest '+model+' listing, reply capped at 256 tokens)…');$('tbOut').textContent='…';
+ try{
+  var j=await api('/api/hyperbank/token/chat',{method:'POST',body:{
+   model:model,messages:[{role:'user',content:prompt}],max_tokens:256}});
+  var reply=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'(empty reply)';
+  var b=j.billing||{},u=j.usage||{};
+  $('tbOut').textContent=reply;
+  setMsg('tbBuyMsg','Done via '+(j.provider||'seller')+' listing. '+
+   (u.total_tokens!=null?fmt(u.total_tokens)+' tokens · ':'')+
+   'held '+fmt(b.held_hc)+' HC, charged '+fmt(b.cost_hc)+' HC, refunded '+fmt(b.refunded_hc)+
+   ' HC (seller '+fmt(b.seller_hc)+' / bank '+fmt(b.platform_hc)+'). Balance now '+
+   fmt(j.wallet&&j.wallet.balance_hc)+' HC.','ok');
+  loadWallet();loadListings();
+ }catch(e){$('tbOut').textContent='No reply — the server refunds the hold on upstream failure.';
+  setMsg('tbBuyMsg',offlineText(e,'The chat test did not complete.'),'err')}
+ $('tbBuyBtn').disabled=false;
+};
+
+/* ---- RAMBank ----
+   GET  /api/hyperbank/ram/tiers -> {tiers:[{tier,min_ram_gb}],
+     nodes_online,total_ram_gb_online,payout_enabled:false,rate}
+   POST /api/hyperbank/ram/heartbeat {ram_gb,device_id,hours?}
+     -> {ok,node:{id,device_id,ram_gb,hours,status,last_seen,tier},
+         payout_enabled:false,message}
+   hours is cumulative tracked time on the server; this page does not
+   send it (a slider guess would corrupt the record). */
+function tierFor(gb){
+ if(!ramTiers)return null;
+ var best=null;
+ ramTiers.forEach(function(t){if(gb>=t.min_ram_gb)best=t});
+ return best;
+}
+function ramCalc(){
+ var gb=+$('ramGb').value;
+ $('ramGbVal').textContent=gb+' GB';
+ var t=tierFor(gb);
+ $('ramTier').textContent=ramTiers?(t?t.tier+' (≥'+t.min_ram_gb+' GB)':'below first tier'):'—';
+ document.querySelectorAll('#ramTiers .tier').forEach(function(el){
+  el.classList.toggle('hot',!!t&&el.getAttribute('data-tier')===t.tier)});
+}
+$('ramGb').addEventListener('input',ramCalc);
+async function loadTiers(){
+ try{
+  var j=await api('/api/hyperbank/ram/tiers');
+  ramTiers=j.tiers||[];
+  $('ramNodes').textContent=fmt(j.nodes_online)+' · '+fmt(j.total_ram_gb_online)+' GB';
+  $('ramTiers').innerHTML=ramTiers.map(function(t){
+   return '<div class="tier" data-tier="'+esc(t.tier)+'"><b style="text-transform:capitalize">'+esc(t.tier)+
+    '</b><div class="big">'+fmt(t.min_ram_gb)+' GB</div><p class="mut">Minimum RAM for this tier. Payout '+
+    (j.payout_enabled?'enabled':'pending')+'.</p></div>'}).join('')||'<p class="empty">No tiers reported.</p>';
+  $('ramTiersNote').textContent='Live from server: '+fmt(j.nodes_online)+' node(s) online, '+
+   fmt(j.total_ram_gb_online)+' GB pooled. RAM payout '+(j.payout_enabled?'enabled.':'is not wired yet — hours are tracked, not paid.');
+ }catch(e){
+  ramTiers=null;$('ramNodes').textContent='—';
+  $('ramTiers').innerHTML='<p class="empty">'+(e.status===404
+   ?'Tiers unavailable — HyperBank backend not live yet. No invented tiers shown.'
+   :'Could not load tiers.')+'</p>';
+  $('ramTiersNote').textContent='Tiers load live from the server.';
+ }
+ ramCalc();
+}
+window.heartbeat=async function(){
+ if(!requireLogin('nodeMsg'))return;
+ var deviceId=$('nodeName').value.trim().toLowerCase().replace(/[^a-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'')||'web';
+ $('nodeBtn').disabled=true;setMsg('nodeMsg','Sending heartbeat…');
+ try{
+  var j=await api('/api/hyperbank/ram/heartbeat',{method:'POST',body:{
+   ram_gb:+$('ramGb').value,device_id:deviceId}});
+  var n=j.node||{};
+  setMsg('nodeMsg','Node online: device '+(n.device_id||deviceId)+', '+fmt(n.ram_gb)+' GB, tier '+
+   (n.tier||'below first tier')+', '+fmt(n.hours)+' tracked hour(s). '+(j.message||''),'ok');
+  loadStatus();loadTiers();
+ }catch(e){setMsg('nodeMsg',offlineText(e,'Heartbeat was not recorded.'),'err')}
+ $('nodeBtn').disabled=false;
+};
+
+/* ---- AgentEscrow ----
+   POST /api/hyperbank/escrows {seller_email,title,description?,
+     amount_hc int>=1} -> 201 {ok,escrow} (funds held at creation)
+   GET  /api/hyperbank/escrows -> {escrows:[{id,buyer_user_id,
+     seller_email,title,description,amount_hc,status,proof,created_at,
+     updated_at}]} (yours as buyer OR seller)
+   POST /api/hyperbank/escrows/:id/proof   {proof} seller only, funded
+   POST /api/hyperbank/escrows/:id/release {} buyer only,
+     funded|proof_submitted -> {ok,escrow,seller_hc,platform_hc} 85/15
+   POST /api/hyperbank/escrows/:id/refund  {} buyer only, funded only
+     -> {ok,escrow,refunded_hc} */
+function esMath(){var a=intVal('esAmount')||0,seller=Math.floor(a*0.85);
+ $('esMath').textContent='On release the seller gets '+fmt(seller)+' HC, HyperBank fee '+fmt(a-seller)+' HC.'}
+$('esAmount').addEventListener('input',esMath);esMath();
+window.createEscrow=async function(){
+ if(!requireLogin('esCreateMsg'))return;
+ var title=$('esTitle').value.trim(),seller=$('esWorker').value.trim(),amount=intVal('esAmount');
+ if(!title){setMsg('esCreateMsg','Job title is required.','err');return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(seller)){setMsg('esCreateMsg','Seller email is required and must be a valid email.','err');return}
+ if(me&&seller.toLowerCase()===String(me.email||'').toLowerCase()){setMsg('esCreateMsg','Seller cannot be yourself.','err');return}
+ if(amount===null||amount<1){setMsg('esCreateMsg','Amount must be a whole number of HC, at least 1.','err');return}
+ $('esCreateBtn').disabled=true;setMsg('esCreateMsg','Locking HC…');
+ try{
+  var body={seller_email:seller,title:title,amount_hc:amount};
+  var desc=$('esDesc').value.trim();if(desc)body.description=desc;
+  var j=await api('/api/hyperbank/escrows',{method:'POST',body:body});
+  var x=j.escrow||{};
+  setMsg('esCreateMsg','Escrow funded — '+fmt(x.amount_hc)+' HC held for '+esc(x.seller_email||seller)+
+   ' (status '+(x.status||'funded')+'). Release pays seller 85% / bank 15%.','ok');
+  loadEscrows();loadWallet();loadStatus();
+ }catch(e){setMsg('esCreateMsg',offlineText(e,'No HC was locked.'),'err')}
+ $('esCreateBtn').disabled=false;
+};
+async function loadEscrows(manual){
+ var box=$('esList');
+ if(!me){box.innerHTML='<p class="empty">Log in to load your escrows.</p>';return}
+ try{
+  var j=await api('/api/hyperbank/escrows');
+  var rows=j.escrows||[];
+  if(!rows.length){box.innerHTML='<p class="empty">No escrows yet. Create your first one on the left.</p>';return}
+  box.innerHTML=rows.map(function(x){
+   var id=esc(x.id),st=String(x.status||'funded');
+   var isBuyer=me&&x.buyer_user_id===me.id;
+   var isSeller=me&&String(x.seller_email||'').toLowerCase()===String(me.email||'').toLowerCase();
+   var role=isBuyer?'you are the buyer':isSeller?'you are the seller':'';
+   var actions='';
+   if(isSeller&&st==='funded')
+    actions+='<label>Submit proof (URL or note)</label><input id="proof-'+id+'" placeholder="https://… or delivery note" autocomplete="off">'+
+     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+     '<button class="btn sm primary" onclick="submitProof(\''+id+'\')">Submit proof</button></div>';
+   if(isBuyer&&(st==='funded'||st==='proof_submitted'))
+    actions+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+     '<button class="btn sm gold" onclick="releaseEscrow(\''+id+'\')">Accept + release HC (85/15)</button>'+
+     (st==='funded'?'<button class="btn sm" onclick="refundEscrow(\''+id+'\')">Refund in full</button>':'')+
+     '</div>'+(st==='proof_submitted'?'<p class="mut" style="margin-top:8px">Proof submitted — refund is closed; release or contact support.</p>':'');
+   return '<div class="escrowitem"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'+
+    '<b>'+esc(x.title||'Untitled job')+'</b><span class="tag go">'+fmt(x.amount_hc)+' HC · '+esc(st)+'</span></div>'+
+    '<p class="mut" style="margin-top:6px">Seller: '+esc(x.seller_email||'—')+(role?' · '+role:'')+'</p>'+
+    (x.description?'<p class="mut" style="margin-top:6px">'+esc(x.description)+'</p>':'')+
+    (x.proof?'<p class="mut" style="margin-top:6px">Proof: '+esc(x.proof)+'</p>':'')+
+    actions+'</div>'}).join('');
+  if(manual)setMsg('esMsg','Escrows refreshed.','ok');
+ }catch(e){
+  box.innerHTML='<p class="empty">'+(e.status===404
+   ?'Escrows unavailable — HyperBank backend not live yet. Nothing fake shown.'
+   :e.status===501?'Escrows unavailable — HyperBank tables not migrated yet. Nothing fake shown.'
+   :'Could not load escrows.')+'</p>';
+  if(manual)setMsg('esMsg',offlineText(e,''),'err');
+ }
+}
+window.submitProof=async function(id){
+ var v=$('proof-'+id).value.trim();
+ if(!v){setMsg('esMsg','Paste proof (URL or note) first.','err');return}
+ try{var j=await api('/api/hyperbank/escrows/'+encodeURIComponent(id)+'/proof',{method:'POST',body:{proof:v}});
+  setMsg('esMsg','Proof submitted (status '+((j.escrow||{}).status||'proof_submitted')+'). Release happens when the buyer accepts.','ok');loadEscrows();loadStatus()}
+ catch(e){setMsg('esMsg',offlineText(e,'Proof was not recorded.'),'err')}
+};
+window.releaseEscrow=async function(id){
+ if(!confirm('Release the locked HC for this escrow? Seller gets 85%, HyperBank fee 15%.'))return;
+ try{var j=await api('/api/hyperbank/escrows/'+encodeURIComponent(id)+'/release',{method:'POST',body:{}});
+  setMsg('esMsg','Released: seller '+fmt(j.seller_hc)+' HC, bank fee '+fmt(j.platform_hc)+' HC.','ok');
+  loadEscrows();loadWallet();loadStatus()}
+ catch(e){setMsg('esMsg',offlineText(e,'No HC moved.'),'err')}
+};
+window.refundEscrow=async function(id){
+ if(!confirm('Refund this escrow in full to your wallet? Only possible before proof is submitted.'))return;
+ try{var j=await api('/api/hyperbank/escrows/'+encodeURIComponent(id)+'/refund',{method:'POST',body:{}});
+  setMsg('esMsg','Refunded '+fmt(j.refunded_hc)+' HC to your wallet.','ok');
+  loadEscrows();loadWallet();loadStatus()}
+ catch(e){setMsg('esMsg',offlineText(e,'No HC moved.'),'err')}
+};
+
+/* ---- POST /api/hyperbank/cashout-request ----
+   {amount_hc int>=5000,method,destination} -> 201 {ok,request_id,
+    amount_hc,amount_usd,status:'queued_payment_setup',
+    cashout_enabled:false,deducted_hc:0,message} — queued only. */
+function coMath(){var a=intVal('coAmount');
+ $('coMath').textContent=a==null?'Enter a whole HC amount (min 5,000).':
+  fmt(a)+' HC = $'+(a/1000).toFixed(2)+' USD reference value.'}
+$('coAmount').addEventListener('input',coMath);coMath();
+window.cashout=async function(){
+ if(!requireLogin('coMsg'))return;
+ var amount=intVal('coAmount'),dest=$('coDest').value.trim();
+ if(amount===null||amount<5000){setMsg('coMsg','Minimum cashout request is 5,000 HC ($5), whole HC only.','err');return}
+ if(!dest){setMsg('coMsg','Add a destination so the request is complete when payouts open.','err');return}
+ $('coBtn').disabled=true;setMsg('coMsg','Filing request…');
+ try{
+  var j=await api('/api/hyperbank/cashout-request',{method:'POST',body:{
+   amount_hc:amount,method:$('coMethod').value,destination:dest}});
+  setMsg('coMsg',(j.message||'Cashout queued.')+' Request '+(j.request_id||'—')+' · '+
+   fmt(j.amount_hc)+' HC ($'+Number(j.amount_usd||0).toFixed(2)+') · status '+(j.status||'queued_payment_setup')+
+   ' · deducted '+fmt(j.deducted_hc)+' HC.','ok');
+  loadWallet();
+ }catch(e){setMsg('coMsg',offlineText(e,'Your request was NOT recorded and nothing was deducted. Payment setup is pending — no real cashout yet either way.'),'err')}
+ $('coBtn').disabled=false;
+};
+
+$('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')hbLogin()});
+ramCalc();
+loadStatus();loadTiers();initAccount();loadListings();
+</script></body></html>

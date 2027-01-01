@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:14px;padding:0 18px;background:#101A2
 .dot{width:7px;height:7px;border-radius:50%;background:#5B6B7A;flex:none}.dot.on{background:#37E05A;box-shadow:0 0 8px #37E05A}.dot.bad{background:#FF5A5A}
 .spacer{flex:1}
 .hc{display:flex;align-items:center;gap:10px;border:1px solid #2A3D50;background:#141F2B;border-radius:10px;padding:6px 8px 6px 12px}
-.coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5B921 55%,#B97E08);display:grid;place-items:center;color:#6B4A00;font-weight:800;font-family:"JetBrains Mono",monospace;border:2px solid #FFD25E;flex:none}
+.coin{width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(245,185,33,.5))}
 .hc small{display:block;color:var(--mut);font-size:9px;letter-spacing:1.5px;font-family:"JetBrains Mono",monospace}
 .hc b{font-family:"JetBrains Mono",monospace;font-size:15px}
 .add{background:#19C8DC;color:#04222A;border:0;border-radius:7px;font-weight:700;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12px}
@@ -113,7 +113,7 @@ header{background:linear-gradient(180deg,rgba(18,30,42,.88),rgba(13,21,30,.78));
 @keyframes corePulse{0%,100%{box-shadow:0 0 12px rgba(44,229,244,.25)}50%{box-shadow:0 0 26px rgba(44,229,244,.55)}}
 .pill,.hc{background:var(--glass2);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .hc{border-color:rgba(245,185,33,.35)}
-.coin{box-shadow:0 0 16px rgba(245,185,33,.45),inset 0 2px 4px #fff8}
+
 .add{transition:.2s}.add:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(25,200,220,.35)}
 aside{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
 #chat{background:linear-gradient(180deg,rgba(16,26,37,.55),rgba(10,17,25,.72));backdrop-filter:blur(8px)}
@@ -193,7 +193,7 @@ pre{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
  <a class="logo" href="index.html" title="Back to MuseModHx"><img class="coreimg" src="assets/boltai/hyperbolt-core.webp" alt="HyperBolt Core" width="38" height="38">BOLTAI <span>/</span> <span id="sessTitle" style="color:#fff">SESSION 01</span></a>
  <span class="pill"><span id="modelPill">BOLTAI · QWEN3.5-4B</span> <span class="dot" id="statusDot"></span> <span id="statusTxt">OFFLINE</span></span>
  <div class="spacer"></div>
- <div class="hc"><span class="coin">H</span><span><small>HYPERCOINS · LOCAL</small><b><span id="hcBal">1,000</span> HC</b></span><button class="add" onclick="topUp()" title="Demo top-up — HyperCoins are local until server sync/payment is wired">+ ADD</button></div>
+ <div class="hc"><img class="coin" src="assets/hyperbank/hc-coin.webp" alt="HyperCoin" width="34" height="34"><span><small>HYPERCOINS · LOCAL</small><b><span id="hcBal">1,000</span> HC</b></span><button class="add" onclick="topUp()" title="Demo top-up — HyperCoins are local until server sync/payment is wired">+ ADD</button></div>
  <span class="pill" id="statusChip" title="Brain status"><span class="dot" id="statusChipDot"></span><span id="statusChipTxt">OFFLINE</span></span>
  <button class="iconbtn" id="hdrTools" onclick="openTools()" aria-label="Tools and account">TOOLS</button>
  <button class="iconbtn" id="acctBtn" onclick="openAccount()" aria-label="Account" title="Account">LOGIN</button>
@@ -211,6 +211,7 @@ pre{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
   <button class="newbtn" onclick="newSession()">+ New Session</button><input id="sessSearch" placeholder="⌕ Search sessions…" aria-label="Search sessions">
   <div id="sessList"></div>
   <div class="sidefoot">
+   <a href="arena.html" style="color:#D7E3EE;text-decoration:none">Agent Arena</a>
    <button onclick="exportHistory()">Export history (JSON)</button>
    <button class="adminOnly" onclick="openSettings()" hidden>Settings</button>
    <button onclick="location.href='index.html'">← MuseModHx Store</button>

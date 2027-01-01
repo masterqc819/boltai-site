@@ -121,7 +121,7 @@ input{font-size:16px}
 .chatbox{margin:54px 0;background:rgba(15,22,35,.9);border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden}
 .chat-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
 .chat-head h2{margin:4px 0}.coinbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.coin{background:linear-gradient(90deg,rgba(20,241,197,.14),rgba(155,92,255,.18));border:1px solid rgba(20,241,197,.35);border-radius:999px;padding:9px 14px;font-weight:600}.coin b{color:#14F1C5}
+.coin{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(245,185,33,.16),rgba(155,92,255,.18));border:1px solid rgba(245,185,33,.45);border-radius:999px;padding:5px 14px 5px 6px;font-weight:600}.coin b{color:#FFD25E}.hccoin{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(245,185,33,.45))}
 .modeltabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 22px 0}
 .modeltab{text-align:left;background:#0B1220;border:1px solid rgba(255,255,255,.1);color:#94A3B8;border-radius:16px;padding:14px 16px}.modeltab b{color:#fff;font-size:17px}.modeltab.on{border-color:#14F1C5;box-shadow:0 0 0 1px rgba(20,241,197,.35),0 10px 30px rgba(20,241,197,.07)}.modeltab.core.on{border-color:#9B5CFF;box-shadow:0 0 0 1px rgba(155,92,255,.4)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748B;margin-right:7px}.dot.ok{background:#14F1C5;box-shadow:0 0 10px #14F1C5}.dot.bad{background:#f87171}
@@ -196,7 +196,7 @@ input{font-size:16px}
 <div class="glow g1"></div><div class="glow g2"></div>
 <nav><div class="wrap nav">
 <a class="logo" href="#"><img src="assets/icon.png" alt="MuseModHx icon"><span>Muse<span class="grad">ModHx</span></span></a>
-<div class="links" id="links"><a href="#flagship">Flagship</a><a href="#catalog">AI Apps</a><a href="#chat">Chat</a><a href="boltai.html">BoltAi</a><a href="#pricing">Pass $16.99/mo</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a><a class="member-link" href="#portal">Member Login</a></div>
+<div class="links" id="links"><a href="#flagship">Flagship</a><a href="#catalog">AI Apps</a><a href="#chat">Chat</a><a href="boltai.html">BoltAi</a><a href="hyperbank.html">HyperBank</a><a href="arena.html">Arena</a><a href="#pricing">Pass $16.99/mo</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a><a class="member-link" href="#portal">Member Login</a></div>
 <div class="actions"><button class="iconbtn" onclick="document.getElementById('q').focus()" aria-label="Search">⌕</button><button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button><a class="signin" href="#portal"><span class="signin-full">Member Login</span><span class="signin-short">Member</span></a><button class="burger" onclick="links.classList.toggle('open')">☰</button></div>
 </div></nav>
 <main class="wrap">
@@ -244,7 +244,7 @@ input{font-size:16px}
 </div>
 </div></section>
 
-<div class="mobile-quick" data-mpanel="home" role="navigation" aria-label="More"><a href="boltai.html">BoltAi</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a></div>
+<div class="mobile-quick" data-mpanel="home" role="navigation" aria-label="More"><a href="boltai.html">BoltAi</a><a href="arena.html">Agent Arena</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a></div>
 <div class="filters" id="catalog" data-mpanel="apps">
 <button class="tab on" data-f="all">All</button><button class="tab" data-f="windows">Windows</button><button class="tab" data-f="android">Android APK</button><button class="tab" data-f="cross">Cross-Platform</button>
 <input class="search" id="q" placeholder="Search apps…">
@@ -256,7 +256,7 @@ input{font-size:16px}
 
 <section id="chat" class="chatbox" data-mpanel="chat">
 <div class="chat-head"><div><span class="pill">UNCENSORED CHATBOX · YOUR DEVICES</span><h2>BoltAi + CoreAi Chat</h2><p class="muted" style="margin:0">Two separate brains, two separate devices. No extra filter added by this page — the model on your device answers.</p></div>
-<div class="coinbar"><span class="coin">⬢ <b id="hcBal">1,000</b> HyperCoins</span><button class="smallbtn" onclick="topUp()">+ Top up</button></div></div>
+<div class="coinbar"><span class="coin"><img class="hccoin" src="assets/hyperbank/hc-coin.webp" alt="HyperCoin" width="34" height="34"><b id="hcBal">1,000</b> HyperCoins</span><button class="smallbtn" onclick="topUp()">+ Top up</button></div></div>
 <div class="modeltabs">
 <button class="modeltab on" id="tab-bolt" onclick="setBrain('bolt')"><b><span class="dot" id="dot-bolt"></span>BoltAi</b><br><small>Qwen3.5-4B · Magnitude on PC · 10 HC / 1K tokens</small></button>
 <button class="modeltab core" id="tab-core" onclick="setBrain('core')"><b><span class="dot" id="dot-core"></span>CoreAi</b><br><small>Gemma 4 E2B · BoltLM on Android · 5 HC / 1K tokens</small></button>

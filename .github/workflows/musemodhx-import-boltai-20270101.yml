@@ -1,0 +1,36 @@
+name: musemodhx-import-boltai-20270101
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify site archive
+        run: |
+          curl -L --fail -o /tmp/musemodhx-site.zip "https://muse.ai/files/1498128833390443/1737029951379481/at7mci094q26o3y71xfap6xx/musemodhx-site.zip"
+          echo "d182381f11ed2e82015d06cb4a674645d7356fd7a8a74c44200a30090d34088c  /tmp/musemodhx-site.zip" | sha256sum -c -
+      - name: Unzip site archive
+        run: |
+          rm -rf musemodhx
+          unzip -o /tmp/musemodhx-site.zip -d .
+      - name: Test BoltAi
+        run: |
+          test -f boltai.html
+          grep -q HyperBolt boltai.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Publish BoltAi + HyperBolt Core"
+            git push
+          fi

@@ -1,0 +1,31 @@
+name: musemodhx-muse-import-20261231
+on:
+  push:
+    paths: ['.github/workflows/musemodhx-muse-import-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pack
+        run: |
+          curl -L -o /tmp/pack.zip "https://muse.ai/files/1498128833390443/1925408308882058/0k19btzq7aitux7yoikrqbiz/musemodhx-muse-site.zip"
+          echo "70f23891456d1daad784501028731cd6de92d8ef89bc63a47a6144261ddd532f  /tmp/pack.zip" | sha256sum -c -
+          rm -rf muse
+          unzip -o /tmp/pack.zip -d .
+          test -f muse/index.html
+          test -f muse/stickers/laptop.png
+          grep -q "3-hour free trial" muse/index.html
+          grep -q "Essai gratuit de 3 heures" muse/index.html
+          grep -q "Muse Bridge" muse/index.html
+          ! grep -q "3-day free trial" muse/index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add muse
+          git diff --cached --quiet && echo "No changes" || git commit -m "Publish MuseModHx /muse two-tab site with FR/EN, 3-hour trial"
+          git push

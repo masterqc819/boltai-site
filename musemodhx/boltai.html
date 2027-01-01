@@ -1321,7 +1321,6 @@ main{transition:grid-template-columns .38s cubic-bezier(.2,.9,.25,1)}
  #edgeRight{display:grid;width:18px;height:76px;font-size:11px}
  body.sheet-open #edgeRight,body.drawer-open #edgeRight{display:none}
 }
-body.scrim-fading .edgehandle{pointer-events:none!important}
 #bottomnav button{min-width:0}
 @media(max-width:720px){#bottomnav{grid-template-columns:repeat(4,minmax(0,1fr))!important}#bottomnav button{font-size:10.5px;padding:4px 1px}#bottomnav button svg{width:19px;height:19px}}
 @media(prefers-reduced-motion:reduce){main,#sessions,#telemetry{transition:none}}
@@ -1385,16 +1384,12 @@ document.addEventListener('keydown',function(e){
   if(name!=='openSessions'&&desktop())document.body.classList.remove('no-right');
   var r=orig.apply(this,arguments);save();sync();return r}});
 var _close=window.closePanels;
-window.closePanels=function(){var r=_close.apply(this,arguments);
- document.body.classList.add('scrim-fading');
- setTimeout(function(){document.body.classList.remove('scrim-fading')},420);
- sync();return r};
+window.closePanels=function(){var r=_close.apply(this,arguments);sync();return r};
 
 /* swipe: edge-in opens, sidebar-out closes (all sizes, pointer = touch+mouse) */
 var start=null;
 addEventListener('pointerdown',function(e){
  if(e.target.closest('input,textarea,select'))return;
- if($('drawerbg').classList.contains('open'))return; /* scrim tap closes, never swipe-reopens */
  start={x:e.clientX,y:e.clientY,id:e.pointerId,
   zone:e.clientX<=26?'left':e.clientX>=innerWidth-26?'right':
    e.target.closest('#sessions')?'in-left':e.target.closest('#telemetry')&&desktop()?'in-right':null};

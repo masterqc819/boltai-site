@@ -150,7 +150,49 @@ input{font-size:16px}
 .keyreveal{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:16px;margin:16px 0}
 .keyreveal code{font-size:20px;letter-spacing:1px;color:#fff;word-break:break-all}
 @media(max-width:600px){.dash-grid{grid-template-columns:1fr}}
-</style></head><body>
+
+/* Mobile app tabs (<=720px): one panel at a time + bottom tab bar.
+   Desktop layout/scroll is untouched. */
+.mtabbar,.mobile-quick{display:none}
+@media(max-width:720px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ [data-mpanel]{display:none!important;animation:mtabIn .18s ease}
+ body[data-mtab="home"] [data-mpanel="home"],
+ body[data-mtab="apps"] [data-mpanel="apps"],
+ body[data-mtab="chat"] [data-mpanel="chat"],
+ body[data-mtab="pass"] [data-mpanel="pass"],
+ body[data-mtab="member"] [data-mpanel="member"],
+ body[data-mtab="more"] [data-mpanel="more"]{display:block!important}
+ body[data-mtab="apps"] #catalog{display:flex!important}
+ body[data-mtab="apps"] #grid{display:grid!important}
+ #empty[hidden]{display:none!important}
+ @keyframes mtabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+ section{padding:30px 0}
+ .chatbox{margin:16px 0}
+ .filters{margin-top:18px}
+ /* Header: no burger (tab bar replaces it), no Member pill (Member tab),
+    logo + EN/FR + cart fit 360px with 44px tap targets. */
+ .burger{display:none!important}
+ .links{display:none!important}
+ .signin{display:none!important}
+ .nav{gap:8px;height:60px}
+ .logo{font-size:16px;gap:6px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+ .logo img{width:30px;height:30px}
+ .actions{gap:6px;margin-left:auto}
+ .langtoggle button{min-height:44px;padding:6px 10px}
+ .cartbtn{min-height:44px;padding:8px 12px;white-space:nowrap}
+ .iconbtn{min-width:44px;min-height:44px}
+ body[data-mtab="home"] .mobile-quick{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:22px 0 4px}
+ .mobile-quick a{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0F1623;font-weight:600;font-size:13px;line-height:1.25}
+ .mobile-quick a:active{border-color:rgba(20,241,197,.55)}
+ .mtabbar{display:flex;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:70;background:rgba(10,15,26,.98);border-top:1px solid rgba(255,255,255,.12);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .mtab{flex:1;min-height:54px;min-width:0;background:none;border:0;border-radius:12px;color:#94A3B8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;line-height:1;padding:4px 2px}
+ .mtab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ .mtab.on{color:#14F1C5;background:rgba(20,241,197,.12)}
+ .drawer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){[data-mpanel]{animation:none}}
+</style></head><body data-mtab="home">
 <div class="glow g1"></div><div class="glow g2"></div>
 <nav><div class="wrap nav">
 <a class="logo" href="#"><img src="assets/icon.png" alt="MuseModHx icon"><span>Muse<span class="grad">ModHx</span></span></a>
@@ -158,14 +200,14 @@ input{font-size:16px}
 <div class="actions"><button class="iconbtn" onclick="document.getElementById('q').focus()" aria-label="Search">⌕</button><button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button><a class="signin" href="#portal"><span class="signin-full">Member Login</span><span class="signin-short">Member</span></a><button class="burger" onclick="links.classList.toggle('open')">☰</button></div>
 </div></nav>
 <main class="wrap">
-<header class="hero"><img class="hero-logo" src="assets/logo-mark.png" alt="MuseModHx logo"><span class="pill">AI APPS STORE · VERIFIED BUILDS</span>
+<header class="hero" data-mpanel="home"><img class="hero-logo" src="assets/logo-mark.png" alt="MuseModHx logo"><span class="pill">AI APPS STORE · VERIFIED BUILDS</span>
 <h1>AI Apps. One Pass.<br><span class="grad">Built to Work.</span></h1>
 <p class="sub">Every AI app, Made in Canada By MuseModHx — TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge, all 7 AI apps — in one MuseModHx Pass: <b style="color:#fff">$<span data-pricing="passMonthly">16.99</span> USD/month</b> for all of them, with a <span data-pricing="trialHours">3</span>-hour free trial.</p>
 <div class="cta"><a class="btn primary" href="#pricing">Get the Pass — $<span data-pricing="passMonthly">16.99</span>/mo</a><a class="btn" href="#catalog">Browse AI Apps</a></div>
 <div class="trust"><span><span data-pricing="trialHours">3</span>-hour free trial</span><span>SHA-256 verified builds</span><span>Account, trial &amp; license in your member account</span></div></header>
 
 
-<section id="flagship" style="padding-top:10px"><div class="flagship">
+<section id="flagship" data-mpanel="home" style="padding-top:10px"><div class="flagship">
 <div class="flag-grid">
 <div>
 <img class="gallery-main" id="tmMain" src="assets/teammuse/fullscreen.webp" alt="TeamMuseGpt fullscreen team chat">
@@ -202,16 +244,17 @@ input{font-size:16px}
 </div>
 </div></section>
 
-<div class="filters" id="catalog">
+<div class="mobile-quick" data-mpanel="home" role="navigation" aria-label="More"><a href="nova.html">NOVA AI</a><a href="#custom">Custom AI Builds</a><a href="#docs">Docs</a></div>
+<div class="filters" id="catalog" data-mpanel="apps">
 <button class="tab on" data-f="all">All</button><button class="tab" data-f="windows">Windows</button><button class="tab" data-f="android">Android APK</button><button class="tab" data-f="cross">Cross-Platform</button>
 <input class="search" id="q" placeholder="Search apps…">
 </div>
-<div class="grid" id="grid"></div>
-<p class="muted" id="empty" hidden>No apps match that search.</p>
+<div class="grid" id="grid" data-mpanel="apps"></div>
+<p class="muted" id="empty" data-mpanel="apps" hidden>No apps match that search.</p>
 
 
 
-<section id="chat" class="chatbox">
+<section id="chat" class="chatbox" data-mpanel="chat">
 <div class="chat-head"><div><span class="pill">UNCENSORED CHATBOX · YOUR DEVICES</span><h2>BoltAi + CoreAi Chat</h2><p class="muted" style="margin:0">Two separate brains, two separate devices. No extra filter added by this page — the model on your device answers.</p></div>
 <div class="coinbar"><span class="coin">⬢ <b id="hcBal">1,000</b> HyperCoins</span><button class="smallbtn" onclick="topUp()">+ Top up</button></div></div>
 <div class="modeltabs">
@@ -238,7 +281,7 @@ input{font-size:16px}
 <div class="chat-actions"><button class="btn primary" id="sendBtn" onclick="sendChat()">Send</button><button class="smallbtn" onclick="stopChat()">Stop</button><button class="smallbtn" onclick="clearChat()">Clear</button></div>
 </div></div></div>
 </section>
-<section id="pricing"><h2>One Pass. Every AI app.</h2>
+<section id="pricing" data-mpanel="pass"><h2>One Pass. Every AI app.</h2>
 <p class="muted">The MuseModHx Pass covers all 7 AI apps in this store while your subscription is active. Start with a <span data-pricing="trialHours">3</span>-hour free trial in your member account.</p>
 <div class="included"><span>TeamMuseGpt</span><span>Bolt AI Android</span><span>Bolt AI Windows</span><span>BoltLM</span><span>BoltAi Router</span><span>Muse Bridge</span><span>Muse Skill Forge</span></div>
 <div class="price-grid">
@@ -255,10 +298,10 @@ input{font-size:16px}
 </div>
 <p class="note" style="margin-top:16px">Start the trial in your MuseModHx account below; Pass purchase uses the cart checkout. Prefer no subscription? TeamMuseGpt also has a $29 one-time license, TeamMuseGpt only; one-time cart checkout is still a preview flow, no charge today.</p>
 </section>
-<section id="verified"><h2>Verified, not promised.</h2><p class="muted">Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested.</p></section>
+<section id="verified" data-mpanel="pass"><h2>Verified, not promised.</h2><p class="muted">Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested.</p></section>
 
 
-<section id="portal"><h2>Member account</h2>
+<section id="portal" data-mpanel="member"><h2>Member account</h2>
 <p class="muted">One MuseModHx account for every AI app — Continue with Google, or email + password. Start the free 3-hour trial, see your Pass, license and devices right here.</p>
 <div class="portal-card" style="max-width:640px;margin-top:20px">
 <span class="pill">MUSEMODHX ACCOUNTS</span>
@@ -303,7 +346,7 @@ input{font-size:16px}
 </div>
 </div>
 </section>
-<section id="custom"><div class="split">
+<section id="custom" data-mpanel="more"><div class="split">
 <div><h2>Request a custom AI app</h2><p class="muted">Tell us the platform, the idea and the budget. You get a working AI app for Windows, Android, or both — compiled for you, not a template with your name pasted on.</p>
 <p class="muted">Typical delivery: prototype in days, full build with source handover and checksum.</p></div>
 <form id="buildForm" novalidate>
@@ -314,10 +357,11 @@ input{font-size:16px}
 <button class="btn primary" style="width:100%">Send Build Request</button><p class="ok" id="formOk"></p>
 </form></div></section>
 
-<section id="docs"><h2>Docs</h2><p class="muted">Install: Windows — run the setup or unzip the portable build (TeamMuseGpt: Linux binary + Rust source, Windows via <code>cargo build --release</code>). Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Muse Bridge and Muse Skill Forge are local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183) — bring your own tokens/keys where the app asks. Register, log in with Google or email, trial, purchase and license all live in your MuseModHx account (Member, top of this page); all 7 Pass apps work while your subscription is active, with a 3-day offline grace. Member downloads come from your account after activation, never from public links.</p></section>
+<section id="docs" data-mpanel="more"><h2>Docs</h2><p class="muted">Install: Windows — run the setup or unzip the portable build (TeamMuseGpt: Linux binary + Rust source, Windows via <code>cargo build --release</code>). Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Muse Bridge and Muse Skill Forge are local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183) — bring your own tokens/keys where the app asks. Register, log in with Google or email, trial, purchase and license all live in your MuseModHx account (Member, top of this page); all 7 Pass apps work while your subscription is active, with a 3-day offline grace. Member downloads come from your account after activation, never from public links.</p></section>
 </main>
-<footer><div class="wrap foot"><span class="foot-logo"><img src="assets/icon.png" alt="">MuseModHx · Made in Canada By MuseModHx</span><span><a href="https://coreclips.xyz" target="_blank" rel="noopener noreferrer">coreclips.xyz</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#custom">Support</a></span></div></footer>
+<footer data-mpanel="home"><div class="wrap foot"><span class="foot-logo"><img src="assets/icon.png" alt="">MuseModHx · Made in Canada By MuseModHx</span><span><a href="https://coreclips.xyz" target="_blank" rel="noopener noreferrer">coreclips.xyz</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#custom">Support</a></span></div></footer>
 
+<nav class="mtabbar" aria-label="MuseModHx"><button type="button" class="mtab on" data-mtab-btn="home" aria-label="Home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Home</span></button><button type="button" class="mtab" data-mtab-btn="apps" aria-label="Apps" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Apps</span></button><button type="button" class="mtab" data-mtab-btn="chat" aria-label="Chat" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button><button type="button" class="mtab" data-mtab-btn="pass" aria-label="Pass" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M3 10.5h18"/></svg><span>Pass</span></button><button type="button" class="mtab" data-mtab-btn="member" aria-label="Member" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-3.8 4.4-5.5 7.5-5.5s6.1 1.7 7.5 5.5"/></svg><span>Member</span></button></nav>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 <aside class="drawer" id="drawer"><button class="close" onclick="toggleCart(false)">×</button><h2 style="font-size:26px">Your cart</h2><div id="cartItems"></div><p class="muted" id="cartEmpty">Cart is empty. Add an app from the catalog.</p><h3 id="total"></h3><input class="search" id="buyerEmail" type="email" placeholder="Email for license key" style="width:100%;margin:10px 0;box-sizing:border-box">
 <div class="paymethods" role="radiogroup" aria-label="Payment method">
@@ -711,6 +755,75 @@ var cost=tot*brains[cur].rate/1000;bal=Math.max(0,bal-cost);brains[cur].sessTok+
 ai.meta=inTok+' in + '+outTok+' out = '+tot+' tok · '+fmt(cost)+' HC '+(usage?'(API usage)':'(est.)');
 $('mSrc').textContent=usage?'Last: API usage':'Last: estimated';saveBal();render();meter()};
 saveBal();setBrain('bolt');
+})();
+</script>
+
+<script>
+/* Mobile tabs: bottom bar switches panels (<=720px only).
+   Desktop anchors/scroll are left exactly as they were. */
+(function(){
+ var mq=window.matchMedia('(max-width:720px)');
+ var MAP={'':'home','#':'home','#flagship':'home','#catalog':'apps','#chat':'chat',
+  '#pricing':'pass','#verified':'pass','#portal':'member','#custom':'more','#docs':'more'};
+ var HASH={home:'#flagship',apps:'#catalog',chat:'#chat',pass:'#pricing',member:'#portal',more:'#custom'};
+ var TOP={apps:1,chat:1,pass:1,member:1};
+ function scrollToEl(id){
+  var el=id&&document.getElementById(id);
+  var root=document.documentElement, prev=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  if(el&&!TOP[document.body.dataset.mtab]||el&&(id==='flagship'||id==='verified'||id==='custom'||id==='docs')){
+   window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-72));
+  }else{
+   window.scrollTo(0,0);
+  }
+  root.style.scrollBehavior=prev;
+ }
+ function setTab(tab,opts){
+  opts=opts||{};
+  if(!HASH[tab])return;
+  document.body.dataset.mtab=tab;
+  document.querySelectorAll('[data-mtab-btn]').forEach(function(b){
+   var on=b.dataset.mtabBtn===tab;
+   b.classList.toggle('on',on);
+   b.setAttribute('aria-selected',on?'true':'false');
+  });
+  var links=document.getElementById('links');
+  if(links)links.classList.remove('open');
+  if(!mq.matches)return;
+  if(opts.hash!==false){
+   try{history.replaceState(null,'',opts.hashValue||HASH[tab]);}catch(e){}
+  }
+  if(opts.scroll!==false){
+   requestAnimationFrame(function(){scrollToEl(opts.target||null);});
+  }
+ }
+ window.mhxSetMobileTab=setTab;
+ document.querySelectorAll('[data-mtab-btn]').forEach(function(b){
+  b.addEventListener('click',function(){setTab(b.dataset.mtabBtn);});
+ });
+ document.addEventListener('click',function(e){
+  if(!mq.matches)return;
+  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var hash=a.getAttribute('href');
+  if(!(hash in MAP))return;
+  e.preventDefault();
+  setTab(MAP[hash],{hashValue:hash==='#'?'#flagship':hash,target:hash.slice(1)||null});
+ });
+ var searchBtn=document.querySelector('nav .iconbtn');
+ if(searchBtn)searchBtn.addEventListener('click',function(){
+  if(!mq.matches)return;
+  setTab('apps');
+  setTimeout(function(){var q=document.getElementById('q');if(q)q.focus();},80);
+ });
+ function fromHash(scroll){
+  var hash=window.location.hash;
+  if(hash in MAP)setTab(MAP[hash],{hash:false,target:hash.slice(1)||null,scroll:scroll});
+  else setTab('home',{hash:false,scroll:scroll});
+ }
+ window.addEventListener('hashchange',function(){if(mq.matches)fromHash(true);});
+ if(mq.addEventListener)mq.addEventListener('change',function(){if(mq.matches)fromHash(false);});
+ if(mq.matches)fromHash(true);
 })();
 </script>
 </body></html>

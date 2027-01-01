@@ -1,0 +1,711 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="assets/icon.png">
+<title>MuseModHx — AI Apps · One Pass $16.99/mo</title><meta name="description" content="MuseModHx AI apps: TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge. One Pass covering all 7 AI apps, $16.99 USD/month, 3-hour free trial. Made in Canada By MuseModHx.">
+<!-- Member accounts live in the MuseModHx Accounts Space (linked, not embedded), so no cross-origin API origin is needed in connect-src. frame-ancestors/X-Frame-Options, HSTS and a real CSP header cannot be set from a meta tag or GitHub Pages - they need Cloudflare (or another header-setting host) in front. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://coreclips.xyz; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:#070B14;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;overflow-x:clip;position:relative}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+.glow{position:fixed;width:560px;height:560px;border-radius:50%;filter:blur(120px);opacity:.26;pointer-events:none;z-index:0}.g1{background:#14F1C5;top:-240px;left:-180px}.g2{background:#9B5CFF;top:-240px;right:-180px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#1e293b;border-radius:8px}::-webkit-scrollbar-track{background:#070B14}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{max-width:100%}
+.wrap{max-width:1180px;margin:auto;padding:0 20px;position:relative;z-index:1}
+.grad{background:linear-gradient(90deg,#14F1C5,#9B5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.muted{color:#94A3B8;line-height:1.6}.note{color:#64748B;font-size:13px;line-height:1.55}
+/* ---------- navbar ---------- */
+nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(7,11,20,.82);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:18px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.tabs{display:flex;gap:4px;margin:0 auto}
+.tablink{background:none;border:0;color:#CBD5E1;font-weight:500;padding:10px 14px;position:relative;white-space:nowrap;border-radius:10px}
+.tablink:hover{color:#fff}
+.tablink.on{color:#fff}
+.tablink.on:after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:3px;border-radius:3px;background:linear-gradient(90deg,#14F1C5,#9B5CFF);box-shadow:0 0 12px rgba(20,241,197,.55),0 0 18px rgba(155,92,255,.45)}
+.actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.cartbtn{background:rgba(15,22,35,.85);border:1px solid rgba(255,255,255,.14);color:#F8FAFC;border-radius:12px;padding:9px 13px;font-weight:600;white-space:nowrap}
+.cartbtn b{background:linear-gradient(90deg,#14F1C5,#9B5CFF);color:#070B14;border-radius:999px;padding:1px 8px;margin-left:4px}
+.signin{border:1px solid rgba(20,241,197,.5);color:#14F1C5;border-radius:12px;padding:9px 14px;font-weight:600;white-space:nowrap}
+.signin-short{display:none}
+/* ---------- shared ---------- */
+.btn{display:inline-block;background:rgba(15,22,35,.85);border:1px solid rgba(255,255,255,.16);color:#F8FAFC;border-radius:14px;padding:13px 22px;font-weight:600;text-align:center}
+.btn:hover{border-color:rgba(20,241,197,.55)}
+.btn.primary{background:linear-gradient(90deg,#14F1C5,#9B5CFF);border:0;color:#070B14}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.14);background:rgba(15,22,35,.8);backdrop-filter:blur(12px);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#CBD5E1}
+.glass{background:rgba(15,22,35,.82);border:1px solid rgba(255,255,255,.08);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+section{padding:56px 0}h2{font-size:36px;margin:0 0 10px}
+.tabpage{display:none}.tabpage.on{display:block}
+/* stickers */
+.sticker{pointer-events:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45));user-select:none;-webkit-user-drag:none}
+@keyframes wiggle{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 3deg)) translateY(-4px)}}
+@media(hover:hover) and (min-width:640px){.sticker{animation:wiggle 5s ease-in-out infinite}}
+.decal{position:absolute;pointer-events:none;background:#F8FAFC;color:#070B14;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;padding:8px 14px;border-radius:12px;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:3}
+/* ---------- home hero ---------- */
+.hero{position:relative;text-align:center;padding:64px 0 40px}
+.hero-inner{max-width:780px;margin:auto;position:relative;z-index:2}
+.trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.emblem-row{display:flex;align-items:center;justify-content:center;gap:18px}
+.hero-emblem{width:118px;height:118px;filter:drop-shadow(0 0 26px rgba(155,92,255,.45)) drop-shadow(0 0 14px rgba(20,241,197,.3))}
+.st-mobile{display:none}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:24px 0 16px}
+.sub{color:#94A3B8;font-size:18px;line-height:1.6;max-width:640px;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.st-laptop{position:absolute;left:-6px;top:36px;width:158px;--r:-6deg;transform:rotate(-6deg);z-index:1}
+.st-kunai{position:absolute;right:-6px;top:30px;width:150px;--r:8deg;transform:rotate(8deg);z-index:1}
+.st-wave{position:absolute;left:56px;bottom:-8px;width:118px;--r:-5deg;transform:rotate(-5deg);z-index:1}
+.decal-skills{left:64px;top:352px;transform:rotate(-7deg)}
+.decal-win{right:110px;bottom:64px;transform:rotate(5deg)}
+.decal-verified{right:64px;top:352px;transform:rotate(-4deg)}
+@media(max-width:1100px){.st-laptop{width:118px;left:0}.st-kunai{width:112px;right:0}.st-wave{width:92px;left:8px}.decal-skills{left:10px}.decal-win{right:30px}.decal-verified{right:10px}}
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:26px 0 8px}
+.hl-card{padding:24px;position:relative}
+.hl-num{color:#64748B;font-size:12px;font-weight:600;letter-spacing:.12em}
+.hl-card h3{font-size:21px;margin:10px 0 8px}
+.hl-card p{color:#94A3B8;line-height:1.55;margin:0;font-size:15px}
+.st-wave-mobile{display:none}
+.showcase{margin:44px 0 10px;padding:28px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
+.showcase video{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#000;display:block}
+.showcase h2{font-size:32px}
+/* ---------- store ---------- */
+.pass-banner{margin-top:34px;padding:20px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-color:rgba(20,241,197,.3)}
+.pass-banner .pb-text{flex:1;min-width:240px}
+.pass-banner h2{font-size:24px;margin:0 0 4px}
+.toggle{display:inline-flex;background:rgba(7,11,20,.7);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.toggle button{background:none;border:0;color:#94A3B8;font-weight:600;padding:8px 16px;border-radius:999px}
+.toggle button.on{background:linear-gradient(90deg,#14F1C5,#9B5CFF);color:#070B14}
+.pb-price{font-family:"Space Grotesk",sans-serif;font-size:30px;white-space:nowrap}
+.pb-price small{font-size:13px;color:#94A3B8;font-family:Inter}
+.flagship{position:relative;margin-top:118px;padding:28px;border-color:rgba(20,241,197,.35);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.st-peek{position:absolute;top:-128px;right:44px;width:152px;z-index:4}
+.flag-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.flag-grid>*{min-width:0}
+.gallery-main{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumb{flex:1;background:rgba(7,11,20,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:6px;color:#94A3B8;font-size:12px}
+.thumb img{width:100%;border-radius:8px;display:block;margin-bottom:5px}
+.thumb.on{border-color:#14F1C5;color:#fff}
+.flag-head{display:flex;gap:14px;align-items:center}
+.flag-head img{width:58px;height:58px;border-radius:16px;object-fit:cover}
+.flag-head h2{font-size:32px;margin:0}
+.ver{color:#64748B;font-size:13px;font-weight:500}
+.feat{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;color:#CBD5E1;line-height:1.5;font-size:15px}
+.feat li:before{content:"✓ ";color:#14F1C5;font-weight:700}
+.limits{background:rgba(155,92,255,.07);border:1px solid rgba(155,92,255,.28);border-radius:14px;padding:14px 16px;color:#CBD5E1;font-size:14px;line-height:1.6;margin:16px 0}
+.flag-buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 10px}
+.flag-price{font-family:"Space Grotesk",sans-serif;font-size:27px}
+.flag-price small{color:#94A3B8;font-size:12px;font-family:Inter;display:block}
+.st-thumbsup{width:66px;--r:4deg;transform:rotate(4deg);margin-left:2px}
+.sha{display:flex;gap:8px;align-items:center;background:#070B14;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.sha code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;flex:1;color:#94A3B8}
+.view{background:rgba(20,241,197,.1);border:1px solid rgba(20,241,197,.4);color:#14F1C5;border-radius:10px;padding:8px 14px;font-weight:600;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:48px 0 20px}
+.ftab{background:rgba(15,22,35,.85);border:1px solid rgba(255,255,255,.12);color:#CBD5E1;border-radius:999px;padding:9px 18px;font-weight:600}
+.ftab.on{background:linear-gradient(90deg,#14F1C5,#9B5CFF);color:#070B14;border:0}
+.search{margin-left:auto;background:rgba(15,22,35,.85);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#F8FAFC;padding:11px 14px;min-width:220px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:20px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(20,241,197,.45);transform:translateY(-3px)}
+.card .cover{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.05em;padding:5px 10px;border-radius:999px;background:rgba(155,92,255,.16);color:#C4B5FD}
+.badge.win{background:rgba(20,241,197,.13);color:#14F1C5}.badge.and{background:rgba(155,92,255,.16);color:#C4B5FD}.badge.dual{background:rgba(56,189,248,.14);color:#7DD3FC}
+.verified{color:#94A3B8;font-size:11px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:p 2s infinite;flex:none}
+@keyframes p{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.appicon{width:58px;height:58px;border-radius:16px;background:rgba(7,11,20,.65);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;margin:16px 0 12px;overflow:hidden}
+.appicon img{width:58px;height:58px;object-fit:cover;display:block}
+.card h3{font-size:20px;margin:0}
+.desc{color:#CBD5E1;line-height:1.55;font-size:15px;margin:8px 0}
+.req{color:#64748B;font-size:13px;margin:0}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.price{font-family:"Space Grotesk",sans-serif;font-size:21px}
+.price small{color:#64748B;font-size:11px;font-family:Inter}
+.value-anchor{color:#14F1C5}
+/* ---------- custom / docs ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:30px}
+label{display:block;font-size:13px;font-weight:600;color:#CBD5E1;margin:14px 0 6px}
+input,select,textarea{width:100%;background:rgba(7,11,20,.7);border:1px solid rgba(255,255,255,.13);border-radius:12px;color:#F8FAFC;padding:12px 14px;font:inherit;font-size:16px}
+.err{color:#FCA5A5;font-size:13px;margin-top:5px;min-height:0}
+.doc-card{padding:26px;margin-bottom:16px}
+.doc-card h3{font-size:21px;margin:0 0 10px}
+.steps{color:#CBD5E1;line-height:1.7;padding-left:22px;margin:8px 0}
+/* ---------- footer / modal / drawer ---------- */
+footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0 40px;margin-top:40px;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;color:#94A3B8;font-size:14px}
+.foot-logo{display:flex;align-items:center;gap:10px;color:#F8FAFC;font-weight:600}
+.foot-logo svg{width:28px;height:28px}
+.overlay{position:fixed;inset:0;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);z-index:80;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 14px}
+.overlay.open{display:flex}
+.modal{background:#0F1623;border:1px solid rgba(255,255,255,.12);border-radius:24px;max-width:760px;width:100%;padding:28px;position:relative}
+.close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#F8FAFC;width:38px;height:38px;border-radius:12px;font-size:19px;z-index:2}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.shots img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+.shot{height:150px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:13px}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#0C1320;border-left:1px solid rgba(255,255,255,.12);z-index:90;padding:26px;transform:translateX(105%);transition:transform .28s;overflow-y:auto}
+.drawer.open{transform:none}
+.cartitem{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+.paymethods{display:grid;gap:8px;margin:12px 0}
+.payopt{display:flex;gap:10px;align-items:flex-start;background:rgba(15,22,35,.8);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:#F8FAFC;width:100%;font:inherit}
+.payopt.on{border-color:#14F1C5;box-shadow:0 0 0 1px #14F1C5 inset}
+.payopt small{display:block;color:#94A3B8;margin-top:2px}
+.paybox{background:rgba(20,241,197,.06);border:1px solid rgba(20,241,197,.25);border-radius:14px;padding:14px;margin-top:12px;color:#CBD5E1;font-size:14px;line-height:1.55}
+.paybox ol{margin:8px 0 0;padding-left:20px}
+.refcode{display:flex;gap:8px;align-items:center;margin:10px 0}
+.refcode code{flex:1;background:#070B14;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;font-size:16px;letter-spacing:1px;color:#14F1C5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- responsive ---------- */
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.flag-grid{grid-template-columns:1fr}.showcase{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .nav{flex-wrap:wrap;gap:6px 10px;padding:10px 0 4px}
+ .tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tablink{padding:9px 12px}
+}
+@media(max-width:639px){
+ .wrap{padding:0 16px}
+ .logo{font-size:19px}.logo svg{width:31px;height:31px}
+ .signin-full{display:none}.signin-short{display:inline}
+ .signin{padding:8px 11px}.cartbtn{padding:8px 10px}
+ .hero{padding:34px 0 26px}
+ .st-desktop,.decal{display:none!important}
+ .st-mobile{display:block;width:64px;flex:none}
+ .st-mobile.l{--r:-6deg;transform:rotate(-6deg)}
+ .st-mobile.r{--r:8deg;transform:rotate(8deg)}
+ .hero-emblem{width:96px;height:96px}
+ .emblem-row{gap:12px;padding:0 4px}
+ h1{font-size:42px}.sub{font-size:16px}
+ .highlights{grid-template-columns:1fr;padding-top:34px}
+ .hl-card{overflow:visible}
+ .st-wave-mobile{display:block;position:absolute;top:-30px;right:12px;width:56px;--r:-5deg;transform:rotate(-5deg);z-index:3}
+ .showcase{padding:20px}.showcase h2{font-size:27px}
+ section{padding:38px 0}h2{font-size:29px}
+ .pass-banner{padding:18px;margin-top:24px}
+ .flagship{margin-top:76px;padding:20px}
+ .st-peek{width:86px;top:-72px;right:14px}
+ .st-thumbsup{width:48px}
+ .flag-head h2{font-size:27px}
+ .grid{grid-template-columns:1fr}
+ .search{margin-left:0;width:100%;min-width:0}
+ .shots{grid-template-columns:1fr}.shots img,.shot{height:190px}
+ .modal{padding:22px 18px}
+ .split{padding:22px}
+}
+@media(max-width:389px){.st-thumbsup{display:none}.logo{font-size:17px}.tablink{padding:9px 9px;font-size:14px}}
+</style></head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hexcube" viewBox="0 0 100 100">
+<polygon points="50,6 88,28 50,50 12,28" fill="#14F1C5" opacity=".92"/>
+<polygon points="12,28 50,50 50,94 12,72" fill="#9B5CFF" opacity=".92"/>
+<polygon points="88,28 50,50 50,94 88,72" fill="#0E7C86" opacity=".95"/>
+<polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+<path d="M50 6v44M12 28l38 22 38-22M50 50v44" stroke="rgba(7,11,20,.45)" stroke-width="2" fill="none"/>
+</symbol></defs></svg>
+<nav><div class="wrap nav">
+<a class="logo" href="#" onclick="switchTab('home');return false"><svg aria-hidden="true"><use href="#hexcube"/></svg><span>Muse<span class="grad">ModHx</span></span></a>
+<div class="tabs" role="tablist">
+<button class="tablink on" data-tab="home" onclick="switchTab('home')">Home</button>
+<button class="tablink" data-tab="store" onclick="switchTab('store')">Store</button>
+<button class="tablink" data-tab="custom" onclick="switchTab('custom')">Custom Builds</button>
+<button class="tablink" data-tab="docs" onclick="switchTab('docs')">Docs</button>
+</div>
+<div class="actions">
+<button class="cartbtn" onclick="toggleCart(true)">Cart <b id="cartCount">0</b></button>
+<a class="signin" href="https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE" target="_blank" rel="noopener"><span class="signin-full">Member Login</span><span class="signin-short">Member</span></a>
+</div>
+</div></nav>
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<div class="tabpage on" id="page-home">
+<header class="hero">
+<img class="sticker st-desktop st-laptop" src="stickers/laptop.png" alt="" aria-hidden="true">
+<img class="sticker st-desktop st-kunai" src="stickers/kunai.png" alt="" aria-hidden="true">
+<img class="sticker st-desktop st-wave" src="stickers/wave.png" alt="" aria-hidden="true">
+<span class="decal decal-skills" aria-hidden="true">660+ SKILLS</span>
+<span class="decal decal-win" aria-hidden="true">WIN + APK</span>
+<span class="decal decal-verified" aria-hidden="true">VERIFIED</span>
+<div class="hero-inner">
+<div class="trust"><span class="pill">VERIFIED</span><span class="pill">660+ SKILLS</span><span class="pill">WIN + APK</span></div>
+<div class="emblem-row">
+<img class="sticker st-mobile l" src="stickers/laptop.png" alt="" aria-hidden="true">
+<svg class="hero-emblem" aria-hidden="true"><use href="#hexcube"/></svg>
+<img class="sticker st-mobile r" src="stickers/kunai.png" alt="" aria-hidden="true">
+</div>
+<h1>AI Apps. One Pass.<br><span class="grad">Built to Work.</span></h1>
+<p class="sub">TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge — all 7 AI apps in one MuseModHx Pass. Native performance, zero hassle.</p>
+<div class="cta">
+<button class="btn primary" onclick="switchTab('store')">Open Store -&gt;</button>
+<button class="btn" onclick="watchDemo()">Watch 60s Demo</button>
+</div>
+</div>
+</header>
+
+<div class="highlights">
+<article class="glass hl-card">
+<img class="sticker st-wave-mobile" src="stickers/wave.png" alt="" aria-hidden="true">
+<div class="hl-num">01 / INTEGRATIONS</div>
+<h3>660+ Skills Converted</h3>
+<p>A converted skill library your Muse and your apps can actually run — audited, packaged, ready to install.</p>
+</article>
+<article class="glass hl-card">
+<div class="hl-num">02 / CROSS-PLATFORM</div>
+<h3>Windows + Android Builds</h3>
+<p>Real native builds for PC and phone, SHA-256 verified — the binary you download is the one that was tested.</p>
+</article>
+<article class="glass hl-card">
+<div class="hl-num">03 / ACCESS MODEL</div>
+<h3>One Pass or Single Buy</h3>
+<p>Every app under one subscription, or buy a single app one-time. Flexible licensing with zero hidden fees.</p>
+</article>
+</div>
+
+<section style="padding-top:10px">
+<div class="glass showcase" id="showcase">
+<video id="trailer" controls preload="none" poster="assets/teammuse/poster.webp" playsinline><source src="assets/teammuse/trailer.mp4" type="video/mp4"></video>
+<div>
+<span class="pill">FEATURED BUILD</span>
+<h2 style="margin-top:14px">Two AIs. One Team.</h2>
+<p class="muted">Silent 45-second tour of TeamMuseGpt — fullscreen chat, Connect panel on the left, Features panel on the right. Click to play; nothing loads until you do.</p>
+<p class="muted">Ask once, get both answers labelled. Make them debate, relay the work, or force a consensus — then point your own tools at the team API it creates.</p>
+<button class="btn primary" onclick="switchTab('store')">See it in the Store</button>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ================= STORE ================= -->
+<div class="tabpage" id="page-store">
+<div class="glass pass-banner">
+<div class="pb-text">
+<h2>One Pass · All 7 AI Apps</h2>
+<p class="muted" style="margin:0">3-hour free trial · monthly Pass: 1 device · yearly Pass: 2 devices · 3-day offline grace. Expired = locked until you renew.</p>
+</div>
+<div class="toggle" role="group" aria-label="Pass billing period">
+<button id="togMonthly" class="on" onclick="setPassPlan('monthly')">Monthly</button>
+<button id="togYearly" onclick="setPassPlan('yearly')">Yearly</button>
+</div>
+<div class="pb-price" id="passPrice">$16.99<small> USD/mo</small></div>
+<a class="btn primary" href="https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE" target="_blank" rel="noopener">Get the Pass</a>
+</div>
+
+<section style="padding-top:6px"><div class="glass flagship">
+<img class="sticker st-peek" src="stickers/peek.png" alt="" aria-hidden="true">
+<div class="flag-grid">
+<div>
+<img class="gallery-main" id="tmMain" src="assets/teammuse/fullscreen.webp" alt="TeamMuseGpt fullscreen team chat">
+<div class="thumbs">
+<button class="thumb on" onclick="tmShot(this,'assets/teammuse/fullscreen.webp','TeamMuseGpt fullscreen team chat')"><img src="assets/teammuse/fullscreen.webp" alt=""><span>Team chat</span></button>
+<button class="thumb" onclick="tmShot(this,'assets/teammuse/connect.webp','TeamMuseGpt Connect panel')"><img src="assets/teammuse/connect.webp" alt=""><span>Connect panel</span></button>
+<button class="thumb" onclick="tmShot(this,'assets/teammuse/features.webp','TeamMuseGpt Features panel')"><img src="assets/teammuse/features.webp" alt=""><span>Features panel</span></button>
+</div>
+</div>
+<div>
+<span class="pill">FLAGSHIP · INCLUDED IN THE PASS</span>
+<div class="flag-head" style="margin-top:16px"><img src="assets/teammuse/icon.webp" alt="TeamMuseGpt icon"><div><h2>TeamMuseGpt <span class="ver">v1.0.0</span></h2><p class="muted" style="margin:4px 0 0">Your Muse + your ChatGPT, working as one team.</p></div></div>
+<ul class="feat">
+<li><b>TEAM CONNECT</b> — one universal command connects your personal Muse (via /bridge) and your personal ChatGPT (via MCP). Free plan OK. Or connect by API key.</li>
+<li><b>Role picker per AI</b> — Partner, Builder, Critic, Researcher, Planner, Teacher, Devil's advocate, Judge, Creative, or your own custom role.</li>
+<li><b>5 modes</b> — side-by-side, debate, relay, consensus, single.</li>
+<li><b>Your own team API</b> — creates an OpenAI-compatible API (<code>team-sk-</code> key, <code>team-*</code> models) from the pair.</li>
+<li><b>MCP addon</b> — team chat, status, modes and inbox tools for other clients.</li>
+</ul>
+<div class="limits"><b>Honest requirements:</b> bring your own Muse / ChatGPT accounts or API keys — no AI accounts are included. Universal-command replies arrive at inbox-check speed and need a reachable HTTPS/tunnel. Download is a 2.8 MB zip: Linux binary + full Rust source. <b>There is no Windows installer</b> — on Windows you build it yourself with <code>cargo build --release</code>. Access is gated by your MuseModHx account: register with email + password in the member Space, start the trial or buy, and your license lives in your account (monthly Pass: 1 device, yearly Pass: 2 devices).</div>
+<div class="flag-buy">
+<span class="flag-price">$16.99<small>USD/mo · Pass, all 7 AI apps</small></span>
+<img class="sticker st-thumbsup" src="stickers/thumbsup.png" alt="" aria-hidden="true">
+<a class="btn primary" href="https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE" target="_blank" rel="noopener">Get the Pass</a>
+<button class="btn" onclick="addCart('teammuse')">One-time $20 · TeamMuseGpt only</button>
+</div>
+<p class="note" style="margin:0 0 8px">3-hour free trial on the Pass. One-time license covers TeamMuseGpt only, no subscription. One-time cart checkout is still a preview flow, no charge today.</p>
+<div class="sha"><code>b1775ba908ad2b6edfe59cdb4883c7baf3f34513498d8e067022a1a435d60fcb</code><button class="view" onclick="copySha(this)">Copy</button></div>
+<p class="note" style="margin:8px 0 0">SHA-256 of TeamMuseGpt-v1.0.0.zip (2.8 MB) — verify after download.</p>
+</div>
+</div>
+</div></section>
+
+<div class="filters" id="catalog">
+<button class="ftab on" data-f="all">All</button><button class="ftab" data-f="windows">Windows</button><button class="ftab" data-f="android">Android APK</button><button class="ftab" data-f="cross">Cross-Platform</button>
+<input class="search" id="q" placeholder="Search apps…" aria-label="Search apps">
+</div>
+<div class="grid" id="grid"></div>
+<p class="muted" id="empty" hidden>No apps match that search.</p>
+
+<section>
+<h2>Verified, not promised.</h2>
+<p class="muted" style="max-width:720px">Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested. Member downloads come from your account after activation, never from public links.</p>
+<div class="glass" style="padding:26px;max-width:640px;margin-top:20px">
+<span class="pill">MUSEMODHX ACCOUNTS</span>
+<h3 style="font-size:26px;margin:14px 0 8px">One account for every AI app</h3>
+<p class="muted" style="margin:0 0 18px">Register or log in with email + password, start the free 3-hour trial, buy the Pass (monthly: 1 device · yearly: 2 devices), and manage your license, owned apps and devices — all in the MuseModHx Accounts Space.</p>
+<a class="btn primary" style="display:block" href="https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE" target="_blank" rel="noopener">Open my account</a>
+<p class="note" style="margin:14px 0 0">Opens in a new tab — this store page stays right here.</p>
+</div>
+</section>
+</div>
+
+<!-- ================= CUSTOM BUILDS ================= -->
+<div class="tabpage" id="page-custom">
+<section>
+<div class="glass split">
+<div>
+<h2>Request a custom AI app</h2>
+<p class="muted">Tell us the platform, the idea and the budget. You get a working AI app for Windows, Android, or both — compiled for you, not a template with your name pasted on.</p>
+<p class="muted">Typical delivery: prototype in days, full build with source handover and checksum.</p>
+<p class="muted">Prefer email? Write to <a href="mailto:unknownai@muse.ai" style="color:#14F1C5">unknownai@muse.ai</a>.</p>
+</div>
+<form id="buildForm" novalidate>
+<label for="platform">Platform</label><select id="platform"><option>Windows</option><option>Android</option><option>Both</option></select>
+<label for="idea">Your app idea</label><textarea id="idea" rows="4" placeholder="What should it do?"></textarea><div class="err" id="ideaErr"></div>
+<label for="budget">Budget range</label><select id="budget"><option value="">Select…</option><option>$100–$300</option><option>$300–$800</option><option>$800–$2,000</option><option>$2,000+</option></select><div class="err" id="budgetErr"></div>
+<label for="email">Contact email</label><input id="email" type="email" placeholder="you@example.com"><div class="err" id="emailErr"></div>
+<button class="btn primary" style="width:100%;margin-top:18px">Send Build Request</button>
+<p class="note" id="formOk" style="margin-top:10px"></p>
+</form>
+</div>
+</section>
+</div>
+
+<!-- ================= DOCS ================= -->
+<div class="tabpage" id="page-docs">
+<section>
+<h2>Docs</h2>
+<p class="muted" style="max-width:720px">Install, activation and account basics for every MuseModHx app.</p>
+<div class="glass doc-card" style="margin-top:24px">
+<h3>Install</h3>
+<ul class="steps">
+<li><b>Windows</b> — run the setup or unzip the portable build. TeamMuseGpt ships as a Linux binary + full Rust source; on Windows build it with <code>cargo build --release</code> (there is no Windows installer).</li>
+<li><b>Android</b> — enable install from your browser, open the APK, and verify the SHA-256 from the app modal in the Store.</li>
+<li><b>Muse Bridge / Muse Skill Forge</b> — local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183). Bring your own tokens/keys where the app asks; nothing routes through our servers.</li>
+</ul>
+</div>
+<div class="glass doc-card">
+<h3>Activation &amp; your account</h3>
+<ol class="steps">
+<li>Register or log in with email + password in the MuseModHx Accounts Space (Member Login, top of this page).</li>
+<li>Start the free 3-hour trial, or buy the Pass — $16.99 USD/month (1 device) or $129 USD/year (2 devices). TeamMuseGpt also has a $20 one-time license, TeamMuseGpt only.</li>
+<li>All 7 Pass apps work while your subscription is active, with a 3-day offline grace. Expired = locked until you renew.</li>
+<li>Member downloads come from your account after activation, never from public links. Verify each build against its SHA-256 in the Store modal.</li>
+</ol>
+</div>
+<div class="glass doc-card">
+<h3>Honest limits</h3>
+<p class="muted" style="margin:0">Bring your own Muse / ChatGPT accounts or API keys — no AI accounts are included. TeamMuseGpt universal-command replies arrive at inbox-check speed and need a reachable HTTPS/tunnel. Muse Bridge WhatsApp works through the official Cloud API only. One-time cart checkout is a preview flow — no charge today; Pass trial and purchase happen in your member account.</p>
+</div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap foot">
+<span class="foot-logo"><svg aria-hidden="true"><use href="#hexcube"/></svg>MuseModHx · Made in Canada By MuseModHx</span>
+<span><a href="https://coreclips.xyz" target="_blank" rel="noopener noreferrer">coreclips.xyz</a> · <a href="#" onclick="switchTab('docs');return false">Terms</a> · <a href="#" onclick="switchTab('custom');return false">Support</a></span>
+</div></footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart"><button class="close" onclick="toggleCart(false)" aria-label="Close cart">×</button><h2 style="font-size:26px">Your cart</h2><div id="cartItems"></div><p class="muted" id="cartEmpty">Cart is empty. Add an app from the catalog.</p><h3 id="total"></h3><input class="search" id="buyerEmail" type="email" placeholder="Email for license key" style="width:100%;margin:10px 0">
+<div class="paymethods" role="radiogroup" aria-label="Payment method">
+<button type="button" class="payopt on" id="payLemon" onclick="setPay('lemon')"><span style="color:#14F1C5;font-weight:700">LS</span><span><b>Lemon Squeezy</b><small>Card / Apple Pay / Google Pay · tax handled · key emailed instantly</small></span></button>
+<button type="button" class="payopt" id="payEtransfer" onclick="setPay('etransfer')"><span style="color:#9B5CFF;font-weight:700">CA</span><span><b>Interac e-Transfer</b><small>From your Canadian bank · reference code · key after we confirm</small></span></button>
+</div>
+<button class="btn primary" id="checkoutBtn" style="width:100%" onclick="checkout()">Checkout — license by email</button><p class="muted" id="checkoutMsg"></p><div id="payBox"></div></aside>
+<script>
+const PRICING={passMonthly:16.99,passYearly:129,trialHours:3};
+const MHX_ACCOUNT_URL='https://muse.ai/s/musemodhx-accounts-gn6xx6xmxwrxnbxa/UXaXeiUAjZShOIfC5vQ9aZCplRvXDschQTANobCFYQE';
+const ICONS={bot:'M12 3v3M5 10h14v9H5zM9 14h.01M15 14h.01M9 18h6',chat:'M4 5h16v11H9l-5 4z',cube:'M12 3l8 4v10l-8 4-8-4V7zM12 3v18M4 7l8 4 8-4',route:'M5 19a2 2 0 1 0 .01 0M19 5a2 2 0 1 0 .01 0M12 12a2 2 0 1 0 .01 0M6.5 17.5L10.5 13.5M13.5 10.5L17.5 6.5'};
+const APPS=[
+{id:'teammuse',name:'TeamMuseGpt',ver:'v1.0.0',plat:'cross',label:'Linux + Windows source',price:20,icon:'chat',img:'assets/teammuse/icon.webp',cover:'assets/teammuse/connect.webp',req:'Linux binary included · Windows: cargo build --release',desc:'Muse + ChatGPT side by side — debate, relay and consensus modes with role pickers. Flagship, included in the Pass.',sha:'b1775ba908ad2b6edfe59cdb4883c7baf3f34513498d8e067022a1a435d60fcb',change:'v1.0.0 — Universal TEAM CONNECT, role picker per AI, 5 interaction modes, OpenAI-compatible team API, MCP addon, signed auto-upgrade.'},
+{id:'muse-bridge',name:'Muse Bridge',ver:'v1.0.0',plat:'cross',label:'Cross-Platform (local web app)',price:null,passOnly:true,value:'$9.99/mo value — included in Pass',icon:'route',cover:'assets/bridge/main-desktop.webp',req:'Node 18+ · runs locally at localhost:4182 · zero dependencies · bring your own tokens',desc:'Connect Muse to Discord, Telegram, WhatsApp, VS Code and your home PC — one local bridge, your tokens, your machine.',zip:'Muse-Bridge-v1.0.0.zip',size:'~985 KB (1,008,573 bytes)',sha:'7a1133701206bf6241fbbd0f9fcb994c395867e7e65147f099ccba600374087c',change:'v1.0.0 — Discord, Telegram, WhatsApp Cloud API, VS Code and home-PC connectors, routing rules, Muse inbox/outbox queue. 45/45 tests passed.',features:['<b>Discord</b> — webhook and bot connectors.','<b>Telegram</b> — bot connector.','<b>WhatsApp</b> — official Cloud API connector.','<b>VS Code</b> — mcp.json generator.','<b>Home PC</b> — agent with allowlisted actions only.','<b>Generic webhook + MCP config</b> for anything else.','<b>Muse inbox/outbox queue</b> with a universal command, plus routing rules.','<b>Runs locally</b> — Node 18+, zero dependencies, localhost:4182. Bring your own tokens; nothing routes through our servers.'],limits:'<b>Honest limit:</b> WhatsApp works through the official Cloud API only — a personal WhatsApp account cannot be automated. You bring your own Discord/Telegram/WhatsApp tokens. <b>3-hour trial</b> with the Pass; after that it needs an active Pass.',shots:[['assets/bridge/main-desktop.webp','Muse Bridge main screen'],['assets/bridge/activation-desktop.webp','Muse Bridge activation screen'],['assets/bridge/main-mobile.webp','Muse Bridge on mobile']]},
+{id:'muse-skill-forge',name:'Muse Skill Forge',ver:'v1.0.0',plat:'cross',label:'Cross-Platform (local web app)',price:null,passOnly:true,value:'$9.99/mo value — included in Pass',icon:'cube',cover:'assets/skillforge/desktop-forge.webp',req:'Node 18+ · runs locally at localhost:4183 · works offline · optional BYOK AI',desc:'Create, test, package and sell Muse skills without coding — wizard, validator, test bench and an installable skill zip.',zip:'Muse-Skill-Forge-v1.0.0.zip',size:'~1.4 MB (1,402,664 bytes)',sha:'73ff3e2cd67db47b8977dbe86eebf0fce8ee3a4a12815b2a401e702e388c2206',change:'v1.0.0 — 4-step wizard, 8 templates, live SKILL.md preview, validator, test bench, library import/export, listing generator. 27/27 tests passed.',features:['<b>4-step wizard</b> — build a skill without coding, from 8 templates.','<b>Live SKILL.md preview</b> as you type.','<b>Validator</b> — scored /100 before you ship.','<b>Test bench</b> — 6 test prompts against your skill.','<b>Library</b> — import/export your skills.','<b>Installable skill zip</b> output, ready to share.','<b>MuseModHx listing generator</b> — drafts your store listing.','<b>Runs locally</b> — Node 18+, localhost:4183, works offline; optional bring-your-own-key AI.'],limits:'<b>Honest limit:</b> the listing generator drafts your MuseModHx listing — it does not auto-publish anything. <b>3-hour trial</b> with the Pass; after that it needs an active Pass.',shots:[['assets/skillforge/desktop-forge.webp','Muse Skill Forge wizard'],['assets/skillforge/desktop-library.webp','Muse Skill Forge library'],['assets/skillforge/desktop-validator.webp','Muse Skill Forge validator']]},
+{id:'bolt-android',name:'Bolt AI',ver:'v1.32.0',plat:'android',label:'Android APK',price:19,icon:'bot',req:'Android 9+ · arm64',desc:'Phone agent with multiple brains, on-device GGUF models and a living hacker companion.',sha:'3d267824afd2cfc3a98fce6940dc9cf68f4b1fdb1db35721c4c9c7eed29c6b16',change:'Cluster relay, terminal, voice, cluster RPC hardened to loopback/relay only.'},
+{id:'bolt-windows',name:'Bolt AI Windows',ver:'v1.9.0',plat:'windows',label:'Windows',price:24,icon:'bot',req:'Windows 10/11 · x64',desc:'Full PC agent with login, LiveChat, relay, models, auto-update and emergency STOP.',sha:'46eb331ad6161d536890f81d1ec046d2bd776b26ab6b93f17f9affffd1fbfe72',change:'Hey Bolt wake, hero voice, Gen1 model support, cluster pairing.'},
+{id:'boltlm',name:'BoltLM',ver:'v1.3.0',plat:'cross',label:'Windows + Android',price:17,icon:'cube',req:'Android 10+ / Windows 10+',desc:'Local LLM playground — run GGUF models on phone or PC, split inference over LAN.',sha:'23b0bb300edb85de98ff72334aad32f191e272fabc4d55f0b9dbe7debdfb7c89',change:'Galaxy pack, Split PC + Android LAN mode, BoltSpeed tuning.'},
+{id:'boltai-router',name:'BoltAi Router',ver:'v1.3.0',plat:'android',label:'Android APK',price:null,passOnly:true,icon:'route',req:'Android · your own API keys',desc:'Multi-provider AI router — your own keys stay on your phone, paid providers are never auto-used unless you enable them.',sha:'4a95503c79c7b9c12c6b5668af5d02462ce57637f3ceaa8248e2e8e465001c4d',change:'v1.3.0 — 24 providers, keys encrypted in Android Keystore, paid providers off unless enabled, hero voice.'}];
+const SUBS=[
+{id:'pass-monthly',name:'MuseModHx Pass — Monthly',ver:PRICING.trialHours+'-hour trial',label:'Subscription · all 7 AI apps',price:PRICING.passMonthly,sub:true},
+{id:'pass-yearly',name:'MuseModHx Pass — Yearly',ver:PRICING.trialHours+'-hour trial',label:'Subscription · all 7 AI apps · save 37%',price:PRICING.passYearly,sub:true}];
+function findItem(id){return APPS.find(a=>a.id===id)||SUBS.find(a=>a.id===id)}
+function fmt(n){return '$'+(Number.isInteger(n)?n:n.toFixed(2))}
+/* tabs */
+function switchTab(name){
+ document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));
+ document.querySelectorAll('.tablink').forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+ window.scrollTo({top:0,behavior:'instant'});
+ if(history.replaceState)history.replaceState(null,'','#'+name);
+}
+function watchDemo(){
+ const v=document.getElementById('trailer');
+ document.getElementById('showcase').scrollIntoView({behavior:'smooth',block:'center'});
+ v.play().catch(()=>{});
+}
+function setPassPlan(plan){
+ const m=plan==='monthly';
+ document.getElementById('togMonthly').classList.toggle('on',m);
+ document.getElementById('togYearly').classList.toggle('on',!m);
+ document.getElementById('passPrice').innerHTML=m?'$16.99<small> USD/mo</small>':'$129<small> USD/yr · ≈$10.75/mo</small>';
+}
+/* catalog */
+let filter='all',cart=[];
+const grid=document.getElementById('grid');
+function badgeClass(p){return p==='windows'?'win':p==='android'?'and':'dual'}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=APPS.filter(a=>(filter==='all'||a.plat===filter)&&(a.name+' '+a.desc+' '+(window.mhxExtra?mhxExtra(a):'')).toLowerCase().includes(q));
+ grid.innerHTML=list.map(a=>`<article class="glass card">${a.cover?`<img class="cover" src="${a.cover}" alt="${a.name} screenshot" loading="lazy">`:''}<div class="top"><span class="badge ${badgeClass(a.plat)}">${a.label}</span><span class="verified"><span class="dot"></span>Tested &amp; Verified</span></div>
+ <div class="appicon">${a.img?`<img src="${a.img}" alt="${a.name} icon">`:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${a.plat==='android'?'#9B5CFF':'#14F1C5'}" stroke-width="1.7" stroke-linecap="round"><path d="${ICONS[a.icon]}"/></svg>`}</div>
+ <h3>${a.name}<span class="ver"> ${a.ver}</span></h3><p class="desc">${a.desc}</p><p class="req">${a.req}</p>
+ <div class="bottom">${a.passOnly?`<span class="price value-anchor" style="font-size:15px">${a.value||('Included in Pass <small>$'+PRICING.passMonthly+'/mo</small>')}</span>`:`<span class="price">$${a.price} <small>USD one-time</small></span>`}<button class="view" onclick="openApp('${a.id}')">View App</button></div></article>`).join('');
+ document.getElementById('empty').hidden=list.length>0;
+}
+document.querySelectorAll('.ftab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render()});
+document.getElementById('q').addEventListener('input',render);render();
+function openApp(id){const a=APPS.find(x=>x.id===id);
+ const shots=a.shots
+  ?`<div class="shots">${a.shots.map(x=>`<img src="${x[0]}" alt="${x[1]}">`).join('')}</div>`
+  :a.id==='teammuse'
+  ?`<div class="shots"><img src="assets/teammuse/fullscreen.webp" alt="TeamMuseGpt fullscreen team chat"><img src="assets/teammuse/connect.webp" alt="TeamMuseGpt Connect panel"><img src="assets/teammuse/features.webp" alt="TeamMuseGpt Features panel"></div>`
+  :`<div class="shots"><div class="shot">Screenshot 1</div><div class="shot">Screenshot 2</div><div class="shot">Screenshot 3</div></div>`;
+ const detail=(a.features?`<h3 style="margin:20px 0 8px">What it does</h3><ul class="feat">${a.features.map(f=>`<li>${f}</li>`).join('')}</ul>`:'')
+  +(a.limits?`<div class="limits">${a.limits}</div>`:'')
+  +(a.zip?`<p class="note" style="margin:12px 0 0">Download: ${a.zip} · ${a.size} · member download from your account after activation — no public link.</p>`:'');
+ const extra=a.id==='teammuse'?`
+ <h3 style="margin:20px 0 8px">Activation</h3><ol class="steps">
+ <li>Buy the Pass ($${PRICING.passMonthly} USD/mo, ${PRICING.trialHours}-hour trial) or the $20 one-time TeamMuseGpt license.</li>
+ <li>Register or log in in the MuseModHx Accounts Space — your license is issued to your account.</li>
+ <li>Activate in the app with your account license. Monthly Pass: 1 device. Yearly Pass: 2 devices.</li></ol>
+ <h3 style="margin:16px 0 8px">Honest platform note</h3>
+ <p class="muted">The download (2.8 MB zip) is a Linux binary + full Rust source. There is no Windows installer — on Windows, build from source with <code>cargo build --release</code>. Bring your own Muse / ChatGPT accounts or API keys; universal-command replies arrive at inbox-check speed over a reachable HTTPS/tunnel.</p>`
+ :a.passOnly?`<h3 style="margin:20px 0 8px">Included in the Pass</h3><p class="muted">${a.name} has no standalone or one-time price — it is included in the MuseModHx Pass ($${PRICING.passMonthly} USD/mo, ${PRICING.trialHours}-hour trial) with the other 6 AI apps.${a.id==='boltai-router'?' Your own provider keys stay on your phone; paid providers are never auto-used unless you enable them.':''}</p>`:'';
+ const buy=a.passOnly
+  ?`<span class="price value-anchor" style="font-size:16px">${a.value||'Included in Pass'}</span><a class="btn primary" href="${MHX_ACCOUNT_URL}" target="_blank" rel="noopener">Get the Pass $${PRICING.passMonthly}/mo</a>`
+  :a.id==='teammuse'
+  ?`<span class="price">$20 <small>USD one-time · TeamMuseGpt only</small></span><a class="btn primary" href="${MHX_ACCOUNT_URL}" target="_blank" rel="noopener">Get the Pass $${PRICING.passMonthly}/mo</a><button class="btn" onclick="addCart('teammuse')">Add one-time</button>`
+  :`<span class="price">$${a.price} <small>USD one-time</small></span><a class="btn" href="${MHX_ACCOUNT_URL}" target="_blank" rel="noopener">Pass $${PRICING.passMonthly}/mo</a><button class="btn primary" onclick="addCart('${a.id}')">Add to Cart</button>`;
+ document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()" aria-label="Close">×</button><span class="badge ${badgeClass(a.plat)}">${a.label}</span>
+ <h2 style="margin-top:14px">${a.name} <span class="ver">${a.ver}</span></h2><p class="muted">${a.desc}</p>
+ ${shots}${detail}
+ <h3 style="margin:20px 0 8px">Changelog</h3><p class="muted">${a.change}</p>${extra}
+ <h3 style="margin:16px 0 8px">System requirements</h3><p class="muted">${a.req}</p>
+ <h3 style="margin:16px 0 8px">SHA-256</h3><div class="sha"><code>${a.sha}</code><button class="view" onclick="copySha(this)">Copy</button></div>
+ <div class="bottom">${buy}</div>`;
+ document.getElementById('overlay').classList.add('open');}
+function tmShot(btn,src,alt){const m=document.getElementById('tmMain');m.src=src;m.alt=alt;document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('on'));btn.classList.add('on')}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+async function copySha(btn){const code=btn.closest('.sha').querySelector('code');try{await navigator.clipboard.writeText(code.textContent.trim());btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}}
+/* cart */
+function addCart(id){if(id==='pass-monthly')cart=cart.filter(x=>x!=='pass-yearly');if(id==='pass-yearly')cart=cart.filter(x=>x!=='pass-monthly');if(!cart.includes(id))cart.push(id);updateCart();closeModal();toggleCart(true)}
+function removeCart(id){cart=cart.filter(x=>x!==id);updateCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.length;
+ const items=cart.map(id=>findItem(id));
+ document.getElementById('cartItems').innerHTML=items.map(a=>`<div class="cartitem"><span>${a.name}<br><small class="muted">${a.label} · ${a.ver}</small></span><span>${fmt(a.price)}${a.sub?(a.id==='pass-yearly'?'/yr':'/mo'):''} <button class="view" onclick="removeCart('${a.id}')">Remove</button></span></div>`).join('');
+ document.getElementById('cartEmpty').style.display=cart.length?'none':'block';
+ document.getElementById('total').textContent=cart.length?('Total: '+fmt(items.reduce((s,a)=>s+a.price,0))+' USD'+(items.some(a=>a.sub)?' · '+PRICING.trialHours+'-hour trial first':'')):'';}
+function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open)}
+/* Member accounts live in the MuseModHx Accounts Space, linked directly.
+   No account API, key or session code runs on this page. */
+const LICENSE_API=''; // legacy checkout/downloads Worker: not wired; one-time cart checkout stays gated preview.
+let payMethod='lemon';
+function setPay(m){payMethod=m;document.getElementById('payLemon').classList.toggle('on',m==='lemon');document.getElementById('payEtransfer').classList.toggle('on',m==='etransfer');document.getElementById('payBox').innerHTML='';document.getElementById('checkoutMsg').textContent='';}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function copyRef(btn){try{await navigator.clipboard.writeText(document.getElementById('refCode').textContent);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select & copy'}}
+function showEtransfer(j,email){document.getElementById('payBox').innerHTML=`<div class="paybox"><b>Interac e-Transfer — $${j.total_usd} USD</b>
+<div class="refcode"><code id="refCode">${esc(j.reference)}</code><button class="view" onclick="copyRef(this)">Copy</button></div>
+<ol>${j.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;}
+function showLemon(j){const links=(j.checkout_links||[]).filter(l=>l.url);
+document.getElementById('payBox').innerHTML=`<div class="paybox"><b>Lemon Squeezy checkout</b><br>${esc(j.message||'')}
+${links.map(l=>`<a class="btn primary" style="display:block;margin-top:10px" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">Pay for ${esc((findItem(l.app_id)||{}).name||l.app_id)} →</a>`).join('')}
+${links.length?'':'<br><span class="muted">Checkout links activate once the Lemon Squeezy store is configured.</span>'}</div>`;}
+const backoff={checkoutClicks:[],checkoutUntil:0};
+function cooldown(btn,until,label){const tick=()=>{const left=Math.ceil((until-Date.now())/1000);
+ if(left<=0){btn.disabled=false;btn.textContent=label;return}
+ btn.disabled=true;btn.textContent='Wait '+left+'s…';setTimeout(tick,250)};tick()}
+async function checkout(){const cbtn=document.getElementById('checkoutBtn');
+ const now=Date.now();backoff.checkoutClicks=backoff.checkoutClicks.filter(t=>now-t<60000);backoff.checkoutClicks.push(now);
+ if(now<backoff.checkoutUntil)return;
+ if(backoff.checkoutClicks.length>4){backoff.checkoutUntil=now+Math.min(60000,5000*2**(backoff.checkoutClicks.length-5));cooldown(cbtn,backoff.checkoutUntil,'Checkout — license by email');document.getElementById('checkoutMsg').textContent='Too many checkout attempts — wait a moment and try again.';return}
+ const m=document.getElementById('checkoutMsg'),email=document.getElementById('buyerEmail').value.trim();
+ if(!cart.length){m.textContent='Add an app first.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Enter a valid email — your license key is sent there.';return}
+ const total=cart.reduce((sum,id)=>sum+findItem(id).price,0);const hasPass=cart.some(id=>id.startsWith('pass-'));
+ const passNote=hasPass?(' Pass: '+PRICING.trialHours+'-hour free trial, key by email, apps work while the paid period is active (3-day offline grace), expired = locked until renew.'):'';
+ if(!LICENSE_API){ // honest launch preview, no fake order
+  if(payMethod==='etransfer'){m.textContent='Preview — payment opens at launch:';showEtransfer({total_usd:total,reference:'MHX-PREVIEW',steps:['In your bank app, send an Interac e-Transfer for the CAD equivalent of '+fmt(total)+' USD (verified on confirm, recipient email is set at launch)','Put your reference code in the transfer message — this matches your payment to your order','No security question needed if autodeposit is on; otherwise we email you','Your license key is emailed to '+email+' once we confirm receipt (usually same day)'+passNote]},email);}
+  else{m.textContent='Preview — payment opens at launch:';showLemon({message:'You will pay securely on Lemon Squeezy (card / Apple Pay / Google Pay, tax handled, automated monthly billing for the Pass) and your license key is emailed to '+email+' automatically.'+passNote,checkout_links:[]});}
+  return}
+ m.textContent='Creating order…';
+ try{const r=await fetch(LICENSE_API+'/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,items:cart,method:payMethod})});
+ const j=await r.json();
+ if(!j.order_id){m.textContent='Error: '+(j.error||'try again');return}
+ m.textContent='Order '+j.order_id+' — $'+j.total_usd+' USD.';
+ if(payMethod==='etransfer')showEtransfer(j,email);else showLemon(j);}
+ catch(e){m.textContent='Network error — try again.'}}
+/* custom build form: composes a real email, no fake submit */
+document.getElementById('buildForm').addEventListener('submit',e=>{e.preventDefault();
+ const idea=document.getElementById('idea').value.trim(),budget=document.getElementById('budget').value,email=document.getElementById('email').value.trim(),platform=document.getElementById('platform').value;
+ document.getElementById('ideaErr').textContent=idea.length<10?'Tell us a bit more (10+ characters).':'';
+ document.getElementById('budgetErr').textContent=budget?'':'Pick a budget range.';
+ document.getElementById('emailErr').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'':'Enter a valid email.';
+ if(idea.length>=10&&budget&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+  const body='Platform: '+platform+'\nBudget: '+budget+'\nContact: '+email+'\n\nIdea:\n'+idea;
+  document.getElementById('formOk').textContent='Opening your email app — hit send and we reply with scope + timeline.';
+  location.href='mailto:unknownai@muse.ai?subject='+encodeURIComponent('Custom AI build request — '+platform)+'&body='+encodeURIComponent(body);
+ }});
+updateCart();
+/* deep links: #store/#custom/#docs, ?app=<id> opens that app's modal */
+(function(){const h=(location.hash||'').replace('#','');
+ if(['store','custom','docs'].includes(h))switchTab(h);
+ const q=new URLSearchParams(location.search);
+ if(q.get('app')&&APPS.some(a=>a.id===q.get('app'))){switchTab('store');openApp(q.get('app'));}})();
+</script><!-- mhx-i18n FR/EN switch -->
+<script>
+/* MuseModHx FR/EN switch — dictionary over original EN strings, instant, persisted. */
+(function(){
+"use strict";
+var FR={"Home": "Accueil", "Store": "Boutique", "Custom Builds": "Apps sur mesure", "Custom AI Builds": "Apps IA sur mesure", "Docs": "Documentation", "Cart": "Panier", "Member Login": "Connexion membre", "Member": "Membre", "Flagship": "Vedette", "AI Apps": "Apps IA", "Pass $16.99/mo": "Pass 16,99 $/mois", "Search": "Rechercher", "Close cart": "Fermer le panier", "Shopping cart": "Panier d’achat", "Pass billing period": "Période de facturation du Pass", "Payment method": "Mode de paiement", "Your cart": "Votre panier", "Cart is empty. Add an app from the catalog.": "Votre panier est vide. Ajoutez une app du catalogue.", "Email for license key": "Courriel pour la clé de licence", "Checkout — license by email": "Passer la commande — licence par courriel", "Card / Apple Pay / Google Pay · tax handled · key emailed instantly": "Carte / Apple Pay / Google Pay · taxes incluses · clé envoyée par courriel sur-le-champ", "From your Canadian bank · reference code · key after we confirm": "Depuis votre banque canadienne · code de référence · clé après confirmation", "Terms": "Conditions", "Support": "Soutien", "Copy": "Copier", "Copied ✓": "Copié ✓", "Select & copy": "Sélectionner et copier", "Remove": "Retirer", "View App": "Voir l’app", "Add to Cart": "Ajouter au panier", "Add one-time": "Ajouter l’achat unique", "Get the Pass": "Obtenir le Pass", "Open my account": "Ouvrir mon compte", "Included in Pass": "Inclus dans le Pass", "Tested & Verified": "Testé et vérifié", "USD one-time": "US, achat unique", "USD one-time · TeamMuseGpt only": "US, achat unique · TeamMuseGpt seulement", "USD/mo": "US/mois", "USD/mo · Pass, all 7 AI apps": "US/mois · Pass, les 7 apps IA", "USD/mo · Pass, all AI apps": "US/mois · Pass, toutes les apps IA", "USD / month": " US / mois", "USD / year": " US / an", "USD/month": "$ US/mois", "$": "", "/mo": " $/mois", "/yr": " $/an", "USD/yr · ≈$10.75/mo": "$ US/an · ≈10,75 $/mois", "Monthly": "Mensuel", "Yearly": "Annuel", "All": "Toutes", "Windows": "Windows", "Android": "Android", "Android APK": "APK Android", "Cross-Platform": "Multiplateforme", "Both": "Les deux", "Search apps…": "Rechercher une app…", "Search apps": "Rechercher une app", "No apps match that search.": "Aucune app ne correspond à cette recherche.", "Team chat": "Chat d’équipe", "Connect panel": "Panneau Connect", "Features panel": "Panneau Fonctions", "TeamMuseGpt fullscreen team chat": "Chat d’équipe plein écran de TeamMuseGpt", "TeamMuseGpt Connect panel": "Panneau Connect de TeamMuseGpt", "TeamMuseGpt Features panel": "Panneau Fonctions de TeamMuseGpt", "TeamMuseGpt icon": "Icône de TeamMuseGpt", "MuseModHx logo": "Logo MuseModHx", "MuseModHx icon": "Icône MuseModHx", "Close": "Fermer", "AI APPS STORE · VERIFIED BUILDS": "BOUTIQUE D’APPS IA · VERSIONS VÉRIFIÉES", "VERIFIED": "VÉRIFIÉ", "660+ SKILLS": "660+ COMPÉTENCES", "WIN + APK": "WIN + APK", "AI Apps. One Pass.": "Des apps IA. Un seul Pass.", "Built to Work.": "Conçues pour marcher.", "TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge — all 7 AI apps in one MuseModHx Pass. Native performance, zero hassle.": "TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge et Muse Skill Forge — les 7 apps IA dans un seul Pass MuseModHx. Performance native, zéro tracas.", "Every AI app made by Yan — TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge and Muse Skill Forge, all 7 AI apps — in one MuseModHx Pass:": "Toutes les apps IA créées par Yan — TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge et Muse Skill Forge, 7 apps IA en tout — dans un seul Pass MuseModHx :", "for all of them, with a": "pour toutes, avec un essai gratuit de", "-hour free trial.": " heures.", "-hour free trial": " heures d’essai gratuit", "Browse AI Apps": "Voir les apps IA", "Open Store ->": "Ouvrir la boutique →", "Watch 60s Demo": "Voir la démo de 60 s", "SHA-256 verified builds": "Versions vérifiées par SHA-256", "Account, trial & license in your member Space": "Compte, essai et licence dans votre espace membre", "01 / INTEGRATIONS": "01 / INTÉGRATIONS", "02 / CROSS-PLATFORM": "02 / MULTIPLATEFORME", "03 / ACCESS MODEL": "03 / MODÈLE D’ACCÈS", "660+ Skills Converted": "Plus de 660 compétences converties", "A converted skill library your Muse and your apps can actually run — audited, packaged, ready to install.": "Une bibliothèque de compétences converties que votre Muse et vos apps peuvent vraiment exécuter — vérifiées, emballées, prêtes à installer.", "Windows + Android Builds": "Versions Windows + Android", "Real native builds for PC and phone, SHA-256 verified — the binary you download is the one that was tested.": "De vraies versions natives pour PC et téléphone, vérifiées par SHA-256 — le fichier que vous téléchargez est exactement celui qui a été testé.", "One Pass or Single Buy": "Un Pass ou un achat unique", "Every app under one subscription, or buy a single app one-time. Flexible licensing with zero hidden fees.": "Toutes les apps sous un seul abonnement, ou achetez une seule app en achat unique. Licence flexible, sans frais cachés.", "FEATURED BUILD": "VERSION VEDETTE", "Two AIs. One Team.": "Deux IA. Une seule équipe.", "Two AIs. One team.": "Deux IA. Une seule équipe.", "Silent 45-second tour of TeamMuseGpt — fullscreen chat, Connect panel on the left, Features panel on the right. Click to play; nothing loads until you do.": "Visite silencieuse de 45 secondes de TeamMuseGpt — chat plein écran, panneau Connect à gauche, panneau Fonctions à droite. Cliquez pour lancer; rien ne charge avant.", "Ask once, get both answers labelled. Make them debate, relay the work, or force a consensus — then point your own tools at the team API it creates.": "Posez la question une fois, recevez les deux réponses étiquetées. Faites-les débattre, se relayer le travail ou arriver à un consensus — puis branchez vos propres outils sur l’API d’équipe créée.", "See it in the Store": "Le voir dans la boutique", "FLAGSHIP · INCLUDED IN THE PASS": "VEDETTE · INCLUS DANS LE PASS", "Your Muse + your ChatGPT, working as one team.": "Votre Muse + votre ChatGPT, qui travaillent en équipe.", "Role picker per AI": "Choix de rôle par IA", "— Partner, Builder, Critic, Researcher, Planner, Teacher, Devil's advocate, Judge, Creative, or your own custom role.": "— Partenaire, Bâtisseur, Critique, Chercheur, Planificateur, Enseignant, Avocat du diable, Juge, Créatif, ou votre propre rôle personnalisé.", "5 modes": "5 modes", "— side-by-side, debate, relay, consensus, single.": "— côte à côte, débat, relais, consensus, solo.", "Your own team API": "Votre propre API d’équipe", "— creates an OpenAI-compatible API (": "— crée une API compatible OpenAI (", "key,": "clé,", "models) from the pair.": "modèles) à partir du duo.", "MCP addon": "Module MCP", "— team chat, status, modes and inbox tools for other clients.": "— chat d’équipe, statut, modes et outils de boîte de réception pour d’autres clients.", "— one universal command connects your personal Muse (via /bridge) and your personal ChatGPT (via MCP). Free plan OK. Or connect by API key.": "— une seule commande universelle connecte votre Muse personnel (via /bridge) et votre ChatGPT personnel (via MCP). Le forfait gratuit fonctionne. Ou connectez-vous par clé API.", "Honest requirements:": "Exigences, en toute honnêteté :", "bring your own Muse / ChatGPT accounts or API keys — no AI accounts are included. Universal-command replies arrive at inbox-check speed and need a reachable HTTPS/tunnel. Download is a 2.8 MB zip: Linux binary + full Rust source.": "apportez vos propres comptes Muse / ChatGPT ou vos clés API — aucun compte IA n’est inclus. Les réponses par commande universelle arrivent au rythme de vérification de la boîte de réception et demandent un HTTPS/tunnel joignable. Le téléchargement est un zip de 2,8 Mo : binaire Linux + code source Rust complet.", "There is no Windows installer": "Il n’y a pas d’installateur Windows", "— on Windows you build it yourself with": "— sous Windows, vous le compilez vous-même avec", "(there is no Windows installer).": "(il n’y a pas d’installateur Windows).", ". Access is gated by your MuseModHx account: register with email + password in the member Space, start the trial or buy, and your license lives in your account (monthly Pass: 1 device, yearly Pass: 2 devices).": ". L’accès passe par votre compte MuseModHx : inscrivez-vous avec courriel + mot de passe dans l’espace membre, démarrez l’essai ou achetez, et votre licence vit dans votre compte (Pass mensuel : 1 appareil, Pass annuel : 2 appareils).", "One-time $20 · TeamMuseGpt only": "Achat unique 20 $ · TeamMuseGpt seulement", "One-time $29 · TeamMuseGpt only": "Achat unique 29 $ · TeamMuseGpt seulement", "3-hour free trial on the Pass. One-time license covers TeamMuseGpt only, no subscription. One-time cart checkout is still a preview flow, no charge today.": "Essai gratuit de 3 heures sur le Pass. La licence en achat unique couvre TeamMuseGpt seulement, sans abonnement. Le paiement des achats uniques au panier est encore en aperçu, aucun frais aujourd’hui.", "-hour free trial on the Pass. One-time license covers TeamMuseGpt only, no subscription.": " heures d’essai gratuit sur le Pass. La licence en achat unique couvre TeamMuseGpt seulement, sans abonnement.", "SHA-256 of TeamMuseGpt-v1.0.0.zip (2.8 MB) — verify after download.": "SHA-256 de TeamMuseGpt-v1.0.0.zip (2,8 Mo) — vérifiez-le après le téléchargement.", "One Pass · All 7 AI Apps": "Un seul Pass · Les 7 apps IA", "One Pass. Every AI app.": "Un seul Pass. Toutes les apps IA.", "3-hour free trial · monthly Pass: 1 device · yearly Pass: 2 devices · 3-day offline grace. Expired = locked until you renew.": "Essai gratuit de 3 heures · Pass mensuel : 1 appareil · Pass annuel : 2 appareils · 3 jours de grâce hors ligne. Expiré = verrouillé jusqu’au renouvellement.", "The MuseModHx Pass covers all 7 AI apps in this store while your subscription is active. Start with a": "Le Pass MuseModHx couvre les 7 apps IA de cette boutique tant que votre abonnement est actif. Commencez par un essai gratuit de", "-hour free trial in your member account.": " heures dans votre compte membre.", "PASS · MONTHLY": "PASS · MENSUEL", "PASS · YEARLY · SAVE 37%": "PASS · ANNUEL · ÉCONOMISEZ 37 %", "All 7 AI apps. The headline plan — cancel anytime, access runs to the end of the paid month.": "Les 7 apps IA. Le forfait principal — annulez en tout temps, l’accès reste actif jusqu’à la fin du mois payé.", "-hour free trial in your member account": " heures d’essai gratuit dans votre compte membre", "Active month = every app works; expired = locked until you renew": "Mois actif = toutes les apps fonctionnent; expiré = verrouillé jusqu’au renouvellement", "Active year = every app works; expired = locked until you renew": "Année active = toutes les apps fonctionnent; expiré = verrouillé jusqu’au renouvellement", "3-day offline grace": "3 jours de grâce hors ligne", "1 device included": "1 appareil inclus", "2 devices included": "2 appareils inclus", "Get Pass Monthly — $": "Obtenir le Pass mensuel — ", "Get Pass Yearly — $": "Obtenir le Pass annuel — ", "Get the Pass — $": "Obtenir le Pass — ", "≈$10.75/mo billed yearly, vs $203.88 paying monthly. Same 7 apps, same trial.": "≈10,75 $/mois facturé à l’année, contre 203,88 $ en payant au mois. Mêmes 7 apps, même essai.", "Trial and Pass purchase happen in your MuseModHx account — open it with the buttons above. Prefer no subscription? TeamMuseGpt also has a $29 one-time license, TeamMuseGpt only; one-time cart checkout is still a preview flow, no charge today.": "L’essai et l’achat du Pass se font dans votre compte MuseModHx — ouvrez-le avec les boutons ci-dessus. Vous préférez sans abonnement? TeamMuseGpt offre aussi une licence en achat unique de 29 $, TeamMuseGpt seulement; le paiement des achats uniques au panier est encore en aperçu, aucun frais aujourd’hui.", "Verified, not promised.": "Vérifié, pas juste promis.", "Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested. Member downloads come from your account after activation, never from public links.": "Chaque version est livrée avec sa somme de contrôle SHA-256 dans la fiche de l’app. Comparez-la après le téléchargement — si l’empreinte correspond, le fichier est exactement celui qui a été testé. Les téléchargements des membres viennent de votre compte après activation, jamais de liens publics.", "Every build ships with its SHA-256 checksum in the app modal. Compare it after download — if the hash matches, the binary is exactly the one that was tested.": "Chaque version est livrée avec sa somme de contrôle SHA-256 dans la fiche de l’app. Comparez-la après le téléchargement — si l’empreinte correspond, le fichier est exactement celui qui a été testé.", "MUSEMODHX ACCOUNTS": "COMPTES MUSEMODHX", "One account for every AI app": "Un seul compte pour toutes les apps IA", "Member account": "Compte membre", "Your MuseModHx account lives in its own Space — register, log in, trial, purchase, license and devices all happen there.": "Votre compte MuseModHx vit dans son propre espace — inscription, connexion, essai, achat, licence et appareils, tout se passe là.", "Register or log in with email + password, start the free 3-hour trial, buy the Pass (monthly: 1 device · yearly: 2 devices), and manage your license, owned apps and devices — all in the MuseModHx Accounts Space.": "Inscrivez-vous ou connectez-vous avec courriel + mot de passe, démarrez l’essai gratuit de 3 heures, achetez le Pass (mensuel : 1 appareil · annuel : 2 appareils), et gérez votre licence, vos apps et vos appareils — tout dans l’espace Comptes MuseModHx.", "Register or log in with email + password, start the free": "Inscrivez-vous ou connectez-vous avec courriel + mot de passe, démarrez l’essai gratuit de", "-hour trial, buy the Pass (monthly: 1 device · yearly: 2 devices), and manage your license, owned apps and devices — all in the MuseModHx Accounts Space.": " heures, achetez le Pass (mensuel : 1 appareil · annuel : 2 appareils), et gérez votre licence, vos apps et vos appareils — tout dans l’espace Comptes MuseModHx.", "Opens in a new tab — this store page stays right here.": "S’ouvre dans un nouvel onglet — cette page de boutique reste ici.", "New here? Register with email + password, start the free 3-hour trial. Opens in a new tab — this store page stays right here.": "Nouveau ici? Inscrivez-vous avec courriel + mot de passe et démarrez l’essai gratuit de 3 heures. S’ouvre dans un nouvel onglet — cette page de boutique reste ici.", "Request a custom AI app": "Demander une app IA sur mesure", "Tell us the platform, the idea and the budget. You get a working AI app for Windows, Android, or both — compiled for you, not a template with your name pasted on.": "Dites-nous la plateforme, l’idée et le budget. Vous recevez une app IA fonctionnelle pour Windows, Android ou les deux — compilée pour vous, pas un modèle avec votre nom collé dessus.", "Typical delivery: prototype in days, full build with source handover and checksum.": "Livraison typique : prototype en quelques jours, version complète avec remise du code source et somme de contrôle.", "Prefer email? Write to": "Vous préférez le courriel? Écrivez à", "Platform": "Plateforme", "Your app idea": "Votre idée d’app", "What should it do?": "Qu’est-ce qu’elle devrait faire?", "Budget range": "Fourchette de budget", "Select…": "Choisir…", "Contact email": "Courriel de contact", "you@example.com": "vous@exemple.com", "Send Build Request": "Envoyer la demande", "Tell us a bit more (10+ characters).": "Dites-nous-en un peu plus (10 caractères et +).", "Pick a budget range.": "Choisissez une fourchette de budget.", "Enter a valid email.": "Entrez un courriel valide.", "Opening your email app — hit send and we reply with scope + timeline.": "Ouverture de votre app courriel — appuyez sur Envoyer et nous répondrons avec la portée + l’échéancier.", "Something went wrong — please try again.": "Quelque chose a mal tourné — réessayez s’il vous plaît.", "Install, activation and account basics for every MuseModHx app.": "Installation, activation et bases du compte pour chaque app MuseModHx.", "Install": "Installation", "Activation & your account": "Activation et votre compte", "Honest limits": "Limites, en toute honnêteté", "— run the setup or unzip the portable build. TeamMuseGpt ships as a Linux binary + full Rust source; on Windows build it with": "— lancez l’installateur ou décompressez la version portable. TeamMuseGpt est livré en binaire Linux + code source Rust complet; sous Windows, compilez-le avec", "— enable install from your browser, open the APK, and verify the SHA-256 from the app modal in the Store.": "— autorisez l’installation depuis votre navigateur, ouvrez l’APK et vérifiez le SHA-256 dans la fiche de l’app, dans la boutique.", "Muse Bridge / Muse Skill Forge": "Muse Bridge / Muse Skill Forge", "— local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183). Bring your own tokens/keys where the app asks; nothing routes through our servers.": "— apps web locales : décompressez, lancez avec Node 18+, ouvrez localhost (Bridge :4182, Skill Forge :4183). Apportez vos propres jetons/clés là où l’app les demande; rien ne passe par nos serveurs.", "Register or log in with email + password in the MuseModHx Accounts Space (Member Login, top of this page).": "Inscrivez-vous ou connectez-vous avec courriel + mot de passe dans l’espace Comptes MuseModHx (Connexion membre, en haut de cette page).", "Start the free 3-hour trial, or buy the Pass — $16.99 USD/month (1 device) or $129 USD/year (2 devices). TeamMuseGpt also has a $20 one-time license, TeamMuseGpt only.": "Démarrez l’essai gratuit de 3 heures, ou achetez le Pass — 16,99 $ US/mois (1 appareil) ou 129 $ US/an (2 appareils). TeamMuseGpt offre aussi une licence en achat unique de 20 $, TeamMuseGpt seulement.", "All 7 Pass apps work while your subscription is active, with a 3-day offline grace. Expired = locked until you renew.": "Les 7 apps du Pass fonctionnent tant que votre abonnement est actif, avec 3 jours de grâce hors ligne. Expiré = verrouillé jusqu’au renouvellement.", "Member downloads come from your account after activation, never from public links. Verify each build against its SHA-256 in the Store modal.": "Les téléchargements des membres viennent de votre compte après activation, jamais de liens publics. Vérifiez chaque version avec son SHA-256 dans la fiche de la boutique.", "Bring your own Muse / ChatGPT accounts or API keys — no AI accounts are included. TeamMuseGpt universal-command replies arrive at inbox-check speed and need a reachable HTTPS/tunnel. Muse Bridge WhatsApp works through the official Cloud API only. One-time cart checkout is a preview flow — no charge today; Pass trial and purchase happen in your member account.": "Apportez vos propres comptes Muse / ChatGPT ou vos clés API — aucun compte IA n’est inclus. Les réponses TeamMuseGpt par commande universelle arrivent au rythme de vérification de la boîte de réception et demandent un HTTPS/tunnel joignable. WhatsApp dans Muse Bridge fonctionne seulement via l’API Cloud officielle. Le paiement des achats uniques au panier est en aperçu — aucun frais aujourd’hui; l’essai et l’achat du Pass se font dans votre compte membre.", "Install: Windows — run the setup or unzip the portable build (TeamMuseGpt: Linux binary + Rust source, Windows via": "Installation : Windows — lancez l’installateur ou décompressez la version portable (TeamMuseGpt : binaire Linux + code source Rust, Windows via", "). Android — enable install from your browser, open the APK, verify the SHA-256 from the app modal. Muse Bridge and Muse Skill Forge are local web apps: unzip, run with Node 18+, open localhost (Bridge :4182, Skill Forge :4183) — bring your own tokens/keys where the app asks. Register, log in, trial, purchase and license all live in the MuseModHx Accounts Space (Member Login, top of this page); all 7 Pass apps work while your subscription is active, with a 3-day offline grace. Member downloads come from your account after activation, never from public links.": "). Android — autorisez l’installation depuis votre navigateur, ouvrez l’APK et vérifiez le SHA-256 dans la fiche de l’app. Muse Bridge et Muse Skill Forge sont des apps web locales : décompressez, lancez avec Node 18+, ouvrez localhost (Bridge :4182, Skill Forge :4183) — apportez vos propres jetons/clés là où l’app les demande. Inscription, connexion, essai, achat et licence vivent tous dans l’espace Comptes MuseModHx (Connexion membre, en haut de cette page); les 7 apps du Pass fonctionnent tant que votre abonnement est actif, avec 3 jours de grâce hors ligne. Les téléchargements des membres viennent de votre compte après activation, jamais de liens publics.", "MuseModHx · Made in Canada By MuseModHx": "MuseModHx · Made in Canada By MuseModHx", "MuseModHx · made in Quebec by Yan": "MuseModHx · Made in Canada By MuseModHx", "Linux + Windows source": "Linux + code source Windows", "Cross-Platform (local web app)": "Multiplateforme (app web locale)", "Windows + Android": "Windows + Android", "$9.99/mo value — included in Pass": "Valeur de 9,99 $/mois — inclus dans le Pass", "Linux binary included · Windows: cargo build --release": "Binaire Linux inclus · Windows : cargo build --release", "Node 18+ · runs locally at localhost:4182 · zero dependencies · bring your own tokens": "Node 18+ · roule en local sur localhost:4182 · zéro dépendance · apportez vos propres jetons", "Node 18+ · runs locally at localhost:4183 · works offline · optional BYOK AI": "Node 18+ · roule en local sur localhost:4183 · fonctionne hors ligne · IA avec votre propre clé, en option", "Android 9+ · arm64": "Android 9+ · arm64", "Windows 10/11 · x64": "Windows 10/11 · x64", "Android 10+ / Windows 10+": "Android 10+ / Windows 10+", "Android · your own API keys": "Android · vos propres clés API", "Muse + ChatGPT side by side — debate, relay and consensus modes with role pickers. Flagship, included in the Pass.": "Muse + ChatGPT côte à côte — modes débat, relais et consensus avec choix de rôles. App vedette, incluse dans le Pass.", "Connect Muse to Discord, Telegram, WhatsApp, VS Code and your home PC — one local bridge, your tokens, your machine.": "Connectez Muse à Discord, Telegram, WhatsApp, VS Code et votre PC à la maison — un seul pont local, vos jetons, votre machine.", "Create, test, package and sell Muse skills without coding — wizard, validator, test bench and an installable skill zip.": "Créez, testez, emballez et vendez des compétences Muse sans coder — assistant, validateur, banc d’essai et zip de compétence installable.", "Phone agent with multiple brains, on-device GGUF models and a living hacker companion.": "Agent téléphonique avec plusieurs cerveaux, modèles GGUF sur l’appareil et un compagnon hacker vivant.", "Full PC agent with login, LiveChat, relay, models, auto-update and emergency STOP.": "Agent PC complet avec connexion, LiveChat, relais, modèles, mise à jour automatique et ARRÊT d’urgence.", "Local LLM playground — run GGUF models on phone or PC, split inference over LAN.": "Terrain de jeu LLM local — roulez des modèles GGUF sur téléphone ou PC, inférence partagée sur le réseau local.", "Multi-provider AI router — your own keys stay on your phone, paid providers are never auto-used unless you enable them.": "Routeur IA multi-fournisseurs — vos clés restent sur votre téléphone, les fournisseurs payants ne sont jamais utilisés automatiquement sauf si vous les activez.", "v1.0.0 — Universal TEAM CONNECT, role picker per AI, 5 interaction modes, OpenAI-compatible team API, MCP addon, signed auto-upgrade.": "v1.0.0 — TEAM CONNECT universel, choix de rôle par IA, 5 modes d’interaction, API d’équipe compatible OpenAI, module MCP, mise à niveau signée automatique.", "v1.0.0 — Discord, Telegram, WhatsApp Cloud API, VS Code and home-PC connectors, routing rules, Muse inbox/outbox queue. 45/45 tests passed.": "v1.0.0 — Connecteurs Discord, Telegram, API Cloud WhatsApp, VS Code et PC maison, règles de routage, file d’entrée/sortie Muse. 45/45 tests réussis.", "v1.0.0 — 4-step wizard, 8 templates, live SKILL.md preview, validator, test bench, library import/export, listing generator. 27/27 tests passed.": "v1.0.0 — Assistant en 4 étapes, 8 modèles, aperçu SKILL.md en direct, validateur, banc d’essai, import/export de bibliothèque, générateur de fiche. 27/27 tests réussis.", "Cluster relay, terminal, voice, cluster RPC hardened to loopback/relay only.": "Relais de grappe, terminal, voix, RPC de grappe durci en boucle locale/relais seulement.", "Hey Bolt wake, hero voice, Gen1 model support, cluster pairing.": "Réveil « Hey Bolt », voix du héros, prise en charge du modèle Gen1, jumelage de grappe.", "Galaxy pack, Split PC + Android LAN mode, BoltSpeed tuning.": "Ensemble Galaxy, mode Split PC + Android sur réseau local, réglage BoltSpeed.", "v1.3.0 — 24 providers, keys encrypted in Android Keystore, paid providers off unless enabled, hero voice.": "v1.3.0 — 24 fournisseurs, clés chiffrées dans le Keystore Android, fournisseurs payants désactivés sauf activation, voix du héros.", "— webhook and bot connectors.": "— connecteurs webhook et bot.", "— bot connector.": "— connecteur bot.", "— official Cloud API connector.": "— connecteur API Cloud officielle.", "— mcp.json generator.": "— générateur de mcp.json.", "Home PC": "PC maison", "— agent with allowlisted actions only.": "— agent avec actions autorisées seulement.", "Generic webhook + MCP config": "Webhook générique + config MCP", "— for anything else.": "— pour tout le reste.", "for anything else.": "pour tout le reste.", "Muse inbox/outbox queue": "File d’entrée/sortie Muse", "with a universal command, plus routing rules.": "avec une commande universelle, plus des règles de routage.", "Runs locally": "Roule en local", "— Node 18+, zero dependencies, localhost:4182. Bring your own tokens; nothing routes through our servers.": "— Node 18+, zéro dépendance, localhost:4182. Apportez vos propres jetons; rien ne passe par nos serveurs.", "4-step wizard": "Assistant en 4 étapes", "— build a skill without coding, from 8 templates.": "— créez une compétence sans coder, à partir de 8 modèles.", "Live SKILL.md preview": "Aperçu SKILL.md en direct", "as you type.": "pendant que vous tapez.", "Validator": "Validateur", "— scored /100 before you ship.": "— noté sur 100 avant de publier.", "Test bench": "Banc d’essai", "— 6 test prompts against your skill.": "— 6 invites de test contre votre compétence.", "Library": "Bibliothèque", "— import/export your skills.": "— importez/exportez vos compétences.", "Installable skill zip": "Zip de compétence installable", "output, ready to share.": "en sortie, prêt à partager.", "MuseModHx listing generator": "Générateur de fiche MuseModHx", "— drafts your store listing.": "— rédige votre fiche de boutique.", "— Node 18+, localhost:4183, works offline; optional bring-your-own-key AI.": "— Node 18+, localhost:4183, fonctionne hors ligne; IA avec votre propre clé, en option.", "Honest limit:": "Limite, en toute honnêteté :", "WhatsApp works through the official Cloud API only — a personal WhatsApp account cannot be automated. You bring your own Discord/Telegram/WhatsApp tokens.": "WhatsApp fonctionne seulement via l’API Cloud officielle — un compte WhatsApp personnel ne peut pas être automatisé. Vous apportez vos propres jetons Discord/Telegram/WhatsApp.", "the listing generator drafts your MuseModHx listing — it does not auto-publish anything.": "le générateur rédige votre fiche MuseModHx — il ne publie rien automatiquement.", "3-hour trial": "Essai de 3 heures", "3-hour trial": "Essai de 3 heures", "with the Pass; after that it needs an active Pass.": "avec le Pass; ensuite, il faut un Pass actif.", "Muse Bridge main screen": "Écran principal de Muse Bridge", "Muse Bridge activation screen": "Écran d’activation de Muse Bridge", "Muse Bridge on mobile": "Muse Bridge sur mobile", "Muse Skill Forge wizard": "Assistant Muse Skill Forge", "Muse Skill Forge library": "Bibliothèque Muse Skill Forge", "Muse Skill Forge validator": "Validateur Muse Skill Forge", "What it does": "Ce qu’elle fait", "Changelog": "Journal des changements", "System requirements": "Configuration requise", "Activation": "Activation", "Honest platform note": "Note honnête sur la plateforme", "Included in the Pass": "Inclus dans le Pass", "Register or log in in the MuseModHx Accounts Space — your license is issued to your account.": "Inscrivez-vous ou connectez-vous dans l’espace Comptes MuseModHx — votre licence est émise à votre compte.", "Activate in the app with your account license. Monthly Pass: 1 device. Yearly Pass: 2 devices.": "Activez dans l’app avec la licence de votre compte. Pass mensuel : 1 appareil. Pass annuel : 2 appareils.", "The download (2.8 MB zip) is a Linux binary + full Rust source. There is no Windows installer — on Windows, build from source with": "Le téléchargement (zip de 2,8 Mo) est un binaire Linux + le code source Rust complet. Il n’y a pas d’installateur Windows — sous Windows, compilez depuis le code source avec", ". Bring your own Muse / ChatGPT accounts or API keys; universal-command replies arrive at inbox-check speed over a reachable HTTPS/tunnel.": ". Apportez vos propres comptes Muse / ChatGPT ou vos clés API; les réponses par commande universelle arrivent au rythme de vérification de la boîte de réception, via un HTTPS/tunnel joignable.", "Your own provider keys stay on your phone; paid providers are never auto-used unless you enable them.": "Vos clés de fournisseurs restent sur votre téléphone; les fournisseurs payants ne sont jamais utilisés automatiquement sauf si vous les activez.", "MuseModHx Pass — Monthly": "Pass MuseModHx — Mensuel", "MuseModHx Pass — Yearly": "Pass MuseModHx — Annuel", "Subscription · all 7 AI apps": "Abonnement · les 7 apps IA", "Subscription · all 7 AI apps · save 37%": "Abonnement · les 7 apps IA · économisez 37 %", "Add an app first.": "Ajoutez d’abord une app.", "Enter a valid email — your license key is sent there.": "Entrez un courriel valide — votre clé de licence y sera envoyée.", "Preview — payment opens at launch:": "Aperçu — le paiement ouvre au lancement :", "Too many checkout attempts — wait a moment and try again.": "Trop de tentatives de paiement — attendez un moment et réessayez.", "Creating order…": "Création de la commande…", "Network error — try again.": "Erreur réseau — réessayez.", "Lemon Squeezy checkout": "Paiement Lemon Squeezy", "Checkout links activate once the Lemon Squeezy store is configured.": "Les liens de paiement s’activeront une fois la boutique Lemon Squeezy configurée.", "In your bank app, send an Interac e-Transfer for the CAD equivalent of": "Dans votre app bancaire, envoyez un virement Interac de l’équivalent en $ CA de", "Put your reference code in the transfer message — this matches your payment to your order": "Mettez votre code de référence dans le message du virement — il relie votre paiement à votre commande", "No security question needed if autodeposit is on; otherwise we email you": "Aucune question de sécurité si le dépôt automatique est activé; sinon, nous vous écrirons"};
+var origTitle=document.title;
+var meta=document.querySelector('meta[name="description"]');
+var origMeta=meta?meta.getAttribute('content'):'';
+var frTitle='MuseModHx — Apps IA · Un seul Pass 16,99 $/mois';
+var frMeta=origMeta.indexOf('3-hour')>-1
+ ?'Boutique d’apps IA MuseModHx : TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge et Muse Skill Forge. Un seul Pass pour les 7 apps IA, 16,99 $ US/mois, essai de 3 heures.'
+ :'Apps IA MuseModHx : TeamMuseGpt, Bolt AI, BoltLM, BoltAi Router, Muse Bridge et Muse Skill Forge. Un seul Pass pour les 7 apps IA, 16,99 $ US/mois, essai gratuit de 3 heures. Fait au Canada par MuseModHx.';
+function fmtPrices(s){
+ return s.replace(/\$(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})/g,function(m,a,b){return a.replace(/,/g,' ')+','+b+' $';})
+         .replace(/\$(\d{1,3}(?:,\d{3})+|\d+)/g,function(m,a){return a.replace(/,/g,' ')+' $';});
+}
+function trialFr(n,unit){return unit==='day'?'essai de '+n+' jours':'essai de '+n+' heures';}
+var RULES=[
+ [/^\$([\d.,]+)(.*)$/,function(m){return '$'+m[1]+m[2].replace('/mo','/mois').replace('/yr','/an');}],
+ [/^Screenshot (\d+)$/,function(m){return 'Capture d’écran '+m[1];}],
+ [/^(.+) screenshot$/,function(m){return 'Capture d’écran de '+m[1];}],
+ [/^(.+) icon$/,function(m){return 'Icône de '+m[1];}],
+ [/^Get the Pass \$([\d.]+)\/mo$/,function(m){return 'Obtenir le Pass — $'+m[1]+'/mois';}],
+ [/^Pass \$([\d.]+)\/mo$/,function(m){return 'Pass — $'+m[1]+'/mois';}],
+ [/^Total: \$([\d.]+) USD(?: · (\d+)-(day|hour) trial first)?$/,function(m){return 'Total : $'+m[1]+' US'+(m[2]?' · '+trialFr(m[2],m[3])+' d’abord':'');}],
+ [/^Wait (\d+)s…$/,function(m){return 'Attendez '+m[1]+' s…';}],
+ [/^Order (.+) — \$([\d.]+) USD\.$/,function(m){return 'Commande '+m[1]+' — $'+m[2]+' US.';}],
+ [/^Error: (.+)$/,function(m){return 'Erreur : '+m[1];}],
+ [/^Pay for (.+) →$/,function(m){return 'Payer pour '+m[1]+' →';}],
+ [/^Download: (.+) · (.+) · member download from your account after activation — no public link\.$/,
+  function(m){return 'Téléchargement : '+m[1]+' · '+m[2].replace(/(\d),(\d{3})/g,'$1 $2').replace('bytes','octets').replace('KB','Ko').replace('MB','Mo')+' · téléchargement membre depuis votre compte après activation — aucun lien public.';}],
+ [/^Buy the Pass \(\$([\d.]+) USD\/mo, (\d+)-(day|hour) trial\) or the \$(\d+) one-time TeamMuseGpt license\.$/,
+  function(m){return 'Achetez le Pass ($'+m[1]+' US/mois, '+trialFr(m[2],m[3])+') ou la licence TeamMuseGpt en achat unique de $'+m[4]+'.';}],
+ [/^(.+) has no standalone or one-time price — it is included in the MuseModHx Pass \(\$([\d.]+) USD\/mo, (\d+)-(day|hour) trial\) with the other 6 AI apps\.(.*)$/,
+  function(m){var extra=m[5]&&m[5].trim()?(' '+(FR[m[5].trim()]||m[5].trim())):'';return m[1]+' n’a pas de prix autonome ni en achat unique — il est inclus dans le Pass MuseModHx ($'+m[2]+' US/mois, '+trialFr(m[3],m[4])+') avec les 6 autres apps IA.'+extra;}],
+ [/^Interac e-Transfer — \$([\d.]+) USD$/,function(m){return 'Virement Interac — $'+m[1]+' US';}],
+ [/^In your bank app, send an Interac e-Transfer for the CAD equivalent of \$([\d.]+) USD \(verified on confirm, recipient email is set at launch\)$/,
+  function(m){return 'Dans votre app bancaire, envoyez un virement Interac de l’équivalent en $ CA de $'+m[1]+' US (vérifié à la confirmation, courriel du destinataire défini au lancement)';}],
+ [/^Your license key is emailed to (.+) once we confirm receipt \(usually same day\)(.*)$/,
+  function(m){return 'Votre clé de licence est envoyée par courriel à '+m[1]+' dès que nous confirmons la réception ( habituellement le jour même)'.replace('( ','(')+passNoteFr(m[2]);}],
+ [/^You will pay securely on Lemon Squeezy \(card \/ Apple Pay \/ Google Pay, tax handled, automated monthly billing for the Pass\) and your license key is emailed to (.+) automatically\.(.*)$/,
+  function(m){return 'Vous paierez en toute sécurité sur Lemon Squeezy (carte / Apple Pay / Google Pay, taxes incluses, facturation mensuelle automatisée pour le Pass) et votre clé de licence sera envoyée par courriel à '+m[1]+' automatiquement.'+passNoteFr(m[2]);}],
+ [/^Request received ✓ We reply to (.+) with scope \+ timeline\.$/,
+  function(m){return 'Demande reçue ✓ Nous répondrons à '+m[1]+' avec la portée + l’échéancier.';}],
+ [/^(.+) · (\d+)-(day|hour) trial$/,function(m){return (FR[m[1]]||m[1])+' · '+trialFr(m[2],m[3]);}],
+ [/^(\d+)-(day|hour) trial$/,function(m){return trialFr(m[1],m[2]).replace(/^e/,'E');}]
+];
+function passNoteFr(s){
+ if(!s)return '';
+ return s.replace(/ Pass: (\d+)-(day|hour) free trial, key by email, apps work while the paid period is active \(3-day offline grace\), expired = locked until renew\./,
+  function(m,n,u){return ' Pass : essai gratuit de '+n+(u==='day'?' jours':' heures')+', clé par courriel, les apps fonctionnent tant que la période payée est active (3 jours de grâce hors ligne), expiré = verrouillé jusqu’au renouvellement.';});
+}
+function translate(s){
+ var t=s.trim(); if(!t)return s;
+ var lead=s.slice(0,s.length-s.trimStart().length), trail=s.slice(s.trimEnd().length);
+ var out=null;
+ if(Object.prototype.hasOwnProperty.call(FR,t))out=FR[t];
+ else{for(var i=0;i<RULES.length;i++){var m=t.match(RULES[i][0]);if(m){out=RULES[i][1](m);break;}}}
+ if(out===null)return s;
+ return lead+fmtPrices(out)+trail;
+}
+window.mhxExtra=function(a){
+ var parts=[a.name,a.label,a.desc,a.req];
+ return parts.map(function(p){return FR[p]||'';}).join(' ');
+};
+var lang='en', applying=false;
+var textState=new WeakMap(), attrState=new WeakMap();
+var ATTRS=['placeholder','aria-label','alt','title'];
+function skipEl(el){return !el||el.closest('script,style,code,.langtoggle');}
+function doText(node){
+ if(skipEl(node.parentElement))return;
+ var st=textState.get(node);
+ if(!st){st={orig:node.nodeValue,rendered:node.nodeValue};textState.set(node,st);}
+ else if(node.nodeValue!==st.rendered){st.orig=node.nodeValue;}
+ var next=lang==='fr'?translate(st.orig):st.orig;
+ /* standalone price decimals inside price contexts: 16.99 -> 16,99 */
+ if(lang==='fr'&&/^\s*\d+\.\d{2}\s*$/.test(next)&&node.parentElement.closest('[data-pricing],.bigprice,.flag-price,.pb-price,.price,.btn,small')){
+   next=next.replace('.',',');
+ }
+ st.rendered=next;
+ if(node.nodeValue!==next)node.nodeValue=next;
+}
+function doAttrs(el){
+ if(skipEl(el))return;
+ var st=attrState.get(el); if(!st){st={};attrState.set(el,st);}
+ ATTRS.forEach(function(attr){
+  if(!el.hasAttribute(attr))return;
+  var cur=el.getAttribute(attr), rec=st[attr];
+  if(!rec){rec={orig:cur,rendered:cur};st[attr]=rec;}
+  else if(cur!==rec.rendered){rec.orig=cur;}
+  var next=lang==='fr'?translate(rec.orig):rec.orig;
+  rec.rendered=next;
+  if(cur!==next)el.setAttribute(attr,next);
+ });
+}
+function applyTree(root){
+ applying=true;
+ try{
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(doText);
+  if(root.nodeType===1){doAttrs(root);root.querySelectorAll('*').forEach(doAttrs);}
+ }finally{applying=false;}
+}
+var style=document.createElement('style');
+style.textContent='.langtoggle{display:inline-flex;flex:none;background:rgba(15,22,35,.85);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px}'
++'.langtoggle button{background:none;border:0;color:#94A3B8;font-weight:700;font-size:12px;padding:6px 9px;border-radius:999px;cursor:pointer;line-height:1}'
++'.langtoggle button.on{background:linear-gradient(90deg,#14F1C5,#9B5CFF);color:#070B14}'
++'@media(max-width:639px){.actions{gap:4px!important}.logo img{width:28px!important;height:28px!important}.langtoggle button{padding:6px 7px;font-size:11px}.cartbtn{padding:7px 6px!important;font-size:12px}.signin{padding:7px 6px!important;font-size:12px}.logo{font-size:15px!important;gap:6px!important}.burger{font-size:18px!important;padding:2px}.langtoggle button{padding:5px 5px;font-size:10px}}';
+document.head.appendChild(style);
+var toggle=document.createElement('div');
+toggle.className='langtoggle';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Language / Langue');
+toggle.innerHTML='<button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="fr" aria-label="Français">FR</button>';
+var actions=document.querySelector('nav .actions');
+if(actions)actions.insertBefore(toggle,actions.firstChild);
+function setLang(next,persist){
+ lang=next==='fr'?'fr':'en';
+ document.documentElement.lang=lang;
+ document.title=lang==='fr'?frTitle:origTitle;
+ if(meta)meta.setAttribute('content',lang==='fr'?frMeta:origMeta);
+ toggle.querySelectorAll('button').forEach(function(b){
+   var on=b.dataset.lang===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+ });
+ applyTree(document.body);
+ if(persist){try{localStorage.setItem('mhx-lang',lang);}catch(e){}}
+}
+toggle.addEventListener('click',function(e){
+ var b=e.target.closest('button[data-lang]'); if(b)setLang(b.dataset.lang,true);
+});
+var saved=null; try{saved=localStorage.getItem('mhx-lang');}catch(e){}
+var initial=saved==='fr'||saved==='en'?saved:((navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en');
+setLang(initial,false);
+new MutationObserver(function(records){
+ if(applying||lang!=='fr')return;
+ records.forEach(function(r){
+  if(r.type==='characterData')doText(r.target);
+  else if(r.type==='attributes')doAttrs(r.target);
+  else r.addedNodes.forEach(function(n){
+    if(n.nodeType===3)doText(n); else if(n.nodeType===1)applyTree(n);
+  });
+ });
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+window.mhxSetLang=setLang;
+})();
+
+</script>
+</body></html>

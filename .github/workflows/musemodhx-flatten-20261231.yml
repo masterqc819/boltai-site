@@ -1,0 +1,46 @@
+name: musemodhx-flatten
+on:
+  push:
+    paths:
+      - ".github/workflows/musemodhx-flatten-20261231.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  flatten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move musemodhx/musemodhx contents up to musemodhx
+        run: |
+          set -euo pipefail
+          if [ ! -d musemodhx/musemodhx ]; then
+            echo "musemodhx/musemodhx does not exist; already flat"
+            ls -R musemodhx
+            exit 0
+          fi
+          shopt -s dotglob nullglob
+          for src in musemodhx/musemodhx/*; do
+            dest="musemodhx/$(basename "$src")"
+            echo "Moving $src -> $dest"
+            if [ -e "$dest" ]; then
+              rm -rf "$dest"
+            fi
+            mv "$src" "$dest"
+          done
+          rmdir musemodhx/musemodhx
+          ls -R musemodhx
+          test -f musemodhx/nova.html
+          test -f musemodhx/index.html
+      - name: Commit flattened musemodhx
+        run: |
+          set -euo pipefail
+          git add -A musemodhx
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Flatten musemodhx/musemodhx into musemodhx"
+          git push

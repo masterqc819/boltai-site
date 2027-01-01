@@ -1,8 +1,8 @@
 {
-  "version": "1.5.3",
-  "version_code": 11,
+  "version": "1.5.4",
+  "version_code": 12,
   "apk_url": "https://coreclips.xyz/musemodhx/updates/TeamMuseGpt-Android-latest.apk",
-  "sha256": "f960d810cac69e7875f36c40fe5f35a61f826e3d01adf026cc85ce0468a0fbd2",
-  "notes": "Professional compact UI: bundled clean font (no more device comic font), smaller boxes and buttons, bottom nav labels fixed, duplicate drawer panels removed.",
+  "sha256": "71e45f4e87a60171ff371f9175072c14ef38f53c0033e959f0cc508ba9a26fe1",
+  "notes": "New look matching the reference: atom logo, status chips, TEAM card, suggestion chips, pill composer, icon bottom nav on every tab. Connect gets a Muse | ChatGPT switcher.",
   "min_supported": 7
 }
